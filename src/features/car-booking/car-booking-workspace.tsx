@@ -3,7 +3,7 @@ import { Panel } from "@/components/ui/panel";
 import { Button } from "@/components/ui/button";
 import { sessionFetch } from "@/lib/session-fetch";
 import { ButtonLink } from "@/components/ui/button";
-import { useCallback,useEffect,useRef,useState } from "react";
+import { useCallback,useEffect,useRef,useState,type KeyboardEvent } from "react";
 
 import { bangkokInput,bangkokISO,bookingStatus,returnParkingFloor,thaiCarDate } from "@/lib/car-booking-display";
 import { CarBookingDialog } from "./car-booking-dialog";
@@ -28,6 +28,21 @@ export async function carRequest<T>(path:string,method="GET",body?:unknown):Prom
 const tabs=[{id:"book",label:"จองรถ"},{id:"mine",label:"รายการของฉัน"},{id:"return",label:"คืนรถ"},{id:"calendar",label:"ปฏิทิน"},{id:"vehicles",label:"ข้อมูลรถ"}] as const;
 const adminTabs=[{id:"admin",label:"จัดการรถ"},{id:"all",label:"การจองทั้งหมด"},{id:"parking",label:"ชั้นจอด"},{id:"reports",label:"รายงาน OSP"},{id:"dashboard",label:"แดชบอร์ด"}] as const;
 export function getCarBookingTabs(admin:boolean){return admin?[...tabs,...adminTabs]:[...tabs];}
+type CarBookingTab = { id: string; label: string };
+export function CarBookingTabs({items,selected,disabled,onSelect}:{items:readonly CarBookingTab[];selected:string;disabled:boolean;onSelect:(id:string)=>void}) {
+ const onKeyDown=(event:KeyboardEvent<HTMLButtonElement>)=>{
+  if(!["ArrowRight","ArrowDown","ArrowLeft","ArrowUp","Home","End"].includes(event.key))return;
+  event.preventDefault();
+  const controls=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')??[]);
+  const current=controls.indexOf(event.currentTarget);
+  const previous=event.key==="ArrowLeft"||event.key==="ArrowUp";
+  const next=event.key==="Home"?0:event.key==="End"?controls.length-1:(current+(previous?-1:1)+controls.length)%controls.length;
+  controls[next]?.focus();
+  const item=items[next];
+  if(item)onSelect(item.id);
+ };
+ return <div role="tablist" aria-label="เมนูระบบจองรถ">{items.map(item=>{const active=selected===item.id;return <Button key={item.id} id={`car-booking-tab-${item.id}`} type="button" role="tab" disabled={disabled} variant={active?"primary":"ghost"} aria-selected={active} aria-controls={`car-booking-panel-${item.id}`} tabIndex={active?0:-1} onKeyDown={onKeyDown} onClick={()=>onSelect(item.id)}>{item.label}</Button>;})}</div>;
+}
 export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:string;admin:boolean;canManageAccess:boolean}) {
  const [tab,setTab]=useState("book"),[cars,setCars]=useState<Vehicle[]>([]),[bookings,setBookings]=useState<Reservation[]>([]),[calendar,setCalendar]=useState<CalendarEvent[]>([]),[floors,setFloors]=useState<string[]>([]),[floorVersion,setFloorVersion]=useState(1);
  const [month,setMonth]=useState(()=>bangkokInput().slice(0,7)),[start,setStart]=useState(()=>bangkokInput()),[end,setEnd]=useState(()=>bangkokInput(new Date(Date.now()+3600000))),[available,setAvailable]=useState<Vehicle[]|null>(null),[availableRange,setAvailableRange]=useState(""),[selectedCar,setSelectedCar]=useState(""),[destination,setDestination]=useState("");
@@ -83,7 +98,8 @@ export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:strin
  };
  return <div className="cb-workspace">
 
-  <div className="cb-toolbar"><nav aria-label="เมนูระบบจองรถ">{allTabs.map(item=><Button key={item.id} type="button" disabled={busy} variant={tab===item.id?"primary":"ghost"} aria-current={tab===item.id?"page":undefined} onClick={()=>{setTab(item.id);setQuery("");setStatus("all");setError("");setMessage("");}}>{item.label}</Button>)}</nav>{canManageAccess&&<ButtonLink href="/admin/car-booking" variant="ghost" className="cb-link" aria-disabled={busy || undefined} onClick={event=>{if(busy)event.preventDefault();}}>จัดสิทธิ์จองรถ</ButtonLink>}</div>
+  <div className="cb-toolbar"><CarBookingTabs items={allTabs} selected={tab} disabled={busy} onSelect={next=>{setTab(next);setQuery("");setStatus("all");setError("");setMessage("");}}/>{canManageAccess&&<ButtonLink href="/admin/car-booking" variant="ghost" className="cb-link" aria-disabled={busy || undefined} onClick={event=>{if(busy)event.preventDefault();}}>จัดสิทธิ์จองรถ</ButtonLink>}</div>
+  <div id={`car-booking-panel-${tab}`} role="tabpanel" aria-labelledby={`car-booking-tab-${tab}`} tabIndex={0}>
   {!["reports","dashboard"].includes(tab)&&<div className="cb-filter"><label>เดือนที่แสดง<input className="ui-building-field" type="month" disabled={busy} value={month} onChange={e=>{if(e.target.value){setMonth(e.target.value);setCalendarDate(`${e.target.value}-01`);}}}/></label><Button type="button" disabled={loading || busy} onClick={()=>void refresh()}>โหลดใหม่</Button><span className="cb-muted">เวลาไทย (กรุงเทพฯ)</span></div>}
   {message&&<p role="status" className="cb-success">{message}</p>}{error&&!dialog&&<p role="alert" className="cb-error">{error}</p>}{loading&&<p role="status">กำลังโหลดข้อมูล…</p>}
   {tab==="book"&&<Panel className="cb-panel"><h2>จองรถ</h2><p className="cb-muted">เลือกช่วงเวลา ตรวจรถว่าง แล้วระบุปลายทางเพื่อยืนยันการจอง</p><form aria-busy={busy || undefined} onSubmit={async e=>{e.preventDefault();if(await mutate("/api/car-booking/bookings",{carId:selectedCar,destination,intervals:[{startTime:bangkokISO(start),endTime:bangkokISO(end)}]},"POST","จองรถเรียบร้อยแล้ว")){setDestination("");setSelectedCar("");}}}>
@@ -114,6 +130,7 @@ export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:strin
    {["logs","gps"].includes(dialog.kind)&&<JourneyLogs bookingId={dialog.booking!.id} gps={dialog.kind==="gps"}/>}
    {dialog.kind==="car"&&<CarForm vehicle={dialog.car} floors={floors} busy={busy} onSave={body=>mutate(`/api/car-booking/cars${dialog.car?`/${dialog.car.car_id}`:""}`,body,dialog.car?"PATCH":"POST","บันทึกข้อมูลรถแล้ว")}/>}
   </CarBookingDialog>}
+ </div>
  </div>;
 }
 function ReturnForm({booking,floor,floors,busy,onSave}:{booking:Reservation;floor:string;floors:string[];busy:boolean;onSave:(body:unknown)=>Promise<boolean>}) {

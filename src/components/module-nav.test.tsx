@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { ModuleNav } from "./module-nav";
+import { modules } from "@/lib/module-registry";
+import { ModuleNav, moduleGroupLabels } from "./module-nav";
 
 const activeSection = vi.hoisted(() => ({ value: "/work" as string }));
 const searchParamsMock = vi.hoisted(() => ({ value: new URLSearchParams() }));
@@ -178,7 +179,7 @@ describe("collapsed and mobile accessibility", () => {
     expect(html).not.toContain('id="sidebar-section-buildings"');
   });
 
-  it("removes the requested group captions while keeping /work/mine accessible", () => {
+  it("renders a visible /work/mine label", () => {
     const html = renderToStaticMarkup(
       <ModuleNav
         allowedModuleIds={["work", "car-booking", "buildings", "guarantees"]}
@@ -191,9 +192,38 @@ describe("collapsed and mobile accessibility", () => {
 
     expect(html).not.toContain('class="sidebar-group-label">งานของฉัน</span>');
     expect(html).not.toContain('class="sidebar-group-label">การดำเนินงาน</span>');
-    expect(html).not.toContain('<span class="sidebar-link-label">งานของฉัน</span>');
+    expect(html).toContain('<span class="sidebar-link-label">งานของฉัน</span>');
     expect(html).toContain('href="/work/mine"');
-    expect(html).toContain('aria-label="งานของฉัน"');
+    expect(html).not.toContain('aria-label="งานของฉัน"');
     expect(html).toContain("ระบบจองรถ");
+  });
+
+  it("labels every declared module group and renders grouped modules in stable order", () => {
+    for (const group of new Set(modules.map(module => module.group))) {
+      expect(moduleGroupLabels[group]).toBeTruthy();
+    }
+
+    const html = renderToStaticMarkup(
+      <ModuleNav allowedModuleIds={modules.map(module => module.id)} workNavigation={[]} />,
+    );
+    expect(html).toContain('class="sidebar-group-label">งานปฏิบัติการ</span>');
+    expect(html).toContain('class="sidebar-group-label">งานและ KPI</span>');
+    expect(html.indexOf("ภาพรวม</span>")).toBeLessThan(html.indexOf("ข้อมูลอาคาร</span>"));
+    expect(html.indexOf("เช่าท่อและพาดสาย</span>")).toBeLessThan(html.indexOf("ติดตาม PO</span>"));
+  });
+
+  it("renders a visible label element for every sidebar child link", () => {
+    const html = renderToStaticMarkup(
+      <ModuleNav
+        allowedModuleIds={modules.map(module => module.id)}
+        workNavigation={[
+          { href: "/work", label: "ภาพรวมงาน", icon: "work" },
+          { href: "/work/mine", label: "งานของฉัน", icon: "check" },
+        ]}
+      />,
+    );
+    const childLinks = html.match(/<a class="sidebar-child-link[^>]*>.*?<\/a>/g) ?? [];
+    expect(childLinks.length).toBeGreaterThan(0);
+    for (const link of childLinks) expect(link).toContain('<span class="sidebar-link-label">');
   });
 });

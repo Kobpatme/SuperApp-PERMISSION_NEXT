@@ -71,7 +71,8 @@ describe("car booking rendered workspace branches", () => {
   ])("renders the %s tab branch with its real heading", async (tab, heading) => {
     const html = await renderWorkspaceTab(tab);
     expect(html).toContain(`<h2>${heading}</h2>`);
-    expect(html).toContain(`aria-current="page"`);
+    expect(html).toContain(`aria-selected="true"`);
+    expect(html).toContain(`role="tabpanel"`);
   });
 
   it("keeps regular users from rendering admin-only tab branches", async () => {

@@ -9,6 +9,7 @@ import type { Formula, Segment, RouteLine } from "./domain";
 import { NetworkMap } from "@/components/map-workspace/network-map";
 import { DatasetWorkspace } from "@/components/map-workspace/dataset-workspace";
 import { styles, Field, ErrorMessage, Button } from "@/components/map-workspace/ui";
+import { ConfirmDialog } from "@/components/ui/dialog";
 
 
 import provinceNames from "./province-names.json";
@@ -41,7 +42,7 @@ export function PermissionOutWorkspace({ view, permissions, canOpenCable=false }
 }
 function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: boolean; canExport: boolean; canOpenCable:boolean; toolbarTarget:HTMLElement|null }) {
   const params = useSearchParams(), router = useRouter();
-  const [datasets, setDatasets] = useState<DatasetView[]>([]), [result, setResult] = useState<ResultProject | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false);
+  const [datasets, setDatasets] = useState<DatasetView[]>([]), [result, setResult] = useState<ResultProject | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false), [confirmArchive, setConfirmArchive] = useState(false);
   const [status, setStatus] = useState(""), [q, setQ] = useState(""), [province, setProvince] = useState(""), [overlap, setOverlap] = useState("");
   const [cableStatus,setCableStatus]=useState(""),[category,setCategory]=useState(""),[area,setArea]=useState("");
   const id = params.get("project"), key = useRef<string | null>(null),lastMode=useRef("");
@@ -58,6 +59,17 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: 
     form.set("input", JSON.stringify({ title: String(form.get("title")||"").trim()||(reuse?`${reuse.title} (สำเนา)`.slice(0,200):""),sourceProjectId:reuse?.id??null, teamId: form.get("teamId") || null, baseVersions: form.getAll("baseVersions"), compareVersions: form.getAll("compareVersions"), options: { threshold: Number(form.get("threshold")), interval: Number(form.get("interval")), dedupe: form.has("dedupe") }, idempotencyKey: key.current }));
     try { const saved = await readApi<{ id: string }>("analysis", { method: "POST", body: form }); key.current = null; router.push(`/permission-out?project=${saved.id}`); }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+
+  async function archiveProject() {
+    if (!result || busy) return;
+    setBusy(true); setError("");
+    try {
+      await post(`projects/${result.id}/archive`, { expectedVersion: result.version });
+      setConfirmArchive(false);
+      router.push("/permission-out/projects");
+    } catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
   }
 
   const [network,setNetwork]=useState<RouteLine[]>([]),[networkLimited,setNetworkLimited]=useState(false),[selectedRoute,setSelectedRoute]=useState<RouteLine|null>(null);
@@ -82,12 +94,13 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: 
         {result&&<section className={styles.panel} aria-busy={busy}><h2>{result.title}</h2>
                 {canExport && <div className={styles.actions}>{["csv","kml","kmz"].map(format => <a key={format} href={`${api}projects/${result.id}/export?${filter}&format=${format}`}>ส่งออก {format.toUpperCase()}</a>)}</div>}
       {canExport && <div className={styles.actions}><a href={`${api}projects/${result.id}/export?${filter}&format=source-csv`}>CSV จับคู่ RD03/Maxi ต้นฉบับ</a><a href={`${api}projects/${result.id}/export?${filter}&format=source-csv&trim=1`}>CSV จับคู่และตัดส่วนเกิน Maxi</a></div>}
-      {canRun && <Button disabled={busy} onClick={async()=>{if(!window.confirm("เก็บโครงการออกจากรายการทำงาน โดยยังรักษาประวัติไว้?"))return;setBusy(true);try{await post(`projects/${result.id}/archive`,{expectedVersion:result.version});router.push("/permission-out/projects");}catch(e){setError((e as Error).message);}finally{setBusy(false);}}}>เก็บโครงการเข้าประวัติ</Button>}
+      {canRun && <Button disabled={busy} onClick={()=>setConfirmArchive(true)}>เก็บโครงการเข้าประวัติ</Button>}
       {canOpenCable && <Link href={`/duct-rental/communication-cable?analysisProject=${result.id}`}>ใช้ผลวิเคราะห์อ้างอิงคำขอพาดสาย</Link>}
 
         </section>}
     </div>
     {result&&<section className={styles.panel}><h2>รายงานรายละเอียดช่วงเส้นทาง</h2><p>เลือกชื่อเส้นทางเพื่อซูมและเปิดรายละเอียดบนแผนที่</p><SegmentTable segments={result.snapshot.segments} onSelect={setSelectedRoute}/></section>}
+    <ConfirmDialog open={confirmArchive} title="เก็บโครงการเข้าประวัติหรือไม่" consequence="โครงการนี้จะออกจากรายการทำงาน แต่ข้อมูลและประวัติทั้งหมดยังคงอยู่" confirmLabel="เก็บเข้าประวัติ" pending={busy} onCancel={()=>setConfirmArchive(false)} onConfirm={()=>void archiveProject()}/>
   </>;
 }
 function SegmentTable({ segments,onSelect }: { segments: Segment[];onSelect:(route:RouteLine)=>void }) {
@@ -100,12 +113,20 @@ function Projects() {
   return <section className={styles.panel}><Field label="ค้นหาโครงการ"><input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} /></Field><ErrorMessage error={error} /><ul className={styles.list}>{rows.map(r => <li key={r.id}><Link href={`/permission-out?project=${r.id}`}>{r.title}</Link><span>{new Date(r.createdAt).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</span></li>)}</ul>{!rows.length && !error && <p>ยังไม่มีโครงการที่ตรงกับคำค้นหา</p>}<div className={styles.actions}><Button disabled={page === 1} onClick={() => setPage(page - 1)}>ก่อนหน้า</Button><span>หน้า {page}</span><Button disabled={rows.length < 50} onClick={() => setPage(page + 1)}>ถัดไป</Button></div></section>;
 }
 function FormulaSettings() {
-  const [error, setError] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false), [formulas, setFormulas] = useState<{ id: string; parameters: Formula }[]>([]);
+  const [error, setError] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false), [formulas, setFormulas] = useState<{ id: string; parameters: Formula }[]>([]), [pendingFormula, setPendingFormula] = useState<Record<string, string> | null>(null);
   const load = useCallback(() => readApi<{ id: string; parameters: Formula }[]>("formulas"), []);
   useEffect(() => { load().then(setFormulas).catch(e => setError(e.message)); }, [load]);
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); const form = new FormData(e.currentTarget); if (!window.confirm("ยืนยันบันทึกสูตรใหม่? โครงการใหม่จะใช้สูตรนี้ตั้งแต่วันเริ่มใช้ ส่วนผลวิเคราะห์เดิมยังใช้สูตรเดิม")) return; setBusy(true); setError("");
-    try { await post("formulas", { name: form.get("name"), polesPerKm: form.get("polesPerKm"), rate: form.get("rate"), surchargePercent: form.get("surchargePercent"), effectiveFrom: new Date(String(form.get("effectiveFrom"))).toISOString(), rounding: "summary_half_up_2" }); setMessage("บันทึกสูตรเวอร์ชันใหม่แล้ว"); setFormulas(await load()); } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    setPendingFormula({ name: String(form.get("name")), polesPerKm: String(form.get("polesPerKm")), rate: String(form.get("rate")), surchargePercent: String(form.get("surchargePercent")), effectiveFrom: new Date(String(form.get("effectiveFrom"))).toISOString(), rounding: "summary_half_up_2" });
   }
-  return <section className={styles.panel}><p>ยังไม่มีอัตราเริ่มต้น กรุณากรอกเฉพาะอัตราที่เจ้าของงานรับรองแล้ว จำนวนเสาต้นทางมีลำดับก่อนการคำนวณจากระยะ รวมต้นทุนก่อนปัดยอดสรุปสองตำแหน่ง</p><form onSubmit={submit}><div className={styles.columns}><Field label="ชื่อสูตร"><input name="name" required maxLength={100} /></Field>{[["polesPerKm","จำนวนเสาต่อกิโลเมตร"],["rate","อัตราบาท / มม. / เสา"],["surchargePercent","ค่าเพิ่ม (%)"]].map(([name, title]) => <Field label={title} key={name}><input name={name} required inputMode="decimal" pattern="[0-9]+([.][0-9]{1,8})?" /></Field>)}<Field label="เริ่มใช้ (เวลาไทย)"><input name="effectiveFrom" type="datetime-local" required /></Field></div><Button type="submit" disabled={busy}>บันทึกสูตรเวอร์ชันใหม่</Button></form><ErrorMessage error={error} /><p role="status">{message}</p><ul className={styles.list}>{formulas.map(f => <li key={f.id}>{f.parameters.name} · {f.parameters.rate} บาท · เริ่ม {new Date(f.parameters.effectiveFrom).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</li>)}</ul></section>;
+  async function saveFormula() {
+    if (!pendingFormula || busy) return;
+    setBusy(true); setError("");
+    try { await post("formulas", pendingFormula); setMessage("บันทึกสูตรเวอร์ชันใหม่แล้ว"); setFormulas(await load()); setPendingFormula(null); }
+    catch (err) { setError((err as Error).message); }
+    finally { setBusy(false); }
+  }
+  return <section className={styles.panel}><p>ยังไม่มีอัตราเริ่มต้น กรุณากรอกเฉพาะอัตราที่เจ้าของงานรับรองแล้ว จำนวนเสาต้นทางมีลำดับก่อนการคำนวณจากระยะ รวมต้นทุนก่อนปัดยอดสรุปสองตำแหน่ง</p><form onSubmit={submit}><div className={styles.columns}><Field label="ชื่อสูตร"><input name="name" required maxLength={100} /></Field>{[["polesPerKm","จำนวนเสาต่อกิโลเมตร"],["rate","อัตราบาท / มม. / เสา"],["surchargePercent","ค่าเพิ่ม (%)"]].map(([name, title]) => <Field label={title} key={name}><input name={name} required inputMode="decimal" pattern="[0-9]+([.][0-9]{1,8})?" /></Field>)}<Field label="เริ่มใช้ (เวลาไทย)"><input name="effectiveFrom" type="datetime-local" required /></Field></div><Button type="submit" disabled={busy}>บันทึกสูตรเวอร์ชันใหม่</Button></form><ErrorMessage error={error} /><p role="status">{message}</p><ul className={styles.list}>{formulas.map(f => <li key={f.id}>{f.parameters.name} · {f.parameters.rate} บาท · เริ่ม {new Date(f.parameters.effectiveFrom).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</li>)}</ul><ConfirmDialog open={pendingFormula !== null} title="ยืนยันบันทึกสูตรเวอร์ชันใหม่หรือไม่" consequence="โครงการใหม่จะใช้สูตรนี้ตั้งแต่วันเริ่มใช้ ส่วนผลวิเคราะห์เดิมยังคงใช้สูตรเวอร์ชันเดิม" confirmLabel="บันทึกสูตรใหม่" intent="primary" pending={busy} onCancel={()=>setPendingFormula(null)} onConfirm={()=>void saveFormula()}/></section>;
 }

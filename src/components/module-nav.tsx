@@ -10,6 +10,16 @@ export type WorkNavItem = { href: string; label: string; icon: "work" | "team" |
 type SectionSnapshot = { open: string | null; pathname: string };
 type NavChildItem = { href: string; label: string; icon: string; activeMatch?: "exact" | "prefix" | "query" };
 
+export const moduleGroupLabels: Record<string, string> = {
+  overview: "ภาพรวม",
+  operations: "งานปฏิบัติการ",
+  work: "งานและ KPI",
+  finance: "การเงิน",
+  reports: "รายงาน",
+  management: "การจัดการ",
+};
+
+const moduleGroupOrder = Object.keys(moduleGroupLabels);
 const sectionStorageKey = "permission-next-sidebar-section";
 const sectionChangeEvent = "permission-next-sidebar-section-change";
 // Keep the accordion usable for this page when persistence is unavailable.
@@ -121,8 +131,11 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
     .map(child => ({ href: child.href, url: new URL(child.href, "https://workspace.local") }))
     .filter(child => (child.url.pathname === pathname || (child.url.pathname !== "/work" && pathname.startsWith(`${child.url.pathname}/`))) && Array.from(child.url.searchParams).every(([key, value]) => params.get(key) === value))
     .sort((a, b) => b.url.pathname.length - a.url.pathname.length || b.url.searchParams.size - a.url.searchParams.size)[0]?.href;
-  const groupLabels: Record<string, string> = { overview: "ภาพรวม", finance: "การเงิน", reports: "รายงาน", management: "การจัดการ" };
-  const items = [{ ...overviewDestination, group: "overview" as const, icon: "home" as const }, ...modules.filter((module) => allowedModuleIds.includes(module.id))];
+  const items = [{ ...overviewDestination, group: "overview" as const, order: 0, icon: "home" as const }, ...modules.filter((module) => allowedModuleIds.includes(module.id))]
+    .sort((a, b) => {
+      const groupDifference = moduleGroupOrder.indexOf(a.group) - moduleGroupOrder.indexOf(b.group);
+      return groupDifference || a.order - b.order || a.name.localeCompare(b.name, "th");
+    });
 
   function toggleSection(id: string) {
     const next: SectionSnapshot = { open: expandedSection === id ? null : id, pathname };
@@ -151,14 +164,13 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
         <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label">{item.name}</span>
       </Link>;
       return <div className="sidebar-nav-entry" key={item.href}>
-        {!collapsed && items[index - 1]?.group !== item.group && groupLabels[item.group] && <span className="sidebar-group-label">{groupLabels[item.group]}</span>}
+        {!collapsed && items[index - 1]?.group !== item.group && moduleGroupLabels[item.group] && <span className="sidebar-group-label">{moduleGroupLabels[item.group]}</span>}
         <div className="sidebar-module-row">{parentControl}{sectionId && !collapsed && <button className="sidebar-section-toggle" type="button" data-module-id={item.id} aria-label={`${expanded ? "ยุบ" : "ขยาย"}เมนู${item.name}`} aria-expanded={expanded} aria-controls={sectionId} onClick={() => toggleSection(item.id)}><WorkspaceIcon name="chevron" size={18}/></button>}</div>
         {hasChildren && sectionId && <div className={`sidebar-subnav-panel ${expanded ? "is-open" : ""}`} id={sectionId} aria-hidden={!expanded} inert={!expanded}>
           <div className="sidebar-subnav" aria-label={`เมนู${item.name}`}>
           {item.id === "work" && workNavigation.map((child) => {
             const childActive = child.href === currentWorkHref;
-            const visuallyHidden = child.href === "/work/mine";
-            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={visuallyHidden || collapsed ? child.label : undefined} title={visuallyHidden ? undefined : collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/>{visuallyHidden ? null : <span className="sidebar-link-label">{child.label}</span>}</Link>;
+            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label">{child.label}</span></Link>;
           })}
           {item.id !== "work" && navItems?.map((child) => {
             const childActive = child.href === currentChildHref;
