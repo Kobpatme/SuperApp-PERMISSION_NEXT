@@ -1,11 +1,12 @@
 "use server";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db";
-import { accessRequests, dataScopeGrants, rolePermissions, roles, teams, userRoleAssignments } from "@/db/schema";
+import { accessRequests, auditLogs, dataScopeGrants, rolePermissions, roles, teams, userRoleAssignments } from "@/db/schema";
 import { getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
+import type { DataScopeType } from "@/lib/authorization";
 import { getModule } from "@/lib/module-registry";
 import { revokeUserSessions } from "@/lib/auth-session-service";
 import { runMaterialChange } from "@/lib/material-change";
@@ -13,6 +14,7 @@ import { createNotification } from "@/lib/notifications";
 import { accessDecisionNotification, dataScopeLabel, validateAccessDecision, validateAccessReason } from "@/lib/access-request-domain";
 import { parseAssignmentScope, parseCapabilityScopeOverrides } from "@/lib/admin-access-contract";
 import { buildGrantValues, unsupportedFallbackScope } from "@/lib/assignment-grant-plan";
+import { accessRequestApprovalDenial, capabilityCodes as guardCapabilityCodes, scopesByCapability as guardScopesByCapability, type PrivilegeActor } from "@/lib/admin-privilege-guard";
 import type { AdminActionState } from "./actions";
 
 const uuidPattern = /^[0-9a-f-]{36}$/i;
@@ -53,6 +55,7 @@ export async function requestModuleAccessAction(_state: AdminActionState, form: 
 
 function decisionFailure(error: unknown): AdminActionState {
   const raw = error instanceof Error ? error.message : "";
+  if (raw.startsWith("GUARD|")) return { ok: false, message: raw.split("|")[2] ?? "การตัดสินใจถูกปฏิเสธด้วยเหตุผลด้านความปลอดภัย" };
   if (raw.startsWith("SCOPE_UNSUPPORTED|")) {
     const [, label, scope] = raw.split("|");
     return { ok: false, message: `สิทธิ์ "${label}" ไม่รองรับขอบเขต ${dataScopeLabel(scope)} กรุณากำหนดขอบเขตเฉพาะสิทธิ์นี้` };
@@ -62,15 +65,37 @@ function decisionFailure(error: unknown): AdminActionState {
   return { ok: false, message: "บันทึกการตัดสินใจไม่สำเร็จ กรุณาลองใหม่" };
 }
 
+/** Rejected decisions are security evidence and are recorded even though the decision itself rolls back. */
+async function auditRejectedDecision(actorId: string, requestId: string, error: unknown) {
+  const raw = error instanceof Error ? error.message : "";
+  if (!raw.startsWith("GUARD|")) return;
+  const [, code, message] = raw.split("|");
+  try {
+    await getDb().insert(auditLogs).values({ actorId, moduleId: "core", action: "access.request.decision.rejected", entityType: "access_request",
+      entityId: requestId, requestId: crypto.randomUUID(), metadata: { rejected: true, reasonCode: code, reason: message } });
+  } catch (auditError) {
+    console.error("Unable to audit rejected access-request decision", auditError);
+  }
+}
+
 /**
  * Approval grants the chosen role, its data scope and any per-capability scope in
  * the same transaction as the decision, the notification and the audit entry.
- * The grant is stored with source "access_request" so editing the user later
- * cannot silently delete it.
+ * The grant is stored with source "access_request" so it is attributable to this
+ * decision; an administrator who later re-saves the user's access replaces every
+ * grant the account holds, so a copy of the same rights is never silently retained.
+ *
+ * An approver can never approve their own request, grant more than they hold, or
+ * hand out platform_admin; a dedicated capability gates the queue.
  */
 export async function decideAccessRequestAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
   const access = await getIdentityAccessContext();
-  if (!access.userId || access.passwordChangeRequired || !isAuthorized(access.subject, "core.role.manage")) return { ok: false, message: "ไม่มีสิทธิ์พิจารณาคำขอ" };
+  if (!access.userId || access.passwordChangeRequired || !isAuthorized(access.subject, "core.access_request.approve")) {
+    return { ok: false, message: "ไม่มีสิทธิ์พิจารณาคำขอ" };
+  }
+  const grants = access.subject?.grants ?? [];
+  const actor: PrivilegeActor = { userId: access.userId, isPlatformAdmin: Boolean(access.isPlatformAdmin),
+    capabilities: guardCapabilityCodes(grants), scopesByCapability: guardScopesByCapability(grants) };
   const requestId = String(form.get("requestId") || "");
   if (!uuidPattern.test(requestId)) return { ok: false, message: "ไม่พบคำขอที่ต้องการพิจารณา" };
   const decision = String(form.get("decision") || "");
@@ -78,9 +103,16 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
   if (!validated.ok) return { ok: false, message: validated.message };
   try {
     const message = await getDb().transaction(async (tx) => {
+      // Every other Core admin transaction states its acting identity before writing
+      // user_role_assignments; the 0077 assignment guard reads it. Without this the
+      // approval only worked while the runtime login happened to own the tables.
+      await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
       const [request] = await tx.select().from(accessRequests).where(eq(accessRequests.id, requestId)).for("update");
       if (!request) throw new Error("REQUEST_NOT_FOUND");
       if (request.status !== "pending") throw new Error("REQUEST_DECIDED");
+      if (decision === "approve" && request.requesterId === access.userId) {
+        throw new Error("GUARD|ACCESS_REQUEST_SELF_APPROVAL|อนุมัติคำขอของตนเองไม่ได้ เพราะเป็นการให้สิทธิ์แก่ตนเอง");
+      }
       const decidedAt = new Date();
       const moduleName = getModule(request.moduleId)?.name ?? request.moduleId;
       if (decision === "reject") {
@@ -117,6 +149,12 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
       }
       const unsupported = unsupportedFallbackScope(capabilityCodes, requestedScope.scopeType, scopeOverrides);
       if (unsupported) throw new Error(`SCOPE_UNSUPPORTED|${unsupported.label}|${requestedScope.scopeType}`);
+      // The approver may grant only what they already hold, and never platform_admin.
+      const requestedScopes: Record<string, DataScopeType> = Object.fromEntries(capabilityCodes.map((code) => [code, requestedScope.scopeType]));
+      for (const override of scopeOverrides) requestedScopes[override.permissionCode] = override.scopeType;
+      const approvalDenial = accessRequestApprovalDenial({ actor, requesterId: request.requesterId, roleCode: role.code,
+        roleCapabilities: capabilityCodes, scopesByCapability: requestedScopes, defaultScope: requestedScope.scopeType });
+      if (approvalDenial) throw new Error(`GUARD|${approvalDenial.code}|${approvalDenial.message}`);
       const [assignment] = await tx.insert(userRoleAssignments).values({ userId: request.requesterId, roleId: role.id,
         teamId: requestedScope.scopeType === "TEAM" ? teamId : null, source: "access_request", createdBy: access.userId })
         .returning({ id: userRoleAssignments.id });
@@ -134,6 +172,7 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
     revalidatePath("/admin");
     return { ok: true, message };
   } catch (error) {
+    await auditRejectedDecision(access.userId, requestId, error);
     return decisionFailure(error);
   }
 }

@@ -20,3 +20,14 @@ it("preserves degraded status while exposing only the allowed build keys", async
   expect(Object.keys(body.build)).toEqual(["shortCommit", "branch", "builtAt"]); expect(body.build.shortCommit).toBe("abcdef123456");
   expect(JSON.stringify(body)).not.toContain("private connection details");
 });
+it("warns when the runtime login owns the admin tables, without putting it in the body", async () => {
+  vi.resetModules();
+  vi.stubEnv("DATABASE_URL", "postgres://fixture.invalid/fixture"); vi.stubEnv("NODE_ENV", "test");
+  execute.mockResolvedValueOnce([{ ok: 1 }]).mockResolvedValueOnce([{ owns_admin_tables: true }]);
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+  const { GET: freshGet } = await import("./route");
+  const response = await freshGet(), body = await response.json();
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining("owns the admin tables"));
+  expect(JSON.stringify(body)).not.toContain("owns the admin tables");
+  warn.mockRestore();
+});

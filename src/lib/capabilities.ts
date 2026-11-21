@@ -46,7 +46,8 @@ export const coreCapabilities = [
   capability("core.user.manage", "จัดการบัญชีและความปลอดภัย", "administrative", ["ALL"]),
   capability("core.position.manage", "จัดการตำแหน่ง", "administrative", ["ALL"]),
   capability("core.team.read", "ดูทีม", "administrative", ["ALL"]), capability("core.team.manage", "จัดการทีม", "administrative", ["ALL"]),
-  capability("core.role.manage", "จัดการบทบาทและสิทธิ์", "administrative", ["ALL"]), capability("core.audit.read", "ดูประวัติการตรวจสอบ", "administrative", ["ALL"]),
+  capability("core.role.manage", "จัดการบทบาทและสิทธิ์", "administrative", ["ALL"]),
+  capability("core.access_request.approve", "พิจารณาคำขอสิทธิ์", "administrative", ["ALL"]), capability("core.audit.read", "ดูประวัติการตรวจสอบ", "administrative", ["ALL"]),
   capability("activity.event.read", "ดูกิจกรรม"), capability("activity.event.correct", "แก้ไขกิจกรรมด้วยรายการปรับปรุง", "sensitive"),
   capability("notification.inbox.read", "ดูการแจ้งเตือนของตนเอง", "normal", ["OWN", "ALL"]), capability("notification.inbox.update", "อ่านการแจ้งเตือนของตนเอง", "normal", ["OWN", "ALL"]),
 ];

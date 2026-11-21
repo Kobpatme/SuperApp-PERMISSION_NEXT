@@ -11,8 +11,25 @@ import { buildGrantValues, unsupportedFallbackScope } from "@/lib/assignment-gra
 import { dataScopeLabel } from "@/lib/access-request-domain";
 import { getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
+import { dataScopeTypes, type DataScopeType } from "@/lib/authorization";
 import { runMaterialChange } from "@/lib/material-change";
 import { validatePassword } from "@/lib/password-policy";
+import { activeAssignmentWindow } from "@/lib/assignment-window";
+import {
+  PLATFORM_ADMIN_ROLE_CODE,
+  capabilityCodes as guardCapabilityCodes,
+  missingCapabilities,
+  passwordResetDenial,
+  privilegedOperationDenial,
+  roleAssignmentDenial,
+  scopeContainmentDenial,
+  scopeEscalations,
+  scopesByCapability as guardScopeCollapse,
+  scopeRank as guardScopeRank,
+  selfAccessChangeDenial,
+  type PrivilegeActor,
+  type PrivilegedOperation,
+} from "@/lib/admin-privilege-guard";
 
 export type AdminActionState = { ok: boolean; message: string };
 const denied = { ok: false, message: "ไม่มีสิทธิ์จัดการผู้ใช้" };
@@ -24,8 +41,130 @@ async function requireAdmin(permission = "core.user.manage") {
   return access;
 }
 
+type AdminAccess = NonNullable<Awaited<ReturnType<typeof requireAdmin>>>;
+
+/** The actor's own effective capabilities and per-capability data scopes. */
+function actorPrivileges(access: AdminAccess): PrivilegeActor {
+  const grants = access.subject?.grants ?? [];
+  return {
+    userId: access.userId,
+    isPlatformAdmin: Boolean(access.isPlatformAdmin),
+    capabilities: guardCapabilityCodes(grants),
+    scopesByCapability: guardScopeCollapse(grants),
+  };
+}
+
+/**
+ * Capabilities the account holds through assignments in force now.
+ *
+ * Profile status is deliberately NOT filtered here: a deactivated administrator
+ * is still an administrator to the guard, otherwise suspending the account would
+ * make `resetPasswordAction` treat it as an ordinary user and skip the privileged
+ * confirmation — the exact account an attacker would want to take over.
+ */
+async function loadUserPrivileges(userId: string) {
+  const rows = await getDb().select({ roleCode: roles.code, capability: rolePermissions.permissionCode })
+    .from(userRoleAssignments)
+    .innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
+    .leftJoin(rolePermissions, eq(rolePermissions.roleId, userRoleAssignments.roleId))
+    .where(and(eq(userRoleAssignments.userId, userId), activeAssignmentWindow(new Date())));
+  return {
+    isPlatformAdmin: rows.some((row) => row.roleCode === PLATFORM_ADMIN_ROLE_CODE),
+    capabilities: [...new Set(rows.map((row) => row.capability).filter((code): code is string => Boolean(code)))],
+  };
+}
+
+/**
+ * What an account can do right now, and through which assignment.
+ *
+ * The access editor replaces every live assignment, so it must be able to say what it
+ * is removing: containment is checked against the target's CURRENT capabilities and
+ * per-capability scopes (not only the ones being granted), and the same content is
+ * recorded in the audit so a reviewer can reconstruct what the edit destroyed.
+ */
+async function loadAssignmentPrivileges(userId: string) {
+  const now = new Date();
+  const rows = await getDb().select({
+    id: userRoleAssignments.id, roleId: userRoleAssignments.roleId, source: userRoleAssignments.source, roleCode: roles.code,
+    capability: rolePermissions.permissionCode, grantPermission: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType,
+  })
+    .from(userRoleAssignments)
+    .innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
+    .leftJoin(rolePermissions, eq(rolePermissions.roleId, userRoleAssignments.roleId))
+    .leftJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
+    .where(and(eq(userRoleAssignments.userId, userId), activeAssignmentWindow(now)));
+  const assignments = new Map<string, { id: string; roleId: string; roleCode: string; source: string;
+    capabilities: Set<string>; scopesByCapability: Record<string, DataScopeType> }>();
+  for (const row of rows) {
+    const key = String(row.id ?? "");
+    let assignment = assignments.get(key);
+    if (!assignment) {
+      assignment = { id: key, roleId: String(row.roleId ?? ""), roleCode: String(row.roleCode ?? ""),
+        source: String(row.source ?? "position"), capabilities: new Set<string>(), scopesByCapability: {} };
+      assignments.set(key, assignment);
+    }
+    if (!row.capability) continue;
+    const scope = dataScopeTypes.find((type) => type === row.scopeType);
+    if (!scope) continue;
+    // Match the effective-access resolver: a broad grant row applies to the whole
+    // assignment, while a permission-specific row contributes only to that capability.
+    // A role permission without a matching scope grant is not effective access.
+    if (row.grantPermission && row.grantPermission !== row.capability) continue;
+    assignment.capabilities.add(row.capability);
+    const current = assignment.scopesByCapability[row.capability];
+    if (!current || guardScopeRank(scope) > guardScopeRank(current)) assignment.scopesByCapability[row.capability] = scope;
+  }
+  const list = [...assignments.values()];
+  return {
+    isPlatformAdmin: list.some((item) => item.roleCode === PLATFORM_ADMIN_ROLE_CODE),
+    capabilities: [...new Set(list.flatMap((item) => [...item.capabilities]))],
+    scopesByCapability: guardScopeCollapse(list.flatMap((item) =>
+      Object.entries(item.scopesByCapability).map(([permission, scope]) => ({ permission, scope })))),
+    assignments: list.map((item) => ({ id: item.id, roleId: item.roleId, roleCode: item.roleCode, source: item.source,
+      capabilities: [...item.capabilities].sort(), scopesByCapability: item.scopesByCapability })),
+  };
+}
+
+async function roleCapabilityCodes(roleId: string) {
+  const rows = await getDb().select({ code: rolePermissions.permissionCode }).from(rolePermissions).where(eq(rolePermissions.roleId, roleId));
+  return rows.map((row) => row.code);
+}
+
+/**
+ * A rejected privileged attempt is evidence the same way a successful change is:
+ * record it before returning the refusal so an escalation attempt is never silent.
+ */
+async function recordRejectedAdminAction(input: {
+  actorId: string;
+  action: string;
+  entityType: string;
+  entityId?: string;
+  reasonCode: string;
+  reason: string;
+  metadata?: Record<string, unknown>;
+}) {
+  try {
+    await runMaterialChange({ audit: { actorId: input.actorId, moduleId: "core", action: `${input.action}.rejected`, entityType: input.entityType,
+      entityId: input.entityId, requestId: crypto.randomUUID(),
+      metadata: { rejected: true, reasonCode: input.reasonCode, reason: input.reason, ...input.metadata } } }, async () => undefined);
+  } catch (error) {
+    console.error("Unable to audit rejected admin operation", error);
+  }
+}
+
+
 function validPassword(value: string) {
   return validatePassword(value).ok;
+}
+
+/** Narrows a stored scope column (guarded by a CHECK constraint) to the typed scope set. */
+function scopeOf(value: string): DataScopeType {
+  return dataScopeTypes.find((scope) => scope === value) ?? "OWN";
+}
+
+/** The scope a grant request asks for, per capability, before overrides narrow it. */
+function uniformScopes(capabilities: readonly string[], scopeType: DataScopeType): Record<string, DataScopeType> {
+  return Object.fromEntries(capabilities.map((code) => [code, scopeType]));
 }
 
 function normalizeRoleCode(value: string) {
@@ -45,6 +184,42 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
   if (!validPassword(password)) return { ok: false, message: "รหัสผ่านชั่วคราวต้องมีอย่างน้อย 12 ตัว และมีตัวอักษร ตัวเลข และสัญลักษณ์" };
   const [position] = await getDb().select().from(positions).where(and(eq(positions.id, positionId), eq(positions.isActive, true))).limit(1);
   if (!position) return { ok: false, message: "ไม่พบตำแหน่งที่เลือก" };
+  const [positionRole] = await getDb().select({ code: roles.code }).from(roles).where(eq(roles.id, position.roleId)).limit(1);
+  if (!positionRole) return { ok: false, message: "ไม่พบชุดสิทธิ์ของตำแหน่งที่เลือก" };
+  const positionCapabilities = await roleCapabilityCodes(position.roleId);
+  const actor = actorPrivileges(access);
+  const assignmentDenial = roleAssignmentDenial({ actor, roleCode: positionRole.code, roleCapabilities: positionCapabilities });
+  if (assignmentDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.create", entityType: "profile", reasonCode: assignmentDenial.code,
+      reason: assignmentDenial.message, metadata: { positionId, roleCode: positionRole.code } });
+    return { ok: false, message: assignmentDenial.message };
+  }
+  // Handing out a role is not enough: the data scope attached to it must also fit
+  // inside what the actor holds, otherwise a TEAM-scope administrator could mint a
+  // puppet account with ALL-scope access and then use it.
+  const positionScope = scopeOf(position.scopeType);
+  const scopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
+    scopesByCapability: uniformScopes(positionCapabilities, positionScope), defaultScope: positionScope });
+  if (scopeDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.create", entityType: "profile", reasonCode: scopeDenial.code,
+      reason: scopeDenial.message, metadata: { positionId, roleCode: positionRole.code, scopeType: positionScope } });
+    return { ok: false, message: scopeDenial.message };
+  }
+  const id = crypto.randomUUID();
+  // A new account parked in a platform_admin position is the same grant as
+  // promoting an existing one, so it needs the typed confirmation and a reason.
+  const createsPlatformAdmin = positionRole.code === PLATFORM_ADMIN_ROLE_CODE;
+  const privilegedReason = String(form.get("reason") || "");
+  if (createsPlatformAdmin) {
+    const privilegedDenial = privilegedOperationDenial({ operation: "grant_platform_admin", actorUserId: access.userId,
+      actorIsPlatformAdmin: actor.isPlatformAdmin, targetUserId: id, targetEmail: email, targetIsPlatformAdmin: false,
+      confirmEmail: String(form.get("confirmEmail") || ""), reason: privilegedReason });
+    if (privilegedDenial) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.create", entityType: "profile", entityId: id,
+        reasonCode: privilegedDenial.code, reason: privilegedDenial.message, metadata: { positionId, roleCode: positionRole.code, attemptedOperation: "grant_platform_admin" } });
+      return { ok: false, message: privilegedDenial.message };
+    }
+  }
   if (position.scopeType === "TEAM" && !/^[0-9a-f-]{36}$/i.test(teamId)) return { ok: false, message: "ตำแหน่งนี้ต้องกำหนดทีม" };
   if (teamId && !(await getDb().select({ id: teams.id }).from(teams).where(and(eq(teams.id, teamId), eq(teams.isActive, true))).limit(1)).length) return { ok: false, message: "ไม่พบทีมที่เลือก" };
   const positionTeams = position.scopeType === "SELECTED_TEAMS"
@@ -54,9 +229,11 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
   const positionTeamIds = positionTeams.map((row) => row.teamId);
   try {
     const passwordHash = await hash(password, passwordOptions);
-    const id = crypto.randomUUID();
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.create", entityType: "profile", entityId: id,
-      requestId: crypto.randomUUID(), after: { email, displayName, employeeCode, positionId, teamId: teamId || null, scopeType: position.scopeType, selectedTeamIds: positionTeamIds, status: "active" } } }, async (tx) => {
+      requestId: crypto.randomUUID(), after: { email, displayName, employeeCode, positionId, teamId: teamId || null, scopeType: position.scopeType, selectedTeamIds: positionTeamIds, status: "active" },
+      metadata: { ...(createsPlatformAdmin ? { privilegedOperation: "grant_platform_admin", affectedUserIds: [id], privilegedReason } : {}) } } }, async (tx) => {
+      // The DB-level platform_admin assignment guard reads the acting identity.
+      await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
       await tx.insert(profiles).values({ id, email, displayName, employeeCode: employeeCode || null, positionId, status: "active" });
       await tx.insert(localCredentials).values({ userId: id, passwordHash, mustChangePassword: true });
       if (teamId) await tx.insert(userTeams).values({ userId: id, teamId, isPrimary: true });
@@ -82,6 +259,23 @@ export async function createPositionAction(_state: AdminActionState, form: FormD
   try { scope = parseAssignmentScope(form.get("scopeType"), form.getAll("selectedTeamId")); }
   catch { return { ok: false, message: "ขอบเขตข้อมูลไม่ถูกต้อง หรือยังไม่ได้เลือกทีมสำหรับขอบเขตหลายทีม" }; }
   if (!code || name.length < 2 || !/^[0-9a-f-]{36}$/i.test(roleId)) return { ok: false, message: "ข้อมูลตำแหน่งไม่ครบ" };
+  const [newPositionRole] = await getDb().select({ code: roles.code }).from(roles).where(eq(roles.id, roleId)).limit(1);
+  if (!newPositionRole) return { ok: false, message: "ไม่พบชุดสิทธิ์ที่เลือก" };
+  const actor = actorPrivileges(access);
+  const positionCapabilities = await roleCapabilityCodes(roleId);
+  const positionDenial = roleAssignmentDenial({ actor, roleCode: newPositionRole.code, roleCapabilities: positionCapabilities });
+  if (positionDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "position.create", entityType: "position", reasonCode: positionDenial.code,
+      reason: positionDenial.message, metadata: { roleId } });
+    return { ok: false, message: positionDenial.message };
+  }
+  const positionScopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
+    scopesByCapability: uniformScopes(positionCapabilities, scope.scopeType), defaultScope: scope.scopeType });
+  if (positionScopeDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "position.create", entityType: "position", reasonCode: positionScopeDenial.code,
+      reason: positionScopeDenial.message, metadata: { roleId, scopeType: scope.scopeType } });
+    return { ok: false, message: positionScopeDenial.message };
+  }
   if (scope.selectedTeamIds.length) {
     const validTeams = await getDb().select({ id: teams.id }).from(teams).where(and(inArray(teams.id, scope.selectedTeamIds), eq(teams.isActive, true)));
     if (validTeams.length !== scope.selectedTeamIds.length) return { ok: false, message: "มีทีมในขอบเขตที่ไม่พร้อมใช้งาน" };
@@ -110,8 +304,73 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
   if (!/^[0-9a-f-]{36}$/i.test(positionId) || name.length < 2 || !/^[0-9a-f-]{36}$/i.test(roleId)) return { ok: false, message: "ข้อมูลตำแหน่งไม่ครบ" };
   const [before] = await getDb().select().from(positions).where(eq(positions.id, positionId)).limit(1);
   if (!before) return { ok: false, message: "ไม่พบตำแหน่ง" };
-  const [role] = await getDb().select({ id: roles.id }).from(roles).where(eq(roles.id, roleId)).limit(1);
+  const [role] = await getDb().select({ id: roles.id, code: roles.code }).from(roles).where(eq(roles.id, roleId)).limit(1);
   if (!role) return { ok: false, message: "ไม่พบชุดสิทธิ์" };
+  const actor = actorPrivileges(access);
+  const positionCapabilities = await roleCapabilityCodes(roleId);
+  const updatePositionDenial = roleAssignmentDenial({ actor, roleCode: role.code, roleCapabilities: positionCapabilities });
+  if (updatePositionDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "position.update", entityType: "position", entityId: positionId,
+      reasonCode: updatePositionDenial.code, reason: updatePositionDenial.message, metadata: { roleId } });
+    return { ok: false, message: updatePositionDenial.message };
+  }
+  const positionScopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
+    scopesByCapability: uniformScopes(positionCapabilities, scope.scopeType), defaultScope: scope.scopeType });
+  if (positionScopeDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "position.update", entityType: "position", entityId: positionId,
+      reasonCode: positionScopeDenial.code, reason: positionScopeDenial.message, metadata: { roleId, scopeType: scope.scopeType } });
+    return { ok: false, message: positionScopeDenial.message };
+  }
+  // Repointing a position at (or away from) the platform_admin role is a root-level
+  // grant even though no user row is written: every holder becomes an administrator
+  // the next time their access is saved. The 0077 trigger only watches
+  // user_role_assignments, so this path needs its own gate and its own revocation.
+  let beforeRoleCode = role.code;
+  if (before.roleId !== roleId) {
+    const [previousRole] = await getDb().select({ code: roles.code }).from(roles).where(eq(roles.id, before.roleId)).limit(1);
+    beforeRoleCode = previousRole?.code ?? "";
+  }
+  const grantsPlatformAdmin = role.code === PLATFORM_ADMIN_ROLE_CODE && beforeRoleCode !== PLATFORM_ADMIN_ROLE_CODE;
+  const revokesPlatformAdmin = beforeRoleCode === PLATFORM_ADMIN_ROLE_CODE && role.code !== PLATFORM_ADMIN_ROLE_CODE;
+  const privilegedReason = String(form.get("reason") || "");
+  let holders: { userId: string }[] = [];
+  if (grantsPlatformAdmin || revokesPlatformAdmin) {
+    holders = await getDb().select({ userId: profiles.id }).from(profiles).where(eq(profiles.positionId, positionId));
+    const privilegedDenial = privilegedOperationDenial({
+      operation: grantsPlatformAdmin ? "grant_platform_admin" : "revoke_platform_admin",
+      actorUserId: access.userId, actorIsPlatformAdmin: actor.isPlatformAdmin,
+      targetUserId: positionId, targetEmail: before.code, targetIsPlatformAdmin: grantsPlatformAdmin,
+      confirmationTarget: "position_code", confirmEmail: String(form.get("confirmEmail") || ""), reason: privilegedReason,
+    });
+    if (privilegedDenial) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "position.update", entityType: "position", entityId: positionId,
+        reasonCode: privilegedDenial.code, reason: privilegedDenial.message,
+        metadata: { roleId, beforeRoleCode, affectedUserIds: holders.map((holder) => holder.userId) } });
+      return { ok: false, message: privilegedDenial.message };
+    }
+  }
+  const affectedUserIds = holders.map((holder) => holder.userId);
+  const roleSwap = before.roleId !== roleId;
+  // Privileges are resolved from `user_role_assignments.role_id` (see `@/lib/access`),
+  // never from the position row. Repointing or revoking the position therefore had no
+  // effect on the holders: their live assignment still pointed at the old role, so the
+  // next sign-in restored the old privileges while the audit claimed a clean revocation.
+  // Load every live assignment now, so the transaction can expire the ones carrying the
+  // old role and report the ones that came from another source instead of pretending
+  // they were removed.
+  const now = new Date();
+  const holderAssignments = (grantsPlatformAdmin || revokesPlatformAdmin) && affectedUserIds.length
+    ? await getDb().select({ id: userRoleAssignments.id, userId: userRoleAssignments.userId, roleId: userRoleAssignments.roleId,
+        source: userRoleAssignments.source, roleCode: roles.code })
+      .from(userRoleAssignments).innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
+      .where(and(inArray(userRoleAssignments.userId, affectedUserIds), activeAssignmentWindow(now)))
+    : [];
+  const expiringAssignments = holderAssignments.filter((row) => row.roleId === before.roleId);
+  const holdersWithRoleChange = grantsPlatformAdmin
+    ? affectedUserIds
+    : [...new Set(expiringAssignments.map((row) => row.userId))];
+  const survivingAssignments = holderAssignments.filter((row) => row.roleId !== before.roleId)
+    .map((row) => ({ id: row.id, userId: row.userId, source: row.source, roleCode: row.roleCode }));
   if (scope.selectedTeamIds.length) {
     const validTeams = await getDb().select({ id: teams.id }).from(teams).where(and(inArray(teams.id, scope.selectedTeamIds), eq(teams.isActive, true)));
     if (validTeams.length !== scope.selectedTeamIds.length) return { ok: false, message: "มีทีมในขอบเขตที่ไม่พร้อมใช้งาน" };
@@ -119,13 +378,49 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
   const beforeTeams = await getDb().select({ teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, positionId));
   const after = { ...before, name, roleId, scopeType: scope.scopeType, selectedTeamIds: scope.selectedTeamIds };
   await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "position.update", entityType: "position", entityId: positionId,
-    requestId: crypto.randomUUID(), before: { ...before, selectedTeamIds: beforeTeams.map((row) => row.teamId) }, after } }, async (tx) => {
+    requestId: crypto.randomUUID(), before: { ...before, beforeRoleCode, selectedTeamIds: beforeTeams.map((row) => row.teamId) }, after,
+    metadata: { ...(affectedUserIds.length ? { affectedUserIds, sessionsRevoked: true, privilegedReason,
+      privilegesRevoked: revokesPlatformAdmin && expiringAssignments.length > 0,
+      holderRoleChanges: holdersWithRoleChange.map((userId) => ({ userId, oldRoleCode: beforeRoleCode, newRoleCode: role.code })),
+      expiredAssignmentIds: expiringAssignments.map((row) => row.id),
+      ...(survivingAssignments.length ? { survivingAssignments } : { survivingAssignments: [] }) } : {}) } } }, async (tx) => {
+    // The 0077 guard reads the acting identity; the re-created assignments below may
+    // carry the platform_admin role.
+    await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
     await tx.update(positions).set({ name, roleId, scopeType: scope.scopeType, updatedAt: new Date() }).where(eq(positions.id, positionId));
     await tx.delete(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, positionId));
     if (scope.selectedTeamIds.length) await tx.insert(positionSelectedTeams).values(scope.selectedTeamIds.map((teamId) => ({ positionId, teamId })));
+    if (roleSwap && expiringAssignments.length) {
+      // The revocation itself: every live assignment the holders hold on the old role
+      // must stop being in force, not just lose its session.
+      await tx.update(userRoleAssignments).set({ validUntil: now })
+        .where(and(eq(userRoleAssignments.roleId, before.roleId), inArray(userRoleAssignments.userId, affectedUserIds),
+          lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now))));
+    }
+    if (grantsPlatformAdmin && affectedUserIds.length) {
+      // The grant itself: a holder of the position becomes an administrator only when
+      // their membership of the new role exists, so it is written here rather than
+      // being implied by the position row.
+      const grantValues = buildGrantValues({ capabilityCodes: positionCapabilities,
+        defaultScope: { scopeType: scope.scopeType, selectedTeamIds: scope.selectedTeamIds }, overrides: [] });
+      for (const userId of affectedUserIds) {
+        const [assignment] = await tx.insert(userRoleAssignments).values({ userId, roleId, teamId: null, source: "position", createdBy: access.userId })
+          .returning({ id: userRoleAssignments.id });
+        if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId: assignment.id })));
+      }
+    }
+    for (const userId of [...affectedUserIds].sort()) await revokeUserSessions(tx, userId, "admin_revoked");
   });
   revalidatePath("/admin");
-  return { ok: true, message: `บันทึกตำแหน่ง ${name} แล้ว การมอบหมายเดิมยังคงเดิมจนกว่าจะทบทวนผู้ใช้` };
+  const holderNote = !affectedUserIds.length ? " การมอบหมายเดิมยังคงเดิมจนกว่าจะทบทวนผู้ใช้"
+    : revokesPlatformAdmin
+      ? !expiringAssignments.length
+        ? " ไม่พบการมอบหมาย platform_admin ที่ยังใช้งานอยู่ของผู้ถือตำแหน่ง จึงไม่มีสิทธิ์จากตำแหน่งนี้ให้เพิกถอน แต่เซสชันเดิมถูกยกเลิกเพื่อความปลอดภัย"
+        : survivingAssignments.length
+          ? ` ผู้ถือตำแหน่ง ${holdersWithRoleChange.length} คนถูกเพิกถอนสิทธิ์ผู้ดูแลระบบสูงสุดแล้ว แต่ยังมีการมอบหมายจากแหล่งอื่นคงอยู่ ${survivingAssignments.length} รายการ ซึ่งไม่ได้ให้สิทธิ์ผู้ดูแลระบบสูงสุด`
+          : ` ผู้ถือตำแหน่ง ${holdersWithRoleChange.length} คนถูกเพิกถอนสิทธิ์ผู้ดูแลระบบสูงสุด การมอบหมายเดิมหมดอายุแล้ว และต้องเข้าสู่ระบบใหม่`
+      : ` ผู้ถือตำแหน่ง ${affectedUserIds.length} คนได้รับสิทธิ์ผู้ดูแลระบบสูงสุด การมอบหมายถูกบันทึกเป็นบทบาทใหม่แล้ว และต้องเข้าสู่ระบบใหม่`;
+  return { ok: true, message: `บันทึกตำแหน่ง ${name} แล้ว${holderNote}` };
 }
 
 export async function createTeamAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
@@ -179,6 +474,22 @@ export async function createRoleAction(_state: AdminActionState, form: FormData)
     const rows = await getDb().select({ code: rolePermissions.permissionCode }).from(rolePermissions).where(eq(rolePermissions.roleId, sourceRoleId));
     capabilityCodes = rows.map((row) => row.code).filter((value) => adminCapabilityCatalog.some((item) => item.code === value));
   }
+  // The reserved code is not a name an editor may choose: a role called
+  // platform_admin would be treated as root by every read path.
+  if (code === PLATFORM_ADMIN_ROLE_CODE) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "role.create", entityType: "role", reasonCode: "RESERVED_ROLE_CODE",
+      reason: "สร้างบทบาทด้วยรหัส platform_admin ไม่ได้ เพราะเป็นรหัสที่สงวนไว้สำหรับผู้ดูแลระบบสูงสุด", metadata: { code } });
+    return { ok: false, message: "สร้างบทบาทด้วยรหัส platform_admin ไม่ได้ เพราะเป็นรหัสที่สงวนไว้สำหรับผู้ดูแลระบบสูงสุด" };
+  }
+  // Copying a template must not smuggle in capabilities the actor lacks; the same
+  // containment that `updateRolePermissionsAction` applies has to apply here too.
+  const unheld = access.isPlatformAdmin ? [] : missingCapabilities(actorPrivileges(access).capabilities, capabilityCodes);
+  if (unheld.length) {
+    const message = `สร้างไม่ได้ เพราะบทบาทจะได้รับความสามารถที่คุณไม่มี: ${unheld.slice(0, 3).join(", ")}${unheld.length > 3 ? ` และอีก ${unheld.length - 3} รายการ` : ""}`;
+    await recordRejectedAdminAction({ actorId: access.userId, action: "role.create", entityType: "role",
+      reasonCode: "ROLE_NOT_CONTAINED", reason: message, metadata: { code, sourceRoleId, unheldCapabilities: unheld } });
+    return { ok: false, message };
+  }
   try {
     const id = crypto.randomUUID();
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "role.create", entityType: "role", entityId: id, requestId: crypto.randomUUID(), after: { code, name, description, capabilityCodes } } }, async (tx) => {
@@ -207,6 +518,23 @@ export async function updateRolePermissionsAction(_state: AdminActionState, form
   const [role] = await getDb().select().from(roles).where(eq(roles.id, roleId)).limit(1);
   if (!role) return { ok: false, message: "ไม่พบบทบาท" };
   if (role.isSystem) return { ok: false, message: "บทบาทระบบแก้ไขไม่ได้ กรุณาสร้างสำเนาเพื่อปรับสิทธิ์" };
+  // Renaming another role to the reserved code would promote every holder without
+  // any assignment ever being written, so the code is pinned to its own row.
+  if (code === PLATFORM_ADMIN_ROLE_CODE && role.code !== PLATFORM_ADMIN_ROLE_CODE) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "role.permissions.update", entityType: "role", entityId: roleId,
+      reasonCode: "RESERVED_ROLE_CODE", reason: "เปลี่ยนรหัสบทบาทเป็น platform_admin ไม่ได้ เพราะเป็นรหัสที่สงวนไว้สำหรับผู้ดูแลระบบสูงสุด",
+      metadata: { beforeCode: role.code, afterCode: code } });
+    return { ok: false, message: "เปลี่ยนรหัสบทบาทเป็น platform_admin ไม่ได้ เพราะเป็นรหัสที่สงวนไว้สำหรับผู้ดูแลระบบสูงสุด" };
+  }
+  // A role editor must not be able to add capabilities they do not hold: that is
+  // the same escalation as assigning a higher role, one step removed.
+  const unheld = access.isPlatformAdmin ? [] : missingCapabilities(actorPrivileges(access).capabilities, capabilityCodes);
+  if (unheld.length) {
+    const message = `บันทึกไม่ได้ เพราะบทบาทจะได้รับความสามารถที่คุณไม่มี: ${unheld.slice(0, 3).join(", ")}${unheld.length > 3 ? ` และอีก ${unheld.length - 3} รายการ` : ""}`;
+    await recordRejectedAdminAction({ actorId: access.userId, action: "role.permissions.update", entityType: "role", entityId: roleId,
+      reasonCode: "ROLE_NOT_CONTAINED", reason: message, metadata: { unheldCapabilities: unheld } });
+    return { ok: false, message };
+  }
   const now = new Date();
   const activeAssignment = and(lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now)));
   const [ownAssignment] = await getDb().select({ id: userRoleAssignments.id }).from(userRoleAssignments)
@@ -225,7 +553,10 @@ export async function updateRolePermissionsAction(_state: AdminActionState, form
     nextCapabilityCodes: capabilityCodes, otherActiveRoleGrantsRoleManage: otherRoleGrantsRoleManage });
   if (lockout) return { ok: false, message: lockout };
   const existing = await getDb().select({ code: rolePermissions.permissionCode }).from(rolePermissions).where(eq(rolePermissions.roleId, roleId));
-  const affected = await getDb().select({ userId: userRoleAssignments.userId }).from(userRoleAssignments).where(and(eq(userRoleAssignments.roleId, roleId), isNull(userRoleAssignments.validUntil)));
+  // Every assignment in force now, including time-boxed ones, must lose its session:
+  // filtering on `valid_until is null` left elevated users logged in until expiry.
+  const affected = await getDb().select({ userId: userRoleAssignments.userId }).from(userRoleAssignments)
+    .where(and(eq(userRoleAssignments.roleId, roleId), activeAssignmentWindow(new Date())));
   try {
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "role.permissions.update", entityType: "role", entityId: roleId, requestId: crypto.randomUUID(), before: { code: role.code, name: role.name, description: role.description, capabilityCodes: existing.map((item) => item.code) }, after: { code, name, description, capabilityCodes }, metadata: { affectedUsers: affected.length, sessionsRevoked: true } } }, async (tx) => {
       const catalogRows = adminCapabilityCatalog.filter((item) => capabilityCodes.includes(item.code)).map((item) => {
@@ -352,6 +683,86 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     .leftJoin(userRoleAssignments, and(eq(userRoleAssignments.userId, profiles.id), isNull(userRoleAssignments.validUntil), eq(userRoleAssignments.source, "position")))
     .where(eq(profiles.id, userId)).limit(1);
   if (!before) return { ok: false, message: "ไม่พบบัญชีผู้ใช้ที่ต้องการแก้ไข" };
+
+  // --- Containment and privileged-operation gates -------------------------------
+  const actor = actorPrivileges(access);
+  // Loaded as assignments (role, capabilities and scopes each) because the edit below
+  // expires every live row: the actor must contain what the account holds NOW, and the
+  // audit must record what was removed.
+  const targetPrivileges = await loadAssignmentPrivileges(userId);
+  const nextIsPlatformAdmin = status === "active" && position.roleCode === PLATFORM_ADMIN_ROLE_CODE;
+  const nextScopes: Record<string, DataScopeType> = Object.fromEntries(roleCapabilityCodes.map((code) => [code, requestedScope.scopeType]));
+  for (const override of scopeOverrides) nextScopes[override.permissionCode] = override.scopeType;
+  const confirmEmail = String(form.get("confirmEmail") || "");
+  const privilegedReason = String(form.get("reason") || "");
+
+  if (userId === access.userId) {
+    // Reducing your own access stays allowed; widening it or becoming root does not.
+    const selfDenial = selfAccessChangeDenial({ actor, next: { isPlatformAdmin: nextIsPlatformAdmin,
+      capabilities: status === "active" ? roleCapabilityCodes : [], scopesByCapability: nextScopes, defaultScope: requestedScope.scopeType } });
+    if (selfDenial) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
+        reasonCode: selfDenial.code, reason: selfDenial.message, metadata: { roleCode: position.roleCode, status } });
+      return { ok: false, message: selfDenial.message };
+    }
+  } else {
+    const assignmentDenial = roleAssignmentDenial({ actor, roleCode: position.roleCode, roleCapabilities: roleCapabilityCodes });
+    if (assignmentDenial) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
+        reasonCode: assignmentDenial.code, reason: assignmentDenial.message, metadata: { roleCode: position.roleCode } });
+      return { ok: false, message: assignmentDenial.message };
+    }
+    // Same rule as access-request approval: the capability may be shared, but the
+    // data scope attached to it must stay inside the actor's own scope.
+    const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilityCodes,
+      scopesByCapability: nextScopes, defaultScope: requestedScope.scopeType });
+    if (scopeDenial) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
+        reasonCode: scopeDenial.code, reason: scopeDenial.message,
+        metadata: { roleCode: position.roleCode, scopeType: requestedScope.scopeType, overrides: scopeOverrides } });
+      return { ok: false, message: scopeDenial.message };
+    }
+    // Containment against the NEW role is not enough: the save expires every live
+    // assignment, so an actor could wipe a stronger administrator's grants with a
+    // smaller position and never be stopped. The actor must already contain what the
+    // account can do right now (platform_admin exempt); otherwise the edit is refused
+    // with the capabilities/scopes that are missing.
+    const currentMissing = actor.isPlatformAdmin ? [] : missingCapabilities(actor.capabilities, targetPrivileges.capabilities);
+    const currentScopeEscalations = actor.isPlatformAdmin ? [] : scopeEscalations(actor, {
+      capabilities: targetPrivileges.capabilities,
+      scopesByCapability: targetPrivileges.scopesByCapability,
+      defaultScope: "OWN",
+    });
+    const currentScopeDenial = actor.isPlatformAdmin ? null : scopeContainmentDenial({ actor, capabilities: targetPrivileges.capabilities,
+      scopesByCapability: targetPrivileges.scopesByCapability, defaultScope: "OWN" });
+    if (currentMissing.length || currentScopeDenial) {
+      const scopeDetails = currentScopeEscalations.map((code) =>
+        `${code} (บัญชีมี ${targetPrivileges.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);
+      const message = currentMissing.length
+        ? `แก้ไขสิทธิ์บัญชีนี้ไม่ได้ เพราะบัญชีนี้มีความสามารถที่คุณไม่มีอยู่: ${currentMissing.slice(0, 3).join(", ")}${currentMissing.length > 3 ? ` และอีก ${currentMissing.length - 3} รายการ` : ""}`
+        : `แก้ไขสิทธิ์บัญชีนี้ไม่ได้ เพราะบัญชีนี้มีขอบเขตข้อมูลสูงกว่าที่คุณมี: ${scopeDetails.slice(0, 3).join(", ")}${scopeDetails.length > 3 ? ` และอีก ${scopeDetails.length - 3} รายการ` : ""}`;
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
+        reasonCode: currentMissing.length ? "CURRENT_ACCESS_NOT_CONTAINED" : "CURRENT_SCOPE_NOT_CONTAINED", reason: message,
+        metadata: { targetCapabilities: targetPrivileges.capabilities, targetScopes: targetPrivileges.scopesByCapability,
+          missingCapabilities: currentMissing } });
+      return { ok: false, message };
+    }
+    const operation: PrivilegedOperation | null = position.roleCode === PLATFORM_ADMIN_ROLE_CODE
+      ? (before.roleCode === PLATFORM_ADMIN_ROLE_CODE ? "admin_access_change" : "grant_platform_admin")
+      : before.roleCode === PLATFORM_ADMIN_ROLE_CODE ? "revoke_platform_admin"
+        : targetPrivileges.isPlatformAdmin ? "admin_access_change" : null;
+    if (operation) {
+      const privilegedDenial = privilegedOperationDenial({ operation, actorUserId: access.userId, actorIsPlatformAdmin: actor.isPlatformAdmin,
+        targetUserId: userId, targetEmail: before.email ?? "", targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin,
+        confirmEmail, reason: privilegedReason });
+      if (privilegedDenial) {
+        await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
+          reasonCode: privilegedDenial.code, reason: privilegedDenial.message, metadata: { operation, roleCode: position.roleCode, status } });
+        return { ok: false, message: privilegedDenial.message };
+      }
+    }
+  }
+
   if (userId === access.userId && !access.isPlatformAdmin && status === "active" && position.roleCode !== "platform_admin") {
     const now = new Date();
     const activeWindow = and(lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now)));
@@ -368,6 +779,12 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
   const beforeGrants = await getDb().select({ permissionCode: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType, selectedTeamId: dataScopeGrants.selectedTeamId })
     .from(userRoleAssignments).innerJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
     .where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil), eq(userRoleAssignments.source, "position")));
+  // Grants created by approving an access request are real grants. If re-saving
+  // this user's access left them alive, the UI would say every session was revoked
+  // while the user kept the elevated rights, so the edit replaces all of them.
+  const replacedAssignments = await getDb().select({ id: userRoleAssignments.id, source: userRoleAssignments.source, roleId: userRoleAssignments.roleId })
+    .from(userRoleAssignments)
+    .where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil), ne(userRoleAssignments.source, "position")));
 
   const removesAdminAccess = before.roleCode === "platform_admin" && (position.roleCode !== "platform_admin" || status !== "active");
   const normalizedTeamId = teamId || null;
@@ -384,8 +801,14 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     capabilityScopeOverrides: scopeOverrides };
   try {
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.access.update", entityType: "profile",
-      entityId: userId, requestId: crypto.randomUUID(), before, after, metadata: { sessionsRevoked: accessChanged || statusChanged } } }, async (tx) => {
+      entityId: userId, requestId: crypto.randomUUID(), before: { ...before, currentAssignments: targetPrivileges.assignments }, after,
+      metadata: { sessionsRevoked: accessChanged || statusChanged,
+        ...(accessChanged ? { expiredAssignments: targetPrivileges.assignments } : {}),
+        ...(replacedAssignments.length ? { replacedAssignments: replacedAssignments.map((row) => ({ id: row.id, source: row.source, roleId: row.roleId })) } : {}),
+        ...(privilegedReason ? { privilegedReason } : {}) } } }, async (tx) => {
       const now = new Date();
+      // The DB-level platform_admin assignment guard reads the acting identity.
+      await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
       if (removesAdminAccess) {
         await tx.execute(sql`select ${roles.id} from ${roles} where ${roles.code} = 'platform_admin' for update`);
         const otherAdmins = await tx.select({ id: profiles.id }).from(profiles)
@@ -395,9 +818,11 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
       }
       await tx.update(profiles).set({ email, displayName, employeeCode: employeeCode || null, status, positionId, updatedAt: now }).where(eq(profiles.id, userId));
       if (accessChanged) {
-        // Only the position assignment is rewritten here. Roles approved through a
-        // self-service request stay valid until they expire or are revoked directly.
-        await tx.update(userRoleAssignments).set({ validUntil: now }).where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil), eq(userRoleAssignments.source, "position")));
+        // Every grant the account holds is replaced by the assignment saved here,
+        // whatever created it (position, an approved access request, or a manual
+        // grant). Leaving a non-position grant alive was a silent privilege
+        // retention: the audit claimed the sessions were revoked, the rights were not.
+        await tx.update(userRoleAssignments).set({ validUntil: now }).where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil)));
         await tx.delete(userTeams).where(eq(userTeams.userId, userId));
         if (normalizedTeamId) await tx.insert(userTeams).values({ userId, teamId: normalizedTeamId, isPrimary: true });
         const [assignment] = await tx.insert(userRoleAssignments).values({ userId, roleId: position.roleId, teamId: normalizedTeamId, source: "position", createdBy: access.userId })
@@ -408,7 +833,10 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
       if ((accessChanged || statusChanged) && userId !== access.userId) await revokeUserSessions(tx, userId, "admin_revoked");
     });
     revalidatePath("/admin");
-    return { ok: true, message: `บันทึกข้อมูลและสิทธิ์ของ ${displayName} แล้ว` };
+    const replacedNote = accessChanged && replacedAssignments.length
+      ? ` สิทธิ์ที่ได้จากการอนุมัติคำขอเดิม ${replacedAssignments.length} รายการถูกแทนที่แล้ว`
+      : "";
+    return { ok: true, message: `บันทึกข้อมูลและสิทธิ์ของ ${displayName} แล้ว${replacedNote}` };
   } catch (error) {
     if (error instanceof Error && error.message === "LAST_PLATFORM_ADMIN") return { ok: false, message: "ไม่สามารถลดสิทธิ์ผู้ดูแลระบบคนสุดท้ายได้" };
     console.error("Unable to update user access", error);
@@ -422,11 +850,26 @@ export async function resetPasswordAction(_state: AdminActionState, form: FormDa
   const userId = String(form.get("userId") || "");
   const password = String(form.get("password") || "");
   if (!/^[0-9a-f-]{36}$/i.test(userId) || !validPassword(password)) return { ok: false, message: "รหัสผ่านต้องมีอย่างน้อย 12 ตัว และมีตัวอักษร ตัวเลข และสัญลักษณ์" };
-  const [target] = await getDb().select({ id: profiles.id }).from(profiles).where(eq(profiles.id, userId)).limit(1);
+  const [target] = await getDb().select({ id: profiles.id, email: profiles.email }).from(profiles).where(eq(profiles.id, userId)).limit(1);
   if (!target) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  const targetPrivileges = await loadUserPrivileges(userId);
+  const guardFailure = passwordResetDenial({
+    actor: actorPrivileges(access),
+    target: { userId: target.id, email: target.email, ...targetPrivileges },
+    confirmEmail: String(form.get("confirmEmail") || ""),
+    reason: String(form.get("reason") || ""),
+  });
+  if (guardFailure) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.password.reset", entityType: "profile", entityId: userId,
+      reasonCode: guardFailure.code, reason: guardFailure.message,
+      metadata: { targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin, selfTarget: userId === access.userId } });
+    return { ok: false, message: guardFailure.message };
+  }
   const passwordHash = await hash(password, passwordOptions);
+  const privilegedReason = String(form.get("reason") || "").trim().slice(0, 500);
   await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.password.reset", entityType: "profile",
-    entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true } } }, async (tx) => {
+    entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true,
+      ...(targetPrivileges.isPlatformAdmin && privilegedReason ? { privilegedReason } : {}) } } }, async (tx) => {
     await tx.update(localCredentials).set({ passwordHash, failedAttempts: 0, lockedUntil: null, mustChangePassword: true, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, userId));
     await revokeUserSessions(tx, userId, "password_changed");
   });
@@ -441,7 +884,21 @@ export async function revokeUserSessionsAction(_state: AdminActionState, form: F
   if (!/^[0-9a-f-]{36}$/i.test(userId)) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
   const [target] = await getDb().select({ id: profiles.id, email: profiles.email }).from(profiles).where(eq(profiles.id, userId)).limit(1);
   if (!target) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
-  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.sessions.revoke", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { allSessions: true } } }, async (tx) => {
+  const targetPrivileges = await loadUserPrivileges(userId);
+  if (userId !== access.userId && targetPrivileges.isPlatformAdmin) {
+    const guardFailure = privilegedOperationDenial({ operation: "admin_session_revoke", actorUserId: access.userId,
+      actorIsPlatformAdmin: Boolean(access.isPlatformAdmin), targetUserId: userId, targetEmail: target.email, targetIsPlatformAdmin: true,
+      confirmEmail: String(form.get("confirmEmail") || ""),
+      reason: String(form.get("reason") || "") });
+    if (guardFailure) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.sessions.revoke", entityType: "profile", entityId: userId,
+        reasonCode: guardFailure.code, reason: guardFailure.message, metadata: { targetIsPlatformAdmin: true } });
+      return { ok: false, message: guardFailure.message };
+    }
+  }
+  const privilegedReason = String(form.get("reason") || "").trim().slice(0, 500);
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.sessions.revoke", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { allSessions: true,
+    ...(targetPrivileges.isPlatformAdmin && privilegedReason ? { privilegedReason } : {}) } } }, async (tx) => {
     await revokeUserSessions(tx, userId, "admin_revoked");
   });
   revalidatePath("/admin");

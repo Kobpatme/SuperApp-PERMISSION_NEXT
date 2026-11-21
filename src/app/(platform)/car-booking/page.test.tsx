@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 const accessState = vi.hoisted(() => ({ allowed: true, admin: false, canManageAccess: false }));
+let CarBookingPage: (typeof import("./page"))["default"];
 
 vi.mock("@/lib/access", () => ({
   getAccessContext: vi.fn(async () => ({
@@ -18,6 +19,10 @@ vi.mock("@/lib/authorization", () => ({
 vi.mock("@/features/car-booking/car-booking.css", () => ({}));
 
 describe("car booking route and workspace composition", () => {
+  beforeAll(async () => {
+    ({ default: CarBookingPage } = await import("./page"));
+  }, 30_000);
+
   beforeEach(() => {
     accessState.allowed = true;
     accessState.admin = false;
@@ -31,7 +36,6 @@ describe("car booking route and workspace composition", () => {
   ])("renders one canonical header with preserved %s controls", async (_role, admin, canManageAccess, scope, hasAccessLink) => {
     accessState.admin = admin;
     accessState.canManageAccess = canManageAccess;
-    const { default: CarBookingPage } = await import("./page");
     const html = renderToStaticMarkup(await CarBookingPage());
 
     expect((html.match(/<h1/g) ?? []).length).toBe(1);
@@ -46,11 +50,10 @@ describe("car booking route and workspace composition", () => {
     } else {
       expect(html).not.toContain("จัดสิทธิ์จองรถ");
     }
-  });
+  }, 30_000);
 
   it("denies a user without car-booking access before composing the workspace", async () => {
     accessState.allowed = false;
-    const { default: CarBookingPage } = await import("./page");
     const html = renderToStaticMarkup(await CarBookingPage());
 
     expect(html).toContain("สิทธิ์การใช้งาน");

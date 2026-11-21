@@ -164,7 +164,7 @@ export function BuildingsWorkspace({ buildings, total, canCreate = false, initia
     const controller = new AbortController();
     let timedOut = false;
     const timer = window.setTimeout(() => { timedOut = true; controller.abort(); }, 60000);
-    const params = new URLSearchParams({ nameTh: building.nameTh, nameEng: building.nameEn || "", area: building.area });
+    const params = new URLSearchParams({ buildingId: building.id, nameTh: building.nameTh, nameEng: building.nameEn || "", area: building.area });
     sessionFetch(`/api/nas/building-documents?${params}`, { signal: controller.signal, cache: "no-store" }).then(async (response) => {
       if (response.status === 404) { setDocumentState({ key: building.id, status: "empty", files: [], message: copy.feedback.documentsEmpty }); return; }
       if (!response.ok) throw new Error(response.status === 403 ? "บัญชีนี้ไม่มีสิทธิ์ดูเอกสาร" : copy.feedback.documentsUnavailable);
@@ -177,7 +177,7 @@ export function BuildingsWorkspace({ buildings, total, canCreate = false, initia
         const href = String(file.download_url || "");
         if (!Object.hasOwn(categoryLabels, category) || !String(file.name || "") || !href.startsWith("/api/nas/download?token=")) return [];
         return [{ name: String(file.name), category: category as DocumentFile["category"], extension: String(file.extension || ""),
-          size: Number(file.size) || 0, modifiedAt: String(file.modified_at || ""), href }];
+          size: Number(file.size) || 0, modifiedAt: String(file.modified_at || ""), href: `${href}&buildingId=${encodeURIComponent(building.id)}` }];
       });
       setDocumentState({ key: building.id, status: files.length ? "ready" : "empty", files, message: files.length ? "" : "พบโฟลเดอร์แล้ว แต่ยังไม่มีเอกสารที่ระบบรองรับ" });
     }).catch((error: unknown) => { if (timedOut || !controller.signal.aborted) setDocumentState({ key: building.id, status: "error", files: [], message: timedOut ? copy.feedback.documentTimeout : error instanceof Error && error.message === "บัญชีนี้ไม่มีสิทธิ์ดูเอกสาร" ? "บัญชีนี้ไม่มีสิทธิ์ดูเอกสาร" : copy.feedback.documentsUnavailable });

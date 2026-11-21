@@ -1,0 +1,574 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getTableName, type SQL, type Table } from "drizzle-orm";
+import { PgDialect } from "drizzle-orm/pg-core";
+
+/**
+ * Action-level tests for the Core administration guards.
+ *
+ * The pure predicates in `@/lib/admin-privilege-guard` are covered separately; what
+ * these tests prove is that each *call site* actually reaches the guard, returns the
+ * guard's Thai message instead of a generic failure, and records a `.rejected` audit
+ * row — a rejected escalation attempt must never be silent.
+ */
+
+type Row = Record<string, unknown>;
+type Audit = { actorId?: string; moduleId: string; action: string; entityType: string; entityId?: string; before?: Record<string, unknown> | null;
+  after?: Record<string, unknown> | null; metadata?: Record<string, unknown> };
+type Write = { kind: string; table: string; values?: unknown; where?: unknown };
+type SelectStep = { table: string; rows: Row[] };
+
+const mocks = vi.hoisted(() => ({
+  db: null as unknown,
+  script: [] as SelectStep[],
+  cursor: 0,
+  writes: [] as Write[],
+  audits: [] as Audit[],
+  revokes: [] as { userId: string; reason: string }[],
+  returning: [] as Row[],
+  access: null as unknown,
+}));
+
+vi.mock("@/db", () => ({
+  getDb: () => {
+    if (!mocks.db) throw new Error("fake db not installed");
+    return mocks.db;
+  },
+}));
+
+vi.mock("@/lib/access", () => ({ getIdentityAccessContext: async () => mocks.access }));
+
+vi.mock("@/lib/material-change", () => ({
+  runMaterialChange: async (change: { audit: Audit }, mutate: (tx: unknown) => Promise<unknown>) => {
+    mocks.audits.push(change.audit);
+    return mutate(mocks.db);
+  },
+}));
+
+vi.mock("@/lib/auth-session-service", () => ({
+  revokeUserSessions: async (_tx: unknown, userId: string, reason: string) => { mocks.revokes.push({ userId, reason }); },
+}));
+
+vi.mock("@/lib/notifications", () => ({ createNotification: async () => undefined }));
+vi.mock("next/cache", () => ({ revalidatePath: () => undefined }));
+vi.mock("@node-rs/argon2", () => ({ hash: async () => "argon2-hash" }));
+
+class QueryBuilder implements PromiseLike<Row[]> {
+  private table = "";
+  private whereClause: unknown;
+  private valuesToWrite: unknown;
+
+  constructor(private readonly kind: "select" | "insert" | "update" | "delete" | "execute", target?: Table, private readonly statement?: unknown) {
+    if (target) this.table = getTableName(target);
+  }
+
+  from(table: Table) { this.table = getTableName(table); return this; }
+  innerJoin() { return this; }
+  leftJoin() { return this; }
+  where(clause: unknown) { this.whereClause = clause; return this; }
+  for() { return this; }
+  limit() { return this; }
+  groupBy() { return this; }
+  orderBy() { return this; }
+  set(values: unknown) { this.valuesToWrite = values; return this; }
+  values(values: unknown) { this.valuesToWrite = values; return this; }
+  returning() { return this; }
+
+  private settle(): Row[] {
+    if (this.kind === "select") {
+      const step = mocks.script[mocks.cursor];
+      mocks.cursor += 1;
+      if (!step) throw new Error(`unexpected select #${mocks.cursor}`);
+      if (step.table !== this.table) throw new Error(`select #${mocks.cursor}: scripted ${step.table} but queried ${this.table}`);
+      return step.rows;
+    }
+    mocks.writes.push({ kind: this.kind, table: this.table, values: this.valuesToWrite, where: this.whereClause ?? this.statement });
+    return this.kind === "insert" ? mocks.returning : [];
+  }
+
+  then<TResult1 = Row[], TResult2 = never>(
+    onfulfilled?: ((value: Row[]) => TResult1 | PromiseLike<TResult1>) | null,
+    onrejected?: ((reason: unknown) => TResult2 | PromiseLike<TResult2>) | null,
+  ): Promise<TResult1 | TResult2> {
+    try {
+      return Promise.resolve(this.settle()).then(onfulfilled, onrejected);
+    } catch (error) {
+      return Promise.reject(error).then(onfulfilled, onrejected) as Promise<TResult1 | TResult2>;
+    }
+  }
+}
+
+function install(script: SelectStep[]) {
+  mocks.script = script;
+  mocks.cursor = 0;
+  mocks.writes = [];
+  mocks.audits = [];
+  mocks.revokes = [];
+  mocks.returning = [];
+  mocks.db = {
+    select: () => new QueryBuilder("select"),
+    insert: (table: Table) => new QueryBuilder("insert", table),
+    update: (table: Table) => new QueryBuilder("update", table),
+    delete: (table: Table) => new QueryBuilder("delete", table),
+    execute: (statement?: unknown) => new QueryBuilder("execute", undefined, statement),
+    transaction: async (callback: (tx: unknown) => Promise<unknown>) => callback(mocks.db),
+  };
+}
+
+function grant(permission: string, scope: "OWN" | "TEAM" | "SELECTED_TEAMS" | "ALL") {
+  return { permission, scope };
+}
+
+function actorAccess(input: { grants: ReturnType<typeof grant>[]; isPlatformAdmin?: boolean; userId?: string }) {
+  const userId = input.userId ?? ACTOR_ID;
+  return {
+    userId, email: "actor@example.test", displayName: "Actor", role: input.isPlatformAdmin ? "admin" : "manager",
+    permissions: input.grants.map((item) => item.permission), passwordChangeRequired: false, isDevelopmentSession: false,
+    isPlatformAdmin: Boolean(input.isPlatformAdmin),
+    subject: { userId, teamIds: [], grants: input.grants, isPlatformAdmin: Boolean(input.isPlatformAdmin) },
+  };
+}
+
+function form(entries: Record<string, string | string[]>) {
+  const data = new FormData();
+  for (const [key, value] of Object.entries(entries)) {
+    if (Array.isArray(value)) for (const item of value) data.append(key, item);
+    else data.set(key, value);
+  }
+  return data;
+}
+
+function rejectedAudits(action: string) {
+  return mocks.audits.filter((audit) => audit.action === `${action}.rejected`);
+}
+
+function sqlText(where: unknown) {
+  return new PgDialect().sqlToQuery(where as SQL).sql;
+}
+
+const ACTOR_ID = "11111111-1111-4111-8111-111111111111";
+const TARGET_ID = "22222222-2222-4222-8222-222222222222";
+const POSITION_ID = "33333333-3333-4333-8333-333333333333";
+const ROLE_ID = "44444444-4444-4444-8444-444444444444";
+const OTHER_ROLE_ID = "55555555-5555-4555-8555-555555555555";
+const TEAM_ID = "66666666-6666-4666-8666-666666666666";
+const VALID_PASSWORD = "Temporary123!password";
+
+beforeEach(() => {
+  install([]);
+  mocks.access = null;
+});
+
+describe("F1: grants to another account are scope-contained", () => {
+  it("updateUserAccessAction refuses to widen a capability beyond the actor's own scope", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")],
+      isPlatformAdmin: false });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "TEAM", roleCode: "viewer" }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: TEAM_ID, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [{ roleCode: "viewer", capability: "work.task.read" }] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: TEAM_ID, status: "active", scopeType: "ALL",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ขอบเขตข้อมูล");
+    expect(result.message).toContain("ALL");
+    const audits = rejectedAudits("user.access.update");
+    expect(audits).toHaveLength(1);
+    expect(audits[0].metadata).toMatchObject({ reasonCode: "SCOPE_NOT_CONTAINED" });
+    expect(mocks.writes.some((write) => write.table === "user_role_assignments" && write.kind === "insert")).toBe(false);
+  });
+
+  it("createUserAction refuses to mint an account whose position exceeds the actor's scope", async () => {
+    const { createUserAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "ALL", isActive: true }] },
+      { table: "roles", rows: [{ code: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+    const result = await createUserAction({ ok: false, message: "" }, form({
+      displayName: "Puppet", email: "puppet@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", password: VALID_PASSWORD,
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ขอบเขตข้อมูล");
+    expect(rejectedAudits("user.create")[0].metadata).toMatchObject({ reasonCode: "SCOPE_NOT_CONTAINED" });
+    expect(mocks.writes.filter((write) => write.kind === "insert")).toHaveLength(0);
+  });
+});
+
+describe("F2: platform_admin cannot be reached through a position or a new account", () => {
+  it("updatePositionAction requires the typed position code before a position becomes platform_admin", async () => {
+    const { updatePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, code: "head_of_ops", name: "Head of Ops", roleId: OTHER_ROLE_ID,
+        scopeType: "OWN", isActive: true }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "platform_admin" }] },
+      { table: "role_permissions", rows: [] },
+      { table: "roles", rows: [{ code: "operations_manager" }] },
+      { table: "profiles", rows: [{ userId: TARGET_ID }] },
+    ]);
+    const result = await updatePositionAction({ ok: false, message: "" }, form({
+      positionId: POSITION_ID, name: "Head of Ops", roleId: ROLE_ID, scopeType: "OWN", reason: "ยกระดับตำแหน่งผู้ดูแลระบบ",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ยืนยัน");
+    const audits = rejectedAudits("position.update");
+    expect(audits[0].metadata).toMatchObject({ reasonCode: "PRIVILEGED_CONFIRM_REQUIRED", affectedUserIds: [TARGET_ID] });
+    expect(mocks.revokes).toHaveLength(0);
+  });
+
+  it("updatePositionAction revokes every holder's session once the swap is confirmed", async () => {
+    const { updatePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, code: "head_of_ops", name: "Head of Ops", roleId: OTHER_ROLE_ID,
+        scopeType: "OWN", isActive: true }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "platform_admin" }] },
+      { table: "role_permissions", rows: [] },
+      { table: "roles", rows: [{ code: "operations_manager" }] },
+      { table: "profiles", rows: [{ userId: TARGET_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-old", userId: TARGET_ID, roleId: OTHER_ROLE_ID,
+        source: "position", roleCode: "operations_manager" }] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+    mocks.returning = [{ id: "assignment-new" }];
+    const result = await updatePositionAction({ ok: false, message: "" }, form({
+      positionId: POSITION_ID, name: "Head of Ops", roleId: ROLE_ID, scopeType: "OWN",
+      confirmEmail: "head_of_ops", reason: "ยกระดับตำแหน่งผู้ดูแลระบบ",
+    }));
+    expect(result.ok).toBe(true);
+    expect(mocks.revokes.map((item) => item.userId)).toEqual([TARGET_ID]);
+    expect(mocks.audits.find((audit) => audit.action === "position.update")?.metadata)
+      .toMatchObject({ affectedUserIds: [TARGET_ID], sessionsRevoked: true });
+    // The grant is real only if the holder's membership of the new role is written.
+    const granted = mocks.writes.find((write) => write.kind === "insert" && write.table === "user_role_assignments");
+    expect(granted?.values).toMatchObject({ userId: TARGET_ID, roleId: ROLE_ID, source: "position" });
+    expect(result.message).toContain("ได้รับสิทธิ์ผู้ดูแลระบบสูงสุด");
+  });
+
+  it("createUserAction refuses a platform_admin position without typed confirmation", async () => {
+    const { createUserAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "ALL", isActive: true }] },
+      { table: "roles", rows: [{ code: "platform_admin" }] },
+      { table: "role_permissions", rows: [] },
+    ]);
+    const result = await createUserAction({ ok: false, message: "" }, form({
+      displayName: "Root Two", email: "root2@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", password: VALID_PASSWORD, reason: "เพิ่มผู้ดูแลระบบคนที่สอง",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ยืนยัน");
+    expect(rejectedAudits("user.create")[0].metadata).toMatchObject({ reasonCode: "PRIVILEGED_CONFIRM_REQUIRED" });
+  });
+});
+
+describe("A1: a position's platform_admin revocation actually expires the holders' assignments", () => {
+  const revokeScript = (extraAssignments: Row[] = []) => [
+    { table: "positions", rows: [{ id: POSITION_ID, code: "root_position", name: "Root Position", roleId: ROLE_ID,
+      scopeType: "OWN", isActive: true }] },
+    { table: "roles", rows: [{ id: OTHER_ROLE_ID, code: "viewer" }] },
+    { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    { table: "roles", rows: [{ code: "platform_admin" }] },
+    { table: "profiles", rows: [{ userId: TARGET_ID }] },
+    { table: "user_role_assignments", rows: [{ id: "assignment-root", userId: TARGET_ID, roleId: ROLE_ID,
+      source: "position", roleCode: "platform_admin" }, ...extraAssignments] },
+    { table: "position_selected_teams", rows: [] },
+  ];
+
+  it("expires every live assignment carrying the old role inside the same transaction", async () => {
+    const { updatePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")], isPlatformAdmin: true });
+    install(revokeScript());
+    const result = await updatePositionAction({ ok: false, message: "" }, form({
+      positionId: POSITION_ID, name: "Root Position", roleId: OTHER_ROLE_ID, scopeType: "OWN",
+      confirmEmail: "root_position", reason: "ยกเลิกสิทธิ์ผู้ดูแลระบบของตำแหน่งนี้",
+    }));
+    expect(result.ok).toBe(true);
+
+    // The revocation is the assignment expiry: privileges resolve from role_id, so a
+    // session revoke alone left every holder platform_admin at their next sign-in.
+    const expiry = mocks.writes.find((write) => write.kind === "update" && write.table === "user_role_assignments");
+    expect(expiry).toBeDefined();
+    expect(expiry?.values).toMatchObject({ validUntil: expect.any(Date) });
+    const where = sqlText(expiry?.where);
+    expect(where).toContain("role_id");
+    expect(where).toContain("user_id");
+    expect(where).toContain("valid_until");
+
+    const metadata = mocks.audits.find((audit) => audit.action === "position.update")?.metadata;
+    expect(metadata).toMatchObject({
+      affectedUserIds: [TARGET_ID],
+      sessionsRevoked: true,
+      expiredAssignmentIds: ["assignment-root"],
+      holderRoleChanges: [{ userId: TARGET_ID, oldRoleCode: "platform_admin", newRoleCode: "viewer" }],
+    });
+    // A revocation never grants the new role.
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "user_role_assignments")).toBe(false);
+    expect(result.message).toContain("ถูกเพิกถอนสิทธิ์ผู้ดูแลระบบสูงสุด");
+  });
+
+  it("reports assignments from another source instead of claiming a clean revocation", async () => {
+    const { updatePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")], isPlatformAdmin: true });
+    install(revokeScript([{ id: "assignment-request", userId: TARGET_ID, roleId: OTHER_ROLE_ID,
+      source: "access_request", roleCode: "viewer" }]));
+    const result = await updatePositionAction({ ok: false, message: "" }, form({
+      positionId: POSITION_ID, name: "Root Position", roleId: OTHER_ROLE_ID, scopeType: "OWN",
+      confirmEmail: "root_position", reason: "ยกเลิกสิทธิ์ผู้ดูแลระบบของตำแหน่งนี้",
+    }));
+    expect(result.ok).toBe(true);
+    const metadata = mocks.audits.find((audit) => audit.action === "position.update")?.metadata;
+    expect(metadata).toMatchObject({ expiredAssignmentIds: ["assignment-root"], privilegesRevoked: true,
+      survivingAssignments: [{ id: "assignment-request", userId: TARGET_ID, source: "access_request", roleCode: "viewer" }] });
+    expect(result.message).toContain("แหล่งอื่น");
+  });
+
+  it("does not claim a privilege revocation when no holder has a live old-role assignment", async () => {
+    const { updatePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")], isPlatformAdmin: true });
+    const script = revokeScript();
+    script[5] = { table: "user_role_assignments", rows: [] };
+    install(script);
+    const result = await updatePositionAction({ ok: false, message: "" }, form({
+      positionId: POSITION_ID, name: "Root Position", roleId: OTHER_ROLE_ID, scopeType: "OWN",
+      confirmEmail: "root_position", reason: "ยกเลิกสิทธิ์ผู้ดูแลระบบของตำแหน่งนี้",
+    }));
+    expect(result.ok).toBe(true);
+    expect(result.message).toContain("ไม่พบการมอบหมาย");
+    expect(result.message).not.toContain("ถูกเพิกถอนสิทธิ์ผู้ดูแลระบบสูงสุด");
+    expect(mocks.audits.find((audit) => audit.action === "position.update")?.metadata).toMatchObject({
+      privilegesRevoked: false,
+      expiredAssignmentIds: [],
+      holderRoleChanges: [],
+    });
+  });
+});
+
+describe("F3: changing access revokes grants created by access-request approval", () => {
+  it("expires every assignment source, not only the position one", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "OWN", roleCode: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: null, teamId: null, roleCode: null, assignmentRoleId: null }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-approved", roleId: ROLE_ID, source: "access_request",
+        roleCode: "viewer", capability: "work.task.read", grantPermission: null, scopeType: "OWN" }] },
+      { table: "user_role_assignments", rows: [{ permissionCode: null, scopeType: "OWN", selectedTeamId: null }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-approved", source: "access_request", roleId: ROLE_ID }] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+    mocks.returning = [{ id: "assignment-new" }];
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", status: "active", scopeType: "OWN",
+    }));
+    expect(result.ok).toBe(true);
+    expect(result.message).toContain("แทนที่");
+    const expiry = mocks.writes.find((write) => write.kind === "update" && write.table === "user_role_assignments");
+    expect(expiry).toBeDefined();
+    const where = sqlText(expiry?.where);
+    expect(where).toContain("valid_until");
+    expect(where).not.toContain("source");
+    expect(mocks.audits.find((audit) => audit.action === "user.access.update")?.metadata)
+      .toMatchObject({ replacedAssignments: [{ id: "assignment-approved", source: "access_request", roleId: ROLE_ID }] });
+    // A reviewer must be able to reconstruct what the edit removed, not only what it set.
+    const audit = mocks.audits.find((item) => item.action === "user.access.update");
+    const removedAssignment = expect.objectContaining({ roleCode: "viewer", capabilities: ["work.task.read"],
+      scopesByCapability: { "work.task.read": "OWN" } });
+    expect(audit?.before).toMatchObject({ currentAssignments: [removedAssignment] });
+    expect(audit?.metadata).toMatchObject({ expiredAssignments: [removedAssignment] });
+  });
+});
+
+describe("A2: an access edit must contain the target's CURRENT privileges", () => {
+  it("refuses to wipe a capability the actor does not hold, naming it", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "ALL")], isPlatformAdmin: false });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "OWN", roleCode: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: null, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      // The target is stronger than the actor: it also holds core.role.manage.
+      { table: "user_role_assignments", rows: [{ id: "assignment-strong", roleId: OTHER_ROLE_ID, source: "manual", roleCode: "ops_manager",
+        capability: "core.role.manage", grantPermission: null, scopeType: "ALL" }] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", status: "active", scopeType: "OWN",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("core.role.manage");
+    expect(rejectedAudits("user.access.update")[0].metadata).toMatchObject({ reasonCode: "CURRENT_ACCESS_NOT_CONTAINED" });
+    expect(mocks.writes).toHaveLength(0);
+  });
+
+  it("refuses to wipe a wider data scope than the actor holds", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "OWN", roleCode: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: null, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-wide", roleId: OTHER_ROLE_ID, source: "position", roleCode: "viewer",
+        capability: "work.task.read", grantPermission: null, scopeType: "ALL" }] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", status: "active", scopeType: "OWN",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ขอบเขตข้อมูล");
+    expect(result.message).toContain("work.task.read");
+    expect(result.message).toContain("ALL");
+    expect(rejectedAudits("user.access.update")[0].metadata).toMatchObject({ reasonCode: "CURRENT_SCOPE_NOT_CONTAINED" });
+    expect(mocks.writes).toHaveLength(0);
+  });
+});
+
+describe("F7: a deactivated administrator is still an administrator to the guards", () => {
+  it("resetPasswordAction demands the privileged confirmation for an inactive platform_admin", async () => {
+    const { resetPasswordAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "root2@example.test" }] },
+      { table: "user_role_assignments", rows: [{ roleCode: "platform_admin", capability: null }] },
+    ]);
+    const result = await resetPasswordAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, password: VALID_PASSWORD, reason: "ปลดล็อกบัญชีผู้ดูแลระบบ",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ยืนยัน");
+    const audits = rejectedAudits("user.password.reset");
+    expect(audits[0].metadata).toMatchObject({ reasonCode: "PRIVILEGED_CONFIRM_REQUIRED", targetIsPlatformAdmin: true });
+  });
+});
+
+describe("F5/F8: the reserved role code cannot be taken", () => {
+  it("updateRolePermissionsAction refuses to rename a role to platform_admin", async () => {
+    const { updateRolePermissionsAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.role.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer", description: null, isSystem: false }] },
+    ]);
+    const result = await updateRolePermissionsAction({ ok: false, message: "" }, form({
+      roleId: ROLE_ID, code: "platform_admin", name: "Viewer", description: "", permissionCode: ["work.task.read"],
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("platform_admin");
+    expect(rejectedAudits("role.permissions.update")[0].metadata).toMatchObject({ reasonCode: "RESERVED_ROLE_CODE" });
+    expect(mocks.writes).toHaveLength(0);
+  });
+
+  it("createRoleAction rejects the reserved code and capabilities the actor does not hold", async () => {
+    const { createRoleAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.role.manage", "ALL"), grant("work.task.read", "ALL")] });
+    install([]);
+    const reserved = await createRoleAction({ ok: false, message: "" }, form({ code: "platform_admin", name: "Root copy" }));
+    expect(reserved.ok).toBe(false);
+    expect(reserved.message).toContain("platform_admin");
+    expect(rejectedAudits("role.create")[0].metadata).toMatchObject({ reasonCode: "RESERVED_ROLE_CODE" });
+
+    install([{ table: "role_permissions", rows: [{ code: "kpi.rule.manage" }] }]);
+    const uncontained = await createRoleAction({ ok: false, message: "" }, form({ code: "role_copy", name: "Copy", sourceRoleId: ROLE_ID }));
+    expect(uncontained.ok).toBe(false);
+    expect(uncontained.message).toContain("kpi.rule.manage");
+    expect(rejectedAudits("role.create")[0].metadata).toMatchObject({ reasonCode: "ROLE_NOT_CONTAINED" });
+  });
+});
+
+describe("F9: access-request approval guards", () => {
+  function approverAccess() {
+    return actorAccess({ grants: [grant("core.access_request.approve", "ALL"), grant("work.task.read", "TEAM")] });
+  }
+
+  it("refuses to approve your own request and audits the attempt", async () => {
+    const { decideAccessRequestAction } = await import("./access-request-actions");
+    mocks.access = approverAccess();
+    install([
+      { table: "access_requests", rows: [{ id: "request-1", requesterId: ACTOR_ID, moduleId: "work", status: "pending", reason: "need it" }] },
+    ]);
+    const result = await decideAccessRequestAction({ ok: false, message: "" }, form({
+      requestId: "77777777-7777-4777-8777-777777777777", decision: "approve", roleId: ROLE_ID, scopeType: "OWN",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("คำขอของตนเอง");
+    const audits = mocks.writes.filter((write) => write.kind === "insert" && write.table === "audit_logs");
+    expect(audits).toHaveLength(1);
+    expect((audits[0].values as { action: string; metadata: Record<string, unknown> }).action).toBe("access.request.decision.rejected");
+    expect((audits[0].values as { metadata: Record<string, unknown> }).metadata).toMatchObject({ reasonCode: "ACCESS_REQUEST_SELF_APPROVAL" });
+  });
+
+  it("refuses an ALL-scope grant by a TEAM-scope approver and audits the attempt", async () => {
+    const { decideAccessRequestAction } = await import("./access-request-actions");
+    mocks.access = approverAccess();
+    install([
+      { table: "access_requests", rows: [{ id: "request-2", requesterId: TARGET_ID, moduleId: "work", status: "pending", reason: "need it" }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+    const result = await decideAccessRequestAction({ ok: false, message: "" }, form({
+      requestId: "88888888-8888-4888-8888-888888888888", decision: "approve", roleId: ROLE_ID, scopeType: "ALL",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ขอบเขตข้อมูล");
+    const audits = mocks.writes.filter((write) => write.kind === "insert" && write.table === "audit_logs");
+    expect((audits[0].values as { metadata: Record<string, unknown> }).metadata)
+      .toMatchObject({ reasonCode: "ACCESS_REQUEST_SCOPE_NOT_CONTAINED" });
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "user_role_assignments")).toBe(false);
+  });
+
+  it("states the acting identity before writing an approved assignment", async () => {
+    const { decideAccessRequestAction } = await import("./access-request-actions");
+    mocks.access = approverAccess();
+    install([
+      { table: "access_requests", rows: [{ id: "request-3", requesterId: TARGET_ID, moduleId: "work", status: "pending", reason: "need it" }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+    mocks.returning = [{ id: "assignment-new" }];
+    const result = await decideAccessRequestAction({ ok: false, message: "" }, form({
+      requestId: "99999999-9999-4999-8999-999999999999", decision: "approve", roleId: ROLE_ID, scopeType: "OWN",
+    }));
+    expect(result.ok).toBe(true);
+    // The 0077 assignment guard reads app.user_id; the approval used to rely on the
+    // runtime login happening to own the table instead.
+    const identity = mocks.writes.findIndex((write) => write.kind === "execute");
+    expect(sqlText(mocks.writes[identity].where)).toContain("set_config('app.user_id'");
+    const assignmentWrite = mocks.writes.findIndex((write) => write.kind === "insert" && write.table === "user_role_assignments");
+    expect(assignmentWrite).toBeGreaterThan(identity);
+  });
+
+  it("sets app.user_id inside every transaction that writes user_role_assignments", () => {
+    for (const file of ["src/app/(platform)/admin/actions.ts", "src/app/(platform)/admin/access-request-actions.ts"]) {
+      const source = readFileSync(join(process.cwd(), file), "utf8");
+      const writes = [...source.matchAll(/(?:tx\.)?(insert|update)\(userRoleAssignments\)/g)].map((match) => match.index ?? 0);
+      expect(writes.length, `${file} writes assignments`).toBeGreaterThan(0);
+      for (const index of writes) {
+        const materialTransaction = source.lastIndexOf("async (tx) => {", index);
+        const directTransaction = source.lastIndexOf("transaction(async (tx) => {", index);
+        const transactionStart = Math.max(materialTransaction, directTransaction);
+        const identity = source.lastIndexOf("set_config('app.user_id'", index);
+        expect(transactionStart, `${file}: assignment write is in a transaction`).toBeGreaterThanOrEqual(0);
+        expect(identity, `${file}: assignment-writing transaction sets the acting GUC`).toBeGreaterThan(transactionStart);
+      }
+    }
+  });
+});

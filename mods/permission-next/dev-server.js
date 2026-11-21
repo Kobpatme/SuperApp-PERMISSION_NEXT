@@ -54,14 +54,29 @@ const ready = new Promise((resolve, reject) => {
   rejectReady = reject;
 });
 
-function createDownloadUrl(fullPath, actorId) {
+function createDownloadUrl(fullPath, actorId, buildingId) {
   const now = Date.now();
   for (const [token, entry] of downloadTokens) {
     if (entry.expiresAt <= now) downloadTokens.delete(token);
   }
   const token = crypto.randomUUID();
-  downloadTokens.set(token, { fullPath, actorId, expiresAt: now + DOWNLOAD_TOKEN_TTL_MS });
-  return '/api/nas/download?token=' + encodeURIComponent(token);
+  // The token is minted while a building folder is being scanned, so the building it belongs to
+  // is recorded with it. The download route refuses a request that names a different building,
+  // which stops a token minted for A from being paired with a readable building B.
+  downloadTokens.set(token, { fullPath, actorId, buildingId, expiresAt: now + DOWNLOAD_TOKEN_TTL_MS });
+  return '/api/nas/download?token=' + encodeURIComponent(token) + '&buildingId=' + encodeURIComponent(buildingId);
+}
+
+const BUILDING_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+
+/**
+ * The building a request is bound to. Only the Super App proxy reaches these routes, and it
+ * always forwards the canonical id it resolved from the database; anything else is treated as
+ * missing so a token can never be minted (or matched) against a caller-invented binding.
+ */
+function requestedBuildingId(value) {
+  const candidate = String(value || '').trim();
+  return BUILDING_ID_PATTERN.test(candidate) ? candidate : '';
 }
 
 function normalizeBuildingName(value) {
@@ -234,6 +249,14 @@ function exactMatchRank(candidate, nameTh, nameEng, area) {
 
 async function findBuildingFolders({ nameTh, nameEng, area }) {
   const normalizedArea = normalizeArea(area);
+  // The area is the only discriminator between same-name buildings, so a lookup without one is
+  // refused outright: name-only matching can reach a different building's folder, which for an
+  // upload would write into the wrong place. The proxy enforces the same rule before calling.
+  if (!normalizedArea) {
+    const error = new Error('อาคารนี้ยังไม่มีข้อมูล Area ระบบจึงไม่ระบุโฟลเดอร์เอกสารของอาคารได้อย่างปลอดภัย');
+    error.code = 'MISSING_BUILDING_AREA';
+    throw error;
+  }
   const missKey = [normalizeBuildingName(nameTh), normalizeBuildingName(nameEng), normalizedArea].join('|');
   const hadFreshIndex = folderIndex.length > 0 && Date.now() - folderIndexAt <= INDEX_TTL_MS;
   const collectMatches = index => index.map(candidate => ({
@@ -271,7 +294,7 @@ async function findBuildingFolder(query) {
   return candidates[0];
 }
 
-async function scanSupportedFiles(buildingFolder, actorId) {
+async function scanSupportedFiles(buildingFolder, actorId, buildingId) {
   const output = [];
   const queue = [{ fullPath: buildingFolder.fullPath, relativePath: '' }];
 
@@ -296,7 +319,7 @@ async function scanSupportedFiles(buildingFolder, actorId) {
         if (!category) continue;
         fileTasks.push(fs.promises.stat(fullPath).then(stat => ({
           name: entry.name,
-          download_url: createDownloadUrl(fullPath, actorId),
+          download_url: createDownloadUrl(fullPath, actorId, buildingId),
           category,
           extension: extension.slice(1),
           size: stat.size,
@@ -327,6 +350,16 @@ async function handleNasDownload(req, res, requestUrl) {
   if (!tokenEntry || tokenEntry.expiresAt <= Date.now() || !actorId || tokenEntry.actorId !== actorId) {
     downloadTokens.delete(token);
     sendJson(res, 404, { error: 'ลิงก์ดาวน์โหลดไม่ถูกต้องหรือหมดอายุ' });
+    return;
+  }
+  // The token carries the building it was minted for. A request that names another building
+  // (or none at all) is refused here even though the proxy already authorized the supplied
+  // building, because the proxy cannot see which building the token belongs to. Every
+  // `buildingId` occurrence must agree with the token; a duplicated parameter is not a way to
+  // smuggle in a second building.
+  const suppliedBuildings = requestUrl.searchParams.getAll('buildingId').map(requestedBuildingId);
+  if (!tokenEntry.buildingId || !suppliedBuildings.length || suppliedBuildings.some(id => id !== tokenEntry.buildingId)) {
+    sendJson(res, 403, { code: 'DOWNLOAD_BUILDING_MISMATCH', error: 'ลิงก์ดาวน์โหลดนี้ไม่ได้ออกให้สำหรับอาคารที่ระบุ' });
     return;
   }
   const fullPath = tokenEntry.fullPath;
@@ -426,6 +459,14 @@ async function handleNasUpload(req, res, requestUrl) {
     return;
   }
 
+  // Every uploaded file gets a download link bound to this building, so an upload that cannot
+  // name its building is refused rather than writing an unbound (or mis-bound) file.
+  const buildingId = requestedBuildingId(requestUrl.searchParams.get('buildingId'));
+  if (!buildingId) {
+    sendJson(res, 400, { code: 'MISSING_BUILDING_BINDING', error: 'ไม่สามารถระบุอาคารปลายทางสำหรับเพิ่มเอกสารได้' });
+    return;
+  }
+
   const fileName = safeUploadFileName(requestUrl.searchParams.get('fileName'));
   const extension = path.extname(fileName).toLowerCase();
   if (!fileName || !SUPPORTED_EXTENSIONS.has(extension)) {
@@ -480,7 +521,7 @@ async function handleNasUpload(req, res, requestUrl) {
     sendJson(res, 201, {
       file: {
         name: fileName,
-        download_url: createDownloadUrl(targetPath, String(req.headers['x-permission-actor-id'] || '')),
+        download_url: createDownloadUrl(targetPath, String(req.headers['x-permission-actor-id'] || ''), buildingId),
         category: SUPPORTED_EXTENSIONS.get(extension),
         extension: extension.slice(1),
         size: stat.size,
@@ -490,11 +531,13 @@ async function handleNasUpload(req, res, requestUrl) {
   } catch (err) {
     const statusCode = err.code === 'UPLOAD_TOO_LARGE'
       ? 413
-      : err.code === 'AMBIGUOUS_BUILDING_FOLDER'
-        ? 409
-        : ['NAS_ROOT_UNAVAILABLE', 'NAS_DIRECTORY_UNAVAILABLE'].includes(err.code)
-          ? 503
-          : 500;
+      : err.code === 'MISSING_BUILDING_AREA'
+        ? 403
+        : err.code === 'AMBIGUOUS_BUILDING_FOLDER'
+          ? 409
+          : ['NAS_ROOT_UNAVAILABLE', 'NAS_DIRECTORY_UNAVAILABLE'].includes(err.code)
+            ? 503
+            : 500;
     sendJson(res, statusCode, {
       code: err.code || 'NAS_UPLOAD_FAILED',
       error: err.message || 'เพิ่มไฟล์ลง NAS ไม่สำเร็จ'
@@ -505,6 +548,13 @@ async function handleNasUpload(req, res, requestUrl) {
 async function handleNasDocuments(req, res, requestUrl) {
   try {
     const query = requestUrl.searchParams;
+    // Files are only served with a download link bound to a building; without that binding the
+    // list cannot be produced safely, so it is refused instead of returned token-less.
+    const buildingId = requestedBuildingId(query.get('buildingId'));
+    if (!buildingId) {
+      sendJson(res, 400, { code: 'MISSING_BUILDING_BINDING', error: 'ไม่สามารถระบุอาคารสำหรับอ่านรายการเอกสารได้' });
+      return;
+    }
     const folders = await findBuildingFolders({
       nameTh: query.get('nameTh') || '',
       nameEng: query.get('nameEng') || '',
@@ -517,21 +567,31 @@ async function handleNasDocuments(req, res, requestUrl) {
       });
       return;
     }
+    // Mirror the upload path: a name-only lookup that lands on more than one building folder
+    // must stop, otherwise the response would union two buildings' file lists.
+    if (folders.length > 1) {
+      const error = new Error('พบโฟลเดอร์ที่ตรงกับอาคารนี้มากกว่าหนึ่งแห่ง ระบบจึงหยุดเพื่อป้องกันการอ่านข้อมูลข้ามอาคาร');
+      error.code = 'AMBIGUOUS_BUILDING_FOLDER';
+      throw error;
+    }
     const actorId = String(req.headers['x-permission-actor-id'] || '');
-    const files = (await Promise.all(folders.map(folder => scanSupportedFiles(folder, actorId)))).flat();
+    const folder = folders[0];
+    const files = (await scanSupportedFiles(folder, actorId, buildingId)).flat();
     sendJson(res, 200, {
       folder_found: true,
-      matched_folders: folders.length,
+      matched_folders: 1,
       files: files.sort((a, b) =>
         a.category.localeCompare(b.category) || a.name.localeCompare(b.name, 'th')
       )
     });
   } catch (err) {
-    const statusCode = err.code === 'AMBIGUOUS_BUILDING_FOLDER'
-      ? 409
-      : ['NAS_ROOT_UNAVAILABLE', 'NAS_DIRECTORY_UNAVAILABLE'].includes(err.code)
-        ? 503
-        : 500;
+    const statusCode = err.code === 'MISSING_BUILDING_AREA'
+      ? 403
+      : err.code === 'AMBIGUOUS_BUILDING_FOLDER'
+        ? 409
+        : ['NAS_ROOT_UNAVAILABLE', 'NAS_DIRECTORY_UNAVAILABLE'].includes(err.code)
+          ? 503
+          : 500;
     sendJson(res, statusCode, {
       code: err.code || 'NAS_READ_FAILED',
       error: err.message || 'อ่านข้อมูล NAS ไม่สำเร็จ'

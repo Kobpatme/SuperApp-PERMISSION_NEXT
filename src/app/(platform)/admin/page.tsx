@@ -2,10 +2,10 @@ import "./admin.css";
 import { copy } from "@/lib/copy";
 import type { Metadata } from "next";
 export const metadata: Metadata = { title: copy.pages.admin };
-import { and, asc, count, desc, eq, gt, gte, ilike, isNull, lte, or } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, gte, ilike, isNull, lte, or, sql } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
-import { auditLogs, accessRequests, authSessions, dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
+import { auditLogs, accessRequests, authSessions, dataScopeGrants, kpiEventJobs, outboxMessages, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
 import { AdminWorkspace } from "@/components/admin-workspace";
 import { getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
@@ -32,6 +32,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     users: isAuthorized(access.subject, "core.user.manage"), profiles: isAuthorized(access.subject, "core.profile.read"),
     positions: isAuthorized(access.subject, "core.position.manage"), teams: isAuthorized(access.subject, "core.team.manage"),
     roles: isAuthorized(access.subject, "core.role.manage"), audit: isAuthorized(access.subject, "core.audit.read"), modules: isAuthorized(access.subject, "core.module.manage"),
+    accessRequests: isAuthorized(access.subject, "core.access_request.approve"),
   };
   if (access.passwordChangeRequired || (!Object.values(permissionsGranted).some(Boolean) && !Object.values(workAdmin.granted).some(Boolean))) redirect("/");
   const auditFilter=and(
@@ -42,7 +43,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     typeof params.auditTo==="string"&&businessDateSchema.safeParse(params.auditTo).success ? lte(auditLogs.createdAt,new Date(`${params.auditTo}T23:59:59.999+07:00`)):undefined,
   );
   const canReadUsers = permissionsGranted.users || permissionsGranted.profiles;
-  const needsAccessReferences = permissionsGranted.users || permissionsGranted.positions || permissionsGranted.roles;
+  const needsAccessReferences = permissionsGranted.users || permissionsGranted.positions || permissionsGranted.roles || permissionsGranted.accessRequests;
   const now = new Date();
   const [userRows, positionRows, roleRows, teamRows, rolePermissionRows, userScopeRows, sessionRows, auditRows, positionTeamRows, accessRequestRows] = await Promise.all([
     canReadUsers ? getDb().select({ id: profiles.id, email: profiles.email, displayName: profiles.displayName, employeeCode: profiles.employeeCode,
@@ -61,12 +62,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     permissionsGranted.audit ? getDb().select({ id: auditLogs.id, actorId: auditLogs.actorId, moduleId: auditLogs.moduleId, action: auditLogs.action,
       entityType: auditLogs.entityType, entityId: auditLogs.entityId, before: auditLogs.before, after: auditLogs.after, createdAt: auditLogs.createdAt }).from(auditLogs).where(auditFilter).orderBy(desc(auditLogs.createdAt)).limit(100) : Promise.resolve([]),
     needsAccessReferences ? getDb().select({ positionId: positionSelectedTeams.positionId, teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams) : Promise.resolve([]),
-    permissionsGranted.roles ? getDb().select({ id: accessRequests.id, status: accessRequests.status, moduleId: accessRequests.moduleId, reason: accessRequests.reason,
+    permissionsGranted.accessRequests ? getDb().select({ id: accessRequests.id, status: accessRequests.status, moduleId: accessRequests.moduleId, reason: accessRequests.reason,
       decidedAt: accessRequests.decidedAt, decisionNote: accessRequests.decisionNote, createdAt: accessRequests.createdAt,
       requesterName: profiles.displayName, requesterEmail: profiles.email })
       .from(accessRequests).innerJoin(profiles, eq(profiles.id, accessRequests.requesterId)).orderBy(desc(accessRequests.createdAt)).limit(50) : Promise.resolve([]),
   ]);
   const diagnostics = permissionsGranted.audit ? (await getWorkspaceData()).snapshot.sources : [];
+  const [kpiQueue] = permissionsGranted.audit ? await getDb().select({
+    waiting: sql<number>`count(*) filter(where ${outboxMessages.payload} ? 'activityEventId' and (${kpiEventJobs.id} is null or (${kpiEventJobs.status}<>'completed' and ${kpiEventJobs.attemptCount}<8)))::int`,
+    failed: sql<number>`count(*) filter(where ${kpiEventJobs.status}='failed' and ${kpiEventJobs.attemptCount}>=8)::int`,
+    legacy: sql<number>`count(*) filter(where not (${outboxMessages.payload} ? 'activityEventId'))::int`,
+  }).from(outboxMessages).leftJoin(kpiEventJobs, sql`${kpiEventJobs.activityEventId}::text=${outboxMessages.payload}->>'activityEventId'`)
+    .where(eq(outboxMessages.topic, "work.task.completed.v1")).catch(() => []) : [];
   const moduleState = permissionsGranted.modules ? await readModuleSettings() : { available: false, rows: [] };
   const moduleName = (id: string) => modules.find((module) => module.id === id)?.name ?? id;
   const moduleVisibleRoleCount = (module: (typeof modules)[number]) => {
@@ -98,7 +105,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     { id:"positions", label:"ตำแหน่ง", group:"บัญชีและองค์กร", allowed:permissionsGranted.positions, description:"กำหนดตำแหน่ง บทบาท และขอบเขตข้อมูลเริ่มต้น", count:positionRows.length },
     { id:"teams", label:"ทีม", group:"บัญชีและองค์กร", allowed:permissionsGranted.teams, description:"จัดทีมสำหรับมอบหมายงานและกำหนดขอบเขตข้อมูล", count:teamRows.length },
     { id:"roles", label:"บทบาทและสิทธิ์", group:"สิทธิ์และการเข้าถึง", allowed:permissionsGranted.roles, description:"กำหนดสิทธิ์การใช้งานให้เหมาะกับแต่ละบทบาท", count:roleRows.length },
-    { id:"access-requests", label:"คำขอสิทธิ์", group:"สิทธิ์และการเข้าถึง", allowed:permissionsGranted.roles, description:"พิจารณาคำขอใช้โมดูลจากผู้ใช้ และมอบสิทธิ์เมื่ออนุมัติ", count:pendingAccessRequests.length },
+    { id:"access-requests", label:"คำขอสิทธิ์", group:"สิทธิ์และการเข้าถึง", allowed:permissionsGranted.accessRequests, description:"พิจารณาคำขอใช้โมดูลจากผู้ใช้ และมอบสิทธิ์เมื่ออนุมัติ", count:pendingAccessRequests.length },
     { id:"kpi", label:"KPI / SLA", group:"ตั้งค่าพื้นที่ทำงาน", allowed:workAdmin.granted.kpi, description:"จัดการ Main KPI, Sub KPI และจำนวนวัน SLA", count:workAdmin.catalog.length },
         { id:"personal-kpi", label:"KPI รายบุคคล", group:"ตั้งค่าพื้นที่ทำงาน", allowed:workAdmin.granted.kpi, description:"กำหนด KPI และน้ำหนักของผู้รับผิดชอบแต่ละคน", count:null },
         { id:"calendar", label:"วันหยุด", group:"ตั้งค่าพื้นที่ทำงาน", allowed:workAdmin.granted.calendar, description:"จัดการวันหยุดที่ใช้คำนวณกำหนดส่งงาน", count:workAdmin.calendar.length },
@@ -151,6 +158,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 <details className="admin-panel">
                   <summary>สถานะการเชื่อมต่อข้อมูล</summary>
                   <ul>
+                    {kpiQueue && <li>คิว KPI · รอประมวลผล {kpiQueue.waiting} · ต้องตรวจสอบ {kpiQueue.failed} · รายการเก่าที่ต้องทบทวน {kpiQueue.legacy}</li>}
+                    {!kpiQueue && <li>สถานะคิว KPI ยังไม่พร้อมใช้งาน</li>}
                     {diagnostics.map(source => (
                       <li key={source.moduleId}><code>{source.moduleId}</code> · {source.status === "ready" ? "พร้อมใช้งาน" : "ยังไม่พร้อมใช้งาน"}</li>
                     ))}
@@ -186,7 +195,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
               )}
             </>
           )}
-          {current.id === "access-requests" && permissionsGranted.roles && (
+          {current.id === "access-requests" && permissionsGranted.accessRequests && (
             <AdminAccessRequests requests={pendingAccessRequests} history={accessRequestHistory}
               roles={roleCapabilityOptions} teams={teamRows.map((team) => ({ id: team.id, name: team.name }))} />
           )}

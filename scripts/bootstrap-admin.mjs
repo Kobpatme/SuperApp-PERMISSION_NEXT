@@ -59,6 +59,11 @@ async function main() {
   try {
     const created = await sql.begin(async tx => {
       await tx`select pg_advisory_xact_lock(hashtext('permission-next:first-admin'))`;
+      // The documented bootstrap path for the very first administrator (see migration
+      // 0077): assert it explicitly instead of relying on the migrate login happening
+      // to own the tables, which made the guard's owner fallback load-bearing.
+      // Transaction-local, so it never leaks to another statement on this connection.
+      await tx`select set_config('app.bootstrap','1',true)`;
       // Any previous admin assignment blocks bootstrap, even suspended/expired.
       // Recovery is an operator procedure; bootstrap never resets an account.
       const [existing] = await tx`select 1 from public.user_role_assignments a join public.roles r on r.id=a.role_id where r.code='platform_admin' limit 1`;

@@ -1,0 +1,309 @@
+import type { DataScopeType } from "@/lib/authorization";
+
+/**
+ * Server-side containment rules for Core administration.
+ *
+ * The RBAC model deliberately lets `platform_admin` bypass capability checks.
+ * Everything else must stay inside the actor's own effective capabilities and
+ * data scopes: an administrator may hand out only what they already hold, and may
+ * never widen their own access. These predicates are pure so the policy can be
+ * tested without a database; the server actions load the rows and call them.
+ */
+
+export const PLATFORM_ADMIN_ROLE_CODE = "platform_admin";
+
+export type PrivilegeActor = {
+  userId: string;
+  isPlatformAdmin: boolean;
+  /** Capability codes the actor holds through active role assignments. */
+  capabilities: readonly string[];
+  /** Widest data scope the actor holds for each capability. */
+  scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+};
+
+export type PrivilegeTarget = {
+  userId: string;
+  email: string;
+  isPlatformAdmin: boolean;
+  capabilities: readonly string[];
+};
+
+export type GuardFailure = { code: string; message: string };
+
+const scopeRanks: Record<DataScopeType, number> = { OWN: 0, TEAM: 1, SELECTED_TEAMS: 2, ALL: 3 };
+const scopeLabelsTh: Record<DataScopeType, string> = {
+  OWN: "เฉพาะของตนเอง (OWN)",
+  TEAM: "ทีมหลัก (TEAM)",
+  SELECTED_TEAMS: "หลายทีมที่เลือก (SELECTED_TEAMS)",
+  ALL: "ทุกข้อมูล (ALL)",
+};
+
+export function scopeRank(scope: DataScopeType) {
+  return scopeRanks[scope];
+}
+
+export function scopeLabelTh(scope: DataScopeType) {
+  return scopeLabelsTh[scope];
+}
+
+/** Collapses raw grants into the widest scope held per capability. */
+export function scopesByCapability(grants: ReadonlyArray<{ permission: string; scope: DataScopeType }>) {
+  const result: Record<string, DataScopeType> = {};
+  for (const grant of grants) {
+    const current = result[grant.permission];
+    if (!current || scopeRank(grant.scope) > scopeRank(current)) result[grant.permission] = grant.scope;
+  }
+  return result;
+}
+
+export function capabilityCodes(grants: ReadonlyArray<{ permission: string }>) {
+  return [...new Set(grants.map((grant) => grant.permission))];
+}
+
+export function missingCapabilities(held: readonly string[], required: readonly string[]) {
+  const owned = new Set(held);
+  return [...new Set(required)].filter((code) => !owned.has(code));
+}
+
+function formatCodes(codes: readonly string[]) {
+  const shown = codes.slice(0, 3).join(", ");
+  return codes.length > 3 ? `${shown} และอีก ${codes.length - 3} รายการ` : shown;
+}
+
+/**
+ * An actor may assign only a role whose capability set is a subset of their own,
+ * and only a platform_admin may hand out the platform_admin role.
+ */
+export function roleAssignmentDenial(input: {
+  actor: PrivilegeActor;
+  roleCode: string;
+  roleCapabilities: readonly string[];
+}): GuardFailure | null {
+  const { actor, roleCode, roleCapabilities } = input;
+  if (roleCode === PLATFORM_ADMIN_ROLE_CODE && !actor.isPlatformAdmin) {
+    return { code: "PLATFORM_ADMIN_ROLE_FORBIDDEN", message: "มอบบทบาทผู้ดูแลระบบสูงสุด (platform_admin) ได้เฉพาะผู้ดูแลระบบสูงสุดเท่านั้น" };
+  }
+  if (actor.isPlatformAdmin) return null;
+  const missing = missingCapabilities(actor.capabilities, roleCapabilities);
+  if (missing.length) {
+    return { code: "ROLE_NOT_CONTAINED", message: `มอบบทบาทนี้ไม่ได้ เพราะบทบาทมีความสามารถที่คุณไม่มี: ${formatCodes(missing)}` };
+  }
+  return null;
+}
+
+export type NextAccess = {
+  isPlatformAdmin: boolean;
+  capabilities: readonly string[];
+  /** Scope requested per capability; omitted capabilities use `defaultScope`. */
+  scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  defaultScope?: DataScopeType;
+};
+
+/**
+ * Self-service change of one's own access may only shrink it. Widening a single
+ * capability's scope is an escalation even when the capability itself is already
+ * held, so scopes are compared per capability rather than at their widest value.
+ */
+export function selfAccessChangeDenial(input: { actor: PrivilegeActor; next: NextAccess }): GuardFailure | null {
+  const { actor, next } = input;
+  if (actor.isPlatformAdmin) return null;
+  if (next.isPlatformAdmin) {
+    return { code: "SELF_PLATFORM_ADMIN", message: "ยกระดับสิทธิ์ของตนเองเป็นผู้ดูแลระบบสูงสุด (platform_admin) ไม่ได้" };
+  }
+  const added = missingCapabilities(actor.capabilities, next.capabilities);
+  if (added.length) {
+    return { code: "SELF_CAPABILITY_ESCALATION", message: `เปลี่ยนสิทธิ์ของตนเองให้สูงขึ้นไม่ได้ (เพิ่มความสามารถ: ${formatCodes(added)})` };
+  }
+  const widened = scopeEscalations(actor, { capabilities: next.capabilities, scopesByCapability: next.scopesByCapability, defaultScope: next.defaultScope });
+  if (widened.length) {
+    return { code: "SELF_SCOPE_ESCALATION", message: `ขยายขอบเขตข้อมูลของตนเองเกินกว่าที่มีอยู่ไม่ได้: ${formatCodes(widened)}` };
+  }
+  return null;
+}
+
+/** Capability codes whose requested scope rank exceeds the actor's own scope for that capability. */
+export function scopeEscalations(
+  actor: PrivilegeActor,
+  requested: { capabilities: readonly string[]; scopesByCapability?: Readonly<Record<string, DataScopeType>>; defaultScope?: DataScopeType },
+) {
+  if (actor.isPlatformAdmin) return [];
+  const actorScopes = actor.scopesByCapability ?? {};
+  return requested.capabilities.filter((code) => {
+    const requestedScope = requested.scopesByCapability?.[code] ?? requested.defaultScope;
+    if (!requestedScope) return false;
+    const actorScope = actorScopes[code];
+    if (!actorScope) return scopeRank(requestedScope) > scopeRank("OWN");
+    return scopeRank(requestedScope) > scopeRank(actorScope);
+  });
+}
+
+/**
+ * Containment for grants made to someone else (access-request approval, manual grant).
+ *
+ * LIMITATION — this compares the scope RANK per capability, never the selected team
+ * SET. An actor holding SELECTED_TEAMS for teams {A} can therefore grant
+ * SELECTED_TEAMS to someone scoped to teams {B}: same rank, different set. Closing
+ * that needs the grant's `selected_team_id` content in the actor's own effective
+ * grants, which the RBAC model does not resolve today. Do not treat a pass here as
+ * full containment; see the follow-up note at the end of this file.
+ */
+export function scopeContainmentDenial(input: {
+  actor: PrivilegeActor;
+  capabilities: readonly string[];
+  scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  defaultScope?: DataScopeType;
+}): GuardFailure | null {
+  const widened = scopeEscalations(input.actor, { capabilities: input.capabilities, scopesByCapability: input.scopesByCapability, defaultScope: input.defaultScope });
+  if (!widened.length) return null;
+  const first = widened[0];
+  const requestedScope = input.scopesByCapability?.[first] ?? input.defaultScope ?? "OWN";
+  return {
+    code: "SCOPE_NOT_CONTAINED",
+    message: `ให้ขอบเขตข้อมูล ${scopeLabelTh(requestedScope)} ไม่ได้ เพราะคุณเองไม่มีขอบเขตระดับนั้น`,
+  };
+}
+
+export type PrivilegedOperation =
+  | "grant_platform_admin"
+  | "revoke_platform_admin"
+  | "admin_access_change"
+  | "admin_password_reset"
+  | "admin_session_revoke";
+
+export type PrivilegedOperationInput = {
+  operation: PrivilegedOperation;
+  actorUserId: string;
+  actorIsPlatformAdmin: boolean;
+  targetUserId: string;
+  targetEmail: string;
+  targetIsPlatformAdmin: boolean;
+  /**
+   * Typed confirmation from the form. It must equal `targetEmail`; there is no
+   * checkbox shortcut, because a single click is not a deliberate act.
+   */
+  confirmEmail?: string | null;
+  /**
+   * What `targetEmail`/`confirmEmail` hold. Position-level changes have no
+   * account to name, so the operator retypes the position code instead.
+   */
+  confirmationTarget?: "email" | "position_code";
+  /** Mandatory free-text justification, recorded in audit metadata. */
+  reason?: string | null;
+};
+
+export const PRIVILEGED_REASON_MIN_LENGTH = 10;
+
+/** Operations that act on administrators always need an explicit, confirmed, explained intent. */
+export function isPrivilegedOperation(input: { operation: PrivilegedOperation; targetIsPlatformAdmin: boolean }) {
+  return input.operation === "grant_platform_admin" || input.operation === "revoke_platform_admin" || input.targetIsPlatformAdmin;
+}
+
+function normalizedEmail(value: string | null | undefined) {
+  return String(value ?? "").trim().toLocaleLowerCase("en-US");
+}
+
+function normalizedReason(value: string | null | undefined) {
+  return String(value ?? "").trim().replace(/\s+/g, " ");
+}
+
+export function privilegedReason(value: string | null | undefined) {
+  return normalizedReason(value).slice(0, 500);
+}
+
+export function privilegedOperationDenial(input: PrivilegedOperationInput): GuardFailure | null {
+  if (!isPrivilegedOperation(input)) return null;
+  if (!input.actorIsPlatformAdmin) {
+    return { code: "PRIVILEGED_ACTOR_REQUIRED", message: "การเปลี่ยนแปลงบัญชีผู้ดูแลระบบสูงสุดต้องดำเนินการโดยผู้ดูแลระบบสูงสุดเท่านั้น" };
+  }
+  if (input.targetUserId === input.actorUserId) {
+    return { code: "PRIVILEGED_SELF_TARGET", message: "ดำเนินการนี้กับบัญชีของตนเองไม่ได้ กรุณาใช้หน้าตั้งค่าบัญชีของตนเอง" };
+  }
+  const expected = normalizedEmail(input.targetEmail);
+  const typed = normalizedEmail(input.confirmEmail);
+  if (expected === "" || typed !== expected) {
+    return {
+      code: "PRIVILEGED_CONFIRM_REQUIRED",
+      message: input.confirmationTarget === "position_code"
+        ? "ต้องยืนยันการเปลี่ยนตำแหน่งระดับผู้ดูแลระบบ โดยพิมพ์รหัสตำแหน่งให้ตรงกันทุกตัวอักษร"
+        : "ต้องยืนยันการจัดการบัญชีผู้ดูแลระบบ โดยพิมพ์อีเมลของบัญชีเป้าหมายให้ตรงกัน",
+    };
+  }
+  if (normalizedReason(input.reason).length < PRIVILEGED_REASON_MIN_LENGTH) {
+    return { code: "PRIVILEGED_REASON_REQUIRED", message: `ต้องระบุเหตุผลอย่างน้อย ${PRIVILEGED_REASON_MIN_LENGTH} ตัวอักษรสำหรับการจัดการบัญชีผู้ดูแลระบบ` };
+  }
+  return null;
+}
+
+/**
+ * Resetting a password is the shortest path to becoming another account, so it
+ * is limited to accounts the actor could already fully contain, never to
+ * oneself, and to administrators only through the privileged-operation guard.
+ */
+export function passwordResetDenial(input: {
+  actor: PrivilegeActor;
+  target: PrivilegeTarget;
+  confirmEmail?: string | null;
+  reason?: string | null;
+}): GuardFailure | null {
+  const { actor, target } = input;
+  if (target.userId === actor.userId) {
+    return { code: "PASSWORD_RESET_SELF", message: "รีเซ็ตรหัสผ่านของตนเองผ่านหน้าผู้ดูแลไม่ได้ กรุณาเปลี่ยนรหัสผ่านที่หน้าตั้งค่าบัญชีของตนเอง" };
+  }
+  if (actor.isPlatformAdmin && target.isPlatformAdmin) {
+    return privilegedOperationDenial({ operation: "admin_password_reset", actorUserId: actor.userId, actorIsPlatformAdmin: actor.isPlatformAdmin,
+      targetUserId: target.userId, targetEmail: target.email, targetIsPlatformAdmin: true,
+      confirmEmail: input.confirmEmail, reason: input.reason });
+  }
+  if (!actor.isPlatformAdmin) {
+    if (target.isPlatformAdmin) {
+      return { code: "PASSWORD_RESET_ADMIN_TARGET", message: "รีเซ็ตรหัสผ่านของบัญชีผู้ดูแลระบบสูงสุดไม่ได้" };
+    }
+    const missing = missingCapabilities(actor.capabilities, target.capabilities);
+    if (missing.length) {
+      return { code: "PASSWORD_RESET_NOT_CONTAINED", message: `รีเซ็ตรหัสผ่านของบัญชีที่มีสิทธิ์ที่คุณไม่มีไม่ได้: ${formatCodes(missing)}` };
+    }
+  }
+  return null;
+}
+
+/** Approval of an access request must never exceed the approver's own access. */
+export function accessRequestApprovalDenial(input: {
+  actor: PrivilegeActor;
+  requesterId: string;
+  roleCode: string;
+  roleCapabilities: readonly string[];
+  scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  defaultScope: DataScopeType;
+}): GuardFailure | null {
+  const { actor, requesterId, roleCode, roleCapabilities, defaultScope } = input;
+  if (requesterId === actor.userId) {
+    return { code: "ACCESS_REQUEST_SELF_APPROVAL", message: "อนุมัติคำขอของตนเองไม่ได้ เพราะเป็นการให้สิทธิ์แก่ตนเอง" };
+  }
+  if (roleCode === PLATFORM_ADMIN_ROLE_CODE) {
+    return { code: "ACCESS_REQUEST_PLATFORM_ADMIN", message: "อนุมัติคำขอที่ให้บทบาทผู้ดูแลระบบสูงสุด (platform_admin) ไม่ได้" };
+  }
+  if (actor.isPlatformAdmin) return null;
+  const missing = missingCapabilities(actor.capabilities, roleCapabilities);
+  if (missing.length) {
+    return { code: "ACCESS_REQUEST_NOT_CONTAINED", message: `อนุมัติไม่ได้ เพราะบทบาทที่ให้มีความสามารถที่คุณไม่มี: ${formatCodes(missing)}` };
+  }
+  const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilities, scopesByCapability: input.scopesByCapability, defaultScope });
+  if (scopeDenial) return { code: "ACCESS_REQUEST_SCOPE_NOT_CONTAINED", message: scopeDenial.message };
+  return null;
+}
+
+/**
+ * FOLLOW-UP (open, intentionally not modelled here) — scope containment is a rank test.
+ *
+ * `scopeContainmentDenial` / `scopeEscalations` compare `scopeRank` per capability:
+ * OWN < TEAM < SELECTED_TEAMS < ALL. They do not compare the SET of teams a
+ * SELECTED_TEAMS grant names, so "grant SELECTED_TEAMS for teams I do not hold" passes
+ * as contained. Fixing that requires carrying `data_scope_grants.selected_team_id`
+ * through the actor's effective grants (and widening `PrivilegeActor`), which is a
+ * model change outside this hotfix. Until then, treat containment as a rank ceiling,
+ * not full containment — see `admin-privilege-guard.test.ts`
+ * ("documents the SELECTED_TEAMS set limitation").
+ */
+export const ADMIN_PRIVILEGE_GUARD_FOLLOW_UPS = [
+  "Scope containment compares scope rank per capability, not the selected team set: SELECTED_TEAMS for one team set can be granted by an actor holding SELECTED_TEAMS for a different set.",
+] as const;
