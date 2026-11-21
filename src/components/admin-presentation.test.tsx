@@ -46,6 +46,11 @@ describe("admin composed presentation", () => {
     expect(html).toContain("admin-status-badge");
   });
 
+  it("labels the count as active sessions only", () => {
+    const html = renderToStaticMarkup(<AdminWorkspace section="users" {...base} />);
+    expect(html).toContain("เซสชันที่ยังใช้งาน 1");
+  });
+
   it("does not render a denied account surface when the capability is absent", () => {
     const html = renderToStaticMarkup(<AdminWorkspace section="users" {...base} permissionsGranted={{ users: false, profiles: false, positions: false, teams: false, roles: false, audit: false }} />);
     expect(html).not.toContain('data-admin-surface="users"');

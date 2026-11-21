@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { depositPreviewItems } from "@/lib/deposit-v2-preview";
 import { getActionNotifications, getInstallationDepositMetrics, getListPageKpiMetrics, getOperationalAnalytics,
   getRemovalDepositMetrics, getSidebarFinancialMetrics, getSmartWorkQueue, getWorkflowStatusKey, isInstallationTeamPending, isOnServiceItem, parseDateValue,
-  selectPersonalDepositItems } from "@/lib/deposit-v2-domain";
+  parseMoneyDecimal, selectPersonalDepositItems, sortCompletedLast } from "@/lib/deposit-v2-domain";
 import { depositItemInputSchema, validateDepositTransition } from "@/lib/deposit-v2-workflow";
 
 describe("V2 building deposit rules", () => {
@@ -36,6 +36,44 @@ describe("V2 building deposit rules", () => {
   });
   it("handles Buddhist calendar dates", () => {
     expect(parseDateValue("09/09/2569 09:00:00")?.getFullYear()).toBe(2026);
+  });
+  it("keeps monetary totals exact across fractional and large row sets", () => {
+      expect(getInstallationDepositMetrics([{ deposit: "0.1" }, { deposit: "0.2" }]).totalAmount).toBe(0.3);
+      expect(getInstallationDepositMetrics(Array.from({ length: 10_000 }, () => ({ deposit: "0.1" }))).totalAmount).toBe(1_000);
+      expect(getInstallationDepositMetrics([{ deposit: "-1" }, { deposit: "0" }, { deposit: "0.005" }]).totalAmount).toBe(0.005);
+    });
+  it("uses the same half-up two-decimal total as the CSV boundary", () => {
+      const rows = [{ deposit: "0.1", demolish: "0.2", fee: "0.005", other: "0" }];
+      expect(getSidebarFinancialMetrics(rows).totalPaymentAmount.toFixed(2)).toBe("0.30");
+    });
+  it("sums unrounded values and rounds only at the display boundary", () => {
+    const rows = [{ deposit: "0.004" }, { deposit: "0.004" }];
+    expect(getInstallationDepositMetrics(rows).totalAmount).toBe(0.008);
+    expect(getSidebarFinancialMetrics(rows).totalPaymentAmount.toFixed(2)).toBe("0.01");
+  });
+  it.each([
+    ["๑๒๓,๔๕๖.๗๘", "123456.78"],
+    ["１２３.４５", "123.45"],
+    [" 1,234.50 ", "1234.5"],
+    ["", "0"],
+    [null, "0"],
+  ])("normalizes supported money input %j", (input, expected) => {
+    const parsed = parseMoneyDecimal(input);
+    expect(parsed.kind).not.toBe("malformed");
+    expect(parsed.value.toString()).toBe(expected);
+  });
+  it.each(["not-money", "1e10", "1e400"])("returns a typed malformed result for %s", (input) => {
+    expect(parseMoneyDecimal(input)).toMatchObject({ kind: "malformed", input });
+  });
+  it("orders fully completed, then on-service, then remaining rows with deterministic pre-sort ties", () => {
+    const rows = [
+      { id: "rest", status: "tl", updatedAt: "2026-01-03" },
+      { id: "service", status: "done", demolish: 1, updatedAt: "2026-01-01" },
+      { id: "complete-b", status: "done", updatedAt: "2026-01-02" },
+      { id: "complete-a", status: "done", updatedAt: "2026-01-02" },
+    ];
+    expect(sortCompletedLast(rows, (a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)) || String(b.id).localeCompare(String(a.id))).map(row => row.id))
+      .toEqual(["complete-b", "complete-a", "service", "rest"]);
   });
   it("limits the personal dashboard to owned or assigned rows", () => {
     const rows = [

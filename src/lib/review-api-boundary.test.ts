@@ -24,7 +24,30 @@ it("preserves January's zero-based month filter and excludes February", async ()
   mocks.export.mockResolvedValue({ filtered: [{ cid: "JAN", status: "new", dateReq: "2026-01-01" }, { cid: "FEB", status: "new", dateReq: "2026-02-01" }] });
   const csv = await (await exportCsv(new Request("http://fixture/api?month=0"))).text(); expect(csv).toContain("JAN"); expect(csv).not.toContain("FEB");
 });
+it("exports the same half-up total shown by guarantee metrics", async () => {
+  mocks.export.mockResolvedValue({ filtered: [{ cid: "MONEY", status: "new", deposit: "0.1", demolish: "0.2", fee: "0.005", other: "0" }] });
+  const csv = await (await exportCsv(new Request("http://fixture/api"))).text();
+  expect(csv).toContain('"0.31"');
+});
 it("does not turn a failed full-list query into an empty success or expose driver errors", async () => {
   mocks.list.mockRejectedValue(new Error("private query parameters"));
   const response = await list(new Request("http://fixture/api")); expect(response.status).toBe(503); expect(await response.text()).not.toContain("private");
+});
+it.each([
+  ["list", list, mocks.list],
+  ["export", exportCsv, mocks.export],
+] as const)("returns a stable 403 for denied guarantee %s access", async (_name, handler, loader) => {
+  loader.mockRejectedValue(new Error("DEPOSIT_FORBIDDEN"));
+  const response = await handler(new Request("http://fixture/api"));
+  expect(response.status).toBe(403);
+  await expect(response.json()).resolves.toMatchObject({ code: "DEPOSIT_FORBIDDEN", message: "คุณไม่มีสิทธิ์เข้าถึงข้อมูลเงินประกัน" });
+});
+it.each([
+  ["list", list, mocks.list],
+  ["export", exportCsv, mocks.export],
+] as const)("preserves real failures as 503 for guarantee %s", async (_name, handler, loader) => {
+  loader.mockRejectedValue(new Error("database offline"));
+  const response = await handler(new Request("http://fixture/api"));
+  expect(response.status).toBe(503);
+  await expect(response.json()).resolves.toMatchObject({ code: "DEPOSIT_UNAVAILABLE" });
 });

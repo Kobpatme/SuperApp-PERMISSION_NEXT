@@ -1,11 +1,40 @@
 import { requireApiIdentity } from "@/lib/request-context";
 import { parseBuildingQuery } from "@/lib/building-query";
 import { listPermissionBuildings } from "@/lib/permission-building-server";
-export async function GET(request: Request) {
-  const identity = await requireApiIdentity(); if (!identity.ok) return identity.response;
+export function GET(request: Request) {
+  return getBuildings(request);
+}
+
+async function getBuildings(request: Request) {
+  const identity = await requireApiIdentity();
+  if (!identity.ok) return identity.response;
+
+  let query: ReturnType<typeof parseBuildingQuery>;
   try {
-    const query = parseBuildingQuery(Object.fromEntries(new URL(request.url).searchParams));
+    query = parseBuildingQuery(Object.fromEntries(new URL(request.url).searchParams));
+  } catch {
+    return Response.json(
+      { code: "INVALID_BUILDING_FILTERS", message: "ตัวกรองไม่ถูกต้อง" },
+      { status: 400 },
+    );
+  }
+
+  try {
     const page = await listPermissionBuildings({ ...query, limit: Math.min(query.limit, 500) });
-    return Response.json(page, { status: page.state === "ready" ? 200 : 503, headers: { "Cache-Control": "private, no-store" } });
-  } catch { return Response.json({ message: "ตัวกรองไม่ถูกต้องหรือโหลดอาคารไม่สำเร็จ" }, { status: 400 }); }
+    return Response.json(page, {
+      status: page.state === "ready" ? 200 : 503,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  } catch (error) {
+    const errorName = error instanceof Error ? error.name : "";
+    const forbidden = errorName === "AuthorizationError"
+      || (error instanceof Error && error.message === "BUILDING_FORBIDDEN");
+    const grantsUnavailable = errorName === "AuthorizationGrantLoadError";
+    const body = forbidden
+      ? { code: "BUILDING_FORBIDDEN", message: "คุณไม่มีสิทธิ์เข้าถึงข้อมูลอาคาร" }
+      : grantsUnavailable
+        ? { code: "AUTHORIZATION_GRANTS_UNAVAILABLE", message: "โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง" }
+        : { code: "BUILDINGS_UNAVAILABLE", message: "โหลดรายการอาคารไม่สำเร็จ กรุณาลองใหม่" };
+    return Response.json(body, { status: forbidden ? 403 : 503 });
+  }
 }

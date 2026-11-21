@@ -1,5 +1,6 @@
 /** Business rules ported from ระบบขอคืนเงินประกัน_V2/domain-logic.js.
  * The source's Firebase access and client-side authorization are intentionally excluded. */
+import Decimal from "decimal.js";
 export type DepositItem = {
   id?: string; id_firestore?: string; status?: string; status_final?: string;
   workflowKey?: string; complete_tl?: string; inspected_by?: string;
@@ -24,17 +25,42 @@ export function selectPersonalDepositItems<T extends DepositItem & { ownerId?: s
 }
 
 export const normalize = (value: unknown) => String(value ?? "").trim().toLowerCase();
-export function parseMoney(value: unknown) {
-  if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : 0;
-  if (value == null || value === "") return 0;
-  const parsed = Number(String(value).replace(/,/g, "").trim());
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+export type MoneyParseResult =
+  | { kind: "value"; value: Decimal }
+  | { kind: "empty"; value: Decimal }
+  | { kind: "malformed"; value: Decimal; input: string };
+
+const ZERO = new Decimal(0);
+const normalizeMoneyDigits = (text: string) => text.replace(/[๐-๙０-９]/g, (digit) => {
+  const code = digit.charCodeAt(0);
+  return String(code >= 0x0e50 && code <= 0x0e59 ? code - 0x0e50 : code - 0xff10);
+});
+export function parseMoneyDecimal(value: unknown): MoneyParseResult {
+  const input = String(value ?? "");
+  const text = normalizeMoneyDigits(input).replace(/,/g, "").trim();
+  if (!text) return { kind: "empty", value: ZERO };
+  if (!/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)$/.test(text)) return { kind: "malformed", value: ZERO, input };
+  try {
+    const parsed = new Decimal(text);
+    return { kind: "value", value: parsed.isFinite() && parsed.gt(0) ? parsed : ZERO };
+  } catch {
+    return { kind: "malformed", value: ZERO, input };
+  }
 }
+export function moneyDecimalValue(value: unknown, context: string): Decimal {
+  const parsed = parseMoneyDecimal(value);
+  if (parsed.kind === "malformed") console.warn("Malformed guarantee money value", { context, value: parsed.input });
+  return parsed.value;
+}
+export function parseMoney(value: unknown) {
+  return moneyDecimalValue(value, "parseMoney").toNumber();
+}
+const moneyNumber = (value: Decimal) => value.toNumber();
 export const isReturnYes = (value: unknown) => normalize(value) === "yes";
 export const isCancelled = (item: DepositItem) => normalize(item.status) === "cancel" || normalize(item.status_final) === "cancel";
 export const hasRemovalDeposit = (item: DepositItem) => !isCancelled(item) && parseMoney(item.demolish) > 0;
 export const isRemovalRefunded = (item: DepositItem) => hasRemovalDeposit(item) && isReturnYes(item.demoReturn);
-export const isInstallationRefunded = (item: DepositItem) => !isCancelled(item) && parseMoney(item.deposit) > 0 &&
+export const isInstallationRefunded = (item: DepositItem) => !isCancelled(item) && moneyDecimalValue(item.deposit, "installation.deposit").gt(0) &&
   (normalize(item.status) === "done" || normalize(item.status_final) === "done");
 export function isInstallationClosed(item: DepositItem) {
   if (isCancelled(item)) return false;
@@ -49,7 +75,7 @@ export const isOnServiceItem = (item: DepositItem) => hasRemovalDeposit(item) &&
 export const isPreServiceItem = (item: DepositItem) => hasRemovalDeposit(item) && !isRemovalRefunded(item) && !isInstallationClosed(item);
 export const isFullyCompleted = (item: DepositItem) => normalize(item.status) === "done" && !isOnServiceItem(item) && !isOffServicePendingItem(item);
 export function sortCompletedLast<T extends DepositItem>(items: T[], comparator?: (a: T, b: T) => number) {
-  const priority = (item: T) => isFullyCompleted(item) ? 2 : isOnServiceItem(item) ? 1 : 0;
+  const priority = (item: T) => isFullyCompleted(item) ? 0 : isOnServiceItem(item) ? 1 : 2;
   return [...items].sort((a, b) => priority(a) - priority(b) || (comparator?.(a, b) ?? 0));
 }
 export function getWorkflowStatusKey(item: DepositItem) {
@@ -77,51 +103,52 @@ export function isInstallationTeamPending(item: DepositItem) {
 }
 
 export function getRemovalDepositMetrics(items: DepositItem[]) {
-  const metrics = { totalAmount: 0, totalCount: 0, refundedAmount: 0, refundedCount: 0,
-    outstandingAmount: 0, outstandingCount: 0, onServiceAmount: 0, onServiceCount: 0,
-    offServicePendingAmount: 0, offServicePendingCount: 0, preServiceAmount: 0, preServiceCount: 0 };
+  const amounts = { totalAmount: new Decimal(0), refundedAmount: new Decimal(0), outstandingAmount: new Decimal(0), onServiceAmount: new Decimal(0), offServicePendingAmount: new Decimal(0), preServiceAmount: new Decimal(0) };
+  const counts = { totalCount: 0, refundedCount: 0, outstandingCount: 0, onServiceCount: 0, offServicePendingCount: 0, preServiceCount: 0 };
   for (const item of items) {
     if (!hasRemovalDeposit(item)) continue;
-    const amount = parseMoney(item.demolish);
-    metrics.totalAmount += amount; metrics.totalCount++;
-    if (isRemovalRefunded(item)) { metrics.refundedAmount += amount; metrics.refundedCount++; }
-    else { metrics.outstandingAmount += amount; metrics.outstandingCount++; }
-    if (isOffServicePendingItem(item)) { metrics.offServicePendingAmount += amount; metrics.offServicePendingCount++; }
-    else if (isOnServiceItem(item)) { metrics.onServiceAmount += amount; metrics.onServiceCount++; }
-    else if (isPreServiceItem(item)) { metrics.preServiceAmount += amount; metrics.preServiceCount++; }
+    const amount = moneyDecimalValue(item.demolish, "removal.demolish");
+    amounts.totalAmount = amounts.totalAmount.plus(amount); counts.totalCount++;
+    if (isRemovalRefunded(item)) { amounts.refundedAmount = amounts.refundedAmount.plus(amount); counts.refundedCount++; }
+    else { amounts.outstandingAmount = amounts.outstandingAmount.plus(amount); counts.outstandingCount++; }
+    if (isOffServicePendingItem(item)) { amounts.offServicePendingAmount = amounts.offServicePendingAmount.plus(amount); counts.offServicePendingCount++; }
+    else if (isOnServiceItem(item)) { amounts.onServiceAmount = amounts.onServiceAmount.plus(amount); counts.onServiceCount++; }
+    else if (isPreServiceItem(item)) { amounts.preServiceAmount = amounts.preServiceAmount.plus(amount); counts.preServiceCount++; }
   }
-  return metrics;
+  return { ...counts, ...Object.fromEntries(Object.entries(amounts).map(([key, value]) => [key, moneyNumber(value)])) } as typeof counts & Record<keyof typeof amounts, number>;
 }
 export function getInstallationDepositMetrics(items: DepositItem[]) {
-  const metrics = { totalAmount: 0, totalCount: 0, refundedAmount: 0, refundedCount: 0, outstandingAmount: 0, outstandingCount: 0 };
+  const amounts = { totalAmount: new Decimal(0), refundedAmount: new Decimal(0), outstandingAmount: new Decimal(0) };
+  const counts = { totalCount: 0, refundedCount: 0, outstandingCount: 0 };
   for (const item of items) {
     if (isCancelled(item)) continue;
-    const amount = parseMoney(item.deposit);
-    if (!amount) continue;
-    metrics.totalAmount += amount; metrics.totalCount++;
-    if (isInstallationRefunded(item)) { metrics.refundedAmount += amount; metrics.refundedCount++; }
-    else { metrics.outstandingAmount += amount; metrics.outstandingCount++; }
+    const amount = moneyDecimalValue(item.deposit, "installation.deposit");
+    if (amount.isZero()) continue;
+    amounts.totalAmount = amounts.totalAmount.plus(amount); counts.totalCount++;
+    if (isInstallationRefunded(item)) { amounts.refundedAmount = amounts.refundedAmount.plus(amount); counts.refundedCount++; }
+    else { amounts.outstandingAmount = amounts.outstandingAmount.plus(amount); counts.outstandingCount++; }
   }
-  return metrics;
+  return { ...counts, ...Object.fromEntries(Object.entries(amounts).map(([key, value]) => [key, moneyNumber(value)])) } as typeof counts & Record<keyof typeof amounts, number>;
 }
 export function getNonRefundableCostMetrics(items: DepositItem[]) {
-  const metrics = { feeAmount: 0, otherAmount: 0, totalAmount: 0, affectedCount: 0, missingOtherDescriptionCount: 0 };
+  let feeAmount = new Decimal(0), otherAmount = new Decimal(0), affectedCount = 0, missingOtherDescriptionCount = 0;
   for (const item of items) {
     if (isCancelled(item)) continue;
-    const fee = parseMoney(item.fee), other = parseMoney(item.other);
-    if (!fee && !other) continue;
-    metrics.feeAmount += fee; metrics.otherAmount += other; metrics.totalAmount += fee + other; metrics.affectedCount++;
-    if (other && !item.other_desc?.trim()) metrics.missingOtherDescriptionCount++;
+    const fee = moneyDecimalValue(item.fee, "cost.fee"), other = moneyDecimalValue(item.other, "cost.other");
+    if (fee.isZero() && other.isZero()) continue;
+    feeAmount = feeAmount.plus(fee); otherAmount = otherAmount.plus(other); affectedCount++;
+    if (!other.isZero() && !item.other_desc?.trim()) missingOtherDescriptionCount++;
   }
-  return metrics;
+  return { feeAmount: moneyNumber(feeAmount), otherAmount: moneyNumber(otherAmount), totalAmount: moneyNumber(feeAmount.plus(otherAmount)), affectedCount, missingOtherDescriptionCount };
 }
 export function getSidebarFinancialMetrics(items: DepositItem[]) {
   const active = items.filter((item) => !isCancelled(item));
   const installation = getInstallationDepositMetrics(active);
   const removal = getRemovalDepositMetrics(active);
-  return { totalPaymentAmount: active.reduce((sum, item) => sum + parseMoney(item.deposit) + parseMoney(item.demolish) + parseMoney(item.fee) + parseMoney(item.other), 0),
+  const totalPayment = active.reduce((sum, item) => sum.plus(moneyDecimalValue(item.deposit, "installation.deposit")).plus(moneyDecimalValue(item.demolish, "removal.demolish")).plus(moneyDecimalValue(item.fee, "cost.fee")).plus(moneyDecimalValue(item.other, "cost.other")), new Decimal(0));
+  return { totalPaymentAmount: moneyNumber(totalPayment),
     installationOutstandingAmount: installation.outstandingAmount, removalOutstandingAmount: removal.outstandingAmount,
-    totalOutstandingAmount: installation.outstandingAmount + removal.outstandingAmount };
+    totalOutstandingAmount: moneyNumber(new Decimal(installation.outstandingAmount).plus(removal.outstandingAmount)) };
 }
 export function getListPageKpiMetrics(items: DepositItem[]) {
   const installation = getInstallationDepositMetrics(items), removal = getRemovalDepositMetrics(items), cost = getNonRefundableCostMetrics(items);

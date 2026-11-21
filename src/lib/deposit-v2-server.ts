@@ -6,7 +6,7 @@ import { getAccessContext, type AccessContext } from "@/lib/access";
 import { isAssignedGuaranteeTl, isAuthorized } from "@/lib/authorization";
 import type { DepositItem } from "@/lib/deposit-v2-domain";
 
-export type DepositRecord = DepositItem & { id: string; ownerId: string; teamId: string | null; tlAssigneeId: string | null; version: number; status: string; place: string; createdAt: string; updatedAt: string };
+export type DepositRecord = DepositItem & { id: string; buildingId: string | null; ownerId: string; teamId: string | null; tlAssigneeId: string | null; version: number; status: string; place: string; createdAt: string; updatedAt: string };
 
 export function canWorkAsAssignedTl(access: AccessContext, item: { tlAssigneeId?: string | null }) {
   return isAssignedGuaranteeTl(access.subject, item.tlAssigneeId);
@@ -20,7 +20,7 @@ export function canCreateDepositWorkItem(access: AccessContext) {
       isAuthorized(access.subject, "guarantee.case.manage", { ownerId: access.userId, teamId }));
 }
 
-function scopeCondition(access: AccessContext): SQL | undefined {
+export function depositScopeCondition(access: AccessContext): SQL | undefined {
   const grants = access.subject?.grants.filter((grant) => grant.permission === "guarantee.case.read") ?? [];
   const tlScope = access.subject?.grants.some((grant) => grant.permission === "guarantee.tl.work" &&
     (grant.scope === "OWN" || grant.scope === "ALL"));
@@ -35,8 +35,8 @@ function scopeCondition(access: AccessContext): SQL | undefined {
   return conditions.length ? or(...conditions) : undefined;
 }
 
-function toRecord(row: typeof guaranteeWorkItems.$inferSelect): DepositRecord {
-  return { ...row.data, id: row.id, ownerId: row.ownerId, teamId: row.teamId, tlAssigneeId: row.tlAssigneeId, status: row.status,
+export function depositRowToRecord(row: typeof guaranteeWorkItems.$inferSelect): DepositRecord {
+  return { ...row.data, id: row.id, buildingId: row.buildingId, ownerId: row.ownerId, teamId: row.teamId, tlAssigneeId: row.tlAssigneeId, status: row.status,
     place: row.place, area: row.area || String(row.data.area || ""), version: row.version,
     createdAt: row.createdAt.toISOString(), updatedAt: row.updatedAt.toISOString() } as DepositRecord;
 }
@@ -51,7 +51,7 @@ export async function listDepositWorkItems(limit = 500, requestedTeamId?: string
   const access = providedAccess ?? await getAccessContext("guarantees");
   if (!access.allowed) return { items: [], state: "unavailable", truncated: false, generatedAt };
   if (!process.env.DATABASE_URL) return { items: [], state: "not_configured", truncated: false, generatedAt };
-  const baseScope = scopeCondition(access);
+  const baseScope = depositScopeCondition(access);
   if (requestedTeamId && !/^[0-9a-f-]{36}$/i.test(requestedTeamId)) return { items: [], state: "ready", truncated: false, generatedAt };
   const canViewRequestedTeam = !requestedTeamId || access.subject?.grants.some((grant) => grant.permission === "guarantee.case.read" &&
     (grant.scope === "ALL" || (grant.scope === "TEAM" && access.subject?.teamIds.includes(requestedTeamId)) ||
@@ -67,7 +67,7 @@ export async function listDepositWorkItems(limit = 500, requestedTeamId?: string
   try {
     const after = cursor ? or(lt(guaranteeWorkItems.updatedAt, new Date(cursor.updatedAt)), and(eq(guaranteeWorkItems.updatedAt, new Date(cursor.updatedAt)), lt(guaranteeWorkItems.id, cursor.id))) : undefined;
     const rows = await (transaction ?? getDb()).select().from(guaranteeWorkItems).where(and(scope, after, query ? depositTextPredicate(query) : undefined)).orderBy(desc(guaranteeWorkItems.updatedAt), desc(guaranteeWorkItems.id)).limit(limit + 1);
-    return { items: rows.slice(0, limit).filter((row) => isAuthorized(access.subject, "guarantee.case.read", { ownerId: row.ownerId, teamId: row.teamId }) || canWorkAsAssignedTl(access, row)).map(toRecord), state: "ready", truncated: rows.length > limit, generatedAt };
+    return { items: rows.slice(0, limit).filter((row) => isAuthorized(access.subject, "guarantee.case.read", { ownerId: row.ownerId, teamId: row.teamId }) || canWorkAsAssignedTl(access, row)).map(depositRowToRecord), state: "ready", truncated: rows.length > limit, generatedAt };
   } catch (error) {
     console.error("Unable to load guarantee work items", error);
     return { items: [], state: "unavailable", truncated: false, generatedAt };
@@ -75,20 +75,31 @@ export async function listDepositWorkItems(limit = 500, requestedTeamId?: string
 }
 
 export async function searchDepositWorkItems(query: string, providedAccess?: AccessContext) {
-  const access = providedAccess ?? await getAccessContext("guarantees"), scope = scopeCondition(access);
+  const access = providedAccess ?? await getAccessContext("guarantees"), scope = depositScopeCondition(access);
   if (!access.allowed || !scope) return [];
   const rows = await getDb().select().from(guaranteeWorkItems).where(and(scope, depositTextPredicate(query))).orderBy(desc(guaranteeWorkItems.updatedAt), desc(guaranteeWorkItems.id)).limit(20);
-  return rows.map(toRecord);
+  return rows.map(depositRowToRecord);
 }
 
 export async function getDepositWorkItem(id: string): Promise<DepositRecord | null> {
   const access = await getAccessContext("guarantees");
   if (!access.allowed || !process.env.DATABASE_URL) return null;
-  const scope = scopeCondition(access);
+  const scope = depositScopeCondition(access);
   if (!scope) return null;
   const [row] = await getDb().select().from(guaranteeWorkItems).where(and(eq(guaranteeWorkItems.id, id), scope)).limit(1);
   if (!row || (!isAuthorized(access.subject, "guarantee.case.read", { ownerId: row.ownerId, teamId: row.teamId }) && !canWorkAsAssignedTl(access, row))) return null;
-  return toRecord(row);
+  return depositRowToRecord(row);
+}
+
+/** Scope is applied before the limit; linking never grants access to a case. */
+export async function listBuildingDepositItems(buildingId: string) {
+  const access = await getAccessContext("guarantees");
+  const scope = depositScopeCondition(access);
+  if (!access.allowed || !scope || !process.env.DATABASE_URL) return [];
+  const rows = await getDb().select().from(guaranteeWorkItems)
+    .where(and(eq(guaranteeWorkItems.buildingId, buildingId), scope))
+    .orderBy(desc(guaranteeWorkItems.updatedAt), desc(guaranteeWorkItems.id)).limit(50);
+  return rows.map(depositRowToRecord);
 }
 
 export async function listTlAssignees() {

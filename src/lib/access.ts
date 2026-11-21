@@ -10,6 +10,17 @@ import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSessionFailureReason } from "@/lib/auth";
+import { logEvent } from "@/lib/logger";
+
+export class AuthorizationGrantLoadError extends Error {
+  readonly status = 503;
+  readonly code = "AUTHORIZATION_GRANTS_UNAVAILABLE";
+  readonly userMessage = "โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง";
+  constructor(readonly requestId: string, options?: ErrorOptions) {
+    super("Unable to load authorization grants", options);
+    this.name = "AuthorizationGrantLoadError";
+  }
+}
 
 export type AccessContext = {
   userId: string;
@@ -36,7 +47,7 @@ function legacyUiRole(roleCodes: readonly string[]): Role | undefined {
   if (roleCodes.includes("viewer")) return "viewer";
 }
 
-async function loadSubject(userId: string) {
+export async function loadAuthorizationSubject(userId: string, requestId = crypto.randomUUID()) {
   if (!process.env.DATABASE_URL) return undefined;
   try {
     const now = new Date();
@@ -63,8 +74,8 @@ async function loadSubject(userId: string) {
       isPlatformAdmin,
     };
   } catch (error) {
-    console.error("Unable to load server-side authorization grants", error);
-    return undefined;
+    logEvent("error", "authorization.grants.load_failed", { requestId, userId, errorType: error instanceof Error ? error.name : "unknown" });
+    throw new AuthorizationGrantLoadError(requestId, { cause: error });
   }
 }
 
@@ -72,7 +83,7 @@ export const getIdentityAccessContext = cache(async function getIdentityAccessCo
   const user = await getCurrentUser();
   if (!user && (await headers()).has("next-action")) redirect(`/login?reason=${await getSessionFailureReason()}`);
   if (!user) return { userId: "", email: "", displayName: "", permissions: [] as string[], subject: undefined, role: undefined, passwordChangeRequired: false, isDevelopmentSession: false, isPlatformAdmin: false };
-  const authorization = await loadSubject(user.id);
+  const authorization = await loadAuthorizationSubject(user.id);
   const email = user.email || "";
   const isPlatformAdmin = Boolean(authorization?.isPlatformAdmin);
   const permissions = authorization ? [...new Set(authorization.subject.grants.map((grant) => grant.permission))] : [];

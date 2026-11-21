@@ -8,7 +8,8 @@ import { applyBuildingMapUrlState, parseBuildingMapUrl } from "@/lib/building-ma
 import { LongdoMapCanvas, type MapPoint } from "@/features/buildings/map/longdo-map-canvas";
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import type { PermissionBuildingRow } from "@/lib/permission-building-server";
+import { statusLabel, statusTone } from "@/lib/building-status";
+import type { BuildingAggregateCounts, PermissionBuildingRow } from "@/lib/permission-building-server";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { TruncatedText } from "@/components/ui/truncated-text";
@@ -46,7 +47,7 @@ function matchesBuildingQuery(text: string, query: string) {
   return query.split(/\s+/).filter(Boolean).every((token) => text.includes(token));
 }
 
-export function BuildingsWorkspace({ buildings, total, canCreate = false, initialQuery = "", initialFilters = emptyFilters, apiKey = "", initialView = "map", initialSelectedId = "", initialProvince = "", initialMode = "buildings", initialCategory = "CAPEX", initialHeatMetric = "building_count", initialFromDate = "", initialToDate = "", truncated = false, loadedCount = buildings.length, scopeCap = 10000, initialFiltersOpen = false }: { buildings: PermissionBuildingRow[]; total: number; canCreate?: boolean; initialQuery?: string; initialFilters?: Filters; apiKey?: string; initialView?: "map" | "list"; initialSelectedId?: string; initialProvince?: string; initialMode?: string; initialCategory?: string; initialHeatMetric?: string; initialFromDate?: string; initialToDate?: string; truncated?: boolean; loadedCount?: number; scopeCap?: number; initialFiltersOpen?: boolean }) {
+export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = false, initialQuery = "", initialFilters = emptyFilters, apiKey = "", initialView = "map", initialSelectedId = "", initialProvince = "", initialMode = "buildings", initialCategory = "CAPEX", initialHeatMetric = "building_count", initialFromDate = "", initialToDate = "", truncated = false, loadedCount = buildings.length, scopeCap = 10000, initialFiltersOpen = false }: { buildings: PermissionBuildingRow[]; total: number; aggregates?: BuildingAggregateCounts | null; canCreate?: boolean; initialQuery?: string; initialFilters?: Filters; apiKey?: string; initialView?: "map" | "list"; initialSelectedId?: string; initialProvince?: string; initialMode?: string; initialCategory?: string; initialHeatMetric?: string; initialFromDate?: string; initialToDate?: string; truncated?: boolean; loadedCount?: number; scopeCap?: number; initialFiltersOpen?: boolean }) {
   const router = useRouter();
   const hydrationRef = useRef(false);
   const suppressUrlWriteRef = useRef(false);
@@ -247,14 +248,14 @@ export function BuildingsWorkspace({ buildings, total, canCreate = false, initia
       <button type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
 
     </header>
-    <section className="permission-overview-summary" aria-label="สรุปอาคาร"><div><strong>{number(total)}</strong><span>อาคารทั้งหมด</span></div>{statuses.map((status) => <button type="button" key={status} className={filters.status === status ? "active" : ""} aria-pressed={filters.status === status} onClick={() => setFilter("status", filters.status === status ? "" : status)}><strong>{number(withoutStatus.filter((item) => item.status === status).length)}</strong><StatusBadge label={statusLabel(status)} tone={statusTone(status)} /></button>)}<div><strong>{number(buildings.filter((item) => item.lat !== null && item.lng !== null).length)}</strong><span>มีพิกัด</span></div></section>
+    <section className="permission-overview-summary" aria-label="สรุปอาคาร"><div><strong>{number(total)}</strong><span>อาคารทั้งหมด</span></div>{statuses.map((status) => <button type="button" key={status} className={filters.status === status ? "active" : ""} aria-pressed={filters.status === status} onClick={() => setFilter("status", filters.status === status ? "" : status)}><strong>{aggregates ? number(aggregates.statuses[status] ?? 0) : `จาก ${number(loadedCount)} รายการที่โหลด`}</strong><StatusBadge label={statusLabel(status)} tone={statusTone(status)} /></button>)}<div><strong>{aggregates ? number(aggregates.hasCoordinates) : `จาก ${number(loadedCount)} รายการที่โหลด`}</strong><span>มีพิกัด</span></div></section>
 
     {filtersOpen && <div id="permission-filters" className="permission-filterbar ui-form-controls">
       {(Object.keys(fieldLabels) as FilterKey[]).map((key) => <label className="ui-field" key={key}>
         <span className="permission-filter-label ui-field-label">{fieldLabels[key]}</span>
         <select className="ui-building-field" value={filters[key]} onChange={(event) => setFilter(key, event.target.value)} aria-label={`กรองตาม${fieldLabels[key]}`}>
           <option value="">ทั้งหมด</option>
-          {(key === "status" ? statuses : optionsFor(buildings, key)).map((value) => <option key={value} value={value}>{value}</option>)}
+          {(key === "status" ? statuses : optionsFor(buildings, key)).map((value) => <option key={value} value={value}>{key === "status" ? statusLabel(value) : value}</option>)}
         </select>
       </label>)}
       <label className="permission-map-filter ui-field"><span className="permission-filter-label ui-field-label">จังหวัด</span><select className="ui-building-field" value={province} onChange={(event) => setProvince(event.target.value)} aria-label="กรองตามจังหวัด"><option value="">ทุกจังหวัด</option>{mapProvinces.map((item) => <option key={item}>{item}</option>)}</select></label>
@@ -332,7 +333,5 @@ function feeInGroup(fee: NonNullable<PermissionBuildingRow["boq"]>["fees"][numbe
   if (group === "OPEX_MONTHLY") return fee.cost_type === "OPEX" && fee.source_field !== "annual_fee" && fee.revenue_period !== "annual";
   return fee.cost_type === group;
 }
-function statusTone(status: string) { return status === "Permission Confirmed" ? "success" : status === "อาคารปิดถาวร" ? "danger" : status === "Check Permission" ? "warning" : "neutral"; }
-function statusLabel(status: string) { return status === "Permission Confirmed" ? "ยืนยันแล้ว" : status === "MOU" ? "MOU" : status === "Check Permission" ? "รอตรวจสอบ" : "ปิดถาวร"; }
 function statusClass(status: string) { return status === "Permission Confirmed" ? "status-confirmed" : status === "MOU" ? "status-mou" : status === "อาคารปิดถาวร" ? "status-closed" : "status-check"; }
 

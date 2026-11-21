@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { auditLogs, accessRequests, authSessions, dataScopeGrants, kpiEventJobs, outboxMessages, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
 import { AdminWorkspace } from "@/components/admin-workspace";
-import { getIdentityAccessContext } from "@/lib/access";
+import { AuthorizationGrantLoadError, getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import { adminCapabilityCatalog } from "@/lib/admin-access-contract";
 
@@ -25,7 +25,12 @@ import { modules } from "@/lib/module-registry";
 import { effectiveModuleEnabled } from "@/lib/module-lifecycle-contract";
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
-  const access = await getIdentityAccessContext();
+  let access: Awaited<ReturnType<typeof getIdentityAccessContext>>;
+  try { access = await getIdentityAccessContext(); }
+  catch (error) {
+    if (!(error instanceof AuthorizationGrantLoadError)) throw error;
+    return <main className="admin-page" data-ui-screen="admin"><PageHeader title="ผู้ดูแลระบบ" description="โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง" parent={{ label: "ภาพรวม", href: "/" }} /><section className="admin-panel" role="alert"><h2>โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง</h2><p>รหัสอ้างอิง {error.requestId}</p></section></main>;
+  }
   const params=await searchParams;
   const workAdmin=await getWorkAdminData();
   const permissionsGranted = {
@@ -58,7 +63,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     canReadUsers ? getDb().select({ userId: userRoleAssignments.userId, permissionCode: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType, selectedTeamId: dataScopeGrants.selectedTeamId })
       .from(userRoleAssignments).innerJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
       .where(and(lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now)))) : Promise.resolve([]),
-    permissionsGranted.users ? getDb().select({ userId: authSessions.userId, count: count() }).from(authSessions).where(gt(authSessions.expiresAt, now)).groupBy(authSessions.userId) : Promise.resolve([]),
+    permissionsGranted.users ? getDb().select({ userId: authSessions.userId, count: count() }).from(authSessions).where(and(gt(authSessions.expiresAt, now), isNull(authSessions.revokedAt))).groupBy(authSessions.userId) : Promise.resolve([]),
     permissionsGranted.audit ? getDb().select({ id: auditLogs.id, actorId: auditLogs.actorId, moduleId: auditLogs.moduleId, action: auditLogs.action,
       entityType: auditLogs.entityType, entityId: auditLogs.entityId, before: auditLogs.before, after: auditLogs.after, createdAt: auditLogs.createdAt }).from(auditLogs).where(auditFilter).orderBy(desc(auditLogs.createdAt)).limit(100) : Promise.resolve([]),
     needsAccessReferences ? getDb().select({ positionId: positionSelectedTeams.positionId, teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams) : Promise.resolve([]),

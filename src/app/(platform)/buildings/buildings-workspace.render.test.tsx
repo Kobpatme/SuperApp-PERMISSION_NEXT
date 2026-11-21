@@ -62,6 +62,30 @@ describe("BuildingsWorkspace rendered contract", () => {
     expect(render(true)).toContain("เพิ่มอาคาร");
   });
 
+  it("renders server aggregate counts instead of counts from the loaded slice", () => {
+    const html = renderToStaticMarkup(<BuildingsWorkspace
+      buildings={[building]}
+      total={925}
+      aggregates={{ statuses: { "Permission Confirmed": 700, MOU: 125, "Check Permission": 90, "อาคารปิดถาวร": 10 }, hasCoordinates: 640 }}
+      initialView="list"
+    />);
+    expect(html).toContain("700");
+    expect(html).toContain("125");
+    expect(html).toContain("640");
+    expect(html).not.toContain("จาก 1 รายการที่โหลด");
+  });
+
+  it("labels loaded-slice counts honestly when server aggregates are absent", () => {
+    const html = renderToStaticMarkup(<BuildingsWorkspace buildings={[building]} total={925} initialView="list" />);
+    expect((html.match(/จาก 1 รายการที่โหลด/g) ?? []).length).toBe(5);
+  });
+
+  it("localises status filter option text while preserving enum values", () => {
+    const html = renderToStaticMarkup(<BuildingsWorkspace buildings={[building]} total={1} initialView="list" initialFiltersOpen />);
+    expect(html).toContain('<option value="Permission Confirmed">ยืนยันแล้ว</option>');
+    expect(html).toContain('<option value="Check Permission">รอตรวจสอบ</option>');
+  });
+
   it("keeps the six summary cards while moving map controls into the closed filter panel", () => {
     const html = renderToStaticMarkup(<BuildingsWorkspace
       buildings={[building]}

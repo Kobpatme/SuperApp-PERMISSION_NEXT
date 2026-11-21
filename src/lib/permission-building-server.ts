@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, count, desc, eq, gt, ilike, inArray, lt, or, sql, type SQL } from "drizzle-orm";
+import { and, eq, ilike, inArray, sql, type SQL } from "drizzle-orm";
 import { getDb } from "@/db";
 import { buildingConditionFees, buildingConditionVersions, buildings } from "@/db/schema";
 import { getAccessContext, type AccessContext } from "@/lib/access";
@@ -7,6 +7,11 @@ import { isAuthorized } from "@/lib/authorization";
 import { getBuildingBoqProfile, normalizePermissionBuilding, type LegacyBuilding } from "@/lib/permission-building-domain";
 import { decodeBuildingCursor, encodeBuildingCursor, type BuildingQuery } from "@/lib/building-query";
 import { normalizeBuildingAlias } from "@/lib/buildings";
+
+export type BuildingAggregateCounts = {
+  statuses: Record<string, number>;
+  hasCoordinates: number;
+};
 
 export type PermissionBuildingRow = {
   id: string; code: string; nameTh: string; nameEn: string | null; ownerTeamId: string | null;
@@ -48,11 +53,11 @@ function readScope(access: AccessContext): SQL | undefined {
 }
 
 export async function listPermissionBuildings(input: BuildingQuery, providedAccess?: AccessContext): Promise<{
-  items: PermissionBuildingRow[]; state: "ready" | "not_configured" | "unavailable"; total: number; page: number; pageSize: number;
+  items: PermissionBuildingRow[]; state: "ready" | "not_configured" | "unavailable"; total: number; aggregates: BuildingAggregateCounts | null; page: number; pageSize: number;
   previousCursor: string | null; nextCursor: string | null;
 }> {
   const { query, page: safePage, limit } = input;
-  const empty = (state: "ready" | "not_configured" | "unavailable") => ({ items: [], state, total: 0, page: safePage, pageSize: limit, previousCursor: null, nextCursor: null });
+  const empty = (state: "ready" | "not_configured" | "unavailable") => ({ items: [], state, total: 0, aggregates: null, page: safePage, pageSize: limit, previousCursor: null, nextCursor: null });
   const access = providedAccess ?? await getAccessContext("buildings");
   if (!access.allowed) return empty("unavailable");
   if (!process.env.DATABASE_URL) return empty("not_configured");
@@ -64,28 +69,66 @@ export async function listPermissionBuildings(input: BuildingQuery, providedAcce
     const jsonKeys = { status: "status", group: "group", type: "type", installType: "install_type", surveyType: "survey_type", area: "area" } as const;
     const filters = Object.entries(jsonKeys).flatMap(([key, jsonKey]) => {
       const value = input[key as keyof typeof jsonKeys];
-      return value ? [sql`exists (select 1 from ${buildingConditionVersions} bcv where bcv.building_id = ${buildings.id} and bcv.version = (select max(latest.version) from ${buildingConditionVersions} latest where latest.building_id = ${buildings.id}) and bcv.conditions ->> ${jsonKey} = ${value})`] : [];
+      return value ? [sql`latest_conditions.conditions ->> ${jsonKey} = ${value}`] : [];
     });
     const after = decodeBuildingCursor(input.after);
     const before = decodeBuildingCursor(input.before);
     if ((input.after && !after) || (input.before && !before)) return empty("ready");
-    const cursorPredicate = after ? or(gt(buildings.nameTh, after.nameTh), and(eq(buildings.nameTh, after.nameTh), gt(buildings.id, after.id)))
-      : before ? or(lt(buildings.nameTh, before.nameTh), and(eq(buildings.nameTh, before.nameTh), lt(buildings.id, before.id))) : undefined;
+    const cursorPredicate = after ? sql`(name_th > ${after.nameTh} or (name_th = ${after.nameTh} and id > ${after.id}::uuid))`
+      : before ? sql`(name_th < ${before.nameTh} or (name_th = ${before.nameTh} and id < ${before.id}::uuid))` : sql`true`;
     const predicate = and(scope, input.buildingId ? eq(buildings.id, input.buildingId) : undefined,
       ...searchTokens.map((token) => ilike(buildings.searchText, `%${token}%`)), ...filters);
+    const direction = before ? sql`desc` : sql`asc`;
     const db = getDb();
-    const [tally] = await db.select({ value: count() }).from(buildings).where(predicate);
-    const total = tally?.value ?? 0;
+    const [summary] = await db.execute<{
+      total: number; statusCounts: Record<string, number>; hasCoordinates: number; pageIds: string[]; conditionIds: string[];
+    }>(sql`
+      with latest_conditions as materialized (
+        select distinct on (${buildingConditionVersions.buildingId})
+          ${buildingConditionVersions.id} as condition_id,
+          ${buildingConditionVersions.buildingId} as building_id,
+          ${buildingConditionVersions.conditions} as conditions
+        from ${buildingConditionVersions}
+        order by ${buildingConditionVersions.buildingId}, ${buildingConditionVersions.version} desc
+      ), filtered as materialized (
+        select ${buildings.id} as id, ${buildings.nameTh} as name_th,
+          ${buildings.latitude} as latitude, ${buildings.longitude} as longitude,
+          latest_conditions.condition_id,
+          coalesce(latest_conditions.conditions ->> 'status', '') as status
+        from ${buildings}
+        left join latest_conditions on latest_conditions.building_id = ${buildings.id}
+        where ${predicate}
+      ), paged as materialized (
+        select id, name_th, condition_id from filtered where ${cursorPredicate}
+        order by name_th ${direction}, id ${direction} limit ${limit + 1}
+      )
+      select
+        (select count(*)::int from filtered) as total,
+        coalesce((select jsonb_object_agg(status, amount) from (
+          select status, count(*)::int as amount from filtered group by status
+        ) grouped_statuses), '{}'::jsonb) as "statusCounts",
+        (select count(*)::int from filtered where latitude is not null and longitude is not null) as "hasCoordinates",
+        coalesce((select jsonb_agg(id order by name_th ${direction}, id ${direction}) from paged), '[]'::jsonb) as "pageIds",
+        coalesce((select jsonb_agg(condition_id order by name_th ${direction}, id ${direction})
+          from paged where condition_id is not null), '[]'::jsonb) as "conditionIds"
+    `);
+    const total = Number(summary?.total ?? 0);
+    const aggregates: BuildingAggregateCounts = {
+      statuses: Object.fromEntries(Object.entries(summary?.statusCounts ?? {}).map(([status, amount]) => [status, Number(amount)])),
+      hasCoordinates: Number(summary?.hasCoordinates ?? 0),
+    };
+    const pageIds = (summary?.pageIds ?? []).map(String);
+    const hasMore = pageIds.length > limit;
+    const boundedIds = pageIds.slice(0, limit);
+    const selectedRows = boundedIds.length ? await db.select().from(buildings).where(inArray(buildings.id, boundedIds)) : [];
+    const rowsById = new Map(selectedRows.map((row) => [row.id, row]));
+    const rowsInQueryOrder = boundedIds.flatMap((id) => rowsById.get(id) ? [rowsById.get(id)!] : []);
+    const rows = before ? rowsInQueryOrder.reverse() : rowsInQueryOrder;
     const currentPage = input.after || input.before ? Math.min(safePage, Math.max(1, Math.ceil(total / limit))) : 1;
-    const rowsInQueryOrder = await db.select().from(buildings).where(and(predicate, cursorPredicate))
-      .orderBy(before ? desc(buildings.nameTh) : asc(buildings.nameTh), before ? desc(buildings.id) : asc(buildings.id)).limit(limit + 1);
-    const hasMore = rowsInQueryOrder.length > limit;
-    const boundedRows = rowsInQueryOrder.slice(0, limit);
-    const rows = before ? boundedRows.reverse() : boundedRows;
     const visible = rows.filter((row) => isAuthorized(access.subject, "building.record.read", { teamId: row.ownerTeamId }));
-    const versions = visible.length ? await db.select().from(buildingConditionVersions)
-      .where(and(inArray(buildingConditionVersions.buildingId, visible.map((row) => row.id)), sql`${buildingConditionVersions.version} = (select max(latest.version) from ${buildingConditionVersions} latest where latest.building_id = ${buildingConditionVersions.buildingId})`))
-      .orderBy(desc(buildingConditionVersions.version)) : [];
+    const conditionIds = (summary?.conditionIds ?? []).map(String);
+    const versions = conditionIds.length ? await db.select().from(buildingConditionVersions)
+      .where(inArray(buildingConditionVersions.id, conditionIds)) : [];
     const latest = new Map<string, (typeof versions)[number]>();
     versions.forEach((version) => { if (!latest.has(version.buildingId)) latest.set(version.buildingId, version); });
     const fees = latest.size ? await db.select().from(buildingConditionFees)
@@ -131,7 +174,7 @@ export async function listPermissionBuildings(input: BuildingQuery, providedAcce
     const first = rows[0], last = rows.at(-1);
     const previousCursor = first && (Boolean(input.after) || (Boolean(input.before) && hasMore)) ? encodeBuildingCursor({ nameTh: first.nameTh, id: first.id }) : null;
     const nextCursor = last && (Boolean(input.before) || hasMore) ? encodeBuildingCursor({ nameTh: last.nameTh, id: last.id }) : null;
-    return { items, state: "ready", total, page: currentPage, pageSize: limit, previousCursor, nextCursor };
+    return { items, state: "ready", total, aggregates, page: currentPage, pageSize: limit, previousCursor, nextCursor };
   } catch (error) {
     console.error("Unable to load central building records", error);
     return empty("unavailable");
