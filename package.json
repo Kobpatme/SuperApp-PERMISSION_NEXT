@@ -18,6 +18,7 @@
     "test:car:services": "node scripts/car-booking-test-db.mjs && node scripts/car-booking-service-test.mjs",
     "test:car:browser": "node scripts/car-booking-test-db.mjs && node scripts/car-booking-browser-fixture.mjs && node scripts/car-booking-browser-test.mjs",
     "check:css": "node scripts/check-css-quality.mjs",
+    "check:imports": "node scripts/check-import-closure.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "test:e2e": "playwright test",
     "pretest:e2e": "node scripts/render-ux-error-fixture.cjs",
@@ -46,7 +47,7 @@
     "test:po:excel": "node scripts/po-excel-test-db.mjs",
     "pretest": "node scripts/write-build-info.mjs --ensure",
     "test": "vitest run",
-    "verify": "npm run lint && npm run typecheck && npm test -- --exclude \"**/*.integration.test.ts\" && npm run check:css"
+    "verify": "npm run lint && npm run typecheck && npm test -- --exclude \"**/*.integration.test.ts\" && npm run check:css && npm run check:imports && node --test scripts/check-import-closure.test.mjs"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.1",
