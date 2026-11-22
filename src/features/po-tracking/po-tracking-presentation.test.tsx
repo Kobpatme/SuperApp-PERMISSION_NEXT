@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { deriveLineTotals, toPoLineViewDto, type PoLineView, type PoLineViewDto, type PoListQuery } from "@/modules/po-tracking/domain";
@@ -29,6 +30,7 @@ function line(overrides: Partial<PoLineView> & { id: string; poNumber: string; m
 }
 
 const query: PoListQuery = { q: "", unit: "", status: "", delivery: "", order: "", page: 1 };
+const poTrackingCss = readFileSync(new URL("./po-tracking.css", import.meta.url), "utf8");
 const rows = [
   line({ id: "line-1", poNumber: "4032500121", materialCode: "U02CFARSS-0012-BE0", etaDate: "2026-10-20" }),
   line({ id: "line-2", poNumber: "4032500179", materialCode: "U02LCULU-0003-DXS", orderedQty: null, initialReceivedQty: null, receiptQty: "0" }),
@@ -56,6 +58,33 @@ describe("PO tracking presentation", () => {
     expect(html).toContain("ถัดไป");
     expect(html).toContain("เลย ETA");
     expect(html).toContain("HAM026");
+  });
+
+  it("keeps text and empty ETA cells on one token-sized line", () => {
+    const etaRows = [
+      line({ id: "line-eta-text", poNumber: "PO-ETA-TEXT", materialCode: "ETA-TEXT", etaText: "ส่งแล้วรอทำรับ" }),
+      line({ id: "line-eta-empty", poNumber: "PO-ETA-EMPTY", materialCode: "ETA-EMPTY", etaText: null }),
+    ];
+    const html = renderToStaticMarkup(<PoTrackingList data={{ rows: etaRows, total: 2, page: 1, pageSize: 50, priceVisible: false, query, orders: [] }} report={null} today="2026-11-10" />);
+
+    expect(html).toContain('<td class="po-eta">ส่งแล้วรอทำรับ</td>');
+    expect(html).toContain('<td class="po-eta"><span class="po-muted">—</span></td>');
+    expect(poTrackingCss).toMatch(/\.po-eta\s*\{[^}]*min-width:\s*calc\(var\(--size-panel-min\)\s*\/\s*2\);[^}]*white-space:\s*nowrap;[^}]*\}/);
+  });
+
+  it("keeps material details reachable within a compact two-line column", () => {
+    const material = line({
+      id: "line-material",
+      poNumber: "PO-MATERIAL",
+      materialCode: "U02CFARSS-0012-BE0",
+      description: "Long identifying material description",
+    });
+    const html = renderToStaticMarkup(<PoTrackingList data={{ rows: [material], total: 1, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
+
+    expect(html).toContain('class="po-material" title="U02CFARSS-0012-BE0 — Long identifying material description"');
+    expect(poTrackingCss).toMatch(/\.po-material\s*\{[^}]*width:\s*calc\(var\(--size-panel-min\)\s*\/\s*1\.5\);[^}]*min-width:\s*calc\(var\(--size-panel-min\)\s*\/\s*1\.5\);[^}]*max-width:\s*calc\(var\(--size-panel-min\)\s*\/\s*1\.5\);[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-material strong,\s*\.po-material span\s*\{[^}]*overflow:\s*hidden;[^}]*text-overflow:\s*ellipsis;[^}]*white-space:\s*nowrap;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-results \.po-table \.po-num\s*\{[^}]*padding-inline:\s*var\(--space-2\);[^}]*\}/);
   });
 
   it("shows amounts only when price is visible", () => {

@@ -27,10 +27,14 @@
 .po-table td { vertical-align: top; }
 .po-table td:first-child { min-width:140px; }
 .po-table .ui-status { white-space:nowrap; }
+.po-eta { min-width: calc(var(--size-panel-min) / 2); white-space: nowrap; }
 .po-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.po-material { min-width: calc(var(--size-panel-min) * 1.6); max-width: calc(var(--size-form-panel-max) * 1.4); }
+.po-results .po-table .po-num { padding-inline: var(--space-2); }
+.po-material { width: calc(var(--size-panel-min) / 1.5); min-width: calc(var(--size-panel-min) / 1.5); max-width: calc(var(--size-panel-min) / 1.5); }
 .po-material strong, .po-material span, .po-sub { display: block; }
-.po-material span { color: var(--color-text-muted); overflow-wrap: anywhere; }
+.po-material strong, .po-material span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.po-material strong { font-size: var(--text-caption); }
+.po-material span { color: var(--color-text-muted); }
 .po-sub { margin-top: var(--space-1); color: var(--color-text-muted); font-size: var(--text-caption); font-weight: 400; }
 .po-mono { font-family: var(--font-mono, ui-monospace, monospace); white-space:nowrap; }
 .po-unit { display: inline-block; padding: var(--space-1) var(--space-2); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-caption); font-weight: 700; }

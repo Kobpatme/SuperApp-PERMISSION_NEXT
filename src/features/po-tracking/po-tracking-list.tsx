@@ -110,12 +110,12 @@ export function PoTrackingList({ data, report, today, canManage }: {
                 return <tr key={line.id}>
                   <td><input type="checkbox" aria-label={`เลือก PO ${line.poNumber} ${line.materialCode}`} checked={selection.has(line.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(line.id)) next.delete(line.id); else next.add(line.id); return next; })}/></td>
                   <td><Link className="po-link po-mono" href={`/po-tracking/${line.id}`}>{line.poNumber}</Link><small className="po-sub">{line.origin === "manual" ? poOriginLabels.manual : `แถวต้นทาง ${line.sourceId?.split("!").at(-1) ?? "—"}`}</small></td>
-                  <td className="po-material"><strong>{line.materialCode}</strong><span>{line.description}</span></td>
+                  <td className="po-material" title={`${line.materialCode} — ${line.description}`}><strong>{line.materialCode}</strong><span>{line.description}</span></td>
                   <td><span className="po-unit">{line.unit}</span></td>
                   <td className="po-num">{formatQty(line.orderedQty)}</td>
                   <td className="po-num">{formatQty(line.totals.received)}{line.receiptCount > 0 && <small className="po-sub">นำเข้า {formatQty(line.initialReceivedQty)} + รับใหม่ {formatQty(line.receiptQty)}</small>}</td>
                   <td className="po-num">{line.totals.outstanding ? <strong className={Number(line.totals.outstanding) > 0 ? "po-outstanding" : undefined}>{formatQty(line.totals.outstanding)}</strong> : <span className="po-muted">ไม่ทราบ</span>}</td>
-                  <td>{line.etaDate ? <>{formatIsoDate(line.etaDate)}{overdue && <StatusBadge label="เลย ETA" tone="danger" />}</> : line.etaText || <span className="po-muted">—</span>}</td>
+                  <td className="po-eta">{line.etaDate ? <>{formatIsoDate(line.etaDate)}{overdue && <StatusBadge label="เลย ETA" tone="danger" />}</> : line.etaText || <span className="po-muted">—</span>}</td>
                   <td><StatusBadge label={poDeliveryLabels[line.totals.delivery]} tone={deliveryTone[line.totals.delivery]} />{line.status !== "open" && <small className="po-sub">{poStatusLabels[line.status]}</small>}</td>
                   <td>{line.orderCode || <span className="po-muted">—</span>}</td>
                   {data.priceVisible && <td className="po-num">{formatAmount(line.poAmount)}</td>}
