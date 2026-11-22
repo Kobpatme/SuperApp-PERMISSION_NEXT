@@ -13,7 +13,7 @@ function decodeXml(value) {
 }
 
 function unzip(buffer) {
-  if (buffer.length > 512 * 1024) throw new Error("XLSX_FILE_TOO_LARGE");
+  if (buffer.length > 10 * 1024 * 1024) throw new Error("XLSX_FILE_TOO_LARGE");
   let eocd = -1;
   for (let offset = buffer.length - 22; offset >= Math.max(0, buffer.length - 66_000); offset -= 1) {
     if (buffer.readUInt32LE(offset) === EOCD) { eocd = offset; break; }

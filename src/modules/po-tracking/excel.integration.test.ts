@@ -59,6 +59,10 @@ describe.skipIf(!enabled)("Excel import in isolated PostgreSQL clone", () => {
       (select count(*)::int from audit_logs a join po_lines l on a.entity_id=l.id::text where l.po_number='EXCEL-CREATE' and a.action='po.excel.create') audit,
       (select count(*)::int from source_import_rows r join po_lines l on r.target_entity_id=l.id where l.po_number='EXCEL-CREATE') lineage`);
     expect(stored).toEqual({ n: 1, audit: 1, lineage: 1 });
+    const [event] = await getDb().execute<{ n: number }>(sql`select count(*)::int n from activity_events a
+      join outbox_messages o on o.payload->>'activityEventId'=a.id::text join po_lines l on a.entity_id=l.id
+      where l.po_number='EXCEL-CREATE' and a.event_type='po.line.imported.v1' and not a.kpi_eligible`);
+    expect(event.n).toBe(1);
     await expect(confirmPoExcel(actor, upload, preview.digest, [2])).rejects.toThrow("เปลี่ยน");
     expect((await previewPoExcel(actor, upload)).decisions[0].kind).toBe("unchanged");
   });

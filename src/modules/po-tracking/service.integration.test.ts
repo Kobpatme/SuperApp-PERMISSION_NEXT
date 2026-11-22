@@ -82,6 +82,27 @@ afterAll(async () => {
 });
 
 describe.skipIf(!enabled)("PO tracking service against an isolated staging clone", () => {
+  it("records central events atomically without private PO payloads and rolls back event failures", async () => {
+    const poNumber = `EV-${randomUUID().slice(0, 12)}`;
+    const created = await createManualPo(adminActor, { poNumber, vendorCode: "TEST", orderCode: "TEST", vendorName: "private supplier", note: "private header",
+      lines: [{ materialCode: "EVENT-TEST", description: "Event fixture", unit: "PC", orderedQty: "10", unitPrice: "1.25", poReleaseDate: "2026-11-10", etaDate: "", etaText: "", note: "private line" }] });
+    const receipt = await recordPoReceipt(adminActor, { lineId: created.lineIds[0], receivedOn: "2026-11-10", quantity: "2", reference: "EVENT-REFERENCE", note: "private receipt" });
+    const events = await db.execute<{ eventType: string; topic: string; eligible: boolean; payload: Record<string, unknown> }>(sql`
+      select a.event_type as "eventType",o.topic,a.kpi_eligible as eligible,o.payload from activity_events a
+      join outbox_messages o on o.payload->>'activityEventId'=a.id::text where a.entity_id in (${created.lineIds[0]}::uuid,${receipt.receiptId}::uuid) order by a.event_type`);
+    expect(events.map(row => row.eventType)).toEqual(["po.line.created.v1", "po.receipt.recorded.v1"]);
+    expect(events.every(row => row.topic === row.eventType && !row.eligible)).toBe(true);
+    expect(JSON.stringify(events.map(row => row.payload))).not.toContain("private");
+    const counts = async () => (await db.execute(sql`select (select count(*)::int from po_receipts) receipts,(select count(*)::int from audit_logs) audits,(select count(*)::int from activity_events) events,(select count(*)::int from outbox_messages) jobs`))[0];
+    const before = await counts();
+    await db.execute(sql`create function po_event_fixture_failure() returns trigger language plpgsql as $$ begin
+      if new.module_id='po-tracking' then raise exception 'synthetic event failure'; end if; return new; end $$;
+      create trigger po_event_fixture_failure before insert on activity_events for each row execute function po_event_fixture_failure()`);
+    try {
+      await expect(recordPoReceipt(adminActor, { lineId: created.lineIds[0], receivedOn: "2026-11-10", quantity: "1", reference: "EVENT-FAIL", note: "" })).rejects.toThrow();
+      expect(await counts()).toEqual(before);
+    } finally { await db.execute(sql`drop trigger po_event_fixture_failure on activity_events; drop function po_event_fixture_failure()`); }
+  });
   it("hides prices without the price grant and keeps totals server-side", async () => {
     const { listPoLines } = await import("./service");
     const page = await listPoLines(reader, { q: marker });
@@ -93,6 +114,27 @@ describe.skipIf(!enabled)("PO tracking service against an isolated staging clone
     expect(detail?.line.totals.outstanding?.toString()).toBe("6");
     const priced = await getPoLine(adminActor, lineA);
     expect(priced?.line.unitPrice).toBe("100.0000");
+  });
+
+  it("keyset PO pages do not duplicate or skip when a row is inserted between fetches", async () => {
+    const prefix=`${marker}-KEYSET`;
+    const insert=async(suffix:string)=>{
+      const id=randomUUID();
+      await db.insert(poLines).values({id,origin:"manual",poNumber:`${prefix}-${suffix}`,materialCode:`MAT-${suffix}`,description:"Keyset fixture",unit:"PC",orderedQty:"1",initialReceivedQty:"0",poReleaseDate:"2026-11-01"});
+      return id;
+    };
+    try {
+      const original=await Promise.all(["1","2","4"].map(insert));
+      const first=await listPoLines(adminActor,{q:prefix,pageSize:2});
+      const inserted=await insert("3");
+      const second=await listPoLines(adminActor,{q:prefix,pageSize:2,page:2,after:first.nextCursor!});
+      const ids=[...first.rows,...second.rows].map(row=>row.id);
+      expect(ids).toEqual([...original.slice(0,2),inserted,original[2]]);
+      expect(new Set(ids).size).toBe(4);
+      expect(second.total).toBe(4);
+    } finally {
+      await db.delete(poLines).where(sql`${poLines.poNumber} like ${`${prefix}%`}`);
+    }
   });
 
   it("records multiple receipts with dates and references, deriving outstanding each time", async () => {

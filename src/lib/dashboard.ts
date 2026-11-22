@@ -22,13 +22,17 @@ export type DashboardItem = {
   updatedAt?: string;
 };
 
-export type DashboardSourceStatus = "ready" | "not_configured" | "unavailable";
+export type DashboardSourceStatus = "ready" | "not_configured" | "unavailable" | "disabled" | "unconfigured" | "enabled";
 
 export type DashboardSource = {
   moduleId: ModuleId;
   status: DashboardSourceStatus;
   itemCount: number;
   message: string;
+  detail?: string;
+  workerEnabled?: boolean;
+  /** When true, shows status panel explaining why KPI is empty */
+  isUnavailable?: boolean;
 };
 
 export type DashboardSnapshot = {

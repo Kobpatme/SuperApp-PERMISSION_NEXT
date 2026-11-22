@@ -39,7 +39,7 @@ async function transaction<T>(context: CarBookingContext, run: (tx: DatabaseTran
     throw error;
   }
 }
-function ownFilter(context:CarBookingContext,admin:boolean) { return admin ? undefined : eq(bookings.userId,context.actorId); }
+function ownFilter(context:Partial<{actorId:string}>, admin: boolean) { return admin ? undefined : eq(bookings.userId,context.actorId!); }
 export async function searchCarBookings(context: CarBookingContext, query: string) {
   const term = `%${query.replace(/[\\%_]/g, "\\$&")}%`;
   return transaction(context, async (tx, admin) => tx.select({ id: bookings.id, destination: bookings.destination, status: bookings.status, employeeName: bookings.employeeName }).from(bookings).where(and(ownFilter(context, admin), sql`concat_ws(' ',${bookings.destination},${bookings.employeeName},${bookings.id}::text) ilike ${term}`)).orderBy(bookings.startTime, bookings.id).limit(20));
@@ -152,6 +152,56 @@ export async function readCarBookings(raw:unknown,context:CarBookingContext,offs
   const range=intervalSchema.parse(raw);
   if(range.endTime.getTime()-range.startTime.getTime()>93*86400000)throw new CarBookingError("RANGE","เลือกช่วงเวลาไม่เกิน 93 วัน");
   return transaction(context,async(tx,admin)=>tx.select().from(bookings).where(and(ownFilter(context,admin),lt(bookings.startTime,range.endTime),gte(bookings.endTime,range.startTime))).orderBy(bookings.startTime,bookings.id).limit(1000).offset(offset));
+}
+
+export type CarBookingCursor = { startTime: string; id: string };
+const carBookingCursorSchema = z.object({ startTime: z.string().datetime(), id: z.string().uuid() });
+
+export function encodeCarBookingCursor(value: CarBookingCursor): string {
+  return Buffer.from(JSON.stringify(carBookingCursorSchema.parse(value)), "utf8").toString("base64url");
+}
+
+export function decodeCarBookingCursor(value: string): CarBookingCursor | null {
+  try {
+    return carBookingCursorSchema.parse(JSON.parse(Buffer.from(value, "base64url").toString("utf8")));
+  } catch {
+    return null;
+  }
+}
+
+export async function listCarBookingsKeyset(context: CarBookingContext, rawParams: unknown, pageSize = 50, after?: string, before?: string) {
+  const params=z.union([z.object({view:z.literal("active")}),intervalSchema]).parse(rawParams);
+  const range="view" in params?null:params;
+  if(range&&range.endTime.getTime()-range.startTime.getTime()>93*86400000)throw new CarBookingError("RANGE","เลือกช่วงเวลาไม่เกิน 93 วัน");
+  const actualPageSize = z.number().int().min(1).max(1000).parse(pageSize);
+  if (after && before) throw new CarBookingError("INVALID_INPUT", "ระบุเคอร์เซอร์ก่อนหน้าหรือถัดไปได้เพียงอย่างเดียว");
+  const afterCursor = after ? decodeCarBookingCursor(after) : null;
+  const beforeCursor = before ? decodeCarBookingCursor(before) : null;
+  if (after && !afterCursor || before && !beforeCursor) throw new CarBookingError("INVALID_INPUT", "เคอร์เซอร์รายการจองรถไม่ถูกต้อง");
+
+  return transaction(context, async (tx, admin) => {
+    const scope = and(ownFilter(context,admin),range?and(lt(bookings.startTime,range.endTime),gte(bookings.endTime,range.startTime)):eq(bookings.status,"booked"));
+    const cursorPredicate = afterCursor
+      ? sql`(${bookings.startTime} > ${afterCursor.startTime}::timestamptz or (${bookings.startTime} = ${afterCursor.startTime}::timestamptz and ${bookings.id} > ${afterCursor.id}::uuid))`
+      : beforeCursor
+        ? sql`(${bookings.startTime} < ${beforeCursor.startTime}::timestamptz or (${bookings.startTime} = ${beforeCursor.startTime}::timestamptz and ${bookings.id} < ${beforeCursor.id}::uuid))`
+        : undefined;
+    const query = tx.select().from(bookings).where(and(scope,cursorPredicate));
+    const fetched = beforeCursor
+      ? await query.orderBy(sql`${bookings.startTime} desc`,sql`${bookings.id} desc`).limit(actualPageSize+1)
+      : await query.orderBy(bookings.startTime,bookings.id).limit(actualPageSize+1);
+    const [{total}] = await tx.select({total:sql<number>`count(*)::int`}).from(bookings).where(scope);
+    const hasMore = fetched.length > actualPageSize;
+    const pageRows = fetched.slice(0,actualPageSize);
+    const rows = beforeCursor ? pageRows.reverse() : pageRows;
+    const first = rows[0],last = rows.at(-1);
+    return {
+      rows,total:Number(total),pageSize:actualPageSize,page:1,
+      previousCursor:first && (afterCursor || beforeCursor && hasMore) ? encodeCarBookingCursor({startTime:first.startTime.toISOString(),id:first.id}) : null,
+      nextCursor:last && (beforeCursor || hasMore) ? encodeCarBookingCursor({startTime:last.startTime.toISOString(),id:last.id}) : null,
+      hasMore,
+    };
+  });
 }
 export async function readCarOpenBookings(context:CarBookingContext,offset=0) {
   z.number().int().min(0).max(1000000).parse(offset);

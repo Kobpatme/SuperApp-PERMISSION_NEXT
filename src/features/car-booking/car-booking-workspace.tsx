@@ -19,7 +19,7 @@ export type Vehicle={car_id:string;license_plate:string;parking_floor:string|nul
 export type Reservation={id:string;userId:string;employeeName:string;carId:string;destination:string;startTime:string;endTime:string;status:string;startMileage:string;actualReturnTime:string|null};
 export type JourneyLog={id:string;logTime:string;logType:string;location:string;mileage:string;note:string;fuelLiters:string|null;fuelAmount:string|null;gpsLatitude:string|null;gpsLongitude:string|null;gpsAccuracyMeters:string|null};
 type CalendarEvent=CarCalendarEvent;
-type PageResponse<T>={data:T[];message?:string;page?:{nextOffset:number|null}};
+type PageResponse<T>={data:T[];message?:string;page?:{nextOffset:number|null;nextCursor?:string|null;previousCursor?:string|null;total?:number}};
 type Dialog={kind:"return"|"log"|"logs"|"gps"|"car"|"cancel";booking?:Reservation;car?:Vehicle};
 export async function carRequest<T>(path:string,method="GET",body?:unknown):Promise<T> {
   const response=await sessionFetch(path,{method,cache:"no-store",headers:body===undefined?undefined:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
@@ -63,11 +63,12 @@ export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:strin
   const sequence=++refreshSequence.current.value;setLoading(true);setError("");
   try {
    const reservations=async(filter:string)=>{
-    const rows:Reservation[]=[];let offset:number|null=0;
-    while(offset!==null){
-     const response:Response=await sessionFetch(`/api/car-booking/bookings?${filter}&offset=${offset}`,{cache:"no-store"});const result:PageResponse<Reservation>=await response.json();if(!response.ok)throw new Error(result.message || "โหลดการจองไม่สำเร็จ");
-     rows.push(...result.data);offset=result.page?.nextOffset ?? null;
-    }
+    const rows:Reservation[]=[];let after:string|null=null;
+    do{
+     const cursor=after?`&after=${encodeURIComponent(after)}`:"";
+     const response:Response=await sessionFetch(`/api/car-booking/bookings?${filter}&pageSize=1000${cursor}`,{cache:"no-store"});const result:PageResponse<Reservation>=await response.json();if(!response.ok)throw new Error(result.message || "โหลดการจองไม่สำเร็จ");
+     rows.push(...result.data);after=result.page?.nextCursor??null;
+    }while(after!==null);
     return rows;
    };
    const [monthly,active,vehicles,events,settings]=await Promise.all([reservations(range()),reservations("view=active"),carRequest<Vehicle[]>("/api/car-booking/cars"),carRequest<CalendarEvent[]>(`/api/car-booking/calendar?${calendarRange()}`),carRequest<{floors:string[];version:number;acceptNewBookings:boolean}>("/api/car-booking/settings")]);

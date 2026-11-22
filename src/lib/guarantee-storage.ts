@@ -1,32 +1,133 @@
 import "server-only";
-import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve } from "node:path";
 
-function storageRoot() {
-  const configured = process.env.GUARANTEE_STORAGE_DIR?.trim();
-  if (!configured && process.env.NODE_ENV === "production") throw new Error("GUARANTEE_STORAGE_DIR is required in production");
-  return resolve(/* turbopackIgnore: true */ configured || ".data/guarantee-evidence");
+/** Result indicating whether storage is operational and why. */
+export interface StorageState {
+  available: boolean;
+  error?: string;
+  path?: string;
 }
 
-function safePath(storageKey: string) {
-  if (!storageKey || isAbsolute(storageKey) || storageKey.includes("..") || storageKey.includes("\\")) throw new Error("Invalid storage key");
-  const root = storageRoot();
-  const target = resolve(root, storageKey);
-  const inside = relative(root, target);
-  if (!inside || inside.startsWith("..") || isAbsolute(inside)) throw new Error("Storage path escapes configured root");
-  return target;
+function storageRoot(): StorageState & { root?: string } {
+  const configured = process.env.GUARANTEE_STORAGE_DIR?.trim();
+
+  if (!configured) {
+    if (process.env.NODE_ENV === "production") {
+      return { available: false, error: "ยังไม่ได้ตั้งค่าที่เก็บหลักฐานประกัน" };
+    }
+    // Development: use local fallback
+    const root = resolve(/* turbopackIgnore: true */ ".data/guarantee-evidence");
+    return { available: true, path: root, root };
+  }
+
+  const root = resolve(configured);
+  return { available: true, path: root, root };
+}
+
+function safePath(storageKey: string): StorageState & { target?: string } {
+  if (!storageKey || isAbsolute(storageKey) || storageKey.includes("..") || storageKey.includes("\\"))
+    throw new Error("Invalid storage key");
+
+  const result = storageRoot();
+  if (!result.root) {
+    return { available: false, error: result.error, target: undefined };
+  }
+
+  const target = resolve(result.root, storageKey);
+  const inside = relative(result.root, target);
+  if (!inside || inside.startsWith("..") || isAbsolute(inside))
+    throw new Error("Storage path escapes configured root");
+
+  return { available: true, path: result.root, target };
+}
+
+/** Probe storage writability by creating and removing a test file. */
+export async function probeGuaranteeStorageWritability(): Promise<StorageState> {
+  const result = storageRoot();
+  if (!result.available || !result.root) {
+    return { available: false, error: result.error };
+  }
+
+  const testPath = resolve(result.root, ".probe-" + Date.now() + "-" + Math.random().toString(36).slice(2) + ".tmp");
+
+  try {
+    await mkdir(dirname(testPath), { recursive: true });
+    await writeFile(testPath, new Uint8Array([0]));
+    const finalPath = testPath.replace(".tmp", ".probe");
+    await rename(testPath, finalPath);
+    await unlink(finalPath);
+    return { available: true, path: result.root };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "เกิดข้อผิดพลาดที่เก็บหลักฐาน";
+    return { available: false, error: message };
+  }
+}
+
+/** Write a file atomically: write to temp file, then rename (atomic on POSIX). */
+async function atomicWriteFile(target: string, bytes: Uint8Array): Promise<void> {
+  const tempPath = target + ".tmp-" + process.pid + "-" + Date.now();
+  const dir = dirname(target);
+
+  try {
+    await mkdir(dir, { recursive: true });
+    await writeFile(tempPath, bytes, { flag: "wx" });
+
+    // Fsync directory for durability (best effort in non-root environments)
+    // On Windows, fsync may fail; we ignore those errors for portability.
+    try {
+      const fs = await import("node:fs");
+      const dirFd = fs.openSync(dir, "r");
+      fs.fsyncSync(dirFd);
+      fs.closeSync(dirFd);
+    } catch {
+      // fsync failed or not supported - continue
+    }
+
+    // Atomic rename (on POSIX; on Windows this is not truly atomic but is the best we can do)
+    await rename(tempPath, target);
+  } catch (error) {
+    // Clean up temp file on failure
+    await unlink(tempPath).catch(() => {
+      /* ignore cleanup errors */
+    });
+    throw error;
+  }
 }
 
 export async function writeGuaranteeEvidence(storageKey: string, bytes: Uint8Array) {
-  const target = safePath(storageKey);
-  await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, bytes, { flag: "wx" });
+  const result = safePath(storageKey);
+
+  if (!result.available || !result.target) {
+    throw new Error(result.error ?? "ยังไม่ได้ตั้งค่าที่เก็บหลักฐานประกัน");
+  }
+
+  await atomicWriteFile(result.target, bytes);
 }
 
 export async function readGuaranteeEvidence(storageKey: string) {
-  return readFile(/* turbopackIgnore: true */ safePath(storageKey));
+  const result = safePath(storageKey);
+
+  if (!result.available || !result.target) {
+    throw new Error(result.error ?? "ยังไม่ได้ตั้งค่าที่เก็บหลักฐานประกัน");
+  }
+
+  return readFile(result.target);
 }
 
 export async function removeGuaranteeEvidence(storageKey: string) {
-  await unlink(safePath(storageKey)).catch((error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error; });
+  const result = safePath(storageKey);
+
+  if (result.available && result.target) {
+    await unlink(result.target).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+    });
+  }
 }
+
+/**
+ * Multi-instance deployments with multiple application servers cannot rely on
+ * local filesystem storage. Implement a shared storage adapter (S3, Azure Blob,
+ * or database-backed storage) before deploying to multiple instances.
+ * The .probe* files and atomic rename pattern are local-only safeguards.
+ */

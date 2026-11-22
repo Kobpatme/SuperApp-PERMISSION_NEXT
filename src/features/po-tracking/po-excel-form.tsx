@@ -39,12 +39,13 @@ export function PoExcelForm() {
   const eligible = preview?.decisions.filter(d => ["new", "update"].includes(d.kind)) ?? [];
   return <section className="po-form po-excel" aria-label="นำเข้า PO จาก Excel" aria-busy={busy}>
     {!finished && <form action={previewAction} className="po-form" onReset={event => event.preventDefault()}>
-      <FormSection legend="เลือกไฟล์ Excel" help="รองรับ .xlsx ไม่เกิน 512 KB และ 1,000 แถว ใช้ชีตแรก สลับคอลัมน์ได้ ระบบค้นหาหัวตารางภายใน 20 แถวแรก">
+      <FormSection legend="เลือกไฟล์ Excel หรือ CSV" help="รองรับ .xlsx และ .csv ไม่เกิน 10 MB และ 20,000 แถว ใช้ชีตแรก สลับคอลัมน์ได้ ระบบค้นหาหัวตารางภายใน 20 แถวแรก">
         <FormField label="ไฟล์ PO" required controlId="po-excel-file" error={fileError || undefined}>
-          <input id="po-excel-file" name="file" type="file" accept=".xlsx" required disabled={busy} onChange={e => {
+          <input id="po-excel-file" name="file" type="file" accept=".xlsx,.csv" required disabled={busy} onChange={e => {
             const next = e.target.files?.[0] ?? null;
-            const invalid = next && (!next.name.toLowerCase().endsWith(".xlsx") || next.size > 512 * 1024);
-            setFileError(invalid ? "เลือกไฟล์ .xlsx ขนาดไม่เกิน 512 KB" : "");
+            const supported=next&&[".xlsx",".csv"].some(extension=>next.name.toLowerCase().endsWith(extension));
+            const invalid = next && (!supported || next.size > 10 * 1024 * 1024);
+            setFileError(invalid ? "เลือกไฟล์ .xlsx หรือ .csv ขนาดไม่เกิน 10 MB" : "");
             setFile(invalid ? null : next); setPreview(null); setSelected([]); setShowResult(false);
           }} />
         </FormField>

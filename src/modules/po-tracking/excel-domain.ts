@@ -48,7 +48,7 @@ function parseDate(text: string): string | null {
 export function parseExcelRows(rows: { number: number; cells: ExcelCells }[]) {
   const header = findExcelHeaders(rows);
   const data = rows.filter(r => r.number > header.row && Object.values(r.cells).some(s => s.trim()));
-  if (!data.length || data.length > 1000) throw new Error("ไฟล์ต้องมีข้อมูล 1–1,000 แถว");
+  if (!data.length || data.length > 20000) throw new Error("ไฟล์ต้องมีข้อมูลไม่เกิน 20,000 แถว");
   const errors: { row: number; message: string }[] = [];
   const parsed: ExcelPoRow[] = [];
   for (const row of data) {
@@ -73,6 +73,100 @@ export function parseExcelRows(rows: { number: number; cells: ExcelCells }[]) {
     else errors.push({ row: row.number, message: result.error.issues.map(i => `${i.path.join(".")}: ${i.message}`).join("; ") });
   }
   return { rows: parsed, errors, headerRow: header.row, total: data.length };
+}
+
+/** Parse CSV rows into ExcelPoRow format. Accepts either array of strings or a single CSV string. */
+export function parseCsvRows(csvInput: string | string[]): { rows: ExcelPoRow[]; errors: { row: number; message: string }[]; headerRow: number; total: number } {
+  const lines = Array.isArray(csvInput) ? csvInput : csvInput.split(/\r?\n/).filter(line => line.trim());
+  if (lines.length < 2) throw new Error("ไฟล์ไม่มีข้อมูลหรือข้อมูลไม่เพียงพอ");
+
+  // Parse header row
+  const headerLine = lines[0];
+  const columns = new Map<string, number>();
+  const headerTexts = headerLine.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(h => h.trim().replace(/^"|"$/g, "").replace(/\s+/g, " ").toLowerCase());
+
+  for (let i = 0; i < headerTexts.length; i++) {
+    const name = headerTexts[i];
+    if (excelHeaders.some(h => normalizeHeader(h) === name)) {
+      columns.set(name, i + 1);
+    }
+  }
+
+  if (!excelHeaders.every(h => columns.has(normalizeHeader(h)))) {
+    throw new Error(`ไม่พบหัวตารางที่ครบถ้วน ต้องมี: ${excelHeaders.join(", ")}`);
+  }
+
+  const dataLines = lines.slice(1).filter(line => line.trim());
+  if (!dataLines.length || dataLines.length > 20000) {
+    throw new Error("ไฟล์ต้องมีข้อมูลไม่เกิน 20,000 แถว");
+  }
+
+  const errors: { row: number; message: string }[] = [];
+  const parsed: ExcelPoRow[] = [];
+
+  for (let idx = 0; idx < dataLines.length; idx++) {
+    const line = dataLines[idx];
+    const rowNumber = idx + 2; // +2 because header is row 1 and we start from index 0
+
+    // Parse CSV line - handle quoted fields
+    const cells: Record<number, string> = {};
+    let current = "";
+    let inQuotes = false;
+    let cellIndex = 1;
+
+    for (let i = 0; i < line.length; i++) {
+      const char = line[i];
+      if (char === '"' && line[i + 1] === '"') {
+        current += '"';
+        i++; // Skip next quote
+      } else if (char === '"') {
+        inQuotes = !inQuotes;
+      } else if (char === ',' && !inQuotes) {
+        cells[cellIndex] = current.trim();
+        current = "";
+        cellIndex++;
+      } else {
+        current += char;
+      }
+    }
+    cells[cellIndex] = current.trim();
+
+    const get = (name: string) => (cells[headerTexts.findIndex(h => normalizeHeader(h) === normalizeHeader(name)) + 1] ?? "").trim();
+    const num = (name: string) => {
+      const text = (cells[headerTexts.findIndex(h => normalizeHeader(h) === normalizeHeader(name)) + 1] ?? "").replaceAll(",", "").trim();
+      if (!text) return null;
+      if (!/^\d+(?:\.\d+)?$/.test(text)) return text;
+      return new Decimal(text).toFixed(name === "PO Amount" ? 2 : 4);
+    };
+    const eta = get("ETA");
+    const etaDate = /^\d{5}(?:\.0+)?$|^\d{4}-\d{2}-\d{2}$|^\d{1,2}[./]\d{1,2}[./]\d{4}$/.test(eta) ? parseDate(eta) : null;
+
+    const result = excelRowSchema.safeParse({
+      row: rowNumber,
+      poNumber: get("PO No."),
+      materialCode: get("Material"),
+      description: get("Description"),
+      unit: get("BUn").toUpperCase(),
+      orderedQty: num("Order QTY"),
+      initialReceivedQty: num("Actual GR"),
+      unitPrice: num("Unit Price"),
+      poAmount: num("PO Amount"),
+      stockQty: num("Stock"),
+      sourceOutstandingQty: num("Outstanding"),
+      poReleaseDate: parseDate(get("PO Rel.Date")),
+      lastGrDate: parseDate(get("LastGRdate")),
+      etaDate,
+      etaText: etaDate ? null : eta || null,
+      orderCode: get("Project code") || null,
+      vendorCode: get("Vendor") || null,
+      vendorName: get("Name") || null,
+      note: get("หมายเหตุ") || get("Note") || null,
+    });
+    if (result.success) parsed.push(result.data);
+    else errors.push({ row: rowNumber, message: result.error.issues.map(i => `${i.path.join(".")}: ${i.message}`).join("; ") });
+  }
+
+  return { rows: parsed, errors, headerRow: 1, total: dataLines.length };
 }
 
 export type ExistingExcelLine = Omit<ExcelPoRow, "row" | "note"> & { id: string; version: number; note: string; status: string; receiptQty: string };

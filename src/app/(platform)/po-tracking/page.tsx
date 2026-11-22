@@ -27,8 +27,9 @@ export default async function PoTrackingPage({ searchParams }: { searchParams: P
   const canReport = isAuthorized(access.subject, poPermissions.reportRead);
   const canCreate = isAuthorized(access.subject, poPermissions.manage) && isAuthorized(access.subject, poPermissions.priceRead);
   const wantsReport = first(params.view) === "report";
+  const after=first(params.after),before=first(params.before);
   const [data, report] = await Promise.all([
-    listPoLines(actor, query),
+    listPoLines(actor, {...query,...(after?{after}:{}),...(before?{before}:{})}),
     canReport ? getPoReport(actor) : Promise.resolve(null),
   ]);
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });

@@ -26,7 +26,7 @@ const isPoSavedSettings = (value: unknown): value is PoSavedSettings => {
   return [candidate.q, candidate.unit, candidate.status, candidate.delivery, candidate.order].every((item) => typeof item === "string");
 };
 
-function pageHref(query: PoListQuery, page: number) {
+function pageHref(query: PoListQuery, page: number, cursor?: {after?:string;before?:string}) {
   const params = new URLSearchParams();
   if (query.q) params.set("q", query.q);
   if (query.unit) params.set("unit", query.unit);
@@ -34,6 +34,8 @@ function pageHref(query: PoListQuery, page: number) {
   if (query.delivery) params.set("delivery", query.delivery);
   if (query.order) params.set("order", query.order);
   if (page > 1) params.set("page", String(page));
+  if(cursor?.after)params.set("after",cursor.after);
+  if(cursor?.before)params.set("before",cursor.before);
   return `/po-tracking${params.size ? `?${params.toString()}` : ""}`;
 }
 
@@ -52,7 +54,7 @@ function PoToolbar({ view, query = "", canManage = false }: { view: "list" | "re
 }
 
 export function PoTrackingList({ data, report, today, canManage }: {
-  data: { rows: PoLineView[]; total: number; page: number; pageSize: number; priceVisible: boolean; query: PoListQuery; orders: string[] };
+  data: { rows: PoLineView[]; total: number; page: number; pageSize: number; priceVisible: boolean; query: PoListQuery; orders: string[]; nextCursor?:string|null; previousCursor?:string|null };
   report: PoReport | null;
   today: string;
   canManage?: boolean;
@@ -124,9 +126,9 @@ export function PoTrackingList({ data, report, today, canManage }: {
           </table>
         </TableRegion>}
       {pages > 1 && <nav className="po-pagination" aria-label="หน้ารายการ PO">
-        {data.page > 1 && <Link href={pageHref(data.query, data.page - 1)}>ก่อนหน้า</Link>}
+        {data.page > 1 && <Link href={pageHref(data.query, data.page - 1,data.previousCursor?{before:data.previousCursor}:undefined)}>ก่อนหน้า</Link>}
         <span>หน้า {data.page} จาก {pages}</span>
-        {data.page < pages && <Link href={pageHref(data.query, data.page + 1)}>ถัดไป</Link>}
+        {data.page < pages && <Link href={pageHref(data.query, data.page + 1,data.nextCursor?{after:data.nextCursor}:undefined)}>ถัดไป</Link>}
       </nav>}
       {!data.priceVisible && <p className="po-hint">ราคาและมูลค่า PO ถูกซ่อนตามสิทธิ์ <code>po_tracking.price.read</code></p>}
     </section>

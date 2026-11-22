@@ -61,7 +61,7 @@ describe("Excel PO parsing and duplicate planning", () => {
     expect(planExcelRows([parsed({ "Actual GR": "2" })], [current])[0].kind).toBe("conflict");
   });
   it("limits malformed uploads and compressed archive expansion", () => {
-    expect(() => readWorkbook(Buffer.alloc(512 * 1024 + 1))).toThrow("TOO_LARGE");
+    expect(() => readWorkbook(Buffer.alloc(10 * 1024 * 1024 + 1))).toThrow("TOO_LARGE");
     expect(() => readWorkbook(Buffer.from("invalid"))).toThrow();
   });
 });

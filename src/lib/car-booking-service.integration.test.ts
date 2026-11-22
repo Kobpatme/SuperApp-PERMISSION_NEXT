@@ -7,10 +7,10 @@ import { sql } from "drizzle-orm";
 import * as schema from "@/db/schema";
 const mockDb=vi.hoisted(()=>vi.fn());
 vi.mock("@/db",()=>({getDb:mockDb}));
-import { addCarBookingLog, cancelCarBooking, createCarBookings, readCarBookingLogs, readCarBookings, readCarCalendar, readCars, returnCarBooking, saveCar, type CarBookingContext } from "./car-booking-service";
+import { addCarBookingLog, cancelCarBooking, createCarBookings, listCarBookingsKeyset, readCarBookingLogs, readCarBookings, readCarCalendar, readCars, returnCarBooking, saveCar, type CarBookingContext } from "./car-booking-service";
 import { readCarSettings,saveCarSettings } from "./car-booking-settings";
 import { readCarAccessUsers,saveCarUserAccess } from "./car-booking-access";
-import { readOspReport,readCarDashboard } from "./car-booking-report-service";
+import { readOspReport,readOspReportKeyset,readCarDashboard } from "./car-booking-report-service";
 import { readOspSync,requestOspSync,processOspJobs } from "./car-booking-osp-jobs";
 import { ospColumns } from "./car-booking-osp";
 describe.skipIf(process.env.CAR_BOOKING_SERVICE_INTEGRATION!=="1")("car services on isolated PostgreSQL with runtime RLS",()=>{
@@ -223,6 +223,31 @@ describe.skipIf(process.env.CAR_BOOKING_SERVICE_INTEGRATION!=="1")("car services
       expect((await readOspSync(admin)).counts.some(row=>row.status==="sent"&&row.count>0)).toBe(true);
       expect((await processOspJobs(admin,request as typeof fetch)).status).toBe("idle_or_busy");
     }finally{vi.unstubAllEnvs();}
+  });
+  it("keyset booking and OSP pages do not duplicate or skip when a row is inserted between fetches",async()=>{
+    const admin=await user("car_booking.module.admin","ALL"),staff=await user(),carId=await car("0"),prefix=`keyset-${randomUUID()}`;
+    const insert=async(hour:number)=>{
+      const id=randomUUID();
+      await operator`insert into car_booking_bookings(id,legacy_id,user_id,employee_name,car_id,destination,start_time,end_time,status,start_mileage,actual_return_time,mileage_on_return,parking_floor)
+       values(${id},${`${prefix}-${hour}`},${staff.actorId}::uuid,'Keyset fixture',${carId}::uuid,'Keyset fixture',${`2070-01-01T${String(hour).padStart(2,"0")}:00:00Z`}::timestamptz,${`2070-01-01T${String(hour).padStart(2,"0")}:10:00Z`}::timestamptz,'completed',${hour*10},${`2070-01-01T${String(hour).padStart(2,"0")}:10:00Z`}::timestamptz,${hour*10+1},'2A')`;
+      return id;
+    };
+    const original=await Promise.all([0,1,3,4].map(insert));
+    const visible={startTime:"2070-01-01T00:00:00Z",endTime:"2070-01-02T00:00:00Z"};
+    const first=await listCarBookingsKeyset(admin,visible,2);
+    const reportFirst=await readOspReportKeyset({month:"2070-01",pageSize:2},admin);
+    if(!("rows" in reportFirst)||!reportFirst.rows)throw new Error("paged report expected");
+    const inserted=await insert(2);
+    const bookingIds=[...first.rows.map(row=>row.id)];
+    let bookingCursor=first.nextCursor;
+    while(bookingCursor){const page=await listCarBookingsKeyset(admin,visible,2,bookingCursor);bookingIds.push(...page.rows.map(row=>row.id));bookingCursor=page.nextCursor;}
+    const reportIds=[...reportFirst.rows.map(row=>row[0])];
+    let reportCursor="nextCursor" in reportFirst?reportFirst.nextCursor:null;
+    while(reportCursor){const page=await readOspReportKeyset({month:"2070-01",pageSize:2,after:reportCursor},admin);if(!("rows" in page)||!page.rows)throw new Error("paged report expected");reportIds.push(...page.rows.map(row=>row[0]));reportCursor="nextCursor" in page?page.nextCursor:null;}
+    expect(bookingIds).toEqual([...original.slice(0,2),inserted,...original.slice(2)]);
+    expect(new Set(bookingIds).size).toBe(5);
+    expect(reportIds).toEqual([0,1,2,3,4].map(hour=>`${prefix}-${hour}`));
+    expect(new Set(reportIds).size).toBe(5);
   });
   it("measures bounded reports/dashboard/export on 5000 bookings and 10000 logs without N+1 queries",async()=>{
     const admin=await user("car_booking.module.admin","ALL"),staff=await user(),id=await car("0"),run=randomUUID();

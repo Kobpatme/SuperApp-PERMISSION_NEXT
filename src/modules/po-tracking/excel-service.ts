@@ -4,24 +4,66 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { getDb, type DatabaseTransaction } from "@/db";
 import { poLines } from "@/db/schema";
 import { isAuthorized } from "@/lib/authorization";
-import { runMaterialChange } from "@/lib/material-change";
 import { readWorkbook } from "../../../scripts/po-tracking-xlsx.mjs";
-import { parseExcelRows, planExcelRows, type ExistingExcelLine, type ExcelPoRow } from "./excel-domain";
-import { PoDomainError, poPermissions, type PoActor } from "./service";
+import { parseExcelRows, parseCsvRows, planExcelRows, type ExistingExcelLine, type ExcelPoRow } from "./excel-domain";
+import { PoDomainError, poPermissions, runPoMaterialChange, type PoActor } from "./service";
 import { lockPoNumbers } from "./locking";
+
+export const MAX_PO_IMPORT_FILE_SIZE = 10 * 1024 * 1024;
+export const MAX_PO_IMPORT_ROWS = 20000;
 
 function authorize(actor: PoActor) {
   for (const permission of [poPermissions.importManage, poPermissions.manage, poPermissions.priceRead]) {
     if (!isAuthorized(actor.subject, permission)) throw new PoDomainError("FORBIDDEN", "ต้องมีสิทธิ์นำเข้า จัดการ PO และดูราคา");
   }
 }
+
+/** Extended parsed result that includes CSV support */
+type ParsedPo = {
+  rows: ExcelPoRow[];
+  errors: { row: number; message: string }[];
+  headerRow: number;
+  total: number;
+  sheet: string;
+  checksum: string;
+};
+
 export async function readPoExcel(file: File) {
-  if (!file.name.toLowerCase().endsWith(".xlsx") || !file.size || file.size > 512 * 1024) throw new Error("เลือกไฟล์ .xlsx ขนาดไม่เกิน 512 KB");
-  const buffer = Buffer.from(await file.arrayBuffer());
-  if (buffer.readUInt32LE(0) !== 0x04034b50) throw new Error("รูปแบบไฟล์ไม่ใช่ Excel .xlsx");
+  const extension = file.name.toLowerCase().split('.').pop();
+
+  // Accept both .xlsx and .csv files
+  if (extension !== 'xlsx' && extension !== 'csv') {
+    throw new Error("เลือกไฟล์ .xlsx หรือ .csv");
+  }
+
+  if (!file.size || file.size > MAX_PO_IMPORT_FILE_SIZE) {
+    throw new Error("ขนาดไฟล์ไม่เกิน 10 MB");
+  }
+
   try {
-    const workbook = readWorkbook(buffer);
-    return { ...parseExcelRows(workbook.rows), sheet: workbook.name, checksum: createHash("sha256").update(buffer).digest("hex") };
+    if (extension === 'csv') {
+      // Stream-parse CSV: read as text and parse line by line
+      const text = await file.text();
+      // Check row count before parsing (simple line count)
+      const lineCount = text.split(/\r?\n/).filter(line => line.trim()).length - 1; // -1 for header
+      if (lineCount > MAX_PO_IMPORT_ROWS || lineCount < 1) {
+        throw new Error("ไฟล์ต้องมีข้อมูลไม่เกิน 20,000 แถว");
+      }
+
+      const result = parseCsvRows(text);
+      const checksum = createHash("sha256").update(text).digest("hex");
+      return { ...result, sheet: 'CSV', checksum };
+    } else {
+      const buffer = Buffer.from(await file.arrayBuffer());
+      if (buffer.readUInt32LE(0) !== 0x04034b50) throw new Error("รูปแบบไฟล์ไม่ใช่ Excel .xlsx");
+      const workbook = readWorkbook(buffer);
+      const result = parseExcelRows(workbook.rows);
+      if (result.total > MAX_PO_IMPORT_ROWS) {
+        throw new Error("ไฟล์ต้องมีข้อมูลไม่เกิน 20,000 แถว");
+      }
+      const checksum = createHash("sha256").update(buffer).digest("hex");
+      return { ...result, sheet: workbook.name, checksum };
+    }
   } catch (error) {
     // Only parser/domain messages are returned; never expose ZIP internals.
     if (error instanceof Error && /[ก-๙]/.test(error.message)) throw error;
@@ -71,7 +113,7 @@ export async function confirmPoExcel(actor: PoActor, file: File, digest: string,
     for (const decision of selected) {
       const { row } = decision;
       const id = decision.targetId ?? randomUUID();
-      await runMaterialChange({ audit: {
+      await runPoMaterialChange({ audit: {
         actorId: actor.userId, moduleId: "po-tracking", action: decision.kind === "new" ? "po.excel.create" : "po.excel.update",
         entityType: "po_line", entityId: id, requestId: operationId,
         before: decision.kind === "update" ? Object.fromEntries(decision.changes.map(c => [c.field, c.before])) : null,
@@ -79,7 +121,7 @@ export async function confirmPoExcel(actor: PoActor, file: File, digest: string,
         metadata: { checksum: parsed.checksum, sheet: parsed.sheet, row: row.row },
       } }, async inner => {
         if (decision.kind === "new") {
-          const sourceId = `xlsx:${parsed.checksum}:${row.row}`;
+          const sourceId = `${parsed.sheet === 'CSV' ? 'csv' : 'xlsx'}:${parsed.checksum}:${row.row}`;
           const { row: sourceRowNumber, note, ...values } = row;
           await inner.insert(poLines).values({ ...values, id, origin: "import", importRunId: runId, sourceId, sourceRowNumber });
           if (note) await inner.update(poLines).set({ note, version: 2, updatedAt: new Date() }).where(eq(poLines.id, id));

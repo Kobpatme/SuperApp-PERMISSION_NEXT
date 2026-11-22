@@ -4,9 +4,11 @@ import { and, eq, sql } from "drizzle-orm";
 import Decimal from "decimal.js";
 import { getDb } from "@/db";
 import { poLines, poReceipts } from "@/db/schema";
-import { runMaterialChange } from "@/lib/material-change";
+import { runMaterialChange as coreMaterialChange } from "@/lib/material-change";
+import { withOperationalEvents } from "@/lib/operational-events";
 import { isAuthorized, type AuthorizationSubject } from "@/lib/authorization";
 import { lockPoNumbers } from "./locking";
+import { decodePoLineCursor, encodePoLineCursor } from "./cursor";
 import {
   correctReceiptSchema, createManualPoSchema, deriveLineTotals, poListQuerySchema, recordReceiptSchema,
   updateLineSchema, updateManualLineSchema,
@@ -27,6 +29,10 @@ export const poPermissions = {
 } as const;
 
 export type PoActor = { userId: string; subject: AuthorizationSubject | null | undefined };
+
+// PO records have ALL scope; the event owner denotes the verified recorder.
+export const runPoMaterialChange: typeof coreMaterialChange = (change, mutate, tx) =>
+  coreMaterialChange(withOperationalEvents(change, change.audit.actorId ?? ""), mutate, tx);
 
 export type PoErrorCode =
   | "FORBIDDEN" | "NOT_FOUND" | "OVER_RECEIPT" | "LINE_INCOMPLETE" | "STALE_VERSION"
@@ -149,25 +155,44 @@ function listWhere(query: PoListQuery) {
   return sql.join(parts, sql` and `);
 }
 
-export async function listPoLines(actor: PoActor, rawQuery: Partial<PoListQuery> & { pageSize?: number }) {
+export async function listPoLines(actor: PoActor, rawQuery: Partial<PoListQuery> & { pageSize?: number; after?: string; before?: string }) {
   requirePermission(actor, poPermissions.read);
   const query = poListQuerySchema.parse(rawQuery);
   const priceVisible = isAuthorized(actor.subject, poPermissions.priceRead);
   const pageSize = Math.min(Math.max(rawQuery.pageSize ?? 50, 1), 200);
+  if(rawQuery.after&&rawQuery.before)fail("INVALID_INPUT");
+  const after=rawQuery.after?decodePoLineCursor(rawQuery.after):null;
+  const before=rawQuery.before?decodePoLineCursor(rawQuery.before):null;
+  if(rawQuery.after&&!after||rawQuery.before&&!before)fail("INVALID_INPUT");
   const where = listWhere(query);
+  const cursor=after
+    ?sql`(l.po_number>${after.poNumber} or (l.po_number=${after.poNumber} and l.id>${after.id}::uuid))`
+    :before
+      ?sql`(l.po_number<${before.poNumber} or (l.po_number=${before.poNumber} and l.id<${before.id}::uuid))`
+      :sql`true`;
+  const direction=before?sql`desc`:sql`asc`;
   const db = getDb();
-  const rows = await db.execute<RawLine>(sql`
+  const fetched = await db.execute<RawLine>(sql`
     ${lineSelect(priceVisible)}
-    where ${where}
-    order by l.po_number asc, l.source_row_number asc, l.id asc
-    limit ${pageSize} offset ${(query.page - 1) * pageSize}`);
+    where ${where} and ${cursor}
+    order by l.po_number ${direction},l.id ${direction}
+    limit ${pageSize+1}`);
+  const hasMore=fetched.length>pageSize;
+  const sliced=[...fetched].slice(0,pageSize);
+  const pageRows=before?sliced.reverse():sliced;
   const [{ total }] = await db.execute<{ total: number }>(sql`
     select count(*)::int as total from public.po_lines l
     left join (select line_id, sum(quantity) as qty from public.po_receipts where voided_at is null group by line_id) r on r.line_id = l.id
     where ${where}`);
   const orders = await db.execute<{ orderCode: string }>(sql`
     select distinct order_code as "orderCode" from public.po_lines where order_code is not null order by order_code`);
-  return { rows: [...rows].map((row) => toLineView(row, priceVisible)), total: Number(total), page: query.page, pageSize, priceVisible, query, orders: [...orders].map((row) => row.orderCode) };
+  const first=pageRows[0],last=pageRows.at(-1);
+  return {
+    rows:pageRows.map(row=>toLineView(row,priceVisible)),total:Number(total),page:query.page,pageSize,priceVisible,query,
+    orders:[...orders].map(row=>row.orderCode),
+    nextCursor:last&&(before||hasMore)?encodePoLineCursor({poNumber:last.poNumber,id:last.id}):null,
+    previousCursor:first&&(after||before&&hasMore)?encodePoLineCursor({poNumber:first.poNumber,id:first.id}):null,
+  };
 }
 
 export type PoLineDetail = {
@@ -216,7 +241,7 @@ export async function recordPoReceipt(actor: PoActor, rawInput: RecordReceiptInp
   const input = parsed.data;
   const receiptId = crypto.randomUUID();
   try {
-    await runMaterialChange({
+    await runPoMaterialChange({
       audit: {
         actorId: actor.userId, moduleId: poModuleId, action: "po.receipt.record", entityType: "po_receipt",
         entityId: receiptId, requestId: crypto.randomUUID(),
@@ -252,7 +277,7 @@ export async function correctPoReceipt(actor: PoActor, rawInput: CorrectReceiptI
   const input = parsed.data;
   const replacementId = input.replacement ? crypto.randomUUID() : null;
   try {
-    await runMaterialChange({
+    await runPoMaterialChange({
       audit: {
         actorId: actor.userId, moduleId: poModuleId, action: "po.receipt.correct", entityType: "po_receipt",
         entityId: input.receiptId, requestId: crypto.randomUUID(),
@@ -290,7 +315,7 @@ export async function updatePoLine(actor: PoActor, rawInput: UpdateLineInput) {
   if (!parsed.success) fail("INVALID_INPUT");
   const input = parsed.data;
   try {
-    await runMaterialChange({
+    await runPoMaterialChange({
       audit: {
         actorId: actor.userId, moduleId: poModuleId, action: "po.line.update", entityType: "po_line",
         entityId: input.lineId, requestId: crypto.randomUUID(),
@@ -336,7 +361,7 @@ export async function createManualPo(actor: PoActor, rawInput: CreateManualPoInp
   const lineIds = input.lines.map(() => crypto.randomUUID());
   if (new Set(input.lines.map(line => line.materialCode)).size !== input.lines.length) fail("DUPLICATE_LINE");
   try {
-    await runMaterialChange({
+    await runPoMaterialChange({
       audit: {
         actorId: actor.userId, moduleId: poModuleId, action: "po.line.create", entityType: "po_line",
         entityId: lineIds[0], requestId: crypto.randomUUID(),
@@ -372,7 +397,7 @@ export async function updateManualPoLine(actor: PoActor, rawInput: UpdateManualL
   if (!parsed.success) fail("INVALID_INPUT");
   const input = parsed.data;
   try {
-    await runMaterialChange({
+    await runPoMaterialChange({
       audit: {
         actorId: actor.userId, moduleId: poModuleId, action: "po.line.update", entityType: "po_line",
         entityId: input.lineId, requestId: crypto.randomUUID(),

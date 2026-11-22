@@ -4,9 +4,9 @@ import { logEvent } from "@/lib/logger";
 import { CarBookingError } from "@/lib/car-booking-input";
 import { acceptsNewCarBookings,carBookingPausedMessage } from "@/lib/car-booking-maintenance";
 import { readCarSettings,saveCarSettings } from "@/lib/car-booking-settings";
-import { readOspReport,readCarDashboard,reportFilterSchema } from "@/lib/car-booking-report-service";
+import { readOspReportKeyset,readCarDashboard,reportFilterSchema } from "@/lib/car-booking-report-service";
 import { readOspSync,requestOspSync } from "@/lib/car-booking-osp-jobs";
-import { addCarBookingLog, cancelCarBooking, createCarBookings, readCarBookingLogs, readCarBookings, readCarCalendar, readCars, readCarOpenBookings, returnCarBooking, saveCar } from "@/lib/car-booking-service";
+import { addCarBookingLog, cancelCarBooking, createCarBookings, readCarBookingLogs, listCarBookingsKeyset, readCarCalendar, readCars, returnCarBooking, saveCar } from "@/lib/car-booking-service";
 
 const headers={"Cache-Control":"no-store"};
 type Operation="bookings"|"return"|"cancel"|"logs"|"gps"|"cars"|"calendar"|"settings"|"reports"|"dashboard"|"osp-sync";
@@ -23,16 +23,24 @@ export async function handleCarBookingRequest(request:Request,operation:Operatio
     const url=new URL(request.url),range={startTime:url.searchParams.get("start"),endTime:url.searchParams.get("end")};
     if(!write) {
       if(operation==="reports"||operation==="dashboard"){
-        const filter=reportFilterSchema.parse({month:url.searchParams.get("month") ?? "all",offset:url.searchParams.get("offset") ?? 0});
-        if(operation==="dashboard")return Response.json({data:await readCarDashboard(filter,context)},{headers});
-        const download=url.searchParams.get("format")==="csv",result=await readOspReport(filter,context,download);
-        if(download&&"csv" in result)return new Response(result.csv,{headers:{...headers,"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename="OSP-${filter.month}.csv"`}});
+        const month=url.searchParams.get("month")??"all";
+        if(operation==="dashboard"){
+          const filter=reportFilterSchema.parse({month,offset:url.searchParams.get("offset")??0});
+          return Response.json({data:await readCarDashboard(filter,context)},{headers});
+        }
+        const download=url.searchParams.get("format")==="csv";
+        const result=await readOspReportKeyset({month,pageSize:url.searchParams.get("pageSize")??50,after:url.searchParams.get("after")??undefined,before:url.searchParams.get("before")??undefined},context,download);
+        if(download&&"csv" in result)return new Response(result.csv,{headers:{...headers,"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename="OSP-${month}.csv"`}});
         return Response.json({data:result},{headers});
       }
       if(operation==="osp-sync")return Response.json({data:await readOspSync(context)},{headers});
-      const offset=z.coerce.number().int().min(0).max(1000000).parse(url.searchParams.get("offset") || "0");
-      const data=operation==="bookings"?url.searchParams.get("view")==="active"?await readCarOpenBookings(context,offset):await readCarBookings(range,context,offset)
-        :operation==="settings"?{...await readCarSettings(context),acceptNewBookings:acceptsNewCarBookings()}
+      const offset=z.coerce.number().int().min(0).max(1000000).parse(url.searchParams.get("offset")||"0");
+      if(operation==="bookings"){
+        const pageSize=z.coerce.number().int().min(1).max(1000).parse(url.searchParams.get("pageSize")||"1000");
+        const page=await listCarBookingsKeyset(context,url.searchParams.get("view")==="active"?{view:"active"}:range,pageSize,url.searchParams.get("after")??undefined,url.searchParams.get("before")??undefined);
+        return Response.json({data:page.rows,page:{offset:0,limit:page.pageSize,nextOffset:null,nextCursor:page.nextCursor,previousCursor:page.previousCursor,total:page.total}},{headers});
+      }
+      const data=operation==="settings"?{...await readCarSettings(context),acceptNewBookings:acceptsNewCarBookings()}
         :operation==="calendar"?await readCarCalendar(range,context)
         :operation==="cars"?await readCars(context,url.searchParams.has("start") || url.searchParams.has("end")?range:undefined)
         :operation==="logs" || operation==="gps"?await readCarBookingLogs(id!,context,operation==="gps",offset):undefined;
