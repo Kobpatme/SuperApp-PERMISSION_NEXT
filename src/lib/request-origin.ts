@@ -6,7 +6,7 @@
 export function hasSameOrigin(request: Request) {
   try {
     const supplied = request.headers.get("origin");
-    const configured = process.env.APP_ORIGIN?.trim();
+    const configured = process.env.APP_ORIGIN?.trim() || (process.env.NODE_ENV === "development" ? new URL(request.url).origin : "");
     if (!supplied || supplied === "null" || !configured) return false;
 
     const expected = new URL(configured);

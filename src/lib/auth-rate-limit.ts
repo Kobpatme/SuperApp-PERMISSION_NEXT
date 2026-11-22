@@ -7,6 +7,10 @@ import { logEvent } from "@/lib/logger";
 const windowMs = 15 * 60 * 1000;
 const limits = { email: 5, ip: 20 } as const;
 const globalLoginKey: LoginRateLimitKey = { kind: "ip", value: "__global_login__" };
+// Per-account failures hard-block at 5 and trusted IPs at 20; the shared fallback
+// waits for 50 failures/15 min (a spray signal) and adds 2s latency, never a NAT-wide rejection.
+const globalFailureLimit = 50;
+const globalDelaySeconds = 2;
 const perAccountProgressiveDelay = { 1: 0, 2: 2, 3: 5, 4: 15, 5: 60 } as const;
 
 export type LoginRateLimitKey = { kind: keyof typeof limits; value: string };
@@ -47,15 +51,17 @@ export async function getLoginRateLimit(keys: LoginRateLimitKey[]): Promise<Rate
   const normalized = normalizeLoginRateLimitKeys(keys);
   const warningNeeded = !cleanKeys(keys).some((key) => key.kind === "ip");
   if (!normalized.length || !process.env.DATABASE_URL) return { blocked: false, retryAfterSeconds: 0, progressiveDelaySeconds: 0, warningNeeded };
-  const rows = await getDb().select({ blockedUntil: authRateLimits.blockedUntil, attempts: authRateLimits.attempts, subjectType: authRateLimits.subjectType })
+  const rows = await getDb().select({ blockedUntil: authRateLimits.blockedUntil, attempts: authRateLimits.attempts, subjectType: authRateLimits.subjectType, subjectKey: authRateLimits.subjectKey })
     .from(authRateLimits)
     .where(or(...normalized.map((key) => and(eq(authRateLimits.subjectType, key.kind), eq(authRateLimits.subjectKey, key.value)))));
   const now = Date.now();
-  const blockedUntil = rows.map((row) => row.blockedUntil?.getTime() || 0).filter((value) => value > now).sort((a, b) => b - a)[0] || 0;
+  const globalRow = rows.find((row) => row.subjectType === globalLoginKey.kind && row.subjectKey === globalLoginKey.value);
+  const blockedUntil = rows.filter((row) => row !== globalRow).map((row) => row.blockedUntil?.getTime() || 0).filter((value) => value > now).sort((a, b) => b - a)[0] || 0;
   const emailRow = rows.find((row) => row.subjectType === "email");
   const emailAttempts = emailRow?.attempts ?? 0;
-  const progressiveDelaySeconds = emailAttempts >= 1 ? (perAccountProgressiveDelay[Math.min(emailAttempts, 5) as keyof typeof perAccountProgressiveDelay] ?? 60) : 0;
-  return { blocked: blockedUntil > now, retryAfterSeconds: blockedUntil > now ? Math.ceil((blockedUntil - now) / 1000) : 0, progressiveDelaySeconds, warningNeeded };
+  const accountDelaySeconds = emailAttempts >= 1 ? (perAccountProgressiveDelay[Math.min(emailAttempts, 5) as keyof typeof perAccountProgressiveDelay] ?? 60) : 0;
+  const globalDelay = (globalRow?.blockedUntil?.getTime() || 0) > now ? globalDelaySeconds : 0;
+  return { blocked: blockedUntil > now, retryAfterSeconds: blockedUntil > now ? Math.ceil((blockedUntil - now) / 1000) : 0, progressiveDelaySeconds: Math.max(accountDelaySeconds, globalDelay), warningNeeded };
 }
 
 export async function recordLoginFailure(keys: LoginRateLimitKey[]) {
@@ -63,7 +69,7 @@ export async function recordLoginFailure(keys: LoginRateLimitKey[]) {
   if (!normalized.length || !process.env.DATABASE_URL) return;
   await getDb().transaction(async (tx) => {
     for (const key of normalized) {
-      const maxAttempts = limits[key.kind];
+      const maxAttempts = key.kind === globalLoginKey.kind && key.value === globalLoginKey.value ? globalFailureLimit : limits[key.kind];
       await tx.execute(sql`
         insert into auth_rate_limits (subject_type, subject_key, window_started_at, attempts, blocked_until, updated_at)
         values (${key.kind}, ${key.value}, now(), 1, case when ${maxAttempts} <= 1 then now() + interval '15 minutes' else null end, now())

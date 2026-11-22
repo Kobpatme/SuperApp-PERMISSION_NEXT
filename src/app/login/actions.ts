@@ -19,6 +19,7 @@ import { logEvent } from "@/lib/logger";
 
 export type LoginState = { error?: string; email?: string; destination?: string };
 const genericLoginError = copy.auth.genericError;
+class PasswordPreviouslyUsedError extends Error {}
 const dummyPasswordHash = "$argon2id$v=19$m=19456,t=2,p=1$wkwySqmJsieZfznthHo2Qg$d8F9W9AnR5D2cjrarKTUpsdhwyYNsXeC5Zchro3ngaw";
 
 function loginKeys(email: string, ipAddress?: string): LoginRateLimitKey[] {
@@ -70,6 +71,9 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
     if (rateLimit.blocked) {
       await auditLogin({ action: "auth.login.failure", requestId, reason: "rate_limited", email, ipAddress, userAgent });
       return { email, error: copy.auth.rateLimited(rateLimit.retryAfterSeconds) };
+    }
+    if (rateLimit.progressiveDelaySeconds > 0) {
+      await new Promise((resolve) => setTimeout(resolve, rateLimit.progressiveDelaySeconds * 1000));
     }
     const validEmail = /^\S+@\S+\.\S+$/.test(email);
     const validInput = validEmail && password.length >= 8 && password.length <= 256;
@@ -136,17 +140,23 @@ export async function changePasswordAction(_state: LoginState, form: FormData): 
   const currentValid = await verify(cred.passwordHash, currentPassword);
   if (!currentValid) return { error: "รหัสผ่านปัจจุบันไม่ถูกต้องค่ะ" };
   if (await verify(cred.passwordHash, password)) return { error: "รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านปัจจุบันค่ะ" };
-  const previousHashes = await getDb().select({ passwordHash: passwordHistory.passwordHash }).from(passwordHistory).where(eq(passwordHistory.userId, user.id));
-  for (const row of previousHashes) {
-    if (await verify(row.passwordHash, password)) return { error: "รหัสผ่านนี้เคยใช้ไปแล้ว กรุณาเลือกรหัสผ่านใหม่ค่ะ" };
-  }
   const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, parallelism: 1, outputLen: 32 });
-  await runMaterialChange({ audit: { actorId: user.id, moduleId: "core", action: "password.change", entityType: "profile",
-    entityId: user.id, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true } } }, async (tx) => {
-    await tx.update(localCredentials).set({ passwordHash, mustChangePassword: false, failedAttempts: 0, lockedUntil: null, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, user.id));
-    await tx.insert(passwordHistory).values({ userId: user.id, passwordHash: cred.passwordHash, createdAt: new Date() });
-    await revokeUserSessions(tx, user.id, "password_changed");
-  });
+  try {
+    await runMaterialChange({ audit: { actorId: user.id, moduleId: "core", action: "password.change", entityType: "profile",
+      entityId: user.id, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true } } }, async (tx) => {
+      await tx.execute(sql`select set_config('app.user_id', ${user.id}, true)`);
+      const previousHashes = await tx.select({ passwordHash: passwordHistory.passwordHash }).from(passwordHistory).where(eq(passwordHistory.userId, user.id));
+      for (const row of previousHashes) {
+        if (await verify(row.passwordHash, password)) throw new PasswordPreviouslyUsedError();
+      }
+      await tx.update(localCredentials).set({ passwordHash, mustChangePassword: false, failedAttempts: 0, lockedUntil: null, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, user.id));
+      await tx.insert(passwordHistory).values({ userId: user.id, passwordHash: cred.passwordHash, createdAt: new Date() });
+      await revokeUserSessions(tx, user.id, "password_changed");
+    });
+  } catch (error) {
+    if (error instanceof PasswordPreviouslyUsedError) return { error: "รหัสผ่านนี้เคยใช้ไปแล้ว กรุณาเลือกรหัสผ่านใหม่ค่ะ" };
+    throw error;
+  }
   await createSession(user.id);
   redirect("/");
 }

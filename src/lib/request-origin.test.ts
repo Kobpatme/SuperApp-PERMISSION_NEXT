@@ -29,9 +29,17 @@ describe("same-origin request guard", () => {
     expect(hasSameOrigin(request("https://app.example"))).toBe(true);
   });
 
-  it("fails closed when APP_ORIGIN is missing", () => {
+  it("fails closed outside development when APP_ORIGIN is missing", () => {
+    vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("APP_ORIGIN", "");
     expect(hasSameOrigin(request("http://127.0.0.1"))).toBe(false);
+  });
+
+  it("falls back to the request URL origin in development only", () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("APP_ORIGIN", "");
+    expect(hasSameOrigin(request("http://127.0.0.1"))).toBe(true);
+    expect(hasSameOrigin(request("https://attacker.example"))).toBe(false);
   });
 
   it("ignores x-forwarded-host unless a positive TRUSTED_PROXY_COUNT is configured", () => {

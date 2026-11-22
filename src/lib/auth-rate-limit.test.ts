@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PgDialect } from "drizzle-orm/pg-core";
 
 const state = vi.hoisted(() => ({
-  rows: new Map<string, { subjectType: string; attempts: number; blockedUntil: Date | null }>(),
+  rows: new Map<string, { subjectType: string; subjectKey: string; attempts: number; blockedUntil: Date | null }>(),
 }));
 
 vi.mock("@/db", () => ({
@@ -17,16 +17,21 @@ vi.mock("@/db", () => ({
         const key = `${kind}:${value}`;
         const current = state.rows.get(key);
         const attempts = (current?.attempts ?? 0) + 1;
-        state.rows.set(key, { subjectType: kind, attempts,
+        state.rows.set(key, { subjectType: kind, subjectKey: value, attempts,
           blockedUntil: attempts >= maxAttempts ? new Date(Date.now() + 15 * 60 * 1000) : null });
       },
     }),
-    delete: () => ({ where: async () => undefined }),
+    delete: () => ({ where: async (statement: unknown) => {
+      const query = new PgDialect().sqlToQuery(statement as never);
+      for (let index = 0; index < query.params.length; index += 2) {
+        state.rows.delete(`${String(query.params[index])}:${String(query.params[index + 1])}`);
+      }
+    } }),
   }),
 }));
 vi.mock("@/lib/logger", () => ({ logEvent: vi.fn() }));
 
-import { getLoginRateLimit, getTrustedClientIp, normalizeLoginRateLimitKeys, recordLoginFailure } from "./auth-rate-limit";
+import { clearLoginRateLimit, getLoginRateLimit, getTrustedClientIp, normalizeLoginRateLimitKeys, recordLoginFailure } from "./auth-rate-limit";
 
 const originalDatabaseUrl = process.env.DATABASE_URL;
 const originalProxyCount = process.env.TRUSTED_PROXY_COUNT;
@@ -62,21 +67,34 @@ describe("trusted client IP", () => {
 });
 
 describe("global login throttling", () => {
-  it("increments and eventually blocks the global bucket when no trusted IP is available and warns once", async () => {
+  it("turns 50 failed attempts into a delay without hard-blocking a healthy account", async () => {
     delete process.env.TRUSTED_PROXY_COUNT;
     const warning = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    const keys = [{ kind: "email" as const, value: "rotating-1@example.test" }];
 
-    for (let attempt = 0; attempt < 19; attempt += 1) {
+    for (let attempt = 0; attempt < 49; attempt += 1) {
       await recordLoginFailure([{ kind: "email", value: `rotating-${attempt}@example.test` }]);
     }
-    expect((await getLoginRateLimit(keys)).blocked).toBe(false);
+    expect(await getLoginRateLimit([{ kind: "email", value: "legit@example.test" }])).toMatchObject({ blocked: false, progressiveDelaySeconds: 0 });
 
-    await recordLoginFailure(keys);
+    await recordLoginFailure([{ kind: "email", value: "rotating-50@example.test" }]);
 
-    expect((await getLoginRateLimit([{ kind: "email", value: "another@example.test" }])).blocked).toBe(true);
-    expect(state.rows.get("ip:__global_login__")?.attempts).toBe(20);
+    expect(await getLoginRateLimit([{ kind: "email", value: "legit@example.test" }])).toMatchObject({ blocked: false, progressiveDelaySeconds: 2 });
+    expect(state.rows.get("ip:__global_login__")?.attempts).toBe(50);
     expect(warning).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not consume or clear the global failure budget on successful login", async () => {
+    await recordLoginFailure([{ kind: "email", value: "user@example.test" }]);
+    await clearLoginRateLimit([{ kind: "email", value: "user@example.test" }]);
+
+    expect(state.rows.get("email:user@example.test")).toBeUndefined();
+    expect(state.rows.get("ip:__global_login__")?.attempts).toBe(1);
+  });
+
+  it("does not delay a legitimate account after one failed attempt", async () => {
+    const keys = [{ kind: "email" as const, value: "legit@example.test" }];
+    await recordLoginFailure(keys);
+    expect(await getLoginRateLimit(keys)).toMatchObject({ blocked: false, progressiveDelaySeconds: 0 });
   });
 
   it("uses the trusted per-IP key without adding the coarse fallback bucket", () => {

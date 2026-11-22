@@ -16,7 +16,7 @@ import { changePasswordAction } from "./actions";
 
 function form() { const data = new FormData(); data.set("email", "fixture@example.test"); data.set("password", "FixtureWrong123!"); data.set("next", "/work"); return data; }
 beforeEach(() => {
-  vi.clearAllMocks(); vi.stubEnv("DATABASE_URL", "postgres://fixture/fixture"); vi.stubEnv("APP_AUTH_AUDIT_SECRET", "fixture-auth-audit-secret"); mocks.account = undefined;
+  vi.useRealTimers(); vi.clearAllMocks(); vi.stubEnv("DATABASE_URL", "postgres://fixture/fixture"); vi.stubEnv("APP_AUTH_AUDIT_SECRET", "fixture-auth-audit-secret"); mocks.account = undefined;
   mocks.limit.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 }); mocks.verify.mockResolvedValue(false);
 });
 describe("login security branches", () => {
@@ -57,6 +57,16 @@ describe("login security branches", () => {
     const known = await loginAction({}, form());
     expect(known).toEqual(unknown); expect(known.error).toContain("2 นาที");
     expect(known.email).toBe("fixture@example.test"); expect(mocks.verify).not.toHaveBeenCalled(); expect(mocks.audit).toHaveBeenCalledTimes(2);
+  });
+  it("delays rather than rejects when only the global spray bucket is saturated", async () => {
+    vi.useFakeTimers();
+    mocks.limit.mockResolvedValue({ blocked: false, retryAfterSeconds: 0, progressiveDelaySeconds: 2 });
+    const pending = loginAction({}, form());
+    await vi.advanceTimersByTimeAsync(1_999);
+    expect(mocks.verify).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect((await pending).error).toBe("อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน");
+    expect(mocks.verify).toHaveBeenCalledOnce();
   });
   it("audits and creates a session before safe redirect", async () => {
     mocks.account = { id: "fixture-id", status: "active", passwordHash: "fixture-hash", failedAttempts: 0, lockedUntil: null };

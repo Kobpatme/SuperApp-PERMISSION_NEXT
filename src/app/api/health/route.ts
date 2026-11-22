@@ -38,9 +38,12 @@ async function warnIfRuntimeOwnsAdminTables() {
 export async function GET() {
   const readiness = getEnvironmentReadiness();
   let databaseReachable: boolean | null = null;
+  let referenceSequence: "available" | "missing" = "missing";
   if (readiness.database) {
     try {
       await getDb().execute(sql`select 1`);
+      const [referenceProbe] = await getDb().execute<{ reference_sequence_available: boolean }>(sql`select to_regprocedure('public.next_reference(text)') is not null as reference_sequence_available`);
+      referenceSequence = referenceProbe?.reference_sequence_available ? "available" : "missing";
       databaseReachable = true;
     } catch {
       databaseReachable = false;
@@ -49,7 +52,7 @@ export async function GET() {
   if (databaseReachable) await warnIfRuntimeOwnsAdminTables();
   const ready = readiness.productionReady && databaseReachable !== false;
   return Response.json(
-    { status: ready ? "ready" : "degraded", checks: { ...readiness, databaseReachable }, build: resolveBuildInfo(process.env, generatedBuildInfo) },
+    { status: ready ? "ready" : "degraded", checks: { ...readiness, databaseReachable, referenceSequence }, build: resolveBuildInfo(process.env, generatedBuildInfo) },
     { status: ready ? 200 : 503, headers: { "Cache-Control": "no-store" } },
   );
 }
