@@ -141,7 +141,7 @@ afterEach(() => {
 });
 
 /* ส่งแบบฟอร์มปฏิทินแบบจริงผ่านการกดปุ่ม submit แล้วคืนตัวควบคุม pending และฟอร์ม */
-function submitCalendarForm(overrides: { isActive?: boolean; date?: string; name?: string } = {}) {
+async function submitCalendarForm(overrides: { isActive?: boolean; date?: string; name?: string } = {}) {
   const form = container!.querySelector("form")!;
   const dateInput = container!.querySelector('input[name="holidayDate"]') as HTMLInputElement;
   const nameInput = container!.querySelector('input[name="name"]') as HTMLInputElement;
@@ -165,6 +165,9 @@ function submitCalendarForm(overrides: { isActive?: boolean; date?: string; name
   act(() => {
     (container!.querySelector('button[type="submit"]') as HTMLButtonElement).click();
   });
+  await act(async () => {});
+  const reviewConfirm = [...document.querySelectorAll<HTMLButtonElement>('dialog[open] button')].find((button) => button.textContent === "ยืนยันและบันทึก");
+  if (reviewConfirm) act(() => reviewConfirm.click());
   // เฟลชเฉพาะอัปเดตสถานะ (pending=true ลง DOM) โดยยังไม่คลี่คลายการทำงาน
   return {
     resolve: (value: { ok: boolean; message: string }) => {
@@ -182,6 +185,9 @@ async function submitFormByButton(form: HTMLFormElement) {
   act(() => {
     (form.querySelector("button[type=\"submit\"]") as HTMLButtonElement).click();
   });
+  await act(async () => {});
+  const reviewConfirm = [...document.querySelectorAll<HTMLButtonElement>('dialog[open] button')].find((button) => button.textContent === "ยืนยันและบันทึก");
+  if (reviewConfirm) act(() => reviewConfirm.click());
   await act(async () => {});
 }
 
@@ -547,7 +553,7 @@ describe("admin panels (F18) behavior regression", () => {
       expect(container!.querySelector("h3")?.textContent).toBe("เพิ่มวันหยุด");
       expect((container!.querySelector('input[name="holidayDate"]') as HTMLInputElement).value).toBe("");
 
-      const { resolve, form, isActive } = submitCalendarForm({ isActive: false });
+      const { resolve, form, isActive } = await submitCalendarForm({ isActive: false });
 
       // ระหว่างที่การทำงานยังค้างอยู่: pending ต้องเป็นจริง
       expect(form.getAttribute("aria-busy")).toBe("true");
@@ -577,7 +583,7 @@ describe("admin panels (F18) behavior regression", () => {
 
     it("ปฏิทินสร้างใหม่: กล่องกดที่เลือกแล้วต้องอยู่ใน payload ตรงกันข้ามกับกรณีไม่เลือก", async () => {
       mount(<WorkAdminPanels section="calendar" data={data} />);
-      const { resolve } = submitCalendarForm({ isActive: true });
+      const { resolve } = await submitCalendarForm({ isActive: true });
 
       const fd = lastFormData(saveWorkAdminAction);
       const entries = entriesOf(fd);
@@ -601,7 +607,7 @@ describe("admin panels (F18) behavior regression", () => {
       expect((container!.querySelector('input[name="holidayDate"]') as HTMLInputElement).value).toBe("2026-12-31");
       expect((container!.querySelector('input[name="name"]') as HTMLInputElement).value).toBe("วันทดสอบหยุด");
 
-      const { resolve, form } = submitCalendarForm({ isActive: true, date: "2026-12-31", name: "วันทดสอบหยุด" });
+      const { resolve, form } = await submitCalendarForm({ isActive: true, date: "2026-12-31", name: "วันทดสอบหยุด" });
 
       expect(form.getAttribute("aria-busy")).toBe("true");
       const fd = lastFormData(saveWorkAdminAction);

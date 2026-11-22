@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { copy } from "@/lib/copy";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   createPositionAction, createRoleAction, createTeamAction, createUserAction, deleteTeamAction,
@@ -16,6 +16,8 @@ import { effectiveCapabilityGroups } from "@/lib/admin-access-contract";
 import type { ModuleCapability } from "@/lib/module-contract";
 import { modules } from "@/lib/module-registry";
 import { auditDiff, summarizeAudit } from "@/lib/audit-presentation";
+import { AdminCapabilityFilter, AdminChangeReview } from "./admin-capability-filter";
+import { diffCapabilityGrants, diffFields, summarizeAdminFormDiff } from "@/lib/admin-form-diff";
 
 type AdminUser = { id: string; email: string; displayName: string | null; employeeCode: string | null; status: string; positionId: string | null; positionName: string | null; teamId: string | null };
 type AdminPosition = { id: string; code: string; name: string; scopeType: string; roleId: string; roleName: string | null };
@@ -44,15 +46,22 @@ function EditUserDialog({ user, positions, teams, rolePermissions, userScopes, s
   user: AdminUser; positions: AdminPosition[]; teams: AdminTeam[]; rolePermissions: AdminPermission[]; userScopes: UserScope[]; sessionCount: number; positionTeams: PositionTeam[]; capabilities: AdminCapability[];
 }) {
   const [open, setOpen] = useState(false);
-  const [positionId, setPositionId] = useState(user.positionId || "");
   const positionTeamIds = (id: string) => positionTeams.filter((row) => row.positionId === id).map((row) => row.teamId);
-  const initialScope = userScopes[0]?.scopeType || positions.find((item) => item.id === user.positionId)?.scopeType || "OWN";
-  const [scopeType, setScopeType] = useState(initialScope);
-  const [teamId, setTeamId] = useState(user.teamId || "");
-  const [selectedTeams, setSelectedTeams] = useState(() => {
+  const savedSelectedTeams = () => {
     const fromUser = userScopes.map((scope) => scope.selectedTeamId).filter(Boolean) as string[];
     return fromUser.length ? fromUser : positionTeamIds(user.positionId || "");
-  });
+  };
+  const initialScope = userScopes.find((scope) => !scope.permissionCode)?.scopeType || positions.find((item) => item.id === user.positionId)?.scopeType || "OWN";
+  const savedCapabilityScopes = () => Object.fromEntries(userScopes.filter((scope) => scope.permissionCode).map((scope) => [scope.permissionCode as string, scope.scopeType]));
+  const [displayName, setDisplayName] = useState(user.displayName || "");
+  const [email, setEmail] = useState(user.email);
+  const [employeeCode, setEmployeeCode] = useState(user.employeeCode || "");
+  const [status, setStatus] = useState(user.status);
+  const [positionId, setPositionId] = useState(user.positionId || "");
+  const [scopeType, setScopeType] = useState(initialScope);
+  const [teamId, setTeamId] = useState(user.teamId || "");
+  const [selectedTeams, setSelectedTeams] = useState(savedSelectedTeams);
+  const [capabilityScopes, setCapabilityScopes] = useState<Record<string, string>>(savedCapabilityScopes);
   const [profileState, updateProfile, profilePending] = useActionState(updateUserAccessAction, initial);
   const [passwordState, resetPassword, passwordPending] = useActionState(resetPasswordAction, initial);
   const [sessionState, revokeSessions, sessionPending] = useActionState(revokeUserSessionsAction, initial);
@@ -61,29 +70,74 @@ function EditUserDialog({ user, positions, teams, rolePermissions, userScopes, s
   const permissionCodes = position ? rolePermissions.filter((permission) => permission.roleId === position.roleId).map((permission) => permission.code) : [];
   const groups = effectiveCapabilityGroups(permissionCodes);
   const selectedTeamNames = teams.filter((team) => selectedTeams.includes(team.id)).map((team) => team.name);
-  const capabilityOverrides = new Map(userScopes.filter((scope) => scope.permissionCode).map((scope) => [scope.permissionCode as string, scope.scopeType]));
+  const capabilityOverrideCount = Object.values(capabilityScopes).filter((scope) => scope !== "DEFAULT").length;
+  const capabilityLabels = new Map(capabilities.map((capability) => [capability.code, capability.labelTh]));
+  const userFieldLabels: Record<string, string> = {
+    displayName: "ชื่อที่แสดง", email: "อีเมลสำหรับเข้าสู่ระบบ", employeeCode: "รหัสพนักงาน", status: "สถานะบัญชี",
+    positionId: "ตำแหน่ง", teamId: "ทีมหลัก", scopeType: "ขอบเขตข้อมูล", selectedTeamId: "ทีมที่เข้าถึงได้",
+    ...Object.fromEntries(capabilities.map((capability) => [`capScope.${capability.code}`, `ขอบเขตสิทธิ์: ${capability.labelTh}`])),
+  };
+  const buildUserReviewFields = (values: { displayName: string; email: string; employeeCode: string; status: string; positionId: string; teamId: string; scopeType: string; selectedTeams: string[]; capabilityScopes: Record<string, string>; capabilityCodes: string[] }) => {
+    const fields: Record<string, unknown> = {
+      displayName: values.displayName,
+      email: values.email,
+      employeeCode: values.employeeCode,
+      status: values.status === "active" ? "เปิดใช้งาน" : "ระงับการใช้งาน",
+      positionId: positions.find((item) => item.id === values.positionId)?.name ?? "",
+      teamId: teams.find((team) => team.id === values.teamId)?.name ?? "",
+      scopeType: scopeLabel(values.scopeType),
+      selectedTeamId: values.scopeType === "SELECTED_TEAMS" ? teams.filter((team) => values.selectedTeams.includes(team.id)).map((team) => team.name) : [],
+    };
+    for (const code of values.capabilityCodes) fields[`capScope.${code}`] = values.capabilityScopes[code] && values.capabilityScopes[code] !== "DEFAULT" ? values.capabilityScopes[code] : "ใช้ขอบเขตด้านบน";
+    return fields;
+  };
+  const savedUserReviewFields = () => buildUserReviewFields({
+    displayName: user.displayName || "", email: user.email, employeeCode: user.employeeCode || "", status: user.status,
+    positionId: user.positionId || "", teamId: user.teamId || "", scopeType: initialScope, selectedTeams: savedSelectedTeams(),
+    capabilityScopes: savedCapabilityScopes(), capabilityCodes: capabilities.map((capability) => capability.code),
+  });
+  const currentUserReviewFields = buildUserReviewFields({ displayName, email, employeeCode, status, positionId, teamId, scopeType, selectedTeams, capabilityScopes, capabilityCodes: permissionCodes });
+  const [userBaseline, setUserBaseline] = useState<Record<string, unknown>>(savedUserReviewFields);
+  const lastProfileSuccess = useRef<AdminActionState | null>(null);
+  const userFieldDiff = diffFields(userBaseline, currentUserReviewFields, userFieldLabels);
+  const userReview = summarizeAdminFormDiff({ added: [], removed: [], fields: userFieldDiff });
+  const privilegeFieldKeys = new Set(["positionId", "status", "teamId", "scopeType", "selectedTeamId"]);
+  const userPrivilegeWarning = userFieldDiff.some((field) => privilegeFieldKeys.has(field.key) || field.key.startsWith("capScope."));
+  useEffect(() => {
+    if (profileState.ok && lastProfileSuccess.current !== profileState) {
+      setUserBaseline(currentUserReviewFields);
+      lastProfileSuccess.current = profileState;
+    }
+  }, [currentUserReviewFields, profileState]);
+
+  function resetUserDraft() {
+    setDisplayName(user.displayName || ""); setEmail(user.email); setEmployeeCode(user.employeeCode || ""); setStatus(user.status);
+    setPositionId(user.positionId || ""); setScopeType(initialScope); setTeamId(user.teamId || ""); setSelectedTeams(savedSelectedTeams()); setCapabilityScopes(savedCapabilityScopes());
+    setUserBaseline(savedUserReviewFields());
+  }
+  function handleUserDialogOpen(nextOpen: boolean) { if (nextOpen) resetUserDraft(); setOpen(nextOpen); }
 
   return <>
-    <Button type="button" className="secondary-action admin-edit-trigger" onClick={() => setOpen(true)}>จัดการการเข้าถึง</Button>
-    <Dialog open={open} onOpenChange={setOpen} busy={profilePending || passwordPending || sessionPending} title={user.displayName || user.email} description={user.email} className="admin-user-dialog shell-nested-popup">
-      <AdminActionForm action={updateProfile} className="admin-user-edit-form"><input type="hidden" name="userId" value={user.id}/>
+    <Button type="button" className="secondary-action admin-edit-trigger" onClick={() => handleUserDialogOpen(true)}>จัดการการเข้าถึง</Button>
+    <Dialog open={open} onOpenChange={handleUserDialogOpen} busy={profilePending || passwordPending || sessionPending} title={user.displayName || user.email} description={user.email} className="admin-user-dialog shell-nested-popup">
+      <AdminActionForm action={updateProfile} resetOnSuccess={profileState.ok} className="admin-user-edit-form"><input type="hidden" name="userId" value={user.id}/>
         <section className="admin-dialog-fields" aria-label="ข้อมูลบัญชี"><h3>ข้อมูลผู้ใช้</h3>
-          <label>ชื่อที่แสดง<input className="ui-building-field" name="displayName" defaultValue={user.displayName || ""} minLength={2} maxLength={120} required/></label>
-          <label>อีเมลสำหรับเข้าสู่ระบบ<input className="ui-building-field" name="email" type="email" defaultValue={user.email} maxLength={254} required/></label>
-          <label>รหัสพนักงาน<input className="ui-building-field" name="employeeCode" defaultValue={user.employeeCode || ""} maxLength={64}/></label>
-          <label>สถานะบัญชี<select className="ui-building-field" name="status" defaultValue={user.status}><option value="active">เปิดใช้งาน</option><option value="inactive">ระงับการใช้งาน</option></select></label>
+          <label>ชื่อที่แสดง<input className="ui-building-field" name="displayName" value={displayName} onChange={(event) => setDisplayName(event.target.value)} minLength={2} maxLength={120} required/></label>
+          <label>อีเมลสำหรับเข้าสู่ระบบ<input className="ui-building-field" name="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} required/></label>
+          <label>รหัสพนักงาน<input className="ui-building-field" name="employeeCode" value={employeeCode} onChange={(event) => setEmployeeCode(event.target.value)} maxLength={64}/></label>
+          <label>สถานะบัญชี<select className="ui-building-field" name="status" value={status} onChange={(event) => setStatus(event.target.value)}><option value="active">เปิดใช้งาน</option><option value="inactive">ระงับการใช้งาน</option></select></label>
           <h3>ตำแหน่ง ทีม และขอบเขตข้อมูล</h3>
           <label>ตำแหน่ง<select className="ui-building-field" name="positionId" value={positionId} onChange={(event) => { const next = event.target.value; const nextScope = positions.find((item) => item.id === next)?.scopeType || "OWN"; setPositionId(next); setScopeType(nextScope); if (nextScope === "SELECTED_TEAMS") setSelectedTeams(positionTeamIds(next)); }} required><option value="">เลือกตำแหน่ง</option>{positions.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
           <label>ทีมหลัก<select className="ui-building-field" name="teamId" value={teamId} onChange={(event) => setTeamId(event.target.value)} required={scopeType === "TEAM"}><option value="">ไม่กำหนดทีม</option>{teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>
           <label className="admin-span">ขอบเขตข้อมูล<select className="ui-building-field" name="scopeType" value={scopeType} onChange={(event) => setScopeType(event.target.value)}><option value="OWN">OWN · เฉพาะงานตนเอง</option><option value="TEAM">TEAM · ทีมหลัก</option><option value="SELECTED_TEAMS">SELECTED_TEAMS · เลือกหลายทีม</option><option value="ALL">ALL · ทุกข้อมูล</option></select></label>
           {scopeType === "SELECTED_TEAMS" && <fieldset className="admin-team-picker admin-span"><legend>ทีมที่เข้าถึงได้</legend>{teams.map((team) => <label key={team.id}><input type="checkbox" name="selectedTeamId" value={team.id} checked={selectedTeams.includes(team.id)} onChange={(event) => setSelectedTeams((current) => event.target.checked ? [...current, team.id] : current.filter((id) => id !== team.id))}/>{team.name}</label>)}</fieldset>}
-          {permissionCodes.length > 0 && <details className="admin-capability-scopes admin-span" open={capabilityOverrides.size > 0}>
-            <summary>กำหนดขอบเขตเฉพาะสิทธิ์ ({capabilityOverrides.size} รายการ)</summary>
+          {permissionCodes.length > 0 && <details className="admin-capability-scopes admin-span" open={capabilityOverrideCount > 0}>
+            <summary>กำหนดขอบเขตเฉพาะสิทธิ์ ({capabilityOverrideCount} รายการ)</summary>
             <p className="admin-access-note">เว้นเป็น “ใช้ขอบเขตด้านบน” เมื่อไม่ต้องการแยก ระบบจะใช้ขอบเขตที่สิทธิ์นั้นประกาศไว้เท่านั้น</p>
             <div className="admin-scope-list">{permissionCodes.map((code) => {
               const capability = capabilities.find((item) => item.code === code);
               return <label key={code}><span>{capability?.labelTh ?? code}</span>
-                <select className="ui-building-field" name={`capScope.${code}`} defaultValue={capabilityOverrides.get(code) ?? "DEFAULT"}>
+                <select className="ui-building-field" name={`capScope.${code}`} value={capabilityScopes[code] ?? "DEFAULT"} onChange={(event) => setCapabilityScopes((current) => ({ ...current, [code]: event.target.value }))}>
                   <option value="DEFAULT">ใช้ขอบเขตด้านบน</option>
                   {(capability?.allowedScopes ?? ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"]).map((scope) => <option key={scope} value={scope}>{scope}</option>)}
                 </select>
@@ -97,7 +151,7 @@ function EditUserDialog({ user, positions, teams, rolePermissions, userScopes, s
         </section>
         <aside className="admin-access-preview" aria-live="polite"><div><span>ตัวอย่างสิทธิ์ที่จะได้รับ</span><strong>{position?.roleName || "ยังไม่เลือกตำแหน่ง"}</strong></div><div><span>ขอบเขตข้อมูล</span><strong>{scopeLabel(scopeType)}</strong>{scopeType === "TEAM" && <small className={!teamId ? "warning" : ""}>{teams.find((team) => team.id === teamId)?.name || "ต้องเลือกทีมหลัก"}</small>}{scopeType === "SELECTED_TEAMS" && <small className={!selectedTeamNames.length ? "warning" : ""}>{selectedTeamNames.join(", ") || "ต้องเลือกอย่างน้อยหนึ่งทีม"}</small>}</div>
           <div className="admin-permission-list"><span>สิทธิ์การใช้งาน · {permissionCodes.length} สิทธิ์</span>{Object.entries(groups).length ? Object.entries(groups).map(([moduleId, group]) => <section key={moduleId}><strong>{group.moduleName}</strong><ul>{group.capabilities.map((capability) => <li key={capability.code}><span>✓ {capability.labelTh}</span><details><summary>รายละเอียดเพิ่มเติม</summary><code>{capability.code}</code></details></li>)}</ul></section>) : <p>ยังไม่มีสิทธิ์จากตำแหน่งนี้</p>}</div><p className="admin-access-note">สิทธิ์และขอบเขตข้อมูลจะมีผลเมื่อบันทึกการเปลี่ยนแปลง · การบันทึกจะแทนที่สิทธิ์ที่ได้จากการอนุมัติคำขอเดิม และตัดเซสชันของผู้ใช้ออกจากระบบ</p>
-        </aside><div className="admin-dialog-result"><Result state={profileState}/></div><footer><Button type="button" variant="secondary" onClick={() => setOpen(false)}>ยกเลิก</Button><Button type="submit" variant="primary" disabled={profilePending}>{profilePending ? "กำลังบันทึก…" : "บันทึกข้อมูลและสิทธิ์"}</Button></footer>
+        </aside><div className="admin-user-change-review"><AdminChangeReview capabilityDiff={{ added: [], removed: [] }} capabilityLabels={capabilityLabels} fields={userFieldDiff} warning={userPrivilegeWarning}/></div><div className="admin-dialog-result"><Result state={profileState}/></div><footer><Button type="button" variant="secondary" onClick={() => handleUserDialogOpen(false)}>ยกเลิก</Button><Button type="submit" variant="primary" disabled={profilePending || !userReview.hasChanges}>{profilePending ? "กำลังบันทึก…" : "บันทึกข้อมูลและสิทธิ์"}</Button></footer>
       </AdminActionForm>
       <section className="admin-security-actions"><div className="admin-password-section"><div><strong>รีเซ็ตรหัสผ่าน</strong><p>บังคับตั้งรหัสใหม่และยกเลิกทุกเซสชัน</p></div><AdminActionForm action={resetPassword} resetOnSuccess={passwordState.ok} confirmation={{ title: "รีเซ็ตรหัสผ่าน", consequence: `${user.displayName || user.email} (${user.email}) · ผู้ใช้ต้องตั้งรหัสผ่านใหม่และทุกเซสชันจะถูกยกเลิก`, label: "รีเซ็ตรหัสผ่าน" }}><input type="hidden" name="userId" value={user.id}/><ResetPasswordInput userId={user.id}/><label className="admin-span">เหตุผล<input className="ui-building-field" name="reason" maxLength={500} placeholder="จำเป็นเมื่อบัญชีเป้าหมายเป็นผู้ดูแลระบบ (อย่างน้อย 10 ตัวอักษร)"/></label><label className="admin-span">ยืนยันอีเมล<input className="ui-building-field" name="confirmEmail" type="email" maxLength={254} placeholder="พิมพ์อีเมลของบัญชีเป้าหมาย"/></label><Button type="submit" variant="secondary" disabled={passwordPending}>{passwordPending ? "กำลังรีเซ็ต…" : "รีเซ็ต"}</Button></AdminActionForm><Result state={passwordState}/></div>
         <div className="admin-session-section"><div><strong>เซสชันที่ยังใช้งาน {sessionCount}</strong><p>ตัดการเชื่อมต่อทุกอุปกรณ์โดยไม่เปลี่ยนรหัสผ่าน</p></div><AdminActionForm action={revokeSessions} confirmation={{ title: "ยกเลิกทุกเซสชัน", consequence: `${user.displayName || user.email} (${user.email}) · ทุกอุปกรณ์จะถูกตัดการเชื่อมต่อ โดยไม่เปลี่ยนรหัสผ่าน`, label: "ยกเลิกทุกเซสชัน" }}><input type="hidden" name="userId" value={user.id}/><label className="admin-span">เหตุผล<input className="ui-building-field" name="reason" maxLength={500} placeholder="จำเป็นเมื่อบัญชีเป้าหมายเป็นผู้ดูแลระบบ (อย่างน้อย 10 ตัวอักษร)"/></label><label className="admin-span">ยืนยันอีเมล<input className="ui-building-field" name="confirmEmail" type="email" maxLength={254} placeholder="พิมพ์อีเมลของบัญชีเป้าหมาย"/></label><Button type="submit" variant="secondary" disabled={sessionPending || sessionCount === 0}>{sessionPending ? "กำลังยกเลิก…" : "ยกเลิกทุกเซสชัน"}</Button></AdminActionForm><Result state={sessionState}/></div>
@@ -118,21 +172,41 @@ function roleModuleVisibility(granted: ReadonlySet<string>) {
 function RoleEditor({ role, permissions, capabilities }: { role: AdminRole; permissions: AdminPermission[]; capabilities: AdminCapability[] }) {
   const [state, action, pending] = useActionState(updateRolePermissionsAction, initial);
   const [deleteState, deleteRole, deletePending] = useActionState(deleteRoleAction, initial);
-  const granted = new Set(permissions.filter((permission) => permission.roleId === role.id).map((permission) => permission.code));
-  const visibility = roleModuleVisibility(granted);
+  const savedGrants = permissions.filter((permission) => permission.roleId === role.id).map((permission) => permission.code);
+  const [selectedGrants, setSelectedGrants] = useState(savedGrants);
+  const [grantBaseline, setGrantBaseline] = useState(savedGrants);
+  const [roleCode, setRoleCode] = useState(role.code);
+  const [roleName, setRoleName] = useState(role.name);
+  const [roleDescription, setRoleDescription] = useState(role.description || "");
+  const [roleBaseline, setRoleBaseline] = useState<Record<string, unknown>>({ code: role.code, name: role.name, description: role.description || "" });
+  const roleFields = { code: roleCode, name: roleName, description: roleDescription };
+  const lastRoleSuccess = useRef<AdminActionState | null>(null);
+  const capabilityDiff = diffCapabilityGrants(grantBaseline, selectedGrants);
+  const roleFieldDiff = diffFields(roleBaseline, roleFields, { code: "รหัสบทบาท", name: "ชื่อบทบาท", description: "คำอธิบาย" });
+  const roleReview = summarizeAdminFormDiff({ ...capabilityDiff, fields: roleFieldDiff });
+  const selectedSet = new Set(selectedGrants);
+  const visibility = roleModuleVisibility(selectedSet);
   const visibleCount = visibility.filter((item) => item.visible).length;
-  const moduleIds = [...new Set(capabilities.map((item) => item.moduleId))];
-  const entryByModule = new Map<string, string[]>();
-  for (const moduleId of moduleIds) {
-    const manifest = modules.find((mod) => mod.id === moduleId);
-    if (manifest) entryByModule.set(moduleId, manifest.entryPermissions);
+  const entryCodes = new Set(modules.flatMap((module) => module.entryPermissions));
+  const capabilityLabels = new Map(capabilities.map((capability) => [capability.code, capability.labelTh]));
+  useEffect(() => {
+    if (state.ok && lastRoleSuccess.current !== state) {
+      setGrantBaseline(selectedGrants);
+      setRoleBaseline({ code: roleCode, name: roleName, description: roleDescription });
+      lastRoleSuccess.current = state;
+    }
+  }, [roleCode, roleDescription, roleName, selectedGrants, state]);
+  function resetRoleDraft() {
+    setSelectedGrants(savedGrants); setGrantBaseline(savedGrants);
+    setRoleCode(role.code); setRoleName(role.name); setRoleDescription(role.description || "");
+    setRoleBaseline({ code: role.code, name: role.name, description: role.description || "" });
   }
-  return <details className="admin-role-editor"><summary><span><strong>{role.name}</strong><small>{role.code} · {granted.size} สิทธิ์</small></span><em>{role.isSystem ? "บทบาทมาตรฐาน · ดูได้อย่างเดียว" : "แก้ไข / ลบ"}</em></summary><div className="admin-role-editor-body"><AdminActionForm action={action}><input type="hidden" name="roleId" value={role.id}/><div className="admin-role-meta"><label>รหัสบทบาท<input className="ui-building-field" name="code" defaultValue={role.code} disabled={role.isSystem} required/></label><label>ชื่อบทบาท<input className="ui-building-field" name="name" defaultValue={role.name} disabled={role.isSystem} required/></label><label className="admin-role-description">คำอธิบาย<input className="ui-building-field" name="description" defaultValue={role.description || ""} disabled={role.isSystem}/></label></div>
+  return <details className="admin-role-editor" onToggle={(event) => { if (event.currentTarget.open) resetRoleDraft(); }}><summary><span><strong>{role.name}</strong><small>{role.code} · {savedGrants.length} สิทธิ์</small></span><em>{role.isSystem ? "บทบาทมาตรฐาน · ดูได้อย่างเดียว" : "แก้ไข / ลบ"}</em></summary><div className="admin-role-editor-body"><AdminActionForm action={action} resetOnSuccess={state.ok}><input type="hidden" name="roleId" value={role.id}/><div className="admin-role-meta"><label>รหัสบทบาท<input className="ui-building-field" name="code" value={roleCode} onChange={(event) => setRoleCode(event.target.value)} disabled={role.isSystem} required/></label><label>ชื่อบทบาท<input className="ui-building-field" name="name" value={roleName} onChange={(event) => setRoleName(event.target.value)} disabled={role.isSystem} required/></label><label className="admin-role-description">คำอธิบาย<input className="ui-building-field" name="description" value={roleDescription} onChange={(event) => setRoleDescription(event.target.value)} disabled={role.isSystem}/></label></div>
     <div className="admin-role-visibility" role="group" aria-label={`โมดูลที่บทบาท ${role.name} มองเห็นได้`}>
       <p className="admin-role-visibility-count">มองเห็น <b>{visibleCount}</b> จาก {visibility.length} โมดูล {role.isSystem ? "· บทบาทมาตรฐาน" : "· บันทึกแล้วมีผลทันที"}</p>
       <ul>{visibility.map((item) => <li key={item.id} className={item.visible ? "is-visible" : "is-hidden"}><span aria-hidden="true">{item.visible ? "✓" : "—"}</span>{item.name}<span className="sr-only">{item.visible ? " มองเห็น" : " ไม่มองเห็น"}</span></li>)}</ul>
     </div>
-    <div className="admin-capability-matrix">{moduleIds.map((moduleId) => <fieldset key={moduleId}><legend>{capabilities.find((item) => item.moduleId === moduleId)?.moduleName}</legend>{capabilities.filter((item) => item.moduleId === moduleId).map((capability) => <label key={capability.code}><input type="checkbox" name="permissionCode" value={capability.code} defaultChecked={granted.has(capability.code)} disabled={role.isSystem}/><span><strong>{capability.labelTh}</strong>{entryByModule.get(moduleId)?.includes(capability.code) && <small className="admin-cap-entry">ทางเข้าสู่โมดูล</small>}{capability.risk !== "normal" && <small>{capability.risk}</small>}<details><summary>รายละเอียดเพิ่มเติม</summary><code>{capability.code}</code></details></span></label>)}</fieldset>)}</div>{!role.isSystem && <Button type="submit" variant="primary" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกบทบาทและสิทธิ์"}</Button>}<Result state={state}/></AdminActionForm>{!role.isSystem && <AdminActionForm action={deleteRole} className="admin-role-delete-form" confirmation={{ title: "ลบบทบาทที่สร้าง", consequence: `${role.name} · การลบจะลบสิทธิ์ที่ผูกกับบทบาทด้วย`, label: "ลบบทบาท" }}><input type="hidden" name="roleId" value={role.id}/><Button type="submit" variant="danger" disabled={deletePending}>{deletePending ? "กำลังลบ…" : "ลบบทบาทที่สร้าง"}</Button><Result state={deleteState}/></AdminActionForm>}</div></details>;
+    <AdminCapabilityFilter capabilities={capabilities} initiallySelected={savedGrants} selected={selectedGrants} onSelectionChange={setSelectedGrants} disabled={role.isSystem} entryCodes={entryCodes}/>{!role.isSystem && <><AdminChangeReview capabilityDiff={capabilityDiff} capabilityLabels={capabilityLabels} fields={roleFieldDiff}/><Button type="submit" variant="primary" disabled={pending || !roleReview.hasChanges}>{pending ? "กำลังบันทึก…" : "บันทึกบทบาทและสิทธิ์"}</Button></>}<Result state={state}/></AdminActionForm>{!role.isSystem && <AdminActionForm action={deleteRole} className="admin-role-delete-form" confirmation={{ title: "ลบบทบาทที่สร้าง", consequence: `${role.name} · การลบจะลบสิทธิ์ที่ผูกกับบทบาทด้วย`, label: "ลบบทบาท" }}><input type="hidden" name="roleId" value={role.id}/><Button type="submit" variant="danger" disabled={deletePending}>{deletePending ? "กำลังลบ…" : "ลบบทบาทที่สร้าง"}</Button><Result state={deleteState}/></AdminActionForm>}</div></details>;
 }
 
 function AuditChange({ row }: { row: AuditRow }) {

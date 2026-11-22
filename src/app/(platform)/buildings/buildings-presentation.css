@@ -101,6 +101,7 @@
 .building-form-page .building-editor-section { border-radius:var(--radius-lg); box-shadow:var(--shadow-raised); }
 .building-form-page .building-editor-section legend { font-size:var(--text-h3); }
 .building-form-page .building-editor-actions { position:sticky; bottom:0; z-index:2; margin-inline:calc(var(--space-5) * -1); padding:var(--space-3) var(--space-5); border-top:1px solid var(--color-border); background:var(--color-surface); }
+.permission-bulk-results{display:grid;gap:8px;margin:10px 0;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-subtle)}.permission-bulk-results ul{display:grid;gap:5px;margin:0;padding-left:20px}.permission-bulk-results li span{margin-left:8px;color:var(--color-danger)}
 @media(max-width:720px) {
   .building-detail-page,.building-form-page { padding:var(--space-3); }
   .building-detail-page .building-360-grid { grid-template-columns:minmax(0,1fr); }

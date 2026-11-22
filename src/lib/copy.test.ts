@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { siteFacilityManifest } from "@/modules/site-facility/manifest";
 import { copy, loginReason } from "./copy";
@@ -29,6 +30,48 @@ describe("Thai-first product copy", () => {
     expect(siteFacilityManifest.shortLabel).toBe(copy.glossary.siteFacility);
     expect(copy.glossary.projectCode).toContain("Project code");
     expect(copy.glossary.changeNew).toMatch(thai);
+  });
+
+  it("keeps audited glossary entries bilingual and Thai-first", () => {
+    const audited = {
+      jobTracker: "Job Tracker",
+      siteFacilityDesign: "Site Facility & Design",
+      siteFacility: "Site Facility",
+      typeOfDigit: "Type of Digit",
+      siteType: "Site Type",
+      changeNew: "New",
+      changeSame: "Same",
+      changeRemove: "Remove",
+      projectCode: "Project code",
+    } as const;
+
+    for (const [key, english] of Object.entries(audited)) {
+      const label = copy.glossary[key as keyof typeof audited];
+      expect(label, key).toMatch(thai);
+      expect(label, key).toContain(english);
+    }
+  });
+
+  it("routes audited English-first labels through the glossary", () => {
+    const sources = {
+      sitePage: readFileSync("src/app/(platform)/site-facility/[[...view]]/page.tsx", "utf8"),
+      siteWorkspace: readFileSync("src/modules/site-facility/workspace.tsx", "utf8"),
+      permissionWorkspace: readFileSync("src/modules/permission-out/workspace.tsx", "utf8"),
+      networkMap: readFileSync("src/components/map-workspace/network-map.tsx", "utf8"),
+      jobTracker: readFileSync("src/features/work/screens/job-tracker.tsx", "utf8"),
+    };
+
+    expect(sources.sitePage).toContain("copy.glossary.siteFacilityDesign");
+    expect(sources.siteWorkspace).toContain("copy.glossary.siteFacilityDesign");
+    expect(sources.siteWorkspace).toContain("copy.glossary.typeOfDigit");
+    expect(sources.siteWorkspace).toContain("copy.glossary.siteType");
+    expect(sources.permissionWorkspace).toContain("copy.glossary.changeNew");
+    expect(sources.permissionWorkspace).toContain("copy.glossary.changeSame");
+    expect(sources.permissionWorkspace).toContain("copy.glossary.changeRemove");
+    expect(sources.networkMap).toContain("copy.glossary.changeNew");
+    expect(sources.networkMap).toContain("copy.glossary.changeSame");
+    expect(sources.networkMap).toContain("copy.glossary.changeRemove");
+    expect(sources.jobTracker).toContain("copy.glossary.jobTracker");
   });
 });
 

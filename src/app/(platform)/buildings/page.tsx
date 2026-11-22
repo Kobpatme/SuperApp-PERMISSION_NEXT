@@ -8,6 +8,8 @@ import { listPermissionBuildings } from "@/lib/permission-building-server";
 import { buildingQueryParams, parseBuildingQuery } from "@/lib/building-query";
 import { BuildingsProgressiveWorkspace } from "./buildings-progressive-workspace";
 import Link from "next/link";
+import { hasAnyBulkCapability } from "@/lib/deposit-bulk-operations";
+import { markBuildingsForPermissionCheck } from "./bulk-actions";
 
 import "./permission-buildings.css";
 import "@/features/buildings/map/building-map.css";
@@ -20,6 +22,7 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
   if (!access.allowed) return <AccessDenied moduleName="ข้อมูลอาคาร" />;
   const createGrants = access.subject?.grants.filter((grant) => grant.permission === "building.record.create") ?? [];
   const canCreate = createGrants.some((grant) => grant.scope === "ALL" || grant.scope === "TEAM" && Boolean(access.subject?.teamIds.length) || grant.scope === "SELECTED_TEAMS" && Boolean(grant.selectedTeamId));
+  const canBulkUpdate = hasAnyBulkCapability(access.subject, ["building.record.update"]);
   const params = await searchParams;
   const query = parseBuildingQuery(params);
   const mapFirst = scalar(params, "view") !== "list";
@@ -30,7 +33,7 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
     {data.state === "not_configured" ? copy.feedback.unavailable : "โหลดข้อมูลอาคารไม่สำเร็จ กรุณาลองอีกครั้ง"}
   </div>;
   return <div data-ui-screen="buildings">
-    <BuildingsProgressiveWorkspace key={buildingQueryParams(query).toString() + String(mapFirst)} nextCursor={mapFirst ? data.nextCursor : null} queryParams={buildingQueryParams(query).toString()} buildings={data.items} total={data.total} aggregates={data.aggregates} canCreate={canCreate} initialQuery={query.query} initialFilters={query} apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} initialView={mapFirst ? "map" : "list"} initialSelectedId={scalar(params, "buildingId")} initialProvince={scalar(params, "province")} initialMode={scalar(params, "mode")} initialCategory={scalar(params, "category")} initialHeatMetric={scalar(params, "heatMetric")} initialFromDate={scalar(params, "from")} initialToDate={scalar(params, "to")} truncated={truncated} loadedCount={data.items.length} scopeCap={scopeCap} />
+    <BuildingsProgressiveWorkspace key={buildingQueryParams(query).toString() + String(mapFirst)} nextCursor={mapFirst ? data.nextCursor : null} queryParams={buildingQueryParams(query).toString()} buildings={data.items} total={data.total} aggregates={data.aggregates} canCreate={canCreate} canBulkUpdate={canBulkUpdate} bulkAction={markBuildingsForPermissionCheck} initialQuery={query.query} initialFilters={query} apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} initialView={mapFirst ? "map" : "list"} initialSelectedId={scalar(params, "buildingId")} initialProvince={scalar(params, "province")} initialMode={scalar(params, "mode")} initialCategory={scalar(params, "category")} initialHeatMetric={scalar(params, "heatMetric")} initialFromDate={scalar(params, "from")} initialToDate={scalar(params, "to")} truncated={truncated} loadedCount={data.items.length} scopeCap={scopeCap} />
     {!mapFirst && <nav className="permission-pagination" aria-label="หน้าผลลัพธ์">
       {data.previousCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: Math.max(1, data.page - 1), before: data.previousCursor, after: "" })}`}>หน้าก่อนหน้า</Link> : <span/>}
       <span>{data.items.length === data.total && !data.previousCursor && !data.nextCursor

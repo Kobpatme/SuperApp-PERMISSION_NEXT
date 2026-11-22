@@ -10,6 +10,7 @@ import { poLines, profiles } from "@/db/schema";
 import { databaseSslOptions } from "@/lib/database-ssl.mjs";
 import { createPoTestClone } from "../../../tests/fixtures/po-test-clone";
 import type { AuthorizationSubject } from "@/lib/authorization";
+import { toPoLineViewDto } from "./domain";
 import { correctPoReceipt, createManualPo, getPoLine, getPoReport, listPoLines, PoDomainError, recordPoReceipt, updateManualPoLine, updatePoLine } from "./service";
 
 const enabled = process.env.PO_TRACKING_STAGING_TEST === "1";
@@ -228,7 +229,7 @@ describe.skipIf(!enabled)("PO tracking service against an isolated staging clone
     expect(report.counts.lines).toBe(239);
     expect(report.counts.incompleteLines).toBe(126);
     expect(report.units.find((unit) => unit.unit === "M")?.ordered).toBe("1206000.0000");
-    const listHtml = renderToStaticMarkup(createElement(PoTrackingList, { data: page, report, today: "2026-11-10" }));
+    const listHtml = renderToStaticMarkup(createElement(PoTrackingList, { data: { ...page, rows: page.rows.map(toPoLineViewDto) }, report, today: "2026-11-10" }));
     expect(listHtml).toContain("4032500121");
     expect(listHtml).toContain("U02CFARSS-0012-BE0");
     expect(listHtml).toContain("ข้อมูลจำนวนไม่ครบ");

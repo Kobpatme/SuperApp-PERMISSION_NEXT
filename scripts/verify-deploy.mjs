@@ -1,4 +1,23 @@
 import { parseArgs } from 'node:util';
+
+const MINIMUM_AUDIT_HASH_SECRET_LENGTH = 32;
+let warnedAboutAuditHashSecret = false;
+
+export function assertAuditHashSecretConfigured(
+  secret = process.env.AUDIT_HASH_SECRET,
+  nodeEnv = process.env.NODE_ENV,
+) {
+  const valid = typeof secret === 'string' && secret.trim().length >= MINIMUM_AUDIT_HASH_SECRET_LENGTH;
+  if (valid) return;
+
+  const message = `AUDIT_HASH_SECRET must be configured with at least ${MINIMUM_AUDIT_HASH_SECRET_LENGTH} characters`;
+  if (nodeEnv === 'production') throw new Error(message);
+  if (!warnedAboutAuditHashSecret) {
+    warnedAboutAuditHashSecret = true;
+    console.warn(message);
+  }
+}
+
 export async function verifyDeploy(url, expected, fetcher=fetch) {
   const base=new URL(url);if(!['http:','https:'].includes(base.protocol)||base.username||base.password)throw Error('Use an HTTP(S) base URL without credentials');
   if(!/^[a-f0-9]{7,64}$/i.test(expected))throw Error('Expected commit must be a SHA (at least 7 characters)');
@@ -9,6 +28,6 @@ export async function verifyDeploy(url, expected, fetcher=fetch) {
   return {status:body.status,shortCommit:actual};
 }
 if(process.argv[1]?.replaceAll('\\','/').endsWith('/verify-deploy.mjs')){
- try {const {values}=parseArgs({options:{url:{type:'string'},'expect-commit':{type:'string'}}});if(!values.url||!values['expect-commit'])throw Error('Usage: --url <base> --expect-commit <sha>');const result=await verifyDeploy(values.url,values['expect-commit']);console.log(`Verified ready build ${result.shortCommit}`);}
+ try {assertAuditHashSecretConfigured();const {values}=parseArgs({options:{url:{type:'string'},'expect-commit':{type:'string'}}});if(!values.url||!values['expect-commit'])throw Error('Usage: --url <base> --expect-commit <sha>');const result=await verifyDeploy(values.url,values['expect-commit']);console.log(`Verified ready build ${result.shortCommit}`);}
  catch(error){console.error(error.message);process.exitCode=1;}
 }

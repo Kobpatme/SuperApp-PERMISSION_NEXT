@@ -30,3 +30,4 @@
 .dialog form { display: grid; gap: var(--space-3); }
 .linkButton { color: var(--color-brand); text-decoration: underline; }
 @media (max-width: 768px) { .workspace button, .field input, .field select, .tabs a { min-height: var(--size-control-touch); } .panel { padding: var(--space-3); } .map { height: 300px; } }
+@media (max-width: 360px) { .dialog { width:calc(100vw - 16px); max-height:calc(100dvh - 16px); padding:var(--space-3); } .dialog > .actions { align-items:stretch; flex-direction:column; } .dialog > .actions > button { width:100%; } }

@@ -31,7 +31,10 @@ function loginKeys(email: string, ipAddress?: string): LoginRateLimitKey[] {
 
 function unknownAccountAuditHash(email: string) {
   const configuredSecret = process.env.APP_AUTH_AUDIT_SECRET;
-  const existingServerSecret = process.env.AUDIT_HASH_SECRET || process.env.DATABASE_URL;
+  const auditHashSecret = process.env.AUDIT_HASH_SECRET;
+  // DATABASE_URL is tolerated only as a local-development fallback; production HMAC keys must be dedicated secrets.
+  const developmentFallback = process.env.NODE_ENV === "production" ? undefined : process.env.DATABASE_URL;
+  const existingServerSecret = auditHashSecret || developmentFallback;
   if (!configuredSecret && !existingServerSecret) throw new Error("Auth audit HMAC secret is unavailable");
   const key = configuredSecret || createHmac("sha256", existingServerSecret!).update("permission-next:auth-audit:v1").digest();
   return createHmac("sha256", key).update(email, "utf8").digest("hex").slice(0, 32);

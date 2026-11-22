@@ -11,6 +11,7 @@ import { DatasetWorkspace } from "@/components/map-workspace/dataset-workspace";
 import { styles, Field, ErrorMessage, Button } from "@/components/map-workspace/ui";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { ErrorState, type ErrorInfo } from "@/components/ui/error-state";
+import { copy } from "@/lib/copy";
 
 
 import provinceNames from "./province-names.json";
@@ -38,7 +39,7 @@ export async function readApi<T>(path: string, init?: RequestInit): Promise<T> {
   return value as T;
 }
 const post = <T,>(path: string, value: unknown) => readApi<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value) });
-const label = { new: "New — เพิ่มใหม่", same: "Same — เหมือนเดิม", remove: "Remove — นำออก" };
+const label = { new: copy.glossary.changeNew, same: copy.glossary.changeSame, remove: copy.glossary.changeRemove };
 
 type ResultProject = { id: string; title: string;version:number; snapshot: ProjectSnapshot; fee: { total: string; subtotal: string; surcharge: string; incomplete: boolean } | null; totalSegments: number };
 type Permissions = string[];

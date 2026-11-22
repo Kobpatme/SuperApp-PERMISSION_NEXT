@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { deriveLineTotals, type PoLineView, type PoListQuery } from "@/modules/po-tracking/domain";
+import { deriveLineTotals, toPoLineViewDto, type PoLineView, type PoLineViewDto, type PoListQuery } from "@/modules/po-tracking/domain";
 import type { PoReport } from "@/modules/po-tracking/service";
 import { PoTrackingList, PoTrackingReport } from "./po-tracking-list";
 import { PoLineDetail } from "./po-line-detail";
@@ -12,20 +12,20 @@ vi.mock("./po-forms", () => ({
   ManualLineForm: () => <p>manual-line-form</p>,
 }));
 
-function line(overrides: Partial<PoLineView> & { id: string; poNumber: string; materialCode: string }): PoLineView {
+function line(overrides: Partial<PoLineView> & { id: string; poNumber: string; materialCode: string }): PoLineViewDto {
   const { id, poNumber, materialCode, ...rest } = overrides;
   const totals = deriveLineTotals({
     orderedQty: overrides.orderedQty !== undefined ? overrides.orderedQty : "10",
     initialReceivedQty: overrides.initialReceivedQty !== undefined ? overrides.initialReceivedQty : "4",
     receiptQty: overrides.receiptQty !== undefined ? overrides.receiptQty : "0",
   });
-  return {
+  return toPoLineViewDto({
     id, origin: "import", poNumber, materialCode, description: "Test material", unit: "PC", orderedQty: "10",
     initialReceivedQty: "4", receiptQty: "0", receiptCount: 0, unitPrice: "100", poAmount: "1000",
     sourceOutstandingQty: "6", poReleaseDate: "2026-10-01", lastGrDate: null, etaDate: null, etaText: null,
     orderCode: "HAM026", vendorCode: "999", vendorName: "ทดสอบผู้ขาย", status: "open", note: "", version: 1,
     sourceId: "PO 26-10-26!3", ...rest, totals,
-  };
+  });
 }
 
 const query: PoListQuery = { q: "", unit: "", status: "", delivery: "", order: "", page: 1 };

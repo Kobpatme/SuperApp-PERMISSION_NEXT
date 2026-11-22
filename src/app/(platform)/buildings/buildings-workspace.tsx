@@ -18,6 +18,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { SavedViews } from "@/components/ui/saved-views";
 import { BulkBar } from "@/components/ui/bulk-bar";
+import type { BulkOperationInput, BulkOperationResult } from "@/lib/bulk-operations";
 import "./buildings-presentation.css";
 
 type FilterKey = "status" | "group" | "type" | "installType" | "surveyType" | "area";
@@ -55,7 +56,7 @@ function matchesBuildingQuery(text: string, query: string) {
   return query.split(/\s+/).filter(Boolean).every((token) => text.includes(token));
 }
 
-export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = false, initialQuery = "", initialFilters = emptyFilters, apiKey = "", initialView = "map", initialSelectedId = "", initialProvince = "", initialMode = "buildings", initialCategory = "CAPEX", initialHeatMetric = "building_count", initialFromDate = "", initialToDate = "", truncated = false, loadedCount = buildings.length, scopeCap = 10000, initialFiltersOpen = false }: { buildings: PermissionBuildingRow[]; total: number; aggregates?: BuildingAggregateCounts | null; canCreate?: boolean; initialQuery?: string; initialFilters?: Filters; apiKey?: string; initialView?: "map" | "list"; initialSelectedId?: string; initialProvince?: string; initialMode?: string; initialCategory?: string; initialHeatMetric?: string; initialFromDate?: string; initialToDate?: string; truncated?: boolean; loadedCount?: number; scopeCap?: number; initialFiltersOpen?: boolean }) {
+export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = false, canBulkUpdate = false, bulkAction, initialQuery = "", initialFilters = emptyFilters, apiKey = "", initialView = "map", initialSelectedId = "", initialProvince = "", initialMode = "buildings", initialCategory = "CAPEX", initialHeatMetric = "building_count", initialFromDate = "", initialToDate = "", truncated = false, loadedCount = buildings.length, scopeCap = 10000, initialFiltersOpen = false }: { buildings: PermissionBuildingRow[]; total: number; aggregates?: BuildingAggregateCounts | null; canCreate?: boolean; canBulkUpdate?: boolean; bulkAction?: (rows: BulkOperationInput[]) => Promise<BulkOperationResult>; initialQuery?: string; initialFilters?: Filters; apiKey?: string; initialView?: "map" | "list"; initialSelectedId?: string; initialProvince?: string; initialMode?: string; initialCategory?: string; initialHeatMetric?: string; initialFromDate?: string; initialToDate?: string; truncated?: boolean; loadedCount?: number; scopeCap?: number; initialFiltersOpen?: boolean }) {
   const router = useRouter();
   const hydrationRef = useRef(false);
   const suppressUrlWriteRef = useRef(false);
@@ -98,6 +99,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
   const [documentReload, setDocumentReload] = useState(0);
   const [copyMessage, setCopyMessage] = useState("");
   const [selection, setSelection] = useState<Set<string>>(new Set());
+  const [bulkResult, setBulkResult] = useState<BulkOperationResult | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const dismiss = () => setSelectedId(null);
   const selected = buildings.find((item) => item.id === selectedId) ?? null;
@@ -288,7 +290,8 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
 
     {view === "list" && <section className="permission-overview-list" aria-label="รายการอาคาร">
       <div className="permission-overview-list-head"><div><span>ข้อมูลอาคาร</span><h2>รายการอาคาร</h2></div><span>{number(visible.length)} รายการที่แสดง</span><label><input type="checkbox" aria-label="เลือกอาคารทุกแถวในหน้านี้" checked={visible.length > 0 && selectedVisible.length === visible.length} onChange={(event) => setSelection(event.target.checked ? new Set(visible.map((item) => item.id)) : new Set())}/> เลือกทั้งหมดในหน้านี้</label></div>
-      <BulkBar selectedCount={selectedVisible.length} onClear={() => setSelection(new Set())} actions={[]}/>
+      <BulkBar selectedCount={selectedVisible.length} onClear={() => setSelection(new Set())} actions={canBulkUpdate && bulkAction ? [{ id: "permission-check", label: "ส่งตรวจ Permission", destructive: true, consequence: "สถานะของอาคารที่เลือกจะเปลี่ยนเป็น Check Permission", run: async () => { const result = await bulkAction(selectedVisible.map((item) => ({ id: item.id, key: item.code || item.nameTh }))); setBulkResult(result); setSelection(new Set(result.rows.filter((row) => row.outcome === "failed").map((row) => row.id))); if (result.successful) router.refresh(); return result; } }] : []}/>
+      {bulkResult && <section className="permission-bulk-results" role="status" aria-label="ผลการเปลี่ยนสถานะอาคาร"><strong>{bulkResult.message}</strong>{bulkResult.rows.some((row) => row.outcome === "failed") && <ul>{bulkResult.rows.filter((row) => row.outcome === "failed").map((row) => <li key={row.id}><b>{row.key}</b><span>{row.reason || "ดำเนินการไม่สำเร็จ"}</span></li>)}</ul>}</section>}
       <div className="permission-overview-list-scroll">
         {visible.length ? <div className="permission-overview-grid">{visible.map((item) => <article className="permission-overview-card" key={item.id}>
           <input type="checkbox" aria-label={`เลือกอาคาร ${item.code || item.nameTh}`} checked={selection.has(item.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })}/>

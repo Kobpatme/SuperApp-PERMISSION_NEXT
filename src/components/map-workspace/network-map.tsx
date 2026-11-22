@@ -2,6 +2,7 @@
 import { useEffect,useRef,useState } from "react";
 import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
+import { copy } from "@/lib/copy";
 import { Field as FormField } from "./ui";
 import type { RouteLine,Segment,Site } from "@/modules/permission-out/domain";
 import type { Area } from "@/modules/permission-out/geography";
@@ -10,7 +11,7 @@ export type MapSite=Site&{datasetId:string};
 type ReferenceFeature={key:string;name:string;coords?:[number,number][];geometry?:{type:"Polygon";coordinates:[number,number][][]}};
 type MapProps={title:string;segments?:Segment[];sites?:MapSite[];areas?:Area[];routes?:RouteLine[];selectedRoute?:RouteLine|null;selectedSite?:MapSite|null;onRouteSelect?:(route:RouteLine)=>void;onSiteSelect?:(site:MapSite)=>void;loadReferences?:()=>Promise<{items:ReferenceFeature[];limited:boolean}>;detail?:React.ReactNode;onDetailClose?:()=>void;filterOverlay?:React.ReactNode;toolbarTarget?:HTMLElement|null};
 const empty:never[]=[];
-const statusLabel={new:"New — เพิ่มใหม่",same:"Same — เหมือนเดิม",remove:"Remove — นำออก"};
+const statusLabel={new:copy.glossary.changeNew,same:copy.glossary.changeSame,remove:copy.glossary.changeRemove};
 export function NetworkMap({title,segments=empty,sites=empty,areas=empty,routes=empty,selectedRoute,selectedSite,onRouteSelect,onSiteSelect,loadReferences,detail,onDetailClose,filterOverlay,toolbarTarget}:MapProps){
  const element=useRef<HTMLDivElement>(null),mapRef=useRef<import("leaflet").Map|null>(null),boundsRef=useRef<import("leaflet").LatLngBounds|null>(null);
  const events=useRef({onRouteSelect,onSiteSelect});useEffect(()=>{events.current={onRouteSelect,onSiteSelect};},[onRouteSelect,onSiteSelect]);

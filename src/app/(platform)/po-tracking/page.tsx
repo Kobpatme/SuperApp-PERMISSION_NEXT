@@ -3,7 +3,7 @@ import { AccessDenied } from "@/components/access-denied";
 import { PageHeader } from "@/components/ui/page-header";
 import { getAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
-import { poListQuerySchema } from "@/modules/po-tracking/domain";
+import { poListQuerySchema, toPoLineViewDto } from "@/modules/po-tracking/domain";
 import { getPoReport, listPoLines, poPermissions } from "@/modules/po-tracking/service";
 import { PoTrackingList, PoTrackingReport } from "@/features/po-tracking/po-tracking-list";
 import "@/features/po-tracking/po-tracking.css";
@@ -32,12 +32,13 @@ export default async function PoTrackingPage({ searchParams }: { searchParams: P
     listPoLines(actor, {...query,...(after?{after}:{}),...(before?{before}:{})}),
     canReport ? getPoReport(actor) : Promise.resolve(null),
   ]);
+  const clientData = { ...data, rows: data.rows.map(toPoLineViewDto) };
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
   return <div data-ui-screen="po-tracking">
     <PageHeader title="ติดตาม PO" description="ติดตามใบสั่งซื้อ การรับของ ยอดคงค้าง และ ETA จากข้อมูล PO Pending"
       parent={{ label: "ภาพรวม", href: "/" }} />
     {wantsReport && report
       ? <PoTrackingReport report={report} canManage={canCreate} />
-      : <PoTrackingList data={data} report={report} today={today} canManage={canCreate} />}
+      : <PoTrackingList data={clientData} report={report} today={today} canManage={canCreate} />}
   </div>;
 }

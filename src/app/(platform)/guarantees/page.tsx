@@ -2,12 +2,14 @@ import { copy } from "@/lib/copy";
 import type { Metadata } from "next";
 export const metadata: Metadata = { title: copy.pages.guarantees };
 import { AccessDenied } from "@/components/access-denied";
-import { DepositWorkspace } from "@/components/deposit-workspace";
+import { DepositWorkspace } from "@/features/guarantees/deposit-workspace";
 import { getAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import { isInstallationTeamPending } from "@/lib/deposit-v2-domain";
 import { depositPreviewItems } from "@/lib/deposit-v2-preview";
 import { canCreateDepositWorkItem, listDepositWorkItems } from "@/lib/deposit-v2-server";
+import { hasAnyBulkCapability } from "@/lib/deposit-bulk-operations";
+import { sendGuaranteesToFinance } from "./bulk-actions";
 import "./deposit.css";
 
 export default async function GuaranteesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -25,6 +27,8 @@ export default async function GuaranteesPage({ searchParams }: { searchParams: P
     <DepositWorkspace items={data.items} preview={preview} state={data.state} truncated={data.truncated}
       generatedAt={data.generatedAt}
       canCreate={canCreateDepositWorkItem(access)}
+      canBulkFinance={hasAnyBulkCapability(access.subject, ["guarantee.case.update", "guarantee.case.manage"])}
+      bulkAction={sendGuaranteesToFinance}
       personalUserId={access.userId}
       requestedTeamId={requestedTeamId}
       canViewTlWorkspace={canViewTlWorkspace}

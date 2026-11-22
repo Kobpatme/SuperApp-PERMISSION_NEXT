@@ -35,7 +35,7 @@ describe("core utility composition", () => {
   });
 
   it("uses the shared dialog surface for notification states", () => {
-    const html = renderToStaticMarkup(<NotificationCenter inbox={{ state: "ready", unread: 0, items: [], canUpdate: false }}/>);
+    const html = renderToStaticMarkup(<NotificationCenter inbox={{ state: "ready", unread: 0, items: [], canUpdate: false, hasMore: false }}/>);
 
     expect(html).toContain("core-utility-dialog");
     expect(html).toContain("การแจ้งเตือน");

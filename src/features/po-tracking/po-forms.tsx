@@ -12,7 +12,7 @@ import { FormActions, FormField, FormGrid, FormSection, mapFieldErrors } from "@
 import { copy } from "@/lib/copy";
 import { useUnsavedGuard } from "@/lib/use-unsaved-guard";
 import {
-  formatQty, poStatusLabels, poUnitLabels, type PoLineView, type PoUnit,
+  formatQty, poStatusLabels, poUnitLabels, type PoLineViewDto, type PoUnit,
 } from "@/modules/po-tracking/domain";
 
 const initial: PoActionState = { ok: false, message: "" };
@@ -22,7 +22,7 @@ function today() {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 }
 
-export function ReceiptForm({ line, disabled }: { line: PoLineView; disabled: boolean }) {
+export function ReceiptForm({ line, disabled }: { line: PoLineViewDto; disabled: boolean }) {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [state, action, pending] = useActionState(async (previous: PoActionState, data: FormData) => {
@@ -201,7 +201,7 @@ export function ManualPoForm() {
 }
 
 /** Full master-data editor for a line created in the app (imported lines use LineControlForm). */
-export function ManualLineForm({ line }: { line: PoLineView }) {
+export function ManualLineForm({ line }: { line: PoLineViewDto }) {
   const router = useRouter();
   const [state, action, pending] = useActionState(updateManualLineAction, initial);
   useEffect(() => { if (state.ok) router.refresh(); }, [state, router]);
@@ -242,7 +242,7 @@ export function ManualLineForm({ line }: { line: PoLineView }) {
   </form>;
 }
 
-export function LineControlForm({ line }: { line: PoLineView }) {
+export function LineControlForm({ line }: { line: PoLineViewDto }) {
   const router = useRouter();
   const [state, action, pending] = useActionState(async (previous: PoActionState, data: FormData) => updateLineAction(previous, data), initial);
   useEffect(() => { if (state.ok) router.refresh(); }, [state, router]);

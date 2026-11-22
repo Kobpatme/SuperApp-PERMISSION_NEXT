@@ -4,7 +4,7 @@ import { TableRegion } from "@/components/ui/table-region";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
   formatAmount, formatIsoDate, formatQty, poDeliveryLabels, poOriginLabels, poStatusLabels, poUnitLabels,
-  type PoDeliveryState, type PoLineView, type PoReceiptView,
+  type PoDeliveryState, type PoLineViewDto, type PoReceiptView,
 } from "@/modules/po-tracking/domain";
 import { LineControlForm, ManualLineForm, ReceiptCorrectionForm, ReceiptForm } from "./po-forms";
 
@@ -15,7 +15,7 @@ function Info({ label, children }: { label: string; children: React.ReactNode })
 }
 
 export function PoLineDetail({ line, receipts, importRun, priceVisible, canRecord, canCorrect, canManage }: {
-  line: PoLineView & { importSnapshot: string | null };
+  line: PoLineViewDto & { importSnapshot: string | null };
   receipts: PoReceiptView[];
   importRun: { snapshot: string; finishedAt: string | null; sourceCount: number; importedCount: number } | null;
   priceVisible: boolean;
@@ -45,7 +45,7 @@ export function PoLineDetail({ line, receipts, importRun, priceVisible, canRecor
         <Info label={manual ? "รับก่อนเริ่มติดตาม" : "รับนำเข้าจากไฟล์"}>{line.initialReceivedQty === null ? <span className="po-warning">ข้อมูลไม่ครบ</span> : `${formatQty(line.initialReceivedQty)} ${line.unit}`}</Info>
         <Info label="รับของใหม่ (รายการ)">{formatQty(line.receiptQty)} {line.unit} · {line.receiptCount} รายการ</Info>
         <Info label="รับรวม">{line.totals.received === null ? <span className="po-warning">คำนวณไม่ได้</span> : `${formatQty(line.totals.received)} ${line.unit}`}</Info>
-        <Info label="คงค้าง">{line.totals.outstanding === null ? <span className="po-warning">คำนวณไม่ได้</span> : <strong className={line.totals.outstanding.gt(0) ? "po-outstanding" : undefined}>{formatQty(line.totals.outstanding)} {line.unit}</strong>}</Info>
+        <Info label="คงค้าง">{line.totals.outstanding === null ? <span className="po-warning">คำนวณไม่ได้</span> : <strong className={Number(line.totals.outstanding) > 0 ? "po-outstanding" : undefined}>{formatQty(line.totals.outstanding)} {line.unit}</strong>}</Info>
         <Info label="หน่วยนับ">{line.unit} · {poUnitLabels[line.unit]}</Info>
         <Info label="ETA">{line.etaDate ? formatIsoDate(line.etaDate) : line.etaText || null}</Info>
         <Info label="Project code">{line.orderCode}</Info>

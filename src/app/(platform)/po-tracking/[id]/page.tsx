@@ -4,6 +4,7 @@ import { AccessDenied } from "@/components/access-denied";
 import { PageHeader } from "@/components/ui/page-header";
 import { getAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
+import { toPoLineViewDto } from "@/modules/po-tracking/domain";
 import { getPoLine, poPermissions } from "@/modules/po-tracking/service";
 import { PoLineDetail } from "@/features/po-tracking/po-line-detail";
 import "@/features/po-tracking/po-tracking.css";
@@ -21,7 +22,7 @@ export default async function PoTrackingDetailPage({ params }: { params: Promise
   return <div data-ui-screen="po-tracking-detail">
     <PageHeader title={`PO ${data.line.poNumber}`} description={`${data.line.materialCode} · ${data.line.description}`}
       parent={{ label: "ติดตาม PO", href: "/po-tracking" }} />
-    <PoLineDetail line={data.line} receipts={data.receipts} importRun={data.importRun}
+    <PoLineDetail line={{ ...toPoLineViewDto(data.line), importSnapshot: data.line.importSnapshot }} receipts={data.receipts} importRun={data.importRun}
       priceVisible={priceVisible}
       canRecord={isAuthorized(access.subject, poPermissions.receiptRecord)}
       canCorrect={isAuthorized(access.subject, poPermissions.receiptCorrect)}

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "source": "Permission_Next (owner-directed copy 2026-11-20)",
+  "sourceAppSha256": "0cc347eef6c4969503945592458abc7207a34252b8456fcefd85c1d9066a52d9",
+  "sourceRegistryUpdateTime": "2026-07-27T05:31:34.931080Z",
+  "installation": {
+    "version": 1,
+    "meters_per_floor": 5,
+    "cable_rate_per_meter": 158.36,
+    "equipment_cost": 2200,
+    "odf_cost": 200,
+    "splice_cost": 400,
+    "floor_count_mode": "inclusive",
+    "cable_route_basis": "total_distance"
+  },
+  "formulas": {
+    "L1": {
+      "allowed_fee_per_meter_bases": [
+        "none"
+      ],
+      "allowed_annual_fee_per_meter_bases": [
+        "none"
+      ],
+      "horizontal_mode": "none",
+      "version": "1",
+      "default_shaft_times": "1",
+      "allowed_core_rent_modes": [
+        "none"
+      ],
+      "fee_per_meter_basis": "none",
+      "default_contract_years": "1",
+      "enabled": true,
+      "fixed_capex_fields": [
+        "main_fee"
+      ],
+      "horizontal_distance_basis": "indoor",
+      "allowed_horizontal_distance_bases": [
+        "indoor"
+      ],
+      "refundable_fields": [
+        "damage_deposit"
+      ],
+      "default_ot_nights": "0",
+      "allowed_horizontal_modes": [
+        "none"
+      ],
+      "default_circuit_count": "1",
+      "recurring_fields": [],
+      "core_rent_mode": "none",
+      "annual_fee_per_meter_basis": "none",
+      "shaft_mode": "none",
+      "allowed_shaft_modes": [
+        "none"
+      ]
+    },
+    "L2": {
+      "allowed_core_rent_modes": [
+        "none",
+        "by_contract"
+      ],
+      "fee_per_meter_basis": "none",
+      "fixed_capex_fields": [
+        "insurance_fee",
+        "engineer_sign_fee",
+        "main_fee",
+        "customer_fee",
+        "circuit_activation_fee",
+        "coordination_fee",
+        "ot_fee_per_night"
+      ],
+      "enabled": true,
+      "recurring_fields": [
+        "monthly_fee",
+        "annual_fee"
+      ],
+      "allowed_fee_per_meter_bases": [
+        "none",
+        "indoor"
+      ],
+      "horizontal_distance_basis": "indoor",
+      "allowed_horizontal_distance_bases": [
+        "indoor"
+      ],
+      "version": "1",
+      "default_contract_years": "1",
+      "default_shaft_times": "1",
+      "annual_fee_per_meter_basis": "none",
+      "allowed_shaft_modes": [
+        "none",
+        "per_floor",
+        "per_meter",
+        "per_time"
+      ],
+      "horizontal_mode": "none",
+      "default_circuit_count": "1",
+      "core_rent_mode": "none",
+      "allowed_horizontal_modes": [
+        "none",
+        "fixed"
+      ],
+      "allowed_annual_fee_per_meter_bases": [
+        "none",
+        "indoor"
+      ],
+      "refundable_fields": [
+        "damage_deposit",
+        "contract_deposit"
+      ],
+      "shaft_mode": "none",
+      "default_ot_nights": "0"
+    },
+    "L3": {
+      "fixed_capex_fields": [
+        "insurance_fee",
+        "engineer_sign_fee",
+        "main_fee",
+        "customer_fee",
+        "circuit_activation_fee",
+        "coordination_fee",
+        "ot_fee_per_night"
+      ],
+      "default_contract_years": "1",
+      "enabled": true,
+      "horizontal_distance_basis": "indoor",
+      "version": "1",
+      "allowed_horizontal_distance_bases": [
+        "indoor"
+      ],
+      "refundable_fields": [
+        "damage_deposit",
+        "contract_deposit"
+      ],
+      "allowed_shaft_modes": [
+        "none",
+        "per_floor",
+        "per_meter"
+      ],
+      "default_ot_nights": "0",
+      "horizontal_mode": "none",
+      "default_circuit_count": "1",
+      "annual_fee_per_meter_basis": "none",
+      "allowed_annual_fee_per_meter_bases": [
+        "none",
+        "indoor"
+      ],
+      "recurring_fields": [
+        "monthly_fee",
+        "annual_fee"
+      ],
+      "default_shaft_times": "1",
+      "allowed_core_rent_modes": [
+        "none",
+        "by_contract"
+      ],
+      "allowed_fee_per_meter_bases": [
+        "none",
+        "indoor"
+      ],
+      "fee_per_meter_basis": "none",
+      "shaft_mode": "none",
+      "allowed_horizontal_modes": [
+        "none"
+      ],
+      "core_rent_mode": "none"
+    }
+  }
+}

@@ -39,6 +39,24 @@ export type PoLineTotals = {
   overReceived: boolean;
 };
 
+export type PoLineTotalsDto = {
+  ordered: string | null;
+  received: string | null;
+  outstanding: string | null;
+  delivery: PoDeliveryState;
+  overReceived: boolean;
+};
+
+export function toPoLineTotalsDto(totals: PoLineTotals): PoLineTotalsDto {
+  return {
+    ordered: totals.ordered?.toString() ?? null,
+    received: totals.received?.toString() ?? null,
+    outstanding: totals.outstanding?.toString() ?? null,
+    delivery: totals.delivery,
+    overReceived: totals.overReceived,
+  };
+}
+
 /** Outstanding is always derived: ordered − (imported aggregate received + active receipt events). */
 export function deriveLineTotals(input: PoLineTotalsInput): PoLineTotals {
   const ordered = input.orderedQty === null || input.orderedQty === "" ? null : new Decimal(input.orderedQty);
@@ -226,6 +244,14 @@ export type PoLineView = {
   sourceId: string | null;
   totals: PoLineTotals;
 };
+
+export type PoLineViewDto = Omit<PoLineView, "totals"> & {
+  totals: PoLineTotalsDto;
+};
+
+export function toPoLineViewDto(line: PoLineView): PoLineViewDto {
+  return { ...line, totals: toPoLineTotalsDto(line.totals) };
+}
 
 export type PoReceiptView = {
   id: string;
