@@ -1,4 +1,4 @@
-import { beforeEach,describe,expect,it,vi } from "vitest";
+import { afterEach,beforeEach,describe,expect,it,vi } from "vitest";
 vi.mock("server-only",()=>({}));
 const fixture=vi.hoisted(()=>({ identity:{ok:true,user:{id:"00000000-0000-4000-8000-000000000001"}} as {ok:boolean;user?:{id:string};response?:Response},allowed:true,list:vi.fn(),formula:vi.fn() }));
 vi.mock("@/lib/request-context",()=>({requireApiIdentity:async()=>fixture.identity}));
@@ -6,13 +6,13 @@ vi.mock("@/lib/access",()=>({getAccessContext:async()=>({allowed:fixture.allowed
 vi.mock("./service",async importOriginal=>({...await importOriginal<typeof import("./service")>(),listDatasets:fixture.list,createFormula:fixture.formula}));
 import { permissionOutApi } from "./api";
 import { hasSameOrigin } from "@/lib/request-origin";
-beforeEach(()=>{fixture.identity={ok:true,user:{id:"00000000-0000-4000-8000-000000000001"}};fixture.allowed=true;fixture.list.mockReset().mockResolvedValue([]);fixture.formula.mockReset().mockResolvedValue({id:"test"});});
+beforeEach(()=>{vi.stubEnv("APP_ORIGIN","http://localhost");vi.stubEnv("TRUSTED_PROXY_COUNT","0");fixture.identity={ok:true,user:{id:"00000000-0000-4000-8000-000000000001"}};fixture.allowed=true;fixture.list.mockReset().mockResolvedValue([]);fixture.formula.mockReset().mockResolvedValue({id:"test"});});
+afterEach(()=>vi.unstubAllEnvs());
 describe("Permission Out API boundary",()=>{
-  it("validates the browser Host when Next's internal listen URL differs and ignores forwarded-host injection",()=>{
-    const request=(origin:string,host="workspace.example",forwarded="evil.example")=>new Request("http://127.0.0.1/api/permission-out/formulas",{headers:{origin,host,"x-forwarded-host":forwarded}});
-    expect(hasSameOrigin(request("http://workspace.example"))).toBe(true);
-    for(const origin of ["http://evil.example","http://workspace.example:9999","https://workspace.example","null",""])expect(hasSameOrigin(request(origin))).toBe(false);
-    expect(hasSameOrigin(request("http://workspace.example","workspace.example/evil"))).toBe(false);
+  it("uses the configured canonical origin instead of Host or untrusted forwarding headers",()=>{
+    const request=(origin:string,host="attacker.example",forwarded="evil.example")=>new Request("http://127.0.0.1/api/permission-out/formulas",{headers:{origin,host,"x-forwarded-host":forwarded}});
+    expect(hasSameOrigin(request("http://localhost"))).toBe(true);
+    for(const origin of ["http://evil.example","http://attacker.example","https://localhost","null",""])expect(hasSameOrigin(request(origin))).toBe(false);
   });
   it("rejects unauthenticated and disabled-module calls before querying business data",async()=>{
     fixture.identity={ok:false,response:new Response(null,{status:401})};

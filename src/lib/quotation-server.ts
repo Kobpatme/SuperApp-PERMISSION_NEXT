@@ -8,8 +8,23 @@ import { isAuthorized } from "./authorization";
 import { runMaterialChange, type MaterialChange } from "./material-change";
 import { calculateBuildingQuotation, pricingPolicySchema, quotationInputSchema } from "./permission-pricing";
 import { assertIndependentApproval } from "./pricing-domain";
+import { logEvent } from "./logger";
 
 const uuid = z.string().uuid();
+let missingReferenceFunctionLogged = false;
+export async function allocateQuotationReference(tx: DatabaseTransaction, id: string) {
+  try {
+    const [allocated] = await tx.execute<{ reference: string }>(sql`select public.next_reference('quotation') as reference`);
+    return allocated.reference;
+  } catch (error) {
+    if (!error || typeof error !== "object" || !("code" in error) || error.code !== "42883") throw error;
+    if (!missingReferenceFunctionLogged) {
+      missingReferenceFunctionLogged = true;
+      logEvent("warn", "reference.next_reference.missing", { kind: "quotation", fallback: "legacy_id" });
+    }
+    return `PN-${id.slice(0, 12).toUpperCase()}`;
+  }
+}
 function requireAccess(access: AccessContext) {
   if (!access.allowed || access.isDevelopmentSession || access.passwordChangeRequired || !process.env.DATABASE_URL) throw Error("ต้องเชื่อมบัญชีและฐานข้อมูลกลางก่อนดำเนินการ");
 }
@@ -79,9 +94,9 @@ export async function saveQuotation(raw: { id?: string; requestId: string; build
     const version = (existing?.currentVersion ?? 0) + 1;
     const event = change(access, existing ? "pricing.estimate.version_created" : "pricing.estimate.created", id, building.id, resource.ownerId, resource.teamId, version);
     event.audit.after = { ...event.audit.after, conditionVersionId: condition.id, policyId: policy?.id ?? null, total: calculation.total };
-    const [allocated] = !existing ? await tx.execute<{ reference: string }>(sql`select public.next_reference('quotation') as reference`) : [];
+    const reference = !existing ? await allocateQuotationReference(tx, id) : undefined;
     await runMaterialChange(event, async transaction => {
-      if (!existing) await transaction.insert(priceEstimates).values({ id, estimateNumber: allocated!.reference, buildingId: building.id, ownerId: access.userId, teamId: building.ownerTeamId });
+      if (!existing) await transaction.insert(priceEstimates).values({ id, estimateNumber: reference!, buildingId: building.id, ownerId: access.userId, teamId: building.ownerTeamId });
       else await transaction.update(priceEstimates).set({ currentVersion: version, status: "draft", submittedBy: null, updatedAt: new Date() }).where(eq(priceEstimates.id, id));
       await transaction.insert(priceEstimateVersions).values({ estimateId: id, version, conditionVersionId: condition.id, policyId: policy?.id ?? null,
         conditionSnapshot: { conditions: condition.conditions, fees, calculation, building: { id: building.id, code: building.code, nameTh: building.nameTh } },

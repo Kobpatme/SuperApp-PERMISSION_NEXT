@@ -13,7 +13,7 @@ const id = "00000000-0000-4000-8000-000000000901";
 function request(input: unknown = { nameTh: "อาคารทดสอบ" }, origin = "http://localhost:3000") {
   return new Request("http://localhost:3000/api/buildings", { method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(input) });
 }
-beforeEach(() => { vi.clearAllMocks(); mocks.access.mockResolvedValue({ userId: id, allowed: true, passwordChangeRequired: false }); mocks.save.mockResolvedValue(id); });
+beforeEach(() => { vi.stubEnv("APP_ORIGIN", "http://localhost:3000"); vi.clearAllMocks(); mocks.access.mockResolvedValue({ userId: id, allowed: true, passwordChangeRequired: false }); mocks.save.mockResolvedValue(id); });
 describe("building editor API guards", () => {
   it("rejects missing identity, forced password and cross-origin calls before mutation", async () => {
     mocks.access.mockResolvedValueOnce({ userId: "" }); expect((await mutateBuildingRequest(request())).status).toBe(401);

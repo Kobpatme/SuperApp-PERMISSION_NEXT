@@ -6,30 +6,34 @@ import { logEvent } from "@/lib/logger";
 
 const windowMs = 15 * 60 * 1000;
 const limits = { email: 5, ip: 20 } as const;
+const globalLoginKey: LoginRateLimitKey = { kind: "ip", value: "__global_login__" };
 const perAccountProgressiveDelay = { 1: 0, 2: 2, 3: 5, 4: 15, 5: 60 } as const;
 
 export type LoginRateLimitKey = { kind: keyof typeof limits; value: string };
 
-let proxyWarningLogged = false;
-function warnIfProxyUnconfigured(): string | undefined {
-  if (proxyWarningLogged) return undefined;
-  const count = Number.parseInt(process.env.TRUSTED_PROXY_COUNT || "0", 10);
-  if (!Number.isInteger(count) || count < 1) {
-    const isProd = process.env.NODE_ENV === "production";
-    const msg = "TRUSTED_PROXY_COUNT is not set or invalid; IP-based rate limiting is DISABLED. Per-account progressive delay will still apply. Set TRUSTED_PROXY_COUNT to the number of trusted proxies in front of this app.";
-    if (isProd) {
-      logEvent("warn", "auth.rate_limit.proxy_unconfigured", { message: msg });
-    } else {
-      console.warn(`[auth-rate-limit] ${msg}`);
-    }
-    proxyWarningLogged = true;
-    return msg;
+let globalFallbackWarningLogged = false;
+function warnIfGlobalFallbackActive(): string | undefined {
+  if (globalFallbackWarningLogged) return undefined;
+  const isProd = process.env.NODE_ENV === "production";
+  const msg = "No trusted client IP is available; a shared global login rate-limit bucket and per-account progressive delay remain active. Configure TRUSTED_PROXY_COUNT to enable per-client throttling.";
+  if (isProd) {
+    logEvent("warn", "auth.rate_limit.global_fallback", { message: msg });
+  } else {
+    console.warn(`[auth-rate-limit] ${msg}`);
   }
-  return undefined;
+  globalFallbackWarningLogged = true;
+  return msg;
 }
 
 function cleanKeys(keys: LoginRateLimitKey[]) {
   return keys.filter((key, index, all) => key.value && all.findIndex((candidate) => candidate.kind === key.kind && candidate.value === key.value) === index);
+}
+
+export function normalizeLoginRateLimitKeys(keys: LoginRateLimitKey[]) {
+  const normalized = cleanKeys(keys);
+  if (normalized.some((key) => key.kind === "ip")) return normalized;
+  warnIfGlobalFallbackActive();
+  return [...normalized, globalLoginKey];
 }
 
 export interface RateLimitResult {
@@ -40,10 +44,9 @@ export interface RateLimitResult {
 }
 
 export async function getLoginRateLimit(keys: LoginRateLimitKey[]): Promise<RateLimitResult> {
-  const normalized = cleanKeys(keys);
-  const warningNeeded = !process.env.TRUSTED_PROXY_COUNT || Number.parseInt(process.env.TRUSTED_PROXY_COUNT || "0", 10) < 1;
+  const normalized = normalizeLoginRateLimitKeys(keys);
+  const warningNeeded = !cleanKeys(keys).some((key) => key.kind === "ip");
   if (!normalized.length || !process.env.DATABASE_URL) return { blocked: false, retryAfterSeconds: 0, progressiveDelaySeconds: 0, warningNeeded };
-  warnIfProxyUnconfigured();
   const rows = await getDb().select({ blockedUntil: authRateLimits.blockedUntil, attempts: authRateLimits.attempts, subjectType: authRateLimits.subjectType })
     .from(authRateLimits)
     .where(or(...normalized.map((key) => and(eq(authRateLimits.subjectType, key.kind), eq(authRateLimits.subjectKey, key.value)))));
@@ -56,7 +59,7 @@ export async function getLoginRateLimit(keys: LoginRateLimitKey[]): Promise<Rate
 }
 
 export async function recordLoginFailure(keys: LoginRateLimitKey[]) {
-  const normalized = cleanKeys(keys);
+  const normalized = normalizeLoginRateLimitKeys(keys);
   if (!normalized.length || !process.env.DATABASE_URL) return;
   await getDb().transaction(async (tx) => {
     for (const key of normalized) {
@@ -79,6 +82,7 @@ export async function recordLoginFailure(keys: LoginRateLimitKey[]) {
 }
 
 export async function clearLoginRateLimit(keys: LoginRateLimitKey[]) {
+  // A successful account login must not reset the process-wide spray-defense bucket.
   const normalized = cleanKeys(keys);
   if (!normalized.length || !process.env.DATABASE_URL) return;
   await getDb().delete(authRateLimits).where(or(...normalized.map((key) => and(eq(authRateLimits.subjectType, key.kind), eq(authRateLimits.subjectKey, key.value)))));

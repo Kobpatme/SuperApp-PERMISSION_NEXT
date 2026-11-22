@@ -8,7 +8,7 @@ import { handleCarBookingRequest } from "./car-booking-api";
 import { CarBookingError } from "./car-booking-input";
 const actorId=crypto.randomUUID();
 const request=(body:unknown={},origin="https://workspace.example")=>new Request("https://workspace.example/api/car-booking/bookings",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify(body)});
-beforeEach(()=>{vi.resetAllMocks();mocks.access.mockResolvedValue({userId:actorId,displayName:"พนักงาน",allowed:true,passwordChangeRequired:false});mocks.create.mockResolvedValue({ids:[]});});
+beforeEach(()=>{vi.stubEnv("APP_ORIGIN","https://workspace.example");vi.stubEnv("TRUSTED_PROXY_COUNT","0");vi.resetAllMocks();mocks.access.mockResolvedValue({userId:actorId,displayName:"พนักงาน",allowed:true,passwordChangeRequired:false});mocks.create.mockResolvedValue({ids:[]});});
 afterEach(()=>vi.unstubAllEnvs());
 describe("car booking direct API boundary",()=>{
   it("pauses new bookings server-side while return, cancel, and logs remain available",async()=>{

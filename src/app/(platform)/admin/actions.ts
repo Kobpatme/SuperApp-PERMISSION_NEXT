@@ -882,17 +882,46 @@ export async function unlockUserLockoutAction(_state: AdminActionState, form: Fo
   if (!access) return denied;
   const userId = String(form.get("userId") || "");
   const reason = String(form.get("reason") || "").trim();
-  if (!/^[0-9a-f-]{36}$/i.test(userId)) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
-  if (reason.length < 10) return { ok: false, message: "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร" };
+  const reject = async (reasonCode: string, message: string, metadata?: Record<string, unknown>) => {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.lockout.unlock", entityType: "profile",
+      entityId: /^[0-9a-f-]{36}$/i.test(userId) ? userId : undefined, reasonCode, reason: message, metadata });
+    return { ok: false, message };
+  };
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return reject("INVALID_TARGET", "ไม่พบบัญชีผู้ใช้");
+  if (reason.length < 10) return reject("REASON_REQUIRED", "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร");
+  if (userId === access.userId) return reject("SELF_UNLOCK_FORBIDDEN", "ไม่สามารถปลดล็อกบัญชีของตนเองได้ กรุณาให้ผู้ดูแลระบบคนอื่นดำเนินการ");
   const [target] = await getDb().select({ id: profiles.id, email: profiles.email }).from(profiles).where(eq(profiles.id, userId)).limit(1);
-  if (!target) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  if (!target) return reject("TARGET_NOT_FOUND", "ไม่พบบัญชีผู้ใช้");
+
+  const actor = actorPrivileges(access);
   const targetPrivileges = await loadUserPrivileges(userId);
-  const [cred] = await getDb().select({ failedAttempts: localCredentials.failedAttempts, lockedUntil: localCredentials.lockedUntil }).from(localCredentials).where(eq(localCredentials.userId, userId)).limit(1);
-  if (!cred || (!cred.lockedUntil && cred.failedAttempts === 0)) {
-    return { ok: false, message: "บัญชีนี้ไม่ได้ถูกล็อกหรือไม่มีการพยายามล้มเหลว" };
+  const targetAssignments = await loadAssignmentPrivileges(userId);
+  const currentMissing = actor.isPlatformAdmin ? [] : missingCapabilities(actor.capabilities, targetPrivileges.capabilities);
+  const currentScopeEscalations = actor.isPlatformAdmin ? [] : scopeEscalations(actor, {
+    capabilities: targetPrivileges.capabilities,
+    scopesByCapability: targetAssignments.scopesByCapability,
+    defaultScope: "OWN",
+  });
+  const currentScopeDenial = actor.isPlatformAdmin ? null : scopeContainmentDenial({ actor,
+    capabilities: targetPrivileges.capabilities, scopesByCapability: targetAssignments.scopesByCapability, defaultScope: "OWN" });
+  if (!actor.isPlatformAdmin && (targetPrivileges.isPlatformAdmin || currentMissing.length || currentScopeDenial)) {
+    const scopeDetails = currentScopeEscalations.map((code) =>
+      `${code} (บัญชีมี ${targetAssignments.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);
+    const message = targetPrivileges.isPlatformAdmin
+      ? "ปลดล็อกบัญชีผู้ดูแลระบบแพลตฟอร์มไม่ได้ ต้องให้ผู้ดูแลระบบแพลตฟอร์มคนอื่นดำเนินการ"
+      : currentMissing.length
+        ? `ปลดล็อกบัญชีนี้ไม่ได้ เพราะบัญชีนี้มีความสามารถที่คุณไม่มีอยู่: ${currentMissing.slice(0, 3).join(", ")}`
+        : `ปลดล็อกบัญชีนี้ไม่ได้ เพราะบัญชีนี้มีขอบเขตข้อมูลสูงกว่าที่คุณมี: ${scopeDetails.slice(0, 3).join(", ")}`;
+    return reject(targetPrivileges.isPlatformAdmin ? "TARGET_PLATFORM_ADMIN" : currentMissing.length
+      ? "CURRENT_ACCESS_NOT_CONTAINED" : "CURRENT_SCOPE_NOT_CONTAINED", message,
+    { targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin, targetCapabilities: targetPrivileges.capabilities,
+      targetScopes: targetAssignments.scopesByCapability, missingCapabilities: currentMissing });
   }
+
+  const [cred] = await getDb().select({ failedAttempts: localCredentials.failedAttempts, lockedUntil: localCredentials.lockedUntil }).from(localCredentials).where(eq(localCredentials.userId, userId)).limit(1);
+  if (!cred?.lockedUntil || cred.lockedUntil <= new Date()) return reject("ACCOUNT_NOT_LOCKED", "บัญชีนี้ไม่ได้ถูกล็อก");
   const privilegedReason = reason.slice(0, 500);
-  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.lockout.unlock", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true, previousFailedAttempts: cred.failedAttempts, previousLockedUntil: cred.lockedUntil?.toISOString() ?? null, privilegedReason, targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin } } }, async (tx) => {
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.lockout.unlock", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true, previousFailedAttempts: cred.failedAttempts, previousLockedUntil: cred.lockedUntil.toISOString(), privilegedReason, targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin } } }, async (tx) => {
     await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
     await tx.update(localCredentials).set({ failedAttempts: 0, lockedUntil: null, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, userId));
     await revokeUserSessions(tx, userId, "admin_revoked");

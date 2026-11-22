@@ -1,19 +1,51 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { hasSameOrigin } from "@/lib/request-origin";
 
 describe("same-origin request guard", () => {
-  const request = (origin: string, host = "workspace.example", forwarded = "evil.example") => new Request("http://127.0.0.1/api/example", { method: "POST", headers: { origin, host, "x-forwarded-host": forwarded } });
+  const request = (origin?: string, host = "attacker.example", forwarded?: string) => {
+    const headers = new Headers({ host });
+    if (origin !== undefined) headers.set("origin", origin);
+    if (forwarded !== undefined) headers.set("x-forwarded-host", forwarded);
+    return new Request("http://127.0.0.1/api/example", { method: "POST", headers });
+  };
 
-  it("uses the browser Host when the internal listen URL differs", () => {
-    expect(hasSameOrigin(request("http://workspace.example"))).toBe(true);
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("rejects a forged Host even when Origin matches it", () => {
+    vi.stubEnv("APP_ORIGIN", "https://app.example");
+    expect(hasSameOrigin(request("http://attacker.example"))).toBe(false);
   });
 
-  it.each(["http://evil.example", "http://workspace.example:9999", "https://workspace.example", "null", ""])("rejects unsafe origin %s", origin => {
+  it.each([
+    ["a missing Origin", undefined],
+    ["a null Origin", "null"],
+  ])("rejects %s", (_label, origin) => {
+    vi.stubEnv("APP_ORIGIN", "https://app.example");
     expect(hasSameOrigin(request(origin))).toBe(false);
   });
 
-  it("rejects a malformed Host and ignores forwarded-host injection", () => {
-    expect(hasSameOrigin(request("http://workspace.example", "workspace.example/evil"))).toBe(false);
-    expect(hasSameOrigin(request("http://evil.example", "workspace.example", "evil.example"))).toBe(false);
+  it("accepts the exact canonical APP_ORIGIN regardless of Host", () => {
+    vi.stubEnv("APP_ORIGIN", "https://app.example");
+    expect(hasSameOrigin(request("https://app.example"))).toBe(true);
+  });
+
+  it("fails closed when APP_ORIGIN is missing", () => {
+    vi.stubEnv("APP_ORIGIN", "");
+    expect(hasSameOrigin(request("http://127.0.0.1"))).toBe(false);
+  });
+
+  it("ignores x-forwarded-host unless a positive TRUSTED_PROXY_COUNT is configured", () => {
+    vi.stubEnv("APP_ORIGIN", "https://app.example");
+    vi.stubEnv("TRUSTED_PROXY_COUNT", "0");
+    expect(hasSameOrigin(request("https://app.example", "attacker.example", "attacker.example"))).toBe(true);
+
+    vi.stubEnv("TRUSTED_PROXY_COUNT", "1");
+    expect(hasSameOrigin(request("https://app.example", "attacker.example", "app.example"))).toBe(true);
+    expect(hasSameOrigin(request("https://app.example", "app.example", "attacker.example"))).toBe(false);
+  });
+
+  it.each(["https://user@app.example", "ftp://app.example", "https://app.example/path", "https://app.example?query=1", "https://app.example#hash"])("rejects invalid configured APP_ORIGIN %s", configured => {
+    vi.stubEnv("APP_ORIGIN", configured);
+    expect(hasSameOrigin(request("https://app.example"))).toBe(false);
   });
 });

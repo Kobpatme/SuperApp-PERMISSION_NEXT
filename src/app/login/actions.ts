@@ -1,6 +1,6 @@
 "use server";
 
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -28,10 +28,18 @@ function loginKeys(email: string, ipAddress?: string): LoginRateLimitKey[] {
   ];
 }
 
+function unknownAccountAuditHash(email: string) {
+  const configuredSecret = process.env.APP_AUTH_AUDIT_SECRET;
+  const existingServerSecret = process.env.AUDIT_HASH_SECRET || process.env.DATABASE_URL;
+  if (!configuredSecret && !existingServerSecret) throw new Error("Auth audit HMAC secret is unavailable");
+  const key = configuredSecret || createHmac("sha256", existingServerSecret!).update("permission-next:auth-audit:v1").digest();
+  return createHmac("sha256", key).update(email, "utf8").digest("hex").slice(0, 32);
+}
+
 async function auditLogin(input: { action: string; actorId?: string; requestId: string; reason: string; email: string; ipAddress?: string; userAgent?: string }) {
   const accountIdentity = input.actorId
     ? { email: input.email.slice(0, 320) }
-    : { attemptedEmailHash: createHash("sha256").update(input.email).digest("hex").slice(0, 16) };
+    : { attemptedEmailHash: unknownAccountAuditHash(input.email) };
   await writeAuditLogDurably({
     actorId: input.actorId,
     moduleId: "core",

@@ -8,13 +8,9 @@ import {
   type DepositItem,
 } from "@/lib/deposit-v2-domain";
 import Decimal from "decimal.js";
+import { csvCell } from "@/lib/work-query";
 
 const normalized = (value: unknown) => String(value ?? "").trim().toLocaleLowerCase("th-TH");
-const csvCell = (value: unknown) => {
-  let text = String(value ?? "");
-  if (/^[\s\u0000-\u001f]*[=+@-]/.test(text)) text = `'${text}`;
-  return `"${text.replace(/"/g, '""')}"`;
-};
 
 /** Executive presentation uses the same refund and On Service rules as the register. */
 export function buildGuaranteeManagementReport(items: DepositItem[], generatedAt: string) {

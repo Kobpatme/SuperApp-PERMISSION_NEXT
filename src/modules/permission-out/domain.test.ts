@@ -54,7 +54,9 @@ describe("filters and exports", () => {
     const result = analyzeRoutes([line("<unsafe>")], [line("b", [[101,13],[101.001,13]])], options);
     const filtered = filterSegments(result, { status: "new" });
     expect(filtered).toHaveLength(1); expect(routeKml(filtered)).toContain("&lt;unsafe&gt;"); expect(routeKml(filtered)).not.toContain("<name>b</name>");
-    expect(csvCell(" =HYPERLINK(1)")).toContain("' =HYPERLINK(1)");
+    for (const value of ["=HYPERLINK(1)", "+1+1", "-2+3", "@SUM(A1:A2)", "\tformula", "\rformula"]) {
+      expect(csvCell(value)).toBe(`"'${value}"`);
+    }
   });
   it("strips sensitive raw keys and distinguishes removed, unchanged and new rows", () => {
     expect(stripSensitive({ "Total OPEX (Yearly)": "10", OPEX: "20", api_key:"secret", password:"secret", Name: "site" })).toEqual({ Name: "site" });

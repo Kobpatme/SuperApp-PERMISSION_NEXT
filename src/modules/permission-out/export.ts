@@ -5,13 +5,10 @@ import { peaRegions,annotateGeography } from "./geography";
 import { lineLength,type RouteLine } from "./domain";
 import { resolvePeaArea } from "./pea-hierarchy.mjs";
 import Decimal from "decimal.js";
+import { csvCell } from "@/lib/work-query";
 
+export { csvCell };
 export const xmlEscape = (text: unknown) => String(text ?? "").replace(/[<>&"']/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" })[c]!);
-export function csvCell(value: unknown) {
-  const text = String(value ?? "");
-  const safe = /^[\s\u0000-\u001f]*[=+@-]/.test(text) ? `'${text}` : text;
-  return `"${safe.replaceAll('"', '""')}"`;
-}
 export function csv(rows: unknown[][]) { return "\ufeff" + rows.map(row => row.map(csvCell).join(",")).join("\r\n"); }
 export function routeCsv(segments: Segment[],groups:string[] = []) {
   if(segments.length>5000)throw new Error("ส่งออกได้สูงสุด 5,000 ช่วง กรุณากรองข้อมูล");

@@ -8,7 +8,7 @@ import { ductRentalOperationKeys, UNKNOWN_OPERATION_MESSAGE_THAI, handleDuctRent
 
 describe("duct API uses only verified Core identity", () => {
   const actor = randomUUID();
-  beforeEach(() => { vi.clearAllMocks(); mocks.access.mockResolvedValue({ userId: actor, allowed: true, passwordChangeRequired: false }); mocks.create.mockResolvedValue({ id: randomUUID() }); mocks.list.mockResolvedValue({ rows: [] }); });
+  beforeEach(() => { vi.stubEnv("APP_ORIGIN", "http://localhost"); vi.clearAllMocks(); mocks.access.mockResolvedValue({ userId: actor, allowed: true, passwordChangeRequired: false }); mocks.create.mockResolvedValue({ id: randomUUID() }); mocks.list.mockResolvedValue({ rows: [] }); });
   const post = (body: string, headers: Record<string, string> = {}) => new Request("http://localhost/api/duct-rental/requests", { method: "POST", headers: { Origin: "http://localhost", "Content-Type": "application/json", "Idempotency-Key": randomUUID(), ...headers }, body });
   it("denies anonymous direct requests before any business service", async () => {
     mocks.access.mockResolvedValue({ userId: "", allowed: false });

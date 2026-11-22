@@ -9,11 +9,27 @@ import { buildingEditorSchema, buildingFeeDefinitions, composeBuildingConditions
 import { prepareBuildingInput } from "./buildings";
 import { locationUpdateSchema } from "./building-location";
 import { runMaterialChange, type MaterialChange } from "./material-change";
+import { logEvent } from "./logger";
 import type { z } from "zod";
 
 export const buildingRecordSchema = buildingEditorSchema.extend({ location: locationUpdateSchema.optional() });
 export class BuildingEditorError extends Error {
   constructor(readonly code: "forbidden" | "not_found" | "building_changed" | "building_duplicate" | "invalid_building") { super(code); }
+}
+
+let missingReferenceFunctionLogged = false;
+export async function allocateBuildingReference(tx: DatabaseTransaction, buildingId: string) {
+  try {
+    const [allocated] = await tx.execute<{ reference: string }>(sql`select public.next_reference('building') as reference`);
+    return allocated.reference;
+  } catch (error) {
+    if (!error || typeof error !== "object" || !("code" in error) || error.code !== "42883") throw error;
+    if (!missingReferenceFunctionLogged) {
+      missingReferenceFunctionLogged = true;
+      logEvent("warn", "reference.next_reference.missing", { kind: "building", fallback: "legacy_id" });
+    }
+    return `BLD-${buildingId.slice(0, 12)}`;
+  }
 }
 
 async function latestCondition(tx: DatabaseTransaction, id: string) {
@@ -34,8 +50,8 @@ export async function saveBuildingRecord(access: AccessContext, raw: z.infer<typ
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('building-editor-duplicates'))`);
     const [before] = id ? await tx.select().from(buildings).where(eq(buildings.id, id)).for("update").limit(1) : [];
     if (id && (!before || !isAuthorized(access.subject, "building.record.read", { teamId: before.ownerTeamId }))) throw new BuildingEditorError("not_found");
-    const [allocated] = !id && !input.code ? await tx.execute<{ reference: string }>(sql`select public.next_reference('building') as reference`) : [];
-    const identity = prepareBuildingInput({ code: input.code || before?.code || allocated?.reference, nameTh: input.nameTh.normalize("NFC"),
+    const reference = !id && !input.code ? await allocateBuildingReference(tx, buildingId) : undefined;
+    const identity = prepareBuildingInput({ code: input.code || before?.code || reference, nameTh: input.nameTh.normalize("NFC"),
       nameEn: input.nameEn === undefined ? before?.nameEn ?? undefined : input.nameEn.normalize("NFC"), ownerTeamId: input.ownerTeamId === undefined ? before?.ownerTeamId : input.ownerTeamId });
     if (!isAuthorized(access.subject, id ? "building.record.update" : "building.record.create", { teamId: identity.ownerTeamId, ownerId: access.userId }) ||
       before && !isAuthorized(access.subject, "building.record.update", { teamId: before.ownerTeamId })) throw new BuildingEditorError("forbidden");

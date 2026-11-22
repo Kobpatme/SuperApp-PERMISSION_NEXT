@@ -1,6 +1,6 @@
 import "server-only";
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname, isAbsolute, relative, resolve } from "node:path";
+import { mkdir, readFile, realpath, rename, unlink, writeFile } from "node:fs/promises";
+import { basename, dirname, isAbsolute, relative, resolve } from "node:path";
 
 /** Result indicating whether storage is operational and why. */
 export interface StorageState {
@@ -25,8 +25,15 @@ function storageRoot(): StorageState & { root?: string } {
   return { available: true, path: root, root };
 }
 
-function safePath(storageKey: string): StorageState & { target?: string } {
-  if (!storageKey || isAbsolute(storageKey) || storageKey.includes("..") || storageKey.includes("\\"))
+function assertInsideRoot(root: string, target: string) {
+  const inside = relative(root, target);
+  if (!inside || inside.startsWith("..") || isAbsolute(inside))
+    throw new Error("Storage path escapes configured root");
+}
+
+async function safePath(storageKey: string, createParent = false): Promise<StorageState & { target?: string }> {
+  const normalizedKey = storageKey.normalize("NFC");
+  if (!normalizedKey || isAbsolute(normalizedKey) || normalizedKey.includes("..") || normalizedKey.includes("\\"))
     throw new Error("Invalid storage key");
 
   const result = storageRoot();
@@ -34,12 +41,25 @@ function safePath(storageKey: string): StorageState & { target?: string } {
     return { available: false, error: result.error, target: undefined };
   }
 
-  const target = resolve(result.root, storageKey);
-  const inside = relative(result.root, target);
-  if (!inside || inside.startsWith("..") || isAbsolute(inside))
-    throw new Error("Storage path escapes configured root");
+  const target = resolve(result.root, normalizedKey);
+  assertInsideRoot(result.root, target);
+  if (createParent) {
+    await mkdir(result.root, { recursive: true });
+    await mkdir(dirname(target), { recursive: true });
+  }
 
-  return { available: true, path: result.root, target };
+  const realRoot = await realpath(result.root);
+  let realTarget: string;
+  try {
+    realTarget = await realpath(target);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    const realParent = await realpath(dirname(target));
+    realTarget = resolve(realParent, basename(target));
+  }
+  assertInsideRoot(realRoot, realTarget);
+
+  return { available: true, path: realRoot, target: realTarget };
 }
 
 /** Probe storage writability by creating and removing a test file. */
@@ -96,7 +116,7 @@ async function atomicWriteFile(target: string, bytes: Uint8Array): Promise<void>
 }
 
 export async function writeGuaranteeEvidence(storageKey: string, bytes: Uint8Array) {
-  const result = safePath(storageKey);
+  const result = await safePath(storageKey, true);
 
   if (!result.available || !result.target) {
     throw new Error(result.error ?? "ยังไม่ได้ตั้งค่าที่เก็บหลักฐานประกัน");
@@ -106,7 +126,7 @@ export async function writeGuaranteeEvidence(storageKey: string, bytes: Uint8Arr
 }
 
 export async function readGuaranteeEvidence(storageKey: string) {
-  const result = safePath(storageKey);
+  const result = await safePath(storageKey);
 
   if (!result.available || !result.target) {
     throw new Error(result.error ?? "ยังไม่ได้ตั้งค่าที่เก็บหลักฐานประกัน");
@@ -116,7 +136,13 @@ export async function readGuaranteeEvidence(storageKey: string) {
 }
 
 export async function removeGuaranteeEvidence(storageKey: string) {
-  const result = safePath(storageKey);
+  let result: StorageState & { target?: string };
+  try {
+    result = await safePath(storageKey);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return;
+    throw error;
+  }
 
   if (result.available && result.target) {
     await unlink(result.target).catch((error: NodeJS.ErrnoException) => {

@@ -1,5 +1,6 @@
 import { getDb } from "@/db";
 import { auditLogs, pendingAuditLogs } from "@/db/schema";
+import { createAuditHash, type AuditHashEvent } from "@/lib/audit-hash";
 
 export type AuditEvent = {
   actorId?: string;
@@ -8,21 +9,30 @@ export type AuditEvent = {
   entityType: string;
   entityId?: string;
   requestId?: string;
+  before?: Record<string, unknown> | null;
+  after?: Record<string, unknown> | null;
   metadata?: Record<string, unknown>;
 };
 
-export async function writeAuditLog(event: AuditEvent) {
-  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required for audit logging");
+function normalizeAuditEvent(event: AuditEvent): AuditHashEvent {
   const isDevelopmentActor = event.actorId === "development-session";
-  await getDb().insert(auditLogs).values({
+  return {
     actorId: isDevelopmentActor ? null : event.actorId || null,
     moduleId: event.moduleId,
     action: event.action,
     entityType: event.entityType,
     entityId: event.entityId || null,
     requestId: event.requestId || crypto.randomUUID(),
+    before: event.before ?? null,
+    after: event.after ?? null,
     metadata: isDevelopmentActor ? { ...event.metadata, actorType: "development-session" } : event.metadata || {},
-  });
+  };
+}
+
+export async function writeAuditLog(event: AuditEvent) {
+  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required for audit logging");
+  const values = normalizeAuditEvent(event);
+  await getDb().insert(auditLogs).values({ ...values, hash: createAuditHash(values) });
 }
 
 export async function writeAuditLogDurably(event: AuditEvent): Promise<"written" | "pending"> {
@@ -38,17 +48,9 @@ export async function writeAuditLogDurably(event: AuditEvent): Promise<"written"
 /** Persist an external-side-effect audit intent when the primary audit insert cannot complete. */
 export async function queuePendingAuditLog(event: AuditEvent, error: unknown) {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required for pending audit logging");
-  const isDevelopmentActor = event.actorId === "development-session";
+  const values = normalizeAuditEvent(event);
   await getDb().insert(pendingAuditLogs).values({
-    actorId: isDevelopmentActor ? null : event.actorId || null,
-    moduleId: event.moduleId,
-    action: event.action,
-    entityType: event.entityType,
-    entityId: event.entityId || null,
-    requestId: event.requestId || crypto.randomUUID(),
-    before: null,
-    after: null,
-    metadata: isDevelopmentActor ? { ...event.metadata, actorType: "development-session" } : event.metadata || {},
+    ...values,
     lastError: error instanceof Error ? error.message.slice(0, 1000) : String(error).slice(0, 1000),
-  });
+  }).onConflictDoNothing();
 }

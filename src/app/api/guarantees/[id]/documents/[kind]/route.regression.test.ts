@@ -22,7 +22,7 @@ function request() {
   return new Request(`http://localhost/api/guarantees/${id}/documents/pdf_demo_off`, { method: "POST", headers: { origin: "http://localhost" }, body: form });
 }
 describe("guarantee document audit", () => {
-  beforeEach(() => { state.committed = []; state.failAudit = false; state.removed.mockReset(); vi.stubEnv("DATABASE_URL", "fixture"); });
+  beforeEach(() => { state.committed = []; state.failAudit = false; state.removed.mockReset(); vi.stubEnv("DATABASE_URL", "fixture"); vi.stubEnv("APP_ORIGIN", "http://localhost"); });
   it("commits the update, module event and central audit", async () => {
     const response = await POST(request(), { params: Promise.resolve({ id, kind: "pdf_demo_off" }) });
     expect(response.status).toBe(200);

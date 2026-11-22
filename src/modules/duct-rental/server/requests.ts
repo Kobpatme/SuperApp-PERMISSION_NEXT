@@ -9,6 +9,23 @@ import { hasIncompleteRequiredDocuments, requestPhases } from "../domain/source-
 import { assertPhaseAction, nextPhase, phasePermission } from "../domain/workflow";
 import { documents, rates, requests } from "./schema";
 import { DuctError, material, mutation, requirePermission, transaction, type DuctContext } from "./transaction";
+import { logEvent } from "@/lib/logger";
+
+let missingReferenceFunctionLogged = false;
+export async function allocateDuctRequestReference(tx: DatabaseTransaction, id: string) {
+  try {
+    const [allocated] = await tx.execute<{ reference: string }>(sql`select public.next_reference('duct_request') as reference`);
+    return allocated.reference;
+  } catch (error) {
+    if (!error || typeof error !== "object" || !("code" in error) || error.code !== "42883") throw error;
+    if (!missingReferenceFunctionLogged) {
+      missingReferenceFunctionLogged = true;
+      logEvent("warn", "reference.next_reference.missing", { kind: "duct_request", fallback: "legacy_id" });
+    }
+    const year = new Intl.DateTimeFormat("en", { timeZone: "Asia/Bangkok", year: "numeric" }).format(new Date());
+    return `RQ-${year}-${id.slice(0, 8).toUpperCase()}`;
+  }
+}
 
 export async function lockRequest(tx: DatabaseTransaction, id: string, version?: number) {
   idSchema.parse(id); if (version !== undefined) versionSchema.parse(version);
@@ -28,8 +45,7 @@ export async function createRequest(raw: unknown, teamId: string | null, key: st
   return mutation(context, key, "request.created", { design, teamId, draft }, async tx => {
     await requirePermission(tx, "duct_rental.request.create", context.actorId, teamId);
     const id = randomUUID();
-    const [allocated] = await tx.execute<{ reference: string }>(sql`select public.next_reference('duct_request') as reference`);
-    const code = allocated.reference;
+    const code = await allocateDuctRequestReference(tx, id);
     await material(tx, context, "request.created", id, context.actorId, async () => {
       await tx.insert(requests).values({ id, code, ownerId: context.actorId, teamId, design, projectName: design.projectName ?? "", routeName: design.routeName ?? "", ownerDuct: design.ownerDuct ?? "", serviceCenter: design.serviceCenter ?? "", province: design.province ?? "", district: design.district ?? "", requestType: design.requestType ?? "NEW", phaseStatuses: Object.fromEntries(requestPhases.map(phase => [phase, "pending"])) as typeof requests.$inferInsert.phaseStatuses });
     }, undefined, { code, phase: "DESIGN" }, teamId);

@@ -16,17 +16,21 @@ import { changePasswordAction } from "./actions";
 
 function form() { const data = new FormData(); data.set("email", "fixture@example.test"); data.set("password", "FixtureWrong123!"); data.set("next", "/work"); return data; }
 beforeEach(() => {
-  vi.clearAllMocks(); vi.stubEnv("DATABASE_URL", "postgres://fixture/fixture"); mocks.account = undefined;
+  vi.clearAllMocks(); vi.stubEnv("DATABASE_URL", "postgres://fixture/fixture"); vi.stubEnv("APP_AUTH_AUDIT_SECRET", "fixture-auth-audit-secret"); mocks.account = undefined;
   mocks.limit.mockResolvedValue({ blocked: false, retryAfterSeconds: 0 }); mocks.verify.mockResolvedValue(false);
 });
 describe("login security branches", () => {
-  it("verifies a dummy hash and audits unknown accounts without storing stranger PII", async () => {
+  it("verifies a dummy hash and audits unknown accounts with a secret-keyed HMAC without storing stranger PII", async () => {
     const result = await loginAction({}, form());
     expect(result.error).toBe("อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน");
     expect(mocks.verify).toHaveBeenCalledOnce(); expect(mocks.verify.mock.calls[0][0]).toMatch(/^\$argon2id/);
     expect(mocks.failure).toHaveBeenCalledOnce();
     const event = mocks.audit.mock.calls[0][0];
-    expect(event.metadata).toMatchObject({ reason: "invalid_credentials", attemptedEmailHash: expect.stringMatching(/^[a-f0-9]{16}$/), userAgent: "x".repeat(200) });
+    expect(event.metadata).toMatchObject({ reason: "invalid_credentials", attemptedEmailHash: expect.stringMatching(/^[a-f0-9]{24,}$/), userAgent: "x".repeat(200) });
+    const firstHash = event.metadata.attemptedEmailHash;
+    vi.stubEnv("APP_AUTH_AUDIT_SECRET", "different-fixture-auth-audit-secret");
+    await loginAction({}, form());
+    expect(mocks.audit.mock.calls[1][0].metadata.attemptedEmailHash).not.toBe(firstHash);
     expect(event.metadata).not.toHaveProperty("email");
     expect(JSON.stringify(event)).not.toContain("fixture@example.test");
     expect(JSON.stringify(result)).not.toContain("FixtureWrong123!"); expect(result).not.toHaveProperty("password");

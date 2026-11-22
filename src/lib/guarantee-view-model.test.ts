@@ -78,8 +78,8 @@ describe("management report source-of-truth parity", () => {
     expect(report.actionItems.find((entry) => entry.item.id === "bottleneck")?.missingDocuments).toContain("หลักฐานการจ่าย");
   });
 
-  it("exports filtered Thai UTF-8 CSV with exact totals and formula-safe quoting", () => {
-    const csv = buildGuaranteeReportCsv([{ id: "csv-1", status: "fin", place: '=สูตร,"ไทย"', deposit: "10.10", demolish: "2.20", fee: "1.00", other: "0.30" }], "2026-01-20T00:00:00.000Z", { area: "เหนือ", owner: "เจ้าของ" });
+  it("exports filtered Thai UTF-8 CSV with exact totals and the shared formula-safe quoting", () => {
+    const csv = buildGuaranteeReportCsv([{ id: "csv-1", status: "fin", place: '=สูตร,"ไทย"', area: "\tformula", owner: String.fromCharCode(13) + "formula", deposit: "10.10", demolish: "2.20", fee: "1.00", other: "0.30" }], "2026-01-20T00:00:00.000Z", { area: "เหนือ", owner: "เจ้าของ" });
     expect(csv.startsWith("\uFEFF")).toBe(true);
     expect(csv).toContain('"พื้นที่","เหนือ"');
     expect(csv).toContain('"รายงานสร้างเมื่อ","2026-01-20T00:00:00.000Z"');
@@ -87,5 +87,7 @@ describe("management report source-of-truth parity", () => {
     expect(csv).toContain('"ยอดเงินประกัน","12.30"');
     expect(csv).toContain('"ค่าใช้จ่าย","1.30"');
     expect(csv).toContain('"\'=สูตร,""ไทย"""');
+    expect(csv).toContain(`"'\tformula"`);
+    expect(csv).toContain(`"'${String.fromCharCode(13)}formula"`);
   });
 });

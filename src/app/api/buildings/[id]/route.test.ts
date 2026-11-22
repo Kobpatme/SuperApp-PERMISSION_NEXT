@@ -13,7 +13,7 @@ function request(body: unknown = { confirmationName: "อาคารทดส�
   return new Request(`http://localhost:3000/api/buildings/${id}`, { method: "DELETE", headers: { origin, "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
 const context = { params: Promise.resolve({ id }) };
-beforeEach(() => { vi.clearAllMocks(); mocks.access.mockResolvedValue({ userId: "admin", allowed: true, passwordChangeRequired: false, role: "admin" }); mocks.remove.mockResolvedValue(undefined); });
+beforeEach(() => { vi.stubEnv("APP_ORIGIN", "http://localhost:3000"); vi.clearAllMocks(); mocks.access.mockResolvedValue({ userId: "admin", allowed: true, passwordChangeRequired: false, role: "admin" }); mocks.remove.mockResolvedValue(undefined); });
 
 describe("building DELETE API", () => {
   it("returns 401 without a session", async () => { mocks.access.mockResolvedValue({ userId: "" }); expect((await DELETE(request(), context)).status).toBe(401); expect(mocks.remove).not.toHaveBeenCalled(); });
