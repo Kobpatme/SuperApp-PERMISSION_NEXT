@@ -21,6 +21,7 @@ import {
 import { loadNasBuilding, type NasBuildingRecord } from "@/lib/nas-bridge-building-server";
 import { validateNasBridgePath } from "@/lib/nas-bridge-path";
 import { requireApiIdentity } from "@/lib/request-context";
+import { hasSameOrigin } from "@/lib/request-origin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -120,9 +121,8 @@ async function proxy(request: Request, context: RouteContext) {
   const identity = await requireApiIdentity();
   if (!identity.ok) return identity.response;
   const method = request.method.toUpperCase();
-  if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
-    const origin = request.headers.get("origin");
-    if (!origin || origin !== new URL(request.url).origin) return Response.json({ error: "Invalid request origin" }, { status: 403 });
+  if (!["GET", "HEAD", "OPTIONS"].includes(method) && !hasSameOrigin(request)) {
+    return Response.json({ error: "Invalid request origin" }, { status: 403 });
   }
 
   const { path } = await context.params;

@@ -4,6 +4,25 @@ const scopes = ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"] as const;
 function capability(code: string, labelTh: string, risk: ModuleCapability["risk"] = "normal", allowedScopes: ModuleCapability["allowedScopes"] = [...scopes]): ModuleCapability {
   return { code, labelTh, descriptionTh: labelTh, risk, allowedScopes };
 }
+export const siteFacilityCapabilityCodes = {
+  moduleView: "site_facility.module.view",
+  siteRead: "site_facility.site.read",
+  siteUpdate: "site_facility.site.update",
+  commentCreate: "site_facility.comment.create",
+  reportExport: "site_facility.report.export",
+  opexRead: "site_facility.opex.read",
+  datasetManage: "site_facility.dataset.manage",
+  datasetPublish: "site_facility.dataset.publish",
+} as const;
+
+/** Forward-only aliases copied by migration 0081; runtime checks use canonical MOD2 codes. */
+export const siteFacilityCapabilityAliases = {
+  "permission_out.site.read": siteFacilityCapabilityCodes.siteRead,
+  "permission_out.site.update": siteFacilityCapabilityCodes.siteUpdate,
+  "permission_out.comment.create": siteFacilityCapabilityCodes.commentCreate,
+  "permission_out.opex.read": siteFacilityCapabilityCodes.opexRead,
+} as const;
+
 export const carBookingCapabilities = [
   capability("car_booking.module.use", "ใช้งานระบบจองรถ", "normal", ["OWN"]),
   capability("car_booking.module.admin", "ดูแลระบบจองรถ", "administrative", ["ALL"]),

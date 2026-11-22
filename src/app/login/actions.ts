@@ -1,5 +1,6 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -9,7 +10,7 @@ import { localCredentials, passwordHistory, profiles } from "@/db/schema";
 import { revokeUserSessions } from "@/lib/auth-session-service";
 import { createSession, destroySession, getCurrentUser, getSessionFailureReason } from "@/lib/auth";
 import { clearLoginRateLimit, getLoginRateLimit, getTrustedClientIp, recordLoginFailure, type LoginRateLimitKey } from "@/lib/auth-rate-limit";
-import { writeAuditLog } from "@/lib/audit-log";
+import { writeAuditLogDurably } from "@/lib/audit-log";
 import { runMaterialChange } from "@/lib/material-change";
 import { validatePassword } from "@/lib/password-policy";
 import { safeNextPath } from "@/lib/safe-next-path";
@@ -28,14 +29,17 @@ function loginKeys(email: string, ipAddress?: string): LoginRateLimitKey[] {
 }
 
 async function auditLogin(input: { action: string; actorId?: string; requestId: string; reason: string; email: string; ipAddress?: string; userAgent?: string }) {
-  await writeAuditLog({
+  const accountIdentity = input.actorId
+    ? { email: input.email.slice(0, 320) }
+    : { attemptedEmailHash: createHash("sha256").update(input.email).digest("hex").slice(0, 16) };
+  await writeAuditLogDurably({
     actorId: input.actorId,
     moduleId: "core",
     action: input.action,
     entityType: "authentication",
     entityId: input.actorId,
     requestId: input.requestId,
-    metadata: { reason: input.reason, email: input.email, ipAddress: input.ipAddress || "unknown", userAgent: input.userAgent || "unknown" },
+    metadata: { reason: input.reason, ...accountIdentity, ipAddress: input.ipAddress || "unknown", userAgent: input.userAgent?.slice(0, 200) || "unknown" },
   });
 }
 

@@ -25,6 +25,16 @@ export async function writeAuditLog(event: AuditEvent) {
   });
 }
 
+export async function writeAuditLogDurably(event: AuditEvent): Promise<"written" | "pending"> {
+  try {
+    await writeAuditLog(event);
+    return "written";
+  } catch (error) {
+    await queuePendingAuditLog(event, error);
+    return "pending";
+  }
+}
+
 /** Persist an external-side-effect audit intent when the primary audit insert cannot complete. */
 export async function queuePendingAuditLog(event: AuditEvent, error: unknown) {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required for pending audit logging");

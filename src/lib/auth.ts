@@ -9,6 +9,7 @@ import { getIdleDurationMs, getSessionDurationMs } from "@/lib/session-duration"
 import { logEvent } from "@/lib/logger";
 import { persistSession } from "@/lib/auth-session-service";
 import { SessionUnavailableError } from "@/lib/session-errors";
+import { runMaterialChange } from "@/lib/material-change";
 
 export const sessionCookieName = "pn_session";
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
@@ -63,6 +64,21 @@ export async function createSession(userId: string, metadata?: { ipAddress?: str
 export async function destroySession() {
   const store = await cookies();
   const token = store.get(sessionCookieName)?.value;
-  if (token && process.env.DATABASE_URL) await getDb().delete(authSessions).where(eq(authSessions.tokenHash, hashToken(token))).catch(() => undefined);
+  if (token && process.env.DATABASE_URL) {
+    await getDb().transaction(async (tx) => {
+      const [session] = await tx.select({ id: authSessions.id, userId: authSessions.userId }).from(authSessions)
+        .where(and(eq(authSessions.tokenHash, hashToken(token)), isNull(authSessions.revokedAt))).for("update");
+      if (!session) return;
+      const revokedAt = new Date();
+      await runMaterialChange({ audit: {
+        actorId: session.userId, moduleId: "core", action: "auth.logout", entityType: "auth_session",
+        entityId: session.id, requestId: randomUUID(), before: { revokedReason: null }, after: { revokedReason: "signed_out" },
+      } }, async (inner) => {
+        const changed = await inner.update(authSessions).set({ revokedAt, revokedReason: "signed_out" })
+          .where(and(eq(authSessions.id, session.id), isNull(authSessions.revokedAt))).returning({ id: authSessions.id });
+        if (!changed.length) throw new Error("SESSION_LOGOUT_CONFLICT");
+      }, tx);
+    });
+  }
   store.delete(sessionCookieName);
 }

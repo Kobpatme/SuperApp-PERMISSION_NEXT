@@ -4,14 +4,15 @@ const fixture=vi.hoisted(()=>({ identity:{ok:true,user:{id:"00000000-0000-4000-8
 vi.mock("@/lib/request-context",()=>({requireApiIdentity:async()=>fixture.identity}));
 vi.mock("@/lib/access",()=>({getAccessContext:async()=>({allowed:fixture.allowed,userId:"00000000-0000-4000-8000-000000000001"})}));
 vi.mock("./service",async importOriginal=>({...await importOriginal<typeof import("./service")>(),listDatasets:fixture.list,createFormula:fixture.formula}));
-import { permissionOutApi,sameOrigin } from "./api";
+import { permissionOutApi } from "./api";
+import { hasSameOrigin } from "@/lib/request-origin";
 beforeEach(()=>{fixture.identity={ok:true,user:{id:"00000000-0000-4000-8000-000000000001"}};fixture.allowed=true;fixture.list.mockReset().mockResolvedValue([]);fixture.formula.mockReset().mockResolvedValue({id:"test"});});
 describe("Permission Out API boundary",()=>{
   it("validates the browser Host when Next's internal listen URL differs and ignores forwarded-host injection",()=>{
     const request=(origin:string,host="workspace.example",forwarded="evil.example")=>new Request("http://127.0.0.1/api/permission-out/formulas",{headers:{origin,host,"x-forwarded-host":forwarded}});
-    expect(sameOrigin(request("http://workspace.example"))).toBe(true);
-    for(const origin of ["http://evil.example","http://workspace.example:9999","https://workspace.example","null",""])expect(sameOrigin(request(origin))).toBe(false);
-    expect(sameOrigin(request("http://workspace.example","workspace.example/evil"))).toBe(false);
+    expect(hasSameOrigin(request("http://workspace.example"))).toBe(true);
+    for(const origin of ["http://evil.example","http://workspace.example:9999","https://workspace.example","null",""])expect(hasSameOrigin(request(origin))).toBe(false);
+    expect(hasSameOrigin(request("http://workspace.example","workspace.example/evil"))).toBe(false);
   });
   it("rejects unauthenticated and disabled-module calls before querying business data",async()=>{
     fixture.identity={ok:false,response:new Response(null,{status:401})};

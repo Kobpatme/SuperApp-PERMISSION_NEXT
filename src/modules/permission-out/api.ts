@@ -7,20 +7,10 @@ import { getDb } from "@/db";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { listPublishedRoutes } from "./service";
+import { hasSameOrigin } from "@/lib/request-origin";
 
 const noStore = { "Cache-Control": "private, no-store" };
 let activeUploads=0;
-/** Next's internal URL can use the listen address. Browser Host identifies the
- * destination; never trust a client-supplied X-Forwarded-Host as an origin. */
-export function sameOrigin(request:Request) {
-  try {
-    const supplied=request.headers.get("origin");if(!supplied)return false;
-    const internal=new URL(request.url),host=request.headers.get("host");
-    const expected=host?new URL(`${internal.protocol}//${host}`):internal;
-    if(expected.username||expected.password||(host&&(expected.pathname!=="/"||expected.search||expected.hash))||!["http:","https:"].includes(expected.protocol))return false;
-    return supplied===expected.origin;
-  }catch{return false;}
-}
 async function boundedBody(request: Request, max: number) {
   if (Number(request.headers.get("content-length")) > max) throw new PermissionOutError("ไฟล์หรือคำขอมีขนาดใหญ่เกินกำหนด", 413);
   const reader = request.body?.getReader(); if (!reader) throw new PermissionOutError("ไม่พบข้อมูลคำขอ");
@@ -71,7 +61,7 @@ export async function permissionOutApi(request: Request, path: string[],moduleId
       if (resource === "comments" && id) return Response.json(await siteComments(actor, id, url.searchParams.get("key") ?? ""), { headers: noStore });
     }
     if (request.method === "POST") {
-      if (!sameOrigin(request)) throw new PermissionOutError("คำขอไม่ถูกต้อง", 403);
+      if (!hasSameOrigin(request)) throw new PermissionOutError("คำขอไม่ถูกต้อง", 403);
       if (["import", "analysis"].includes(resource)) {
         if(activeUploads>=2)throw new PermissionOutError("มีงานนำเข้าหรือวิเคราะห์กำลังทำงานอยู่ กรุณาลองอีกครั้ง",429);
         activeUploads++;

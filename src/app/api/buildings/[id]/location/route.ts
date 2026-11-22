@@ -6,10 +6,12 @@ import { getAccessContext } from "@/lib/access";
 import { locationUpdateSchema } from "@/lib/building-location";
 import { isAuthorized } from "@/lib/authorization";
 import { runMaterialChange } from "@/lib/material-change";
+import { hasSameOrigin } from "@/lib/request-origin";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const access = await getAccessContext("buildings");
   if (!access.allowed || access.passwordChangeRequired) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!hasSameOrigin(request)) return NextResponse.json({ error: "invalid_origin" }, { status: 403 });
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: "invalid_building" }, { status: 400 });
 

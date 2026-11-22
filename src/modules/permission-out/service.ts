@@ -5,6 +5,7 @@ import { z } from "zod";
 import Decimal from "decimal.js";
 import { getDb, type DatabaseTransaction } from "@/db";
 import { runMaterialChange } from "@/lib/material-change";
+import { siteFacilityCapabilityCodes } from "@/lib/capabilities";
 import { algorithmVersion, analysisOptionsSchema, calculateFees, filterSchema, filterSegments, formulaSchema, routeSchema, siteSchema, sourceSha, summarizeDiff, type Formula, type Segment, type Site } from "./domain";
 import { analyzeInWorker } from "./analysis-server";
 import { parseUpload, type DatasetKind } from "./import";
@@ -59,7 +60,7 @@ export async function listPublishedRoutes(actor:Actor){
 export async function siteFilterOptions(actor:Actor) {
   actor=siteActor(actor);
   return context(actor,async tx=>{
-    const rows=await tx.execute<{key:string;values:string[]}>(sql`select field.key,array_agg(distinct field.value order by field.value) as values from public.pout_datasets d join public.pout_rows r on r.version_id=d.active_version_id left join public.pout_site_edits e on e.dataset_id=d.id and e.source_key=r.source_key and e.base_version_id=r.version_id cross join lateral jsonb_each_text(jsonb_build_object('regional',coalesce(e.data,r.data)->>'regional','area',coalesce(e.data,r.data)->>'area','province',coalesce(e.data,r.data)->>'province','grade',coalesce(e.data,r.data)->>'grade','type',coalesce(e.data,r.data)->>'type','owner',coalesce(e.data,r.data)->>'owner')) field where d.kind='sites' and not coalesce(e.archived,false) and public.pout_access('permission_out.site.read',d.owner_id,d.team_id) and field.value<>'' group by field.key`);
+    const rows=await tx.execute<{key:string;values:string[]}>(sql`select field.key,array_agg(distinct field.value order by field.value) as values from public.pout_datasets d join public.pout_rows r on r.version_id=d.active_version_id left join public.pout_site_edits e on e.dataset_id=d.id and e.source_key=r.source_key and e.base_version_id=r.version_id cross join lateral jsonb_each_text(jsonb_build_object('regional',coalesce(e.data,r.data)->>'regional','area',coalesce(e.data,r.data)->>'area','province',coalesce(e.data,r.data)->>'province','grade',coalesce(e.data,r.data)->>'grade','type',coalesce(e.data,r.data)->>'type','owner',coalesce(e.data,r.data)->>'owner')) field where d.kind='sites' and not coalesce(e.archived,false) and public.pout_access(${siteFacilityCapabilityCodes.siteRead},d.owner_id,d.team_id) and field.value<>'' group by field.key`);
     return Object.fromEntries(rows.map(r=>[r.key,r.values.slice(0,2000)]));
   });
 }
@@ -224,7 +225,7 @@ export async function listSites(actor: Actor, raw: unknown = {}, exportAll = fal
   actor=siteActor(actor);
   const query = siteQuerySchema.parse(raw);
   return context(actor, async tx => {
-    const conditions = [sql`d.kind='sites'`, sql`not coalesce(e.archived,false)`, sql`public.pout_access('permission_out.site.read',d.owner_id,d.team_id)`];
+    const conditions = [sql`d.kind='sites'`, sql`not coalesce(e.archived,false)`, sql`public.pout_access(${siteFacilityCapabilityCodes.siteRead},d.owner_id,d.team_id)`];
     if (query.datasetId) conditions.push(sql`d.id=${query.datasetId}`);
     if(query.sourceKey)conditions.push(sql`r.source_key=${query.sourceKey}`);
     const data = sql`coalesce(e.data,r.data)`;
@@ -232,16 +233,16 @@ export async function listSites(actor: Actor, raw: unknown = {}, exportAll = fal
     if (query.q) conditions.push(sql`(${data}->>'name' ilike ${`%${query.q.replace(/[\\%_]/g, "\\$&")}%`} or ${data}->>'code' ilike ${`%${query.q.replace(/[\\%_]/g, "\\$&")}%`} or r.source_key ilike ${`%${query.q.replace(/[\\%_]/g, "\\$&")}%`})`);
     const where = sql.join(conditions, sql` and `);
     if (exportAll) {
-      const [allowed] = await tx.execute<{ok:boolean}>(sql`select public.pout_access('site_facility.report.export',${actor.userId}::uuid) or exists(select 1 from public.pout_datasets d where public.pout_access('site_facility.report.export',d.owner_id,d.team_id)) as ok`);
+      const [allowed] = await tx.execute<{ok:boolean}>(sql`select public.pout_access(${siteFacilityCapabilityCodes.reportExport},${actor.userId}::uuid) or exists(select 1 from public.pout_datasets d where public.pout_access(${siteFacilityCapabilityCodes.reportExport},d.owner_id,d.team_id)) as ok`);
       if (!allowed?.ok) throw new PermissionOutError("ไม่มีสิทธิ์ส่งออก",403);
-      conditions.push(sql`public.pout_access('site_facility.report.export',d.owner_id,d.team_id)`);
+      conditions.push(sql`public.pout_access(${siteFacilityCapabilityCodes.reportExport},d.owner_id,d.team_id)`);
     }
     const from = sql`from public.pout_datasets d join public.pout_rows r on r.version_id=d.active_version_id left join public.pout_site_edits e on e.dataset_id=d.id and e.source_key=r.source_key and e.base_version_id=r.version_id left join public.pout_private_rows p on p.version_id=r.version_id and p.source_key=r.source_key left join public.pout_site_finance_edits f on f.dataset_id=d.id and f.source_key=r.source_key and f.base_version_id=r.version_id`;
     const amount=sql`case when f.source_key is not null then f.opex else (p.data->>'opex')::numeric end`;
     const [summary] = await tx.execute<{ total: number; withoutCoordinates: number; yearly: string | null }>(sql`select count(*)::int as total,count(*) filter(where ${data}->>'latitude' is null)::int as "withoutCoordinates",sum(${amount})::text as yearly ${from} where ${where}`);
     const rows = [...await tx.execute<SiteRow>(sql`select d.id as "datasetId",r.version_id as "baseVersion",r.source_key as key,${mapAll ? sql`(${data}-'properties') || '{"properties":{}}'::jsonb` : data} as data,coalesce(e.version,0)::int as "editVersion",${mapAll ? sql`null::text` : sql`(${amount})::text`} as opex ${from} where ${sql.join(conditions, sql` and `)} order by r.source_key,d.id limit ${exportAll ? 20001 : mapAll ? 5000 : 50} offset ${exportAll || mapAll ? 0 : (query.page - 1) * 50}`)];
     if (exportAll && rows.length > 20000) throw new PermissionOutError("ผลลัพธ์เกิน 20,000 รายการ กรุณากรองข้อมูลก่อนส่งออก");
-    const [financial] = await tx.execute<{ allowed: boolean }>(sql`select public.pout_access('permission_out.opex.read') as allowed`);
+    const [financial] = await tx.execute<{ allowed: boolean }>(sql`select public.pout_access(${siteFacilityCapabilityCodes.opexRead}) as allowed`);
     const groups = financial?.allowed && !mapAll ? [...await tx.execute<{ name: string; count: number; yearly: string }>(sql`select coalesce(${data}->>${query.groupBy},'') as name,count(*)::int as count,coalesce(sum(${amount}),0)::text as yearly ${from} where ${where} group by 1 order by name limit 20001`)] : [];
     return { rows: rows.map(r => ({ ...r, opex: financial?.allowed ? r.opex : null })), total: summary?.total ?? 0, withoutCoordinates: summary?.withoutCoordinates ?? 0, yearly: financial?.allowed && !mapAll ? summary?.yearly ?? "0" : null, monthly: financial?.allowed && !mapAll ? new Decimal(summary?.yearly ?? 0).div(12).toFixed(2) : null, groups, mapLimited: mapAll && (summary?.total ?? 0) > 5000, page: query.page };
   });
@@ -269,7 +270,7 @@ export async function updateSite(actor: Actor, datasetId: string, key: string, i
     return change(tx, actor, archived ? "site.archived" : "site.updated", datasetId, { key, expectedVersion,baseVersion:dataset.active,before:{...before,properties:undefined},after:{...site,properties:undefined},opexChanged:opex!==undefined }, async () => {
       await tx.execute(sql`insert into public.pout_site_edits(dataset_id,source_key,base_version_id,data,version,archived,changed_by) values(${datasetId},${key},${dataset.active},${json({ ...site, properties: original.data.properties })},${expectedVersion + 1},${archived},${actor.userId}) on conflict(dataset_id,source_key,base_version_id) do update set data=excluded.data,version=excluded.version,archived=excluded.archived,changed_by=excluded.changed_by,changed_at=now()`);
       if(opex!==undefined)await tx.execute(sql`insert into public.pout_site_finance_edits(dataset_id,source_key,base_version_id,opex,changed_by,history) values(${datasetId},${key},${dataset.active},${opex},${actor.userId},jsonb_build_array(jsonb_build_object('actor',${actor.userId}::text,'at',now(),'value',${opex}::text))) on conflict(dataset_id,source_key,base_version_id) do update set opex=excluded.opex,changed_by=excluded.changed_by,history=pout_site_finance_edits.history||excluded.history`);
-      if(site.remark&&site.remark!==before.remark&&!archived){const [canComment]=await tx.execute<{ok:boolean}>(sql`select public.pout_access('permission_out.comment.create',${dataset.owner}::uuid,${dataset.team}::uuid) as ok`);if(canComment?.ok)await tx.execute(sql`insert into public.pout_comments(dataset_id,source_key,body,actor_id) values(${datasetId},${key},${`อัปเดตหมายเหตุ: ${site.remark}`.slice(0,2000)},${actor.userId})`);}
+      if(site.remark&&site.remark!==before.remark&&!archived){const [canComment]=await tx.execute<{ok:boolean}>(sql`select public.pout_access(${siteFacilityCapabilityCodes.commentCreate},${dataset.owner}::uuid,${dataset.team}::uuid) as ok`);if(canComment?.ok)await tx.execute(sql`insert into public.pout_comments(dataset_id,source_key,body,actor_id) values(${datasetId},${key},${`อัปเดตหมายเหตุ: ${site.remark}`.slice(0,2000)},${actor.userId})`);}
       return { version: expectedVersion + 1 };
     });
   });
@@ -293,9 +294,9 @@ export async function commentNotifications(actor: Actor, markRead = false) {
   actor=siteActor(actor);
   return context(actor, async tx => {
     if (markRead) {
-      await tx.execute(sql`insert into public.pout_comment_reads(user_id,dataset_id,seen_at) select ${actor.userId},d.id,now() from public.pout_datasets d where d.kind='sites' and public.pout_access('permission_out.site.read',d.owner_id,d.team_id) on conflict(user_id,dataset_id) do update set seen_at=excluded.seen_at`);
+      await tx.execute(sql`insert into public.pout_comment_reads(user_id,dataset_id,seen_at) select ${actor.userId},d.id,now() from public.pout_datasets d where d.kind='sites' and public.pout_access(${siteFacilityCapabilityCodes.siteRead},d.owner_id,d.team_id) on conflict(user_id,dataset_id) do update set seen_at=excluded.seen_at`);
     }
-    return [...await tx.execute<{ id:string; datasetId:string; key:string; body:string; createdAt:string }>(sql`select c.id,c.dataset_id as "datasetId",c.source_key as key,c.body,c.created_at::text as "createdAt" from public.pout_comments c join public.pout_datasets d on d.id=c.dataset_id left join public.pout_comment_reads r on r.dataset_id=d.id and r.user_id=${actor.userId} where public.pout_access('permission_out.site.read',d.owner_id,d.team_id) and c.actor_id<>${actor.userId} and c.created_at>coalesce(r.seen_at,'epoch'::timestamptz) and exists(select 1 from public.pout_rows s where s.version_id=d.active_version_id and s.source_key=c.source_key) order by c.created_at desc,c.id limit 100`)];
+    return [...await tx.execute<{ id:string; datasetId:string; key:string; body:string; createdAt:string }>(sql`select c.id,c.dataset_id as "datasetId",c.source_key as key,c.body,c.created_at::text as "createdAt" from public.pout_comments c join public.pout_datasets d on d.id=c.dataset_id left join public.pout_comment_reads r on r.dataset_id=d.id and r.user_id=${actor.userId} where public.pout_access(${siteFacilityCapabilityCodes.siteRead},d.owner_id,d.team_id) and c.actor_id<>${actor.userId} and c.created_at>coalesce(r.seen_at,'epoch'::timestamptz) and exists(select 1 from public.pout_rows s where s.version_id=d.active_version_id and s.source_key=c.source_key) order by c.created_at desc,c.id limit 100`)];
   });
 }
 export async function getSite(actor:Actor,datasetId:string,key:string){uuid.parse(datasetId);const rows=await listSites(actor,{datasetId,sourceKey:key});if(!rows.rows[0])throw new PermissionOutError("ไม่พบไซต์",404);return rows.rows[0];}
