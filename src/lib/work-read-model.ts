@@ -2,11 +2,11 @@
 import { taskQueryCondition, workScope, type WorkFilters } from "@/lib/work-query";
 import { readWorkKpiCatalog } from "@/lib/work-kpi-catalog";
 import { personalKpiVersions } from "@/db/work-admin-schema";
-import { readWorkReportSummary } from "@/lib/work-report-server";
+import { readWorkReportSummary, readWorkScopeSummary } from "@/lib/work-report-server";
 import { copy } from "@/lib/copy";
 import "server-only";
 
-import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNull, or, asc } from "drizzle-orm";
 import { getDb } from "@/db";
 import { activityEvents, auditLogs, taskNotes, taskTransitions, buildings, kpiFacts, kpiMetrics, kpiScoreSnapshots, kpiTargets, positions, profiles, tasks, teams, userTeams } from "@/db/schema";
 import type { AccessContext } from "@/lib/access";
@@ -74,6 +74,7 @@ export type WorkKpiCard = {
 };
 
 export type WorkReadModel = {
+  taskSummary?: { ownerId?: string; total: number; queued: number; blocked: number; overdue: number; completion: number | null };
   filterTeams?: Array<{ id: string; name: string }>;
   creationKey:string;
   kpiOptions:Array<{ id:string;metricId:string;teamId:string;mainKpi:string;subKpi:string;version:number }>;
@@ -84,6 +85,12 @@ export type WorkReadModel = {
   activities: Array<{ id: string; eventType: string; eventLabel: string; occurredAt: string; entityId: string; ownerName: string }>;
   weightedReport: ReturnType<typeof calculateWeightedWorkReport>;
   statusCounts: Record<string, number>;
+  /** Total rows matching the same predicate as the current page (server paging only). */
+  total?: number;
+  /** Current page when server paging is active. */
+  page?: number;
+  /** Page size when server paging is active. */
+  pageSize?: number;
   people: WorkPersonSummary[];
   jobGroups: Array<{ key: string; label: string; hasJobCode: boolean; tasks: WorkTaskRecord[] }>;
   assignmentOptions: Array<{ id: string; name: string; teamId: string | null; teamName: string; positionName: string }>;
@@ -98,10 +105,6 @@ function toIso(value: Date | null | undefined) {
   return value ? value.toISOString() : null;
 }
 
-function isOverdue(task: WorkTaskRecord, now: number) {
-  return Boolean(task.dueAt && Date.parse(task.dueAt) < now && !["completed", "cancelled"].includes(task.status));
-}
-
 function buildEmptyModel(message: string, status: DashboardSource["status"] = "ready"): WorkReadModel {
   return {
     creationKey:crypto.randomUUID(),kpiOptions:[],personalAssignments:[],generatedAt: new Date().toISOString(), items: [], tasks: [], activities: [], weightedReport: calculateWeightedWorkReport([]), statusCounts: {}, people: [], jobGroups: [], assignmentOptions: [], kpiCards: [], scores: [], facts: [],
@@ -110,7 +113,7 @@ function buildEmptyModel(message: string, status: DashboardSource["status"] = "r
   };
 }
 
-export async function getWorkReadModel(access: AccessContext, filters: WorkFilters = {}, requiredPermission?: string): Promise<WorkReadModel> {
+export async function getWorkReadModel(access: AccessContext, filters: WorkFilters = {}, requiredPermission?: string, options?: { page?: number; pageSize?: number; sort?: "recent" | "due" | "title" }): Promise<WorkReadModel> {
   if (!process.env.DATABASE_URL) return buildEmptyModel(copy.feedback.unavailable, "not_configured");
   const scope = taskQueryCondition(access.subject, filters);
   if (!scope) return buildEmptyModel("ยังไม่มีรายการงานในขอบเขตสิทธิ์ของคุณ");
@@ -122,7 +125,13 @@ export async function getWorkReadModel(access: AccessContext, filters: WorkFilte
       const summary = await readWorkReportSummary(access, filters);
       return { ...buildEmptyModel("ข้อมูลรายงานครบตามขอบเขตสิทธิ์"), ...summary };
     }
-    const rows = await getDb().select({
+    const pageSize = options?.pageSize ? Math.max(1, Math.floor(options.pageSize)) : 500;
+    const page = options?.page ? Math.max(1, Math.floor(options.page)) : 1;
+    const paged = options?.pageSize !== undefined;
+    const sort = options?.sort ?? "recent";
+
+    const where = and(scope, extraScope, isNull(tasks.deletedAt));
+    const base = getDb().select({
       id: tasks.id, title: tasks.title, description: tasks.description, status: tasks.status, priority: tasks.priority,
       dueAt: tasks.dueAt, completedAt: tasks.completedAt, updatedAt: tasks.updatedAt, ownerId: tasks.ownerId, teamId: tasks.teamId,
       ownerName: profiles.displayName, teamName: teams.name, jobCode: tasks.jobCode, mainKpi: tasks.mainKpi, subKpi: tasks.subKpi,
@@ -132,9 +141,16 @@ export async function getWorkReadModel(access: AccessContext, filters: WorkFilte
       .leftJoin(profiles, eq(profiles.id, tasks.ownerId))
       .leftJoin(teams, eq(teams.id, tasks.teamId))
       .leftJoin(buildings, eq(buildings.id, tasks.buildingId))
-      .where(and(scope, extraScope, isNull(tasks.deletedAt)))
-      .orderBy(desc(tasks.updatedAt), desc(tasks.id))
-      .limit(500);
+      .where(where);
+
+    const orderByArgs =
+      sort === "due" ? [isNull(tasks.dueAt), asc(tasks.dueAt), asc(tasks.id)] :
+      sort === "title" ? [asc(tasks.title)] :
+      [desc(tasks.updatedAt), desc(tasks.id)];
+
+    const rows = paged
+      ? await base.orderBy(...orderByArgs).limit(pageSize).offset((page - 1) * pageSize)
+      : await base.orderBy(desc(tasks.updatedAt), desc(tasks.id)).limit(500);
 
     const taskRecords: WorkTaskRecord[] = rows.filter((row) => isAuthorized(access.subject, "work.task.read", { ownerId: row.ownerId, teamId: row.teamId })).map((row) => ({
       id: row.id, title: row.title, description: row.description, status: row.status, statusLabel: presentWorkStatus(row.status).label,
@@ -159,12 +175,7 @@ export async function getWorkReadModel(access: AccessContext, filters: WorkFilte
         ].sort((a,b) => b.occurredAt.localeCompare(a.occurredAt));
       }
     }
-    const now = Date.now();
-    const statusCounts = taskRecords.reduce<Record<string, number>>((result, task) => {
-      result[task.statusLabel] = (result[task.statusLabel] ?? 0) + 1;
-      return result;
-    }, {});
-    const weightedReport = calculateWeightedWorkReport(taskRecords.map((task) => ({ status: task.status, deadline: task.dueAt, completedAt: task.completedAt, weight: task.kpiWeight })));
+    const summary = await readWorkScopeSummary(access, filters);
     const dashboardItems: DashboardItem[] = taskRecords.map((task) => {
       const presentation = presentWorkStatus(task.status);
       return {
@@ -190,7 +201,8 @@ export async function getWorkReadModel(access: AccessContext, filters: WorkFilte
       .from(kpiTargets).where(or(eq(kpiTargets.userId, access.userId), and(isNull(kpiTargets.userId), inArray(kpiTargets.teamId, access.subject?.teamIds ?? [])))).limit(100) : [];
     const targets = targetRows.filter((row) => isAuthorized(access.subject, "kpi.score.read", { ownerId: row.userId ?? access.userId, teamId: row.teamId }));
     const kpiCards: WorkKpiCard[] = scoreRows.map((row) => {
-      const target = targets.find((candidate) => candidate.metricId === row.metricId && candidate.periodStart <= row.periodEnd && candidate.periodEnd >= row.periodStart);
+      const matchingTargets = targets.filter(candidate => candidate.metricId === row.metricId && candidate.periodStart.getTime() === row.periodStart.getTime() && candidate.periodEnd.getTime() === row.periodEnd.getTime());
+      const target = matchingTargets.find(candidate => candidate.userId === access.userId) ?? matchingTargets.find(candidate => candidate.teamId === row.teamId);
       const targetValue = target?.targetValue ?? null;
       const progress = targetValue && Number(targetValue) !== 0 ? Math.round((Number(row.score) / Number(targetValue)) * 100) : null;
       return { id: row.id, metric: row.metric, unit: row.unit, weight: null, target: targetValue, actual: row.score, progress, periodStart: row.periodStart.toISOString(), periodEnd: row.periodEnd.toISOString(), calculatedAt: row.calculatedAt.toISOString(), factCount: row.factCount };
@@ -204,32 +216,25 @@ export async function getWorkReadModel(access: AccessContext, filters: WorkFilte
       .where(eq(profiles.status, "active")).limit(500);
     const assignmentOptions = assignmentRows.filter((row) => Boolean(row.name) && (isAuthorized(access.subject, "work.task.assign", { ownerId: row.id, teamId: row.teamId }) || (row.id === access.userId && isAuthorized(access.subject, "work.task.create", { ownerId: row.id, teamId: row.teamId })))).map((row) => ({ id: row.id, name: row.name ?? "ผู้ใช้งาน", teamId: row.teamId, teamName: row.teamName ?? "ไม่ระบุทีม", positionName: row.positionName ?? "สมาชิกทีม" }));
 
-    const personMap = new Map<string, WorkPersonSummary>();
+    const personMap = new Map(summary.people.map(person => [person.id, person]));
     const personalRows=canReadKpi ? await getDb().select().from(personalKpiVersions).where(eq(personalKpiVersions.userId,access.userId)).orderBy(desc(personalKpiVersions.version)) : [];
     const seenTeams=new Set<string>();
     const personalAssignments=personalRows.flatMap(p=>{if(seenTeams.has(p.teamId))return [];seenTeams.add(p.teamId);return p.assignments.map(a=>({name:a.metricId,weight:a.weight,enabled:a.enabled,version:p.version,metricId:a.metricId}));});
     const kpiOptions=(await readWorkKpiCatalog()).filter(r=>r.status==="active" && (isAuthorized(access.subject,"work.task.read",{ownerId:access.userId,teamId:r.config.teamId})||isAuthorized(access.subject,"work.task.assign",{teamId:r.config.teamId}))).map(r=>({id:r.id,metricId:r.metricId,version:r.version,...r.config}));
     for(const assignment of personalAssignments) {const option=kpiOptions.find(r=>r.metricId===assignment.metricId);assignment.name=option ? `${option.mainKpi} / ${option.subKpi}` : "KPI ที่ปิดใช้งาน";}
     for(const task of taskRecords){task.ownerOptions=assignmentOptions.filter(p=>p.teamId===task.teamId).map(p=>({id:p.id,name:p.name}));task.kpiOptions=kpiOptions.filter(r=>r.teamId===task.teamId);}
-    for (const task of taskRecords) {
-      const person = personMap.get(task.ownerId) ?? { id: task.ownerId, name: task.ownerName, teamName: task.teamName, positionName: "สมาชิกทีม", total: 0, pending: 0, inProgress: 0, onHold: 0, completed: 0, overdue: 0, weightedPerformance: null };
-      person.total += 1;
-      if (task.status === "queued") person.pending += 1;
-      if (task.status === "in_progress") person.inProgress += 1;
-      if (task.status === "blocked") person.onHold += 1;
-      if (task.status === "completed") person.completed += 1;
-      if (isOverdue(task, now)) person.overdue += 1;
-      person.weightedPerformance = calculateWeightedWorkReport(taskRecords.filter(row => row.ownerId === person.id).map(row => ({ status: row.status, weight: row.kpiWeight, deadline: row.dueAt, completedAt: row.completedAt }))).completion;
-      personMap.set(task.ownerId, person);
-    }
     for (const option of assignmentOptions) if (!personMap.has(option.id)) personMap.set(option.id, { id: option.id, name: option.name, teamName: option.teamName, positionName: option.positionName, total: 0, pending: 0, inProgress: 0, onHold: 0, completed: 0, overdue: 0, weightedPerformance: null });
 
+    let total: number | undefined;
+    if (paged) {
+      const [{ count: counted }] = await getDb().select({ count: count() }).from(tasks).where(where);
+      total = Number.isFinite(counted) ? counted : 0;
+    }
+
     const jobGroups = groupTasksByJob(taskRecords.map((task) => ({ ...task, job: task.jobCode ?? task.title }))).map((group) => ({ key: group.key, label: group.tasks[0]?.jobCode || group.label, hasJobCode: group.tasks.some((task) => Boolean(task.jobCode)), tasks: group.tasks }));
-    const dueSoon = taskRecords.filter((task) => task.dueAt && Date.parse(task.dueAt) >= now && Date.parse(task.dueAt) <= now + 3 * 86_400_000 && !["completed", "cancelled"].includes(task.status)).length;
     return {
-      creationKey:crypto.randomUUID(),kpiOptions,personalAssignments,generatedAt: new Date().toISOString(), items: dashboardItems, tasks: taskRecords, activities, weightedReport, statusCounts, people: [...personMap.values()], jobGroups, assignmentOptions, kpiCards,
+      ...summary, creationKey:crypto.randomUUID(),kpiOptions,personalAssignments,generatedAt: new Date().toISOString(), items: dashboardItems, tasks: taskRecords, total, page: paged ? page : undefined, pageSize: paged ? pageSize : undefined, activities, people: [...personMap.values()], jobGroups, assignmentOptions, kpiCards,
       scores: scoreRows.map((row) => ({ id: row.id, metric: row.metric, unit: row.unit, score: row.score, factCount: row.factCount, calculatedAt: row.calculatedAt.toISOString() })), facts,
-      report: { taskCount: taskRecords.length, overdue: taskRecords.filter((task) => isOverdue(task, now)).length, dueSoon, completion: weightedReport.completion, sla: weightedReport.sla },
       source: { moduleId: "work", status: "ready", itemCount: taskRecords.length, message: taskRecords.length ? "ข้อมูลพร้อมใช้งาน" : "ยังไม่มีงานในขอบเขตสิทธิ์" },
     };
   } catch (error) {

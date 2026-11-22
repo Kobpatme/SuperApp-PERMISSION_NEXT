@@ -15,15 +15,15 @@ export default async function NewPoPage() {
   const canManage = isAuthorized(access.subject, poPermissions.manage);
   const priceVisible = isAuthorized(access.subject, poPermissions.priceRead);
   if (!canManage || !priceVisible) {
-    return <main data-ui-screen="po-tracking-new">
+    return <div data-ui-screen="po-tracking-new">
       <PageHeader title="สร้าง PO ใหม่" description="ต้องมีสิทธิ์แก้ไข PO และดูราคาเพื่อสร้างใบสั่งซื้อ"
         parent={{ label: "ติดตาม PO", href: "/po-tracking" }} />
       <AccessDenied moduleName="สร้าง PO ใหม่" />
-    </main>;
+    </div>;
   }
-  return <main data-ui-screen="po-tracking-new">
+  return <div data-ui-screen="po-tracking-new">
     <PageHeader title="สร้าง PO ใหม่" description="กรอกใบสั่งซื้อเอง หรือนำเข้าจาก Excel พร้อมตรวจรายการซ้ำก่อนบันทึก"
       parent={{ label: "ติดตาม PO", href: "/po-tracking" }} />
     <PoCreateWorkspace canImport={isAuthorized(access.subject, poPermissions.importManage)} />
-  </main>;
+  </div>;
 }

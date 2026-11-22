@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
+import { ConfirmDialog } from "@/components/ui/dialog";
+import { copy } from "@/lib/copy";
 import { submissionDocumentsReady } from "../domain/submission-gates";
 import { phaseResource } from "../domain/workflow";
 import { hasIncompleteRequiredDocuments, requestPhases, type RequestPhase } from "../domain/source-policy";
@@ -56,7 +58,12 @@ function RequestPane({ row, phase, view, missingView, userId, compact, model, pa
   const canUpload = current && !closed && row.capabilities.includes("duct_rental.document.upload");
   const changed = () => { setDirty(true); pause(true); setMessage(""); };
   useDuctModalState(busy, dirty);
-  const mayLeave = useDraftGuard(dirty, busy);
+  const draftGuard = useDraftGuard(dirty, busy, (intent, target) => {
+    setDirty(false);
+    pause(false);
+    if (intent === "reload") void reload();
+    else if (target) { const url = new URL(target, window.location.href); router.push(`${url.pathname}${url.search}${url.hash}`); }
+  });
   useEffect(() => () => { if (notesTimer.current) clearTimeout(notesTimer.current); }, []);
   useEffect(() => { if (message) announce(message); }, [message]);
   useEffect(() => { announce(`เปิดขั้นตอน ${phaseLabels[phase]}`); }, [phase]);
@@ -75,7 +82,7 @@ function RequestPane({ row, phase, view, missingView, userId, compact, model, pa
       const result = await apiPost<{ id: string; version: number; phase: RequestPhase }>(`requests/${row.id}/${action}`, { version, data: action === "accept" || action === "archive" ? {} : data() });
       versionRef.current = result.version;
       if (action === "accept" && dirty) { setPhaseStatuses(previous => ({ ...previous, [phase]: "accepted" })); setMessage("รับงานเรียบร้อยแล้ว · ข้อมูลที่กรอกยังคงอยู่ในร่าง"); return; }
-      setDirty(false); setMessage(action === "accept" ? "รับงานเรียบร้อยแล้ว" : action === "submit" ? "ส่งงานเรียบร้อยแล้ว" : "บันทึกเรียบร้อยแล้ว");
+      draftGuard.reset(); setDirty(false); setMessage(action === "accept" ? "รับงานเรียบร้อยแล้ว" : action === "submit" ? "ส่งงานเรียบร้อยแล้ว" : "บันทึกเรียบร้อยแล้ว");
       if (action === "archive") router.push("/duct-rental"); else if (action === "submit" && result.phase === "COMPLETE") router.push("/duct-rental"); else if (action === "submit") router.push(`/duct-rental/${row.id}/${phaseViews[result.phase]}`);
       await reload();
     } catch (reason) { setError(errorText(reason)); if (reason instanceof ApiError) setErrors(Object.fromEntries(reason.fields.map(field => [field.path, field.message]))); }
@@ -96,7 +103,7 @@ function RequestPane({ row, phase, view, missingView, userId, compact, model, pa
     notesTimer.current = setTimeout(() => { notesSave.current = (async () => { setBusy(true); try { const result = await apiPost(`requests/${row.id}/save`, { version: versionRef.current, data: { notes: value } }); versionRef.current = result.version; setMessage("บันทึกหมายเหตุอัตโนมัติแล้ว · ข้อมูลช่องอื่นยังคงอยู่ในร่าง"); } catch (reason) { setError(errorText(reason)); } finally { setBusy(false); } })(); }, 1000);
   };
   const statusLabel = phaseStatuses[phase] === "accepted" ? "กำลังดำเนินการ" : phaseStatuses[phase] === "done" ? "เสร็จแล้ว" : "รอรับงาน";
-  const tabs = <RequestTabs tabs={viewTabs} activeTab={phase === "DESIGN" && !missingView ? (view ?? "overview") : (view ?? phaseViews[phase] ?? "overview")} onChange={next => { if (mayLeave()) router.push(`/duct-rental/${row.id}/${next}`); }} label="มุมมองคำขอ 10 ขั้นตอน" />;
+  const tabs = <RequestTabs tabs={viewTabs} activeTab={phase === "DESIGN" && !missingView ? (view ?? "overview") : (view ?? phaseViews[phase] ?? "overview")} onChange={next => { const target = `/duct-rental/${row.id}/${next}`; if (draftGuard.mayLeave()) router.push(target); else draftGuard.requestLeave("navigate", target); }} label="มุมมองคำขอ 10 ขั้นตอน" />;
   const content = <div className={styles.workspace}>
     {showCreated && <section className={styles.panel} role="status"><strong>สร้างคำขอสำเร็จ และส่งต่อให้ Draftsman แล้ว</strong><p>คำขอ {row.code} บันทึกในระบบแล้ว ข้อมูลและไฟล์แนบจะอัปเดตให้ผู้ใช้อื่นผ่านการเชื่อมต่อสด</p><div className={styles.actions}><Link className={styles.button} href="/duct-rental">กลับหน้ารายการ</Link><button className={styles.primary} onClick={() => { setShowCreated(false); router.replace(`/duct-rental/${row.id}/draftsman`); }}>ทำงานต่อ</button></div></section>}
     {tabs}
@@ -119,9 +126,10 @@ function RequestPane({ row, phase, view, missingView, userId, compact, model, pa
       {["DRAFTSMAN_2", "3RD_PARTY_1", "3RD_PARTY_2"].includes(phase) && <section className={styles.panel}><Field label="หมายเหตุ (บันทึกอัตโนมัติ)"><textarea value={notes} maxLength={10000} disabled={busy} readOnly={!canSubmit} onChange={event => autoNotes(event.target.value)} placeholder="บันทึกข้อมูลเพิ่มเติม…" /></Field></section>}
       <FileList files={row.files} canExport={row.capabilities.includes("duct_rental.document.export")} />
     </div>} coordinatorPanel={<aside className={styles.panel}><h2>เอกสารค้าง</h2><Field label="รายการที่ต้องติดตาม"><textarea value={missingDocs} maxLength={10000} readOnly={!canSubmit} disabled={busy} onChange={event => { setMissingDocs(event.target.value); changed(); }} /></Field>{canUpload && <AttachmentPicker label="ประกอบไฟล์ Memo (PDF)" file={files.memo} change={file => { setFiles(previous => ({ ...previous, memo: file })); changed(); }} disabled={busy} />}<div className={styles.actions}><button className={styles.button} type="button" disabled={busy || !canSubmit} onClick={() => void run("save")}>บันทึกเอกสารค้าง</button><button className={styles.button} type="button" disabled={busy || !canSubmit} onClick={() => { setMissingDocs(""); changed(); }}>ล้างหมายเหตุ</button></div>{!missingView && <Link className={styles.button} href={`/duct-rental/${row.id}/missing-docs`}>เปิดหน้าติดตามเอกสาร</Link>}</aside>} />
-    <div className={`${styles.toolbar} ${styles.sticky}`}><span className={styles.muted}>{busy ? "กำลังบันทึก…" : dirty ? "มีข้อมูลยังไม่บันทึก" : "ข้อมูลบันทึกแล้ว"}</span><div className={styles.actions}><button className={styles.button} type="button" disabled={busy} onClick={() => setConfirm("reload")}>โหลดข้อมูลล่าสุด</button>{canSubmit && phase !== "DESIGN" && <><button className={styles.button} type="button" disabled={busy} onClick={() => void run("save")}>บันทึกร่าง</button><button className={styles.primary} type="button" disabled={busy || phaseStatuses[phase] !== "accepted" || !gates} onClick={() => setConfirm("submit")}>{phase === "3RD_PARTY_2" ? "จบงาน / เริ่มใช้งาน" : "ส่งงานขั้นถัดไป"}</button></>}{row.capabilities.includes("duct_rental.request.archive") && !row.archivedAt && <button className={styles.danger} type="button" disabled={busy} onClick={() => setConfirm("archive")}>เก็บเข้าประวัติ</button>}{row.phase === "COMPLETE" && !row.cancelledAt && row.capabilities.includes("duct_rental.cancellation.create") && <Link className={styles.button} href={`/duct-rental/cancellation/new?request=${row.id}`}>ขอยกเลิกการใช้ท่อ</Link>}</div></div>
+    <div className={`${styles.toolbar} ${styles.sticky}`}><span className={styles.muted}>{busy ? "กำลังบันทึก…" : dirty ? "มีข้อมูลยังไม่บันทึก" : "ข้อมูลบันทึกแล้ว"}</span><div className={styles.actions}><button className={styles.button} type="button" disabled={busy} onClick={() => { if (dirty) draftGuard.requestLeave("reload"); else setConfirm("reload"); }}>โหลดข้อมูลล่าสุด</button>{canSubmit && phase !== "DESIGN" && <><button className={styles.button} type="button" disabled={busy} onClick={() => void run("save")}>บันทึกร่าง</button><button className={styles.primary} type="button" disabled={busy || phaseStatuses[phase] !== "accepted" || !gates} onClick={() => setConfirm("submit")}>{phase === "3RD_PARTY_2" ? "จบงาน / เริ่มใช้งาน" : "ส่งงานขั้นถัดไป"}</button></>}{row.capabilities.includes("duct_rental.request.archive") && !row.archivedAt && <button className={styles.danger} type="button" disabled={busy} onClick={() => setConfirm("archive")}>เก็บเข้าประวัติ</button>}{row.phase === "COMPLETE" && !row.cancelledAt && row.capabilities.includes("duct_rental.cancellation.create") && <Link className={styles.button} href={`/duct-rental/cancellation/new?request=${row.id}`}>ขอยกเลิกการใช้ท่อ</Link>}</div></div>
     {preview && <Modal busy={busy} title={preview.title} close={() => setPreview(null)}><Notice text={error} error /><PdfViewer url={preview.url} name={preview.title} />{preview.nt && <div className={styles.actions}><button className={styles.button} type="button" disabled={busy} onClick={() => setPreview(null)}>กลับไปแก้ไข</button><button className={styles.primary} type="button" disabled={busy} onClick={() => void ntSave()}>ยืนยันและบันทึก NT Form</button></div>}</Modal>}
     {confirm && <Modal busy={busy} title={confirm === "archive" ? "ยืนยันเก็บคำขอเข้าประวัติ" : confirm === "reload" ? "โหลดข้อมูลล่าสุด" : "ยืนยันส่งงาน"} close={() => setConfirm(null)}><p>{confirm === "archive" ? "คำขอจะออกจากรายการปัจจุบัน โดยเก็บข้อมูลและประวัติไว้" : confirm === "reload" ? "ข้อมูลที่ยังไม่บันทึกจะถูกแทนที่ด้วยข้อมูลล่าสุด" : "ตรวจข้อมูลและเอกสารก่อนส่งต่อขั้นถัดไป"}</p><div className={styles.actions}><button className={styles.button} type="button" onClick={() => setConfirm(null)}>กลับ</button><button className={styles.primary} type="button" onClick={() => { const action = confirm; setConfirm(null); if (action === "reload") void reload(); else void run(action); }}>ยืนยัน</button></div></Modal>}
+    {draftGuard.leaveIntent !== null && <ConfirmDialog open title={copy.unsaved.title} consequence={copy.unsaved.consequence} confirmLabel={copy.unsaved.confirm} pending={busy} onCancel={draftGuard.cancelLeave} onConfirm={draftGuard.confirmLeave} />}
   </div>;
   return compact ? content : <RequestShell title={`${row.code} · ${phaseLabels[phase]}`} description={row.projectName || "ร่างคำขอ"} parent={{ label: "เช่าท่อร้อยสาย", href: "/duct-rental" }} actions={<Link className={styles.button} href={`/duct-rental/${row.id}/edit`}>ข้อมูลออกแบบ</Link>} utility={<DuctSyncUtility {...model} paused={paused} refresh={() => model.refresh()} />} content={content} />;
 }

@@ -14,6 +14,8 @@ import { AnimatedNumber } from "@/components/ui/animated-number";
 import { useDialogDismiss } from "@/components/ui/use-dialog-dismiss";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TableRegion } from "@/components/ui/table-region";
+import { SavedViews } from "@/components/ui/saved-views";
+import { BulkBar } from "@/components/ui/bulk-bar";
 
 const priorityTone = (priority: DashboardItem["priority"]): "neutral" | "warning" | "danger" => priority === "urgent" ? "danger" : priority === "attention" ? "warning" : "neutral";
 
@@ -56,35 +58,13 @@ function DetailPanel({ item, preview, onClose, opener }: { item: DashboardItem; 
   </dialog>;
 }
 
-type SavedView = { id: string; name: string; settings: ViewSettings };
-
-function SavedViews({ storageKey, settings, apply }: { storageKey: string; settings: ViewSettings; apply: (settings: ViewSettings) => void }) {
-  const [views, setViews] = useState<SavedView[]>([]);
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
-  const ref = useRef<HTMLDetailsElement>(null);
-  function loadViews() {
-    try {
-      const raw: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      setViews(Array.isArray(raw) ? raw.filter((item): item is SavedView => Boolean(item && typeof item.id === "string" && typeof item.name === "string" && item.settings && typeof item.settings.query === "string" && typeof item.settings.status === "string" && ["all", "mine", "urgent", "today"].includes(item.settings.view) && ["priority", "due", "title"].includes(item.settings.sort))).slice(0, 8) : []);
-    } catch { setMessage("อ่านมุมมองที่บันทึกไว้ไม่สำเร็จ"); }
-  }
-  function save(next: SavedView[], feedback: string) {
-    try { localStorage.setItem(storageKey, JSON.stringify(next)); setViews(next); setMessage(feedback); return true; }
-    catch { setMessage("บันทึกไม่สำเร็จ โปรดตรวจสอบการอนุญาตพื้นที่จัดเก็บของเบราว์เซอร์"); return false; }
-  }
-  return <details className="saved-views" ref={ref} onToggle={(event) => { if (event.currentTarget.open) loadViews(); }} onKeyDown={(event) => { if (event.key === "Escape" && ref.current) { ref.current.open = false; ref.current.querySelector("summary")?.focus(); } }}>
-    <summary className="secondary-action"><WorkspaceIcon name="save" size={18}/>มุมมองที่บันทึกไว้<WorkspaceIcon name="chevron" size={16}/></summary>
-    <div className="saved-views-popover">
-      <strong>มุมมองของฉัน</strong><p>เก็บตัวกรองและการเรียงลำดับในเบราว์เซอร์นี้</p>
-       {views.length ? <ul>{views.map((view) => <li key={view.id}><button type="button" className="saved-view-link" onClick={() => { apply(view.settings); if (ref.current) ref.current.open = false; }}><TruncatedText text={view.name} lines={1}/></button><button type="button" className="round-btn" aria-label={`ลบมุมมอง ${view.name}`} onClick={() => save(views.filter((item) => item.id !== view.id), "ลบมุมมองแล้ว")}><WorkspaceIcon name="close" size={16}/></button></li>)}</ul> : <p className="muted">ยังไม่มีมุมมองที่บันทึกไว้</p>}
-      <form onSubmit={(event) => { event.preventDefault(); if (!name.trim() || views.length >= 8) return; if (save([...views, { id: crypto.randomUUID(), name: name.trim(), settings }], "บันทึกมุมมองแล้ว")) setName(""); }}>
-        <label htmlFor="saved-view-name">ชื่อมุมมอง</label><input className="ui-building-field" id="saved-view-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={60} placeholder="เช่น งานเร่งด่วนของฉัน" required/>
-        <button className="primary" type="submit" disabled={views.length >= 8}>บันทึกมุมมองปัจจุบัน</button>{views.length >= 8 && <p>บันทึกได้สูงสุด 8 มุมมอง</p>}
-      </form><p role="status" className="inline-feedback">{message}</p>
-    </div>
-  </details>;
-}
+const isViewSettings = (value: unknown): value is ViewSettings => {
+  if (!value || typeof value !== "object") return false;
+  const settings = value as Partial<ViewSettings>;
+  return typeof settings.query === "string" && typeof settings.status === "string" &&
+    ["all", "mine", "urgent", "today"].includes(settings.view ?? "") &&
+    ["priority", "due", "title"].includes(settings.sort ?? "");
+};
 
 export function WorkspaceQueue({ snapshot, userId, moduleId, preview, showMetrics = false, appearance }: {
   snapshot: DashboardSnapshot; userId: string; moduleId?: ModuleId; preview: boolean; showMetrics?: boolean; appearance?: "overview";
@@ -95,7 +75,6 @@ export function WorkspaceQueue({ snapshot, userId, moduleId, preview, showMetric
   const settings = readViewSettings(params);
   const [selection, setSelection] = useState<Set<string>>(new Set());
   const [selectionScope, setSelectionScope] = useState("");
-  const [message, setMessage] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(Boolean(settings.status));
   const selectAllRef = useRef<HTMLInputElement>(null);
   const sources = snapshot.sources.filter((source) => !moduleId || source.moduleId === moduleId);
@@ -127,12 +106,11 @@ export function WorkspaceQueue({ snapshot, userId, moduleId, preview, showMetric
   function changeSettings(values: Partial<ViewSettings>) {
     const next = { ...settings, ...values };
     update({ q: next.query, view: next.view === "all" ? null : next.view, status: next.status, sort: next.sort === "priority" ? null : next.sort, page: null, record: null, module: null });
-    setMessage("");
   }
   function toggleItem(item: DashboardItem) {
     const next = new Set(selectedKeys); const key = recordKey(item);
     if (next.has(key)) next.delete(key); else next.add(key);
-    setSelection(next); setSelectionScope(scope); setMessage("");
+    setSelection(next); setSelectionScope(scope);
   }
 
   return <>
@@ -146,16 +124,20 @@ export function WorkspaceQueue({ snapshot, userId, moduleId, preview, showMetric
       <div className="queue-toolbar">
         <label className="queue-search shell-compound-field"><WorkspaceIcon name="search" size={18}/><input type="search" aria-label="ค้นหาในรายการ" placeholder="ค้นหาชื่ออาคาร รหัส หรือผู้รับผิดชอบ…" maxLength={200} value={settings.query} onChange={(event) => changeSettings({ query: event.target.value })}/></label>
         <button type="button" className={`secondary-action ${filtersOpen ? "is-active" : ""}`} aria-expanded={filtersOpen} aria-controls="queue-filters" onClick={() => setFiltersOpen(!filtersOpen)}><WorkspaceIcon name="filter" size={18}/>ตัวกรอง{settings.status && <span className="filter-count">1</span>}</button>
-        <SavedViews storageKey={`permission-next:views:${userId}:${moduleId || "overview"}:${preview ? "preview" : "live"}`} settings={settings} apply={changeSettings}/>
+        <SavedViews storageKey={`permission-next:views:${userId}:${moduleId || "overview"}:${preview ? "preview" : "live"}`} settings={settings} isValidSettings={isViewSettings} apply={changeSettings}/>
       </div>
       {filtersOpen && <div className="queue-filters" id="queue-filters"><label>สถานะ<select className="ui-building-field" value={settings.status} onChange={(event) => changeSettings({ status: event.target.value })}><option value="">ทุกสถานะ</option>{statuses.map((status) => <option key={status}>{status}</option>)}{settings.status && !statuses.includes(settings.status) && <option>{settings.status}</option>}</select></label><label>เรียงตาม<select className="ui-building-field" value={settings.sort} onChange={(event) => changeSettings({ sort: event.target.value as ViewSettings["sort"] })}><option value="priority">ความเร่งด่วน</option><option value="due">กำหนดใกล้ที่สุด</option><option value="title">ชื่อรายการ ก–ฮ</option></select></label><button type="button" className="text-btn" onClick={() => changeSettings({ query: "", status: "", sort: "priority", view: "all" })}>ล้างตัวกรองทั้งหมด</button></div>}
       {partial && <div className="queue-notice" role="status"><WorkspaceIcon name="info" size={18}/>แสดงข้อมูลบางส่วน บางระบบยังเชื่อมต่อไม่ได้ ดูสถานะข้อมูลด้านล่าง</div>}
       {sources.some((source) => source.itemCount >= 500) && <p className="queue-notice">{copy.feedback.queueLimit}</p>}
-      {selected.length > 0 && <div className="batch-toolbar"><strong>เลือก {selected.length} รายการในหน้านี้</strong><button type="button" className="secondary-action" onClick={async () => {
-        try { await navigator.clipboard.writeText(selected.map((item) => item.code || item.id).join("\n")); setMessage(`คัดลอกรหัส ${selected.length} รายการแล้ว`); }
-        catch { setMessage("คัดลอกไม่สำเร็จ กรุณาลองอีกครั้ง"); }
-      }}><WorkspaceIcon name="copy" size={18}/>คัดลอกรหัสที่เลือก</button><button type="button" className="text-btn" onClick={() => setSelection(new Set())}>ยกเลิกการเลือก</button></div>}
-      <p role="status" className="inline-feedback">{message}</p>
+      <BulkBar selectedCount={selected.length} onClear={() => setSelection(new Set())} actions={[{
+        id: "copy",
+        label: "คัดลอกรหัสที่เลือก",
+        run: async () => {
+          await navigator.clipboard.writeText(selected.map((item) => item.code || item.id).join("\n"));
+          return { successful: selected.length, failedKeys: [] };
+        },
+        formatResult: () => `คัดลอกรหัส ${selected.length} รายการแล้ว`,
+      }]}/>
       <TableRegion label="ตารางรายการติดตาม เลื่อนแนวนอนได้">
         <table className="ui-table workspace-queue-table"><caption className="sr-only">รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอียดด้วยปุ่มชื่อรายการ</caption><thead><tr>
           <th className="selection-cell"><input type="checkbox" ref={selectAllRef} aria-label="เลือกทุกรายการในหน้านี้" checked={visible.length > 0 && selected.length === visible.length} disabled={!visible.length} onChange={(event) => { setSelection(event.target.checked ? new Set(visible.map(recordKey)) : new Set()); setSelectionScope(scope); }}/></th>

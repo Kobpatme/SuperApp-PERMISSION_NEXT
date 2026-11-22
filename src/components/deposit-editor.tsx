@@ -4,11 +4,14 @@ import Link from "next/link";
 import { startTransition, useActionState, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DepositEvidenceUpload } from "@/components/deposit-evidence-upload";
+import { DepositBuildingLink } from "@/components/deposit-building-link";
 import { saveDepositWorkItem, type DepositActionState } from "@/app/(platform)/guarantees/actions";
 import { DepositTransitionForm } from "@/components/deposit-transition-form";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { useUnsavedGuard } from "@/lib/use-unsaved-guard";
+import { copy } from "@/lib/copy";
 import { getOutstandingAmount, getWorkflowStatusKey, parseMoney, workflowLabels, type DepositItem } from "@/lib/deposit-v2-domain";
 import { availableDepositTransitions, depositStatusSchema } from "@/lib/deposit-v2-workflow";
 import { TruncatedText } from "@/components/ui/truncated-text";
@@ -28,10 +31,9 @@ function SelectField({ name, label, value, onChange, required, children, error }
   return <FormField label={label} required={required} controlId={controlId} error={error}><select className="ui-building-field" id={controlId} name={name} value={value} onChange={event => onChange(event.target.value)} required={required}>{children}</select></FormField>;
 }
 
-export function DepositEditor({ item, assignees = [], events = [] }: { item?: DepositItem & { id: string; version: number; tlAssigneeId?: string | null }; assignees?: Array<{ id: string; displayName: string | null }>; events?: Array<{ id: string; action: string; fromStatus: string | null; toStatus: string | null; reason: string | null; occurredAt: string }> }) {
+export function DepositEditor({ item, buildingLink, assignees = [], events = [] }: { item?: DepositItem & { id: string; version: number; tlAssigneeId?: string | null; buildingId?: string | null }; buildingLink?: { id: string; code: string; nameTh: string } | null; assignees?: Array<{ id: string; displayName: string | null }>; events?: Array<{ id: string; action: string; fromStatus: string | null; toStatus: string | null; reason: string | null; occurredAt: string }> }) {
   const router = useRouter();
   const [dirty, setDirty] = useState(false);
-  const [leaveOpen, setLeaveOpen] = useState(false);
   const [saveState, saveAction, savePending] = useActionState(async (previous: DepositActionState, data: FormData) => {
     const result = await saveDepositWorkItem(previous, data);
     if (result.ok) setDirty(false);
@@ -42,17 +44,24 @@ export function DepositEditor({ item, assignees = [], events = [] }: { item?: De
   const [inspector, setInspector] = useState(item?.inspected_by || "");
   const [depositReturn, setDepositReturn] = useState(item?.depReturn || "No");
   const [demolitionReturn, setDemolitionReturn] = useState(item?.demoReturn || "No");
+  const guard = useUnsavedGuard({ dirty, busy: savePending, onConfirm: (_intent, target) => {
+    setDirty(false);
+    if (target) { const url = new URL(target, window.location.href); router.push(`${url.pathname}${url.search}${url.hash}`); }
+    else router.push("/guarantees");
+  } });
+  const { reset } = guard;
   const depositSectionHeadingId = useId();
-  useEffect(() => { if (saveState.ok && saveState.id && !item) router.push(`/guarantees/${saveState.id}`); }, [saveState, item, router]);
-  useEffect(() => { if (saveState.ok && item) router.refresh(); }, [saveState, item, router]);
+  useEffect(() => { if (saveState.ok && saveState.id && !item) { reset(); router.push(`/guarantees/${saveState.id}`); } }, [saveState, item, router, reset]);
+  useEffect(() => { if (saveState.ok && item) { reset(); router.refresh(); } }, [saveState, item, router, reset]);
   const status = item ? depositStatusSchema.safeParse(item.status) : null;
   const targets = status?.success ? availableDepositTransitions(status.data) : [];
   const fieldErrors = saveState.fieldErrors;
   return <div className="deposit-detail deposit-module-page">
-     <div className="deposit-detail-head"><PageHeader parent={{ label: "เงินประกัน", href: "/guarantees" }} eyebrow={item ? "รายละเอียด / แก้ไขรายการ" : "สร้างรายการ"} title={item?.place || "สร้างรายการเงินประกัน"} description={item ? workflowLabels[getWorkflowStatusKey(item)] : "ระบุข้อมูลอาคาร จำนวนเงิน และกำหนดการ ก่อนดำเนินงานตามขั้นตอน"} actions={<Link href="/guarantees" aria-disabled={savePending || undefined} onClick={event => { if (savePending || dirty) { event.preventDefault(); if (!savePending) setLeaveOpen(true); } }}>← กลับรายการ</Link>}/></div>
+    <div className="deposit-detail-head"><PageHeader parent={{ label: "เงินประกัน", href: "/guarantees" }} eyebrow={item ? "รายละเอียด / แก้ไขรายการ" : "สร้างรายการ"} title={item?.place || "สร้างรายการเงินประกัน"} description={item ? workflowLabels[getWorkflowStatusKey(item)] : "ระบุข้อมูลอาคาร จำนวนเงิน และกำหนดการ ก่อนดำเนินงานตามขั้นตอน"} actions={<Link href="/guarantees" aria-disabled={savePending || undefined} onClick={event => { if (savePending || dirty) { event.preventDefault(); if (!savePending) guard.requestLeave("cancel"); } }}>← กลับรายการ</Link>} /></div>
     <div className={`deposit-detail-grid ${item ? "deposit-detail-grid-edit" : "deposit-detail-grid-create"}`}><section className="deposit-panel" aria-labelledby={depositSectionHeadingId}>{item ? <h2 id={depositSectionHeadingId}>ข้อมูลรายการ</h2> : <h2 id={depositSectionHeadingId} className="sr-only">ข้อมูลรายการ</h2>}<p className="deposit-section-help">ข้อมูลอาคารและผู้ประสานงาน · ช่อง * จำเป็นต้องระบุ</p><form className="deposit-form" onChange={() => setDirty(true)} onSubmit={event => { event.preventDefault(); if (savePending) return; const data = new FormData(event.currentTarget); startTransition(() => saveAction(data)); }}><fieldset className="deposit-fields" disabled={savePending}><legend className="sr-only">ข้อมูลรายการเงินประกัน</legend>
       {item && <><input type="hidden" name="id" value={item.id}/><input type="hidden" name="version" value={item.version}/></>}
       <FormSection legend="รายการและผู้เกี่ยวข้อง" help="ข้อมูลอาคารและผู้ประสานงาน" className="deposit-form-section deposit-form-section-related"><FormGrid className="deposit-form-fields">
+              <DepositBuildingLink onChange={() => setDirty(true)} initialId={item?.buildingId} initialChoice={buildingLink}/>
               <TextField name="place" label="อาคาร" value={item?.place} required error={mapFieldErrors(fieldErrors, "place")}/><SelectField name="area" label="พื้นที่ / ทีมติดตั้ง" value={area} onChange={setArea} required error={mapFieldErrors(fieldErrors, "area")}><option value="">เลือกพื้นที่</option>{installationAreas.map((value) => <option key={value} value={value}>{value}</option>)}</SelectField>
               <FormField label="ทีมติดตั้ง" controlId="deposit-tl-team"><input className="ui-building-field" id="deposit-tl-team" name="tl_team" value={area ? `ทีมติดตั้ง ${area}` : ""} readOnly/></FormField><TextField name="customer" label="ลูกค้า" value={item?.customer} error={mapFieldErrors(fieldErrors, "customer")}/><TextField name="cid" label="CID" value={item?.cid} error={mapFieldErrors(fieldErrors, "cid")}/>
               <TextField name="no" label="เลขที่รายการ" value={item?.no} error={mapFieldErrors(fieldErrors, "no")}/><TextField name="project" label="โครงการ" value={item?.project} error={mapFieldErrors(fieldErrors, "project")}/><TextField name="deal" label="Deal" value={item?.deal} error={mapFieldErrors(fieldErrors, "deal")}/><TextField name="pr" label="PR" value={item?.pr} error={mapFieldErrors(fieldErrors, "pr")}/>
@@ -93,6 +102,6 @@ export function DepositEditor({ item, assignees = [], events = [] }: { item?: De
       <section className="deposit-panel deposit-history"><h2>ประวัติการทำงาน</h2>{events.map((event) => <TruncatedText key={event.id} text={`${new Date(event.occurredAt).toLocaleString("th-TH")} · ${event.action === "transition" ? `${event.fromStatus} → ${event.toStatus}` : event.action}${event.reason ? ` · ${event.reason}` : ""}`} lines={3}/>) }{!events.length && <p>ยังไม่มีประวัติ</p>}</section>
       <p className="sub">บันทึกการเปลี่ยนแปลงและประวัติให้คุณทุกครั้ง</p></aside>}
     </div>
-    <ConfirmDialog size="compact" open={leaveOpen} title="ทิ้งข้อมูลที่กรอกไว้หรือไม่" consequence="ข้อมูลที่ยังไม่บันทึกจะไม่ถูกเก็บ คุณสามารถยกเลิกเพื่อแก้ไขต่อได้" confirmLabel="ทิ้งข้อมูล" onCancel={() => setLeaveOpen(false)} onConfirm={() => { setLeaveOpen(false); router.push("/guarantees"); }} />
+    {guard.leaveIntent !== null && <ConfirmDialog size="compact" open title={copy.unsaved.title} consequence={copy.unsaved.consequence} confirmLabel={copy.unsaved.confirm} pending={savePending} onCancel={guard.cancelLeave} onConfirm={guard.confirmLeave} />}
   </div>;
 }

@@ -29,7 +29,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   try { access = await getIdentityAccessContext(); }
   catch (error) {
     if (!(error instanceof AuthorizationGrantLoadError)) throw error;
-    return <main className="admin-page" data-ui-screen="admin"><PageHeader title="ผู้ดูแลระบบ" description="โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง" parent={{ label: "ภาพรวม", href: "/" }} /><section className="admin-panel" role="alert"><h2>โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง</h2><p>รหัสอ้างอิง {error.requestId}</p></section></main>;
+    return <div className="admin-page" data-ui-screen="admin"><PageHeader title="ผู้ดูแลระบบ" description="โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง" parent={{ label: "ภาพรวม", href: "/" }} /><section className="admin-panel" role="alert"><h2>โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง</h2><p>รหัสอ้างอิง {error.requestId}</p></section></div>;
   }
   const params=await searchParams;
   const workAdmin=await getWorkAdminData();
@@ -123,7 +123,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   ].filter(item=>item.allowed);
   const current = sections.find(item=>item.id===params.section) ?? sections[0];
   return (
-    <main className="admin-page" data-ui-screen="admin">
+    <div className="admin-page" data-ui-screen="admin">
       <PageHeader title="ผู้ดูแลระบบ" description="การจัดการภายในแอป: บัญชี สิทธิ์ และการตั้งค่าพื้นที่ทำงาน" parent={{ label: "ภาพรวม", href: "/" }} actions={permissionsGranted.users ? <ButtonLink variant="primary" href="/admin/car-booking">สิทธิ์ระบบจองรถ</ButtonLink> : undefined} />
       <div className="admin-layout">
         <nav className="admin-navigation" aria-label="ส่วนจัดการระบบ">
@@ -212,6 +212,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <WorkAdminPanels section={current.id} data={workAdmin} />
         </div>
       </div>
-    </main>
+    </div>
   );
 }

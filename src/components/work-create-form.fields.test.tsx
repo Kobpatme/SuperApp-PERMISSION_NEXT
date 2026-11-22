@@ -4,6 +4,7 @@ import type { WorkReadModel } from "@/lib/work-read-model";
 import { WorkCreateForm } from "./work-create-form";
 import { TaskKpiFields } from "@/features/work/components/task-kpi-fields";
 
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 vi.mock("@/app/(platform)/work/actions", () => ({ createPersonalTaskAction: vi.fn(), previewWorkDeadlineAction: vi.fn() }));
 vi.mock("@/lib/work-mutation-signal", () => ({ useWorkMutationSignal: () => undefined }));
 

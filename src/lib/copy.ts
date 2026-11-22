@@ -1,4 +1,20 @@
 export const copy = {
+  glossary: {
+    jobTracker: "ติดตามงาน (Job Tracker)",
+    siteFacilityDesign: "ข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+    siteFacility: "ข้อมูลสถานที่ (Site Facility)",
+    typeOfDigit: "ประเภทตัวเลข (Type of Digit)",
+    siteType: "ประเภทไซต์ (Site Type)",
+    changeNew: "เพิ่มใหม่ (New)",
+    changeSame: "เหมือนเดิม (Same)",
+    changeRemove: "นำออก (Remove)",
+    projectCode: "รหัสโครงการ (Project code)",
+  },
+  unsaved: {
+    title: "ทิ้งข้อมูลที่ยังไม่ได้บันทึกหรือไม่",
+    consequence: "ข้อมูลที่กรอกไว้ยังไม่ถูกบันทึก คุณสามารถยกเลิกเพื่อแก้ไขต่อได้",
+    confirm: "ทิ้งข้อมูล",
+  },
   buildingEditor: {
     createTitle: "เพิ่มอาคาร", editTitle: "แก้ไขข้อมูลอาคาร", createDescription: "กรอกข้อมูลอาคาร เงื่อนไขติดตั้ง ค่าใช้จ่าย และผู้ติดต่อได้ในหน้านี้",
     editDescription: "ตรวจข้อมูลเดิม แล้วบันทึกการเปลี่ยนแปลงพร้อมเหตุผล", general: "ข้อมูลอาคาร", installation: "เงื่อนไขการติดตั้ง",
@@ -36,11 +52,11 @@ export const copy = {
     login: "เข้าสู่ระบบ",
   },
   auth: {
-    brandHeadline: "Permission Team",
+    brandHeadline: "ทีมขออนุญาต (Permission Team)",
     brandDescription: "เข้าสู่ระบบครั้งเดียว แล้วใช้งานได้ทุกส่วนตามสิทธิ์ของคุณ",
     loginTitle: "ยินดีต้อนรับกลับมาค่ะ",
     loginDescription: "กรอกอีเมลและรหัสผ่านเพื่อเริ่มงานได้เลย",
-    email: "อีเมล", emailPlaceholder: "name@company.com",
+    email: "อีเมล", emailPlaceholder: "กรอกอีเมล เช่น name@company.com",
     password: "รหัสผ่าน", passwordPlaceholder: "กรอกรหัสผ่านของคุณ",
     emailRequired: "กรุณากรอกอีเมลค่ะ", emailInvalid: "รูปแบบอีเมลยังไม่ถูกต้อง เช่น name@company.com",
     passwordRequired: "กรุณากรอกรหัสผ่านค่ะ",
@@ -50,7 +66,7 @@ export const copy = {
     rateLimited: (seconds: number) => `ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก ${Math.max(1, Math.ceil(seconds / 60))} นาทีแล้วลองใหม่ค่ะ`,
     expired: "ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย",
     signedOut: "ออกจากระบบเรียบร้อยแล้วค่ะ",
-    capsLock: "Caps Lock เปิดอยู่", showPassword: "แสดงรหัสผ่าน", hidePassword: "ซ่อนรหัสผ่าน",
+    capsLock: "เปิดปุ่มตัวพิมพ์ใหญ่ (Caps Lock) อยู่", showPassword: "แสดงรหัสผ่าน", hidePassword: "ซ่อนรหัสผ่าน",
     help: "เข้าสู่ระบบไม่ได้ หรือลืมรหัสผ่านคะ?", contact: "ติดต่อผู้ดูแลระบบได้เลย",
     changeTitle: "ตั้งรหัสผ่านใหม่ของคุณ",
     changeDescription: "รหัสผ่านชั่วคราวใช้ได้แค่ครั้งแรกค่ะ ตั้งรหัสผ่านใหม่ที่คุณจำง่ายแต่คนอื่นเดายาก แล้วเริ่มใช้งานได้เลย",

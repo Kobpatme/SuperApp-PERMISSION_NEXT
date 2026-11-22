@@ -16,10 +16,18 @@ import { TruncatedText } from "@/components/ui/truncated-text";
 import { Dialog } from "@/components/ui/dialog";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { SavedViews } from "@/components/ui/saved-views";
+import { BulkBar } from "@/components/ui/bulk-bar";
 import "./buildings-presentation.css";
 
 type FilterKey = "status" | "group" | "type" | "installType" | "surveyType" | "area";
 type Filters = Record<FilterKey, string>;
+type BuildingSavedSettings = Filters & { query: string };
+const isBuildingSavedSettings = (value: unknown): value is BuildingSavedSettings => {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<BuildingSavedSettings>;
+  return [candidate.query, candidate.status, candidate.group, candidate.type, candidate.installType, candidate.surveyType, candidate.area].every((item) => typeof item === "string");
+};
 const emptyFilters: Filters = { status: "", group: "", type: "", installType: "", surveyType: "", area: "" };
 const statuses = ["Permission Confirmed", "MOU", "Check Permission", "อาคารปิดถาวร"];
 const number = (value: number) => new Intl.NumberFormat("th-TH", { maximumFractionDigits: 2 }).format(value);
@@ -89,6 +97,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
   const [documentState, setDocumentState] = useState<DocumentState | null>(null);
   const [documentReload, setDocumentReload] = useState(0);
   const [copyMessage, setCopyMessage] = useState("");
+  const [selection, setSelection] = useState<Set<string>>(new Set());
   const searchRef = useRef<HTMLInputElement>(null);
   const dismiss = () => setSelectedId(null);
   const selected = buildings.find((item) => item.id === selectedId) ?? null;
@@ -101,6 +110,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
       (Object.keys(filters) as FilterKey[]).every((key) => key === "status" || !filters[key] || item[key] === filters[key]);
   }), [buildings, filters, normalizedQuery]);
   const visible = useMemo(() => withoutStatus.filter((item) => !filters.status || item.status === filters.status), [withoutStatus, filters.status]);
+  const selectedVisible = visible.filter((item) => selection.has(item.id));
   const suggestions = normalizedQuery ? buildings.filter((item) => {
     const text = [item.nameTh, item.nameEn, item.code, item.location].filter(Boolean).join(" ").normalize("NFC").toLocaleLowerCase("th-TH");
     return matchesBuildingQuery(text, normalizedQuery);
@@ -244,7 +254,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
           {searchOpen && <div id={SEARCH_LISTBOX_ID} className="permission-autocomplete" role="listbox" aria-label="ผลการค้นหาอาคาร">{suggestions.length ? suggestions.map((item, index) => <button id={searchOptionId(item.id)} type="button" role="option" aria-selected={suggestionIndex === index} key={item.id} onMouseDown={(event) => event.preventDefault()} onClick={() => openBuilding(item)}><i className={`permission-status-dot ${statusClass(item.status)}`} /><span className="permission-autocomplete-copy"><TruncatedText text={item.nameTh} lines={1}/><TruncatedText text={[item.nameEn, item.area, item.status].filter(Boolean).join(" · ")} lines={1}/></span></button>) : <p>ไม่พบอาคารที่ตรงกับคำค้นหา</p>}</div>}
         </div>
       </div>
-      <div className="permission-overview-actions" aria-label="มุมมองข้อมูลอาคาร"><div className="permission-view-toggle" role="group" aria-label="สลับมุมมอง"><button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>แผนที่</button><button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>รายการ</button></div>{canCreate && <Link className="btn-primary" href="/buildings/new">เพิ่มอาคาร</Link>}</div>
+      <div className="permission-overview-actions" aria-label="มุมมองข้อมูลอาคาร"><div className="permission-view-toggle" role="group" aria-label="สลับมุมมอง"><button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>แผนที่</button><button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>รายการ</button></div><SavedViews storageKey="permission-next:views:buildings:live" settings={{ query, ...filters }} isValidSettings={isBuildingSavedSettings} inputId="buildings-saved-view-name" apply={(next) => { const { query: nextQuery, ...nextFilters } = next; setQuery(nextQuery); setFilters(nextFilters); setView("list"); setSelection(new Set()); }}/>{canCreate && <Link className="btn-primary" href="/buildings/new">เพิ่มอาคาร</Link>}</div>
       <button type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
 
     </header>
@@ -277,9 +287,11 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
     </section>}
 
     {view === "list" && <section className="permission-overview-list" aria-label="รายการอาคาร">
-      <div className="permission-overview-list-head"><div><span>ข้อมูลอาคาร</span><h2>รายการอาคาร</h2></div><span>{number(visible.length)} รายการที่แสดง</span></div>
+      <div className="permission-overview-list-head"><div><span>ข้อมูลอาคาร</span><h2>รายการอาคาร</h2></div><span>{number(visible.length)} รายการที่แสดง</span><label><input type="checkbox" aria-label="เลือกอาคารทุกแถวในหน้านี้" checked={visible.length > 0 && selectedVisible.length === visible.length} onChange={(event) => setSelection(event.target.checked ? new Set(visible.map((item) => item.id)) : new Set())}/> เลือกทั้งหมดในหน้านี้</label></div>
+      <BulkBar selectedCount={selectedVisible.length} onClear={() => setSelection(new Set())} actions={[]}/>
       <div className="permission-overview-list-scroll">
         {visible.length ? <div className="permission-overview-grid">{visible.map((item) => <article className="permission-overview-card" key={item.id}>
+          <input type="checkbox" aria-label={`เลือกอาคาร ${item.code || item.nameTh}`} checked={selection.has(item.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })}/>
           <button type="button" className="permission-overview-card-main" onClick={() => openBuilding(item)}><span className={`permission-status-dot ${statusClass(item.status)}`} /><span><strong><TruncatedText text={item.nameTh} lines={2}/></strong><small>{[item.code, item.nameEn, item.area].filter(Boolean).join(" · ")}</small></span></button>
           <div className="permission-overview-card-meta"><StatusBadge label={statusLabel(item.status)} tone={statusTone(item.status)} /><span>{item.boq?.fees.length ? `${item.boq.fees.length} รายการค่าใช้จ่าย` : "ยังไม่มีค่าใช้จ่าย"}</span></div>
           <div className="permission-overview-card-actions"><Link href={`/buildings/${item.id}`}>เปิดข้อมูล</Link>{item.canUpdateLocation && <Link href={`/buildings/${item.id}/edit`}>แก้ไข</Link>}</div>

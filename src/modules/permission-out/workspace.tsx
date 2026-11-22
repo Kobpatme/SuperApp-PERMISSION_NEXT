@@ -10,15 +10,32 @@ import { NetworkMap } from "@/components/map-workspace/network-map";
 import { DatasetWorkspace } from "@/components/map-workspace/dataset-workspace";
 import { styles, Field, ErrorMessage, Button } from "@/components/map-workspace/ui";
 import { ConfirmDialog } from "@/components/ui/dialog";
+import { ErrorState, type ErrorInfo } from "@/components/ui/error-state";
 
 
 import provinceNames from "./province-names.json";
 const selection=(event:ChangeEvent<HTMLSelectElement>)=>Array.from(event.target.selectedOptions).map(o=>o.value).join("|");
 
 const api = "/api/permission-out/";
+type ApiFailureBody = { code?: unknown; requestId?: unknown };
+class WorkspaceRequestError extends Error {
+  readonly info: ErrorInfo;
+  constructor(info: ErrorInfo) { super("Workspace request failed"); this.info = info; }
+}
+const requestErrorInfo = (error: unknown): ErrorInfo => error instanceof WorkspaceRequestError ? error.info : {};
 export async function readApi<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(api + path, { ...init, cache: "no-store" });
-  const value = await response.json(); if (!response.ok) throw new Error(value.error || "โหลดข้อมูลไม่สำเร็จ"); return value;
+  let value: unknown;
+  try { value = await response.json(); } catch { value = null; }
+  if (!response.ok) {
+    const body: ApiFailureBody = value && typeof value === "object" ? value : {};
+    throw new WorkspaceRequestError({
+      status: response.status,
+      code: typeof body.code === "string" ? body.code : undefined,
+      requestId: typeof body.requestId === "string" ? body.requestId : response.headers.get("x-request-id") ?? undefined,
+    });
+  }
+  return value as T;
 }
 const post = <T,>(path: string, value: unknown) => readApi<T>(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value) });
 const label = { new: "New — เพิ่มใหม่", same: "Same — เหมือนเดิม", remove: "Remove — นำออก" };
@@ -32,13 +49,13 @@ export function PermissionOutWorkspace({ view, permissions, canOpenCable=false }
   const [toolbarTarget,setToolbarTarget]=useState<HTMLDivElement|null>(null);
   const can = (code: string) => permissions.includes("*") || permissions.includes(`permission_out.${code}`);
   const name=({analysis:"วิเคราะห์เส้นทาง PEA / UFM",projects:"โครงการวิเคราะห์",reports:"รายงานเส้นทาง",datasets:"ชุดข้อมูล PEA / UFM",settings:"สูตรค่าพาดสาย"} as Record<string,string>)[view];
-  return <main className={styles.workspace} data-ui-screen="route-intelligence">
+  return <div className={styles.workspace} data-ui-screen="route-intelligence">
     <PageHeader title={name} parent={{label:"ภาพรวม",href:"/"}} actions={view==="analysis"?<div ref={setToolbarTarget} className="ui-map-header-tools"/>:undefined}/>
     {view==="analysis"&&<Analysis toolbarTarget={toolbarTarget} canRun={can("analysis.run")&&can("project.manage")} canExport={can("report.export")} canOpenCable={canOpenCable}/>}
     {(view==="projects"||view==="reports")&&<Projects/>}
     {view==="datasets"&&(can("dataset.manage")?<DatasetWorkspace moduleId="permission-out" canPublish={can("dataset.publish")} canDownload/>:<p>คุณไม่มีสิทธิ์จัดการชุดข้อมูลเส้นทาง</p>)}
     {view==="settings"&&(can("formula.manage")?<FormulaSettings/>:<p>คุณไม่มีสิทธิ์จัดการสูตรค่าพาดสาย</p>)}
-  </main>;
+  </div>;
 }
 function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: boolean; canExport: boolean; canOpenCable:boolean; toolbarTarget:HTMLElement|null }) {
   const params = useSearchParams(), router = useRouter();
@@ -108,9 +125,22 @@ function SegmentTable({ segments,onSelect }: { segments: Segment[];onSelect:(rou
   return <><div className={styles.table} tabIndex={0} role="region" aria-label="ผลวิเคราะห์เส้นทาง"><table className="ui-table"><caption>ผลวิเคราะห์ตามตัวกรอง</caption><thead><tr>{["ชื่อเส้นทาง","ผลเปรียบเทียบ","การทับซ้อน","จังหวัด","ระยะ (ม.)","ขนาดสาย (มม.)","จำนวนเสาต้นทาง"].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{segments.slice((current - 1) * 50, current * 50).map((s, index) => <tr key={`${s.key}:${index}`}><th scope="row"><Button variant="ghost" onClick={()=>onSelect(s)}>{s.name}</Button><details><summary>พิกัดและต้นทาง</summary><p>{s.sourceFile || "ไม่ระบุไฟล์"}</p><p>ต้น: {s.coords[0]?.[1]}, {s.coords[0]?.[0]}<br/>ปลาย: {s.coords.at(-1)?.[1]}, {s.coords.at(-1)?.[0]}</p></details></th><td>{label[s.status]}</td><td>{({ none: "ไม่ทับซ้อน", full: "ทับทั้งหมด", partial: "ทับบางส่วน" })[s.overlapType]}</td><td>{s.province || "—"}</td><td>{s.length.toFixed(2)}</td><td>{s.diameter ?? "ไม่ระบุ"}</td><td>{s.poles ?? "คำนวณจากระยะ"}</td></tr>)}</tbody></table>{!segments.length && <p>ไม่พบเส้นทางตามตัวกรอง</p>}</div><div className={styles.actions}><Button disabled={current === 1} onClick={() => setPage(current - 1)}>ก่อนหน้า</Button><span>หน้า {current} / {count}</span><Button disabled={current === count} onClick={() => setPage(current + 1)}>ถัดไป</Button></div></>;
 }
 function Projects() {
-  const [q, setQ] = useState(""), [page, setPage] = useState(1), [rows, setRows] = useState<{ id: string; title: string; createdAt: string; total: number }[]>([]), [error, setError] = useState("");
-  useEffect(() => { let active = true; readApi<typeof rows>(`projects?${new URLSearchParams({ q, page: String(page) })}`).then(r => { if (active) { setRows(r); setError(""); } }).catch(e => { if (active) setError(e.message); }); return () => { active = false; }; }, [q, page]);
-  return <section className={styles.panel}><Field label="ค้นหาโครงการ"><input value={q} onChange={e => { setQ(e.target.value); setPage(1); }} /></Field><ErrorMessage error={error} /><ul className={styles.list}>{rows.map(r => <li key={r.id}><Link href={`/permission-out?project=${r.id}`}>{r.title}</Link><span>{new Date(r.createdAt).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</span></li>)}</ul>{!rows.length && !error && <p>ยังไม่มีโครงการที่ตรงกับคำค้นหา</p>}<div className={styles.actions}><Button disabled={page === 1} onClick={() => setPage(page - 1)}>ก่อนหน้า</Button><span>หน้า {page}</span><Button disabled={rows.length < 50} onClick={() => setPage(page + 1)}>ถัดไป</Button></div></section>;
+  const [q, setQ] = useState(""), [debouncedQ, setDebouncedQ] = useState(""), [page, setPage] = useState(1), [rows, setRows] = useState<{ id: string; title: string; createdAt: string; total: number }[]>([]);
+  const [error, setError] = useState<ErrorInfo | null>(null), [searching, setSearching] = useState(true), [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (q === debouncedQ) return;
+    const timer = window.setTimeout(() => setDebouncedQ(q), 275);
+    return () => window.clearTimeout(timer);
+  }, [q, debouncedQ]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void readApi<typeof rows>(`projects?${new URLSearchParams({ q: debouncedQ, page: String(page) })}`, { signal: controller.signal })
+      .then(r => { setRows(r); setError(null); })
+      .catch(cause => { if (!controller.signal.aborted) setError(requestErrorInfo(cause)); })
+      .finally(() => { if (!controller.signal.aborted) setSearching(false); });
+    return () => controller.abort();
+  }, [debouncedQ, page, retry]);
+  return <section className={styles.panel}><Field label="ค้นหาโครงการ"><input value={q} onChange={e => { setQ(e.target.value); setPage(1); setSearching(true); }} /></Field>{searching && <p role="status">กำลังค้นหา…</p>}{error && <ErrorState embedded error={error} digest={error.requestId} reset={() => { setSearching(true); setRetry(value => value + 1); }} />}<ul className={styles.list}>{rows.map(r => <li key={r.id}><Link href={`/permission-out?project=${r.id}`}>{r.title}</Link><span>{new Date(r.createdAt).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</span></li>)}</ul>{!rows.length && !error && !searching && <p>ยังไม่มีโครงการที่ตรงกับคำค้นหา</p>}<div className={styles.actions}><Button disabled={page === 1} onClick={() => setPage(page - 1)}>ก่อนหน้า</Button><span>หน้า {page}</span><Button disabled={rows.length < 50} onClick={() => setPage(page + 1)}>ถัดไป</Button></div></section>;
 }
 function FormulaSettings() {
   const [error, setError] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false), [formulas, setFormulas] = useState<{ id: string; parameters: Formula }[]>([]), [pendingFormula, setPendingFormula] = useState<Record<string, string> | null>(null);

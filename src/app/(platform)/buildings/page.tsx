@@ -26,10 +26,10 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
   const scopeCap = 10_000;
   const data = await listPermissionBuildings(mapFirst ? { ...query, limit: 200, page: 1, after: "", before: "" } : { ...query, limit: Math.min(query.limit, 100) });
   const truncated = mapFirst && Boolean(data.nextCursor);
-  if (data.state !== "ready") return <main className="permission-buildings-state" role="status">
+  if (data.state !== "ready") return <div className="permission-buildings-state" role="status">
     {data.state === "not_configured" ? copy.feedback.unavailable : "โหลดข้อมูลอาคารไม่สำเร็จ กรุณาลองอีกครั้ง"}
-  </main>;
-  return <main data-ui-screen="buildings">
+  </div>;
+  return <div data-ui-screen="buildings">
     <BuildingsProgressiveWorkspace key={buildingQueryParams(query).toString() + String(mapFirst)} nextCursor={mapFirst ? data.nextCursor : null} queryParams={buildingQueryParams(query).toString()} buildings={data.items} total={data.total} aggregates={data.aggregates} canCreate={canCreate} initialQuery={query.query} initialFilters={query} apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} initialView={mapFirst ? "map" : "list"} initialSelectedId={scalar(params, "buildingId")} initialProvince={scalar(params, "province")} initialMode={scalar(params, "mode")} initialCategory={scalar(params, "category")} initialHeatMetric={scalar(params, "heatMetric")} initialFromDate={scalar(params, "from")} initialToDate={scalar(params, "to")} truncated={truncated} loadedCount={data.items.length} scopeCap={scopeCap} />
     {!mapFirst && <nav className="permission-pagination" aria-label="หน้าผลลัพธ์">
       {data.previousCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: Math.max(1, data.page - 1), before: data.previousCursor, after: "" })}`}>หน้าก่อนหน้า</Link> : <span/>}
@@ -38,5 +38,5 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
         : `หน้า ${data.page.toLocaleString("th-TH")} · แสดงสูงสุด ${data.pageSize.toLocaleString("th-TH")} จาก ${data.total.toLocaleString("th-TH")} อาคาร`}</span>
       {data.nextCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: data.page + 1, after: data.nextCursor, before: "" })}`}>หน้าถัดไป</Link> : <span/>}
     </nav>}
-  </main>;
+  </div>;
   }

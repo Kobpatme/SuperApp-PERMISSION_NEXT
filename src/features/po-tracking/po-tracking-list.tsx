@@ -1,4 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { SavedViews } from "@/components/ui/saved-views";
+import { BulkBar } from "@/components/ui/bulk-bar";
 import { StatusBadge, type StatusTone } from "@/components/ui/status-badge";
 import { MetricGrid } from "@/components/ui/metric-grid";
 import { Panel } from "@/components/ui/panel";
@@ -14,6 +19,12 @@ import type { PoReport } from "@/modules/po-tracking/service";
 
 const deliveryTone: Record<PoDeliveryState, StatusTone> = { incomplete: "neutral", pending: "info", partial: "warning", received: "success" };
 const statusTone: Record<PoStatus, StatusTone> = { open: "info", on_hold: "warning", closed: "neutral" };
+type PoSavedSettings = { q: string; unit: string; status: string; delivery: string; order: string };
+const isPoSavedSettings = (value: unknown): value is PoSavedSettings => {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<PoSavedSettings>;
+  return [candidate.q, candidate.unit, candidate.status, candidate.delivery, candidate.order].every((item) => typeof item === "string");
+};
 
 function pageHref(query: PoListQuery, page: number) {
   const params = new URLSearchParams();
@@ -46,6 +57,13 @@ export function PoTrackingList({ data, report, today, canManage }: {
   today: string;
   canManage?: boolean;
 }) {
+  const [selection, setSelection] = useState<Set<string>>(new Set());
+  const selectAllRef = useRef<HTMLInputElement>(null);
+  const selectedRows = data.rows.filter((row) => selection.has(row.id));
+  const savedSettings: PoSavedSettings = { q: data.query.q ?? "", unit: data.query.unit ?? "", status: data.query.status ?? "", delivery: data.query.delivery ?? "", order: data.query.order ?? "" };
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = selectedRows.length > 0 && selectedRows.length < data.rows.length;
+  }, [data.rows.length, selectedRows.length]);
   const pages = Math.max(1, Math.ceil(data.total / data.pageSize));
   return <div className="po-workspace">
     <PoToolbar view="list" query={data.query.q} canManage={canManage} />
@@ -63,12 +81,15 @@ export function PoTrackingList({ data, report, today, canManage }: {
       <div className="po-results-head">
         <h2>รายการ PO</h2>
         <p>{data.total.toLocaleString("th-TH")} รายการ · หน้า {data.page} / {pages}</p>
+        <SavedViews storageKey="permission-next:views:po-tracking:live" settings={savedSettings} isValidSettings={isPoSavedSettings} inputId="po-saved-view-name" apply={(next) => { const params = new URLSearchParams(next); window.history.pushState(null, "", `/po-tracking?${params.toString()}`); window.dispatchEvent(new PopStateEvent("popstate")); }}/>
       </div>
+      <BulkBar selectedCount={selectedRows.length} onClear={() => setSelection(new Set())} actions={canManage ? [{ id: "copy", label: "คัดลอกรหัส PO", run: async () => { await navigator.clipboard.writeText(selectedRows.map((row) => `${row.poNumber} ${row.materialCode}`).join("\n")); return { successful: selectedRows.length, failedKeys: [] }; } }] : []}/>
       {data.rows.length === 0 ? <EmptyState title="ไม่พบรายการ PO" description="ลองปรับคำค้นหาหรือตัวกรอง แล้วค้นหาอีกครั้ง" /> :
         <TableRegion label="ตารางรายการ PO">
           <table className="ui-table po-table">
             <caption className="po-sr-only">รายการใบสั่งซื้อ พร้อมจำนวนสั่ง รับแล้ว ยอดคงค้าง และสถานะติดตาม</caption>
             <thead><tr>
+              <th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือก PO ทุกแถวในหน้านี้" checked={data.rows.length > 0 && selectedRows.length === data.rows.length} onChange={(event) => setSelection(event.target.checked ? new Set(data.rows.map((row) => row.id)) : new Set())}/></th>
               <th scope="col">PO</th>
               <th scope="col">วัสดุ</th>
               <th scope="col">หน่วย</th>
@@ -85,6 +106,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
               {data.rows.map((line) => {
                 const overdue = Boolean(line.etaDate && line.etaDate < today && line.totals.outstanding && line.totals.outstanding.gt(0));
                 return <tr key={line.id}>
+                  <td><input type="checkbox" aria-label={`เลือก PO ${line.poNumber} ${line.materialCode}`} checked={selection.has(line.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(line.id)) next.delete(line.id); else next.add(line.id); return next; })}/></td>
                   <td><Link className="po-link po-mono" href={`/po-tracking/${line.id}`}>{line.poNumber}</Link><small className="po-sub">{line.origin === "manual" ? poOriginLabels.manual : `แถวต้นทาง ${line.sourceId?.split("!").at(-1) ?? "—"}`}</small></td>
                   <td className="po-material"><strong>{line.materialCode}</strong><span>{line.description}</span></td>
                   <td><span className="po-unit">{line.unit}</span></td>

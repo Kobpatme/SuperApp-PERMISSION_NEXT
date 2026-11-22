@@ -1,5 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SavedViews } from "@/components/ui/saved-views";
+import { BulkBar } from "@/components/ui/bulk-bar";
 import { WorkspaceIcon } from "@/components/workspace-icon";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { MetricStrip, PhaseTabs, RequestShell, RequestStatusBadge, RequestTabs } from "@/modules/duct-rental/ui-request";
@@ -18,17 +20,29 @@ import { TrackingSummary } from "./tracking-workspace";
 import styles from "../ui-shared/ui-shared.module.css";
 
 const emptyFilters = { query: "", phase: "", serviceCenter: "", requestType: "", workflow: "", documents: "" };
+type RequestViewSettings = typeof emptyFilters;
+const isRequestViewSettings = (value: unknown): value is RequestViewSettings => {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<RequestViewSettings>;
+  return (Object.keys(emptyFilters) as Array<keyof RequestViewSettings>).every((key) => typeof candidate[key] === "string");
+};
 const workflowLabels: Record<string, string> = { PENDING: "รอรับงาน", ACCEPTED: "กำลังดำเนินการ", ACTIVE: "ใช้งานอยู่", CANCELLED: "ยกเลิกแล้ว" };
 export function RequestListWorkspace({ permissions, userId }: { permissions: string[]; userId: string }) {
   const [filters, setFilters] = useState(emptyFilters), [query, setQuery] = useState(""), [offset, setOffset] = useState(0), [advancedOpen, setAdvancedOpen] = useState(false);
   const model = useResource<RequestList>(`requests?${new URLSearchParams({ ...filters, offset: String(offset), limit: "50" })}`);
   const [detail, setDetail] = useState<string | null>(null);
+  const [selection, setSelection] = useState<Set<string>>(new Set());
+  const selectAllRef = useRef<HTMLInputElement>(null);
   const filter = (name: keyof typeof filters, value: string) => {
     setFilters(previous => ({ ...previous, [name]: value }));
     setOffset(0);
     announce(value ? `กรองตาม${name === "phase" ? "ขั้นตอน" : name === "workflow" ? "สถานะงาน" : name === "documents" ? "เอกสาร" : name}: ${value}` : `ล้างตัวกรอง ${name}`);
   };
   const rows = model.data?.rows ?? [];
+  const selectedRows = rows.filter((row) => selection.has(row.id));
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = selectedRows.length > 0 && selectedRows.length < rows.length;
+  }, [rows.length, selectedRows.length]);
   const activeFilters = (Object.keys(filters) as (keyof typeof filters)[]).filter(key => filters[key] !== "");
   const activeCount = activeFilters.length;
   const hasActiveFilters = activeCount > 0 || query.trim() !== "";
@@ -66,6 +80,7 @@ export function RequestListWorkspace({ permissions, userId }: { permissions: str
           <Button variant="primary" type="submit">ค้นหา</Button>
           <Button variant="ghost" type="button" aria-expanded={advancedOpen} aria-controls="duct-advanced-filters" onClick={() => setAdvancedOpen(open => !open)}>ตัวกรองขั้นสูง · {activeCount}</Button>
           <Button variant="ghost" type="button" disabled={!hasActiveFilters} onClick={clearFilters}>ล้างตัวกรองทั้งหมด</Button>
+          <SavedViews storageKey={`permission-next:views:${userId}:duct-rental:live`} settings={filters} isValidSettings={isRequestViewSettings} inputId="duct-rental-saved-view-name" apply={(next) => { setFilters(next); setQuery(next.query); setOffset(0); setSelection(new Set()); }}/>
         </form>
         {advancedOpen && <div id="duct-advanced-filters" className={styles.requestFilters}>
           <FormField label="ขั้นตอน"><select className={styles.input} value={filters.phase} onChange={event => filter("phase", event.target.value)}><option value="">ทุกขั้นตอน</option>{requestPhases.map(phase => <option key={phase} value={phase}>{phaseLabels[phase]}</option>)}</select></FormField>
@@ -77,11 +92,13 @@ export function RequestListWorkspace({ permissions, userId }: { permissions: str
         </div>}
       </section>
       {model.loading ? <PageSkeleton shape="table" /> : <>
+        <BulkBar selectedCount={selectedRows.length} onClear={() => setSelection(new Set())} actions={permissions.includes("duct_rental.module.view") ? [{ id: "copy", label: "คัดลอกรหัสคำขอ", run: async () => { await navigator.clipboard.writeText(selectedRows.map((row) => row.code).join("\n")); return { successful: selectedRows.length, failedKeys: [] }; } }] : []}/>
         <TableRegion label="ตารางคำขอเช่าท่อร้อยสาย เลื่อนแนวนอนได้" className={styles.ductTableWrap}>
           {rows.length ? <table className={`ui-table ${styles.table}`}>
             <caption className="sr-only">คำขอเช่าท่อร้อยสาย</caption>
-            <thead><tr><th scope="col">คำขอ / โครงการ</th><th scope="col">เส้นทาง / เจ้าของท่อ</th><th scope="col">ศูนย์บริการ</th><th scope="col">ขั้นตอน / สถานะ</th><th scope="col">เอกสาร</th><th scope="col">อัปเดต</th><th scope="col">ดำเนินการ</th></tr></thead>
+            <thead><tr><th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือกคำขอทุกแถวในหน้านี้" checked={rows.length > 0 && selectedRows.length === rows.length} onChange={(event) => setSelection(event.target.checked ? new Set(rows.map((row) => row.id)) : new Set())}/></th><th scope="col">คำขอ / โครงการ</th><th scope="col">เส้นทาง / เจ้าของท่อ</th><th scope="col">ศูนย์บริการ</th><th scope="col">ขั้นตอน / สถานะ</th><th scope="col">เอกสาร</th><th scope="col">อัปเดต</th><th scope="col">ดำเนินการ</th></tr></thead>
             <tbody>{rows.map(row => <tr key={row.id}>
+              <td><input type="checkbox" aria-label={`เลือกคำขอ ${row.code}`} checked={selection.has(row.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(row.id)) next.delete(row.id); else next.add(row.id); return next; })}/></td>
               <td><button className={styles.recordLink} type="button" onClick={() => setDetail(row.id)} aria-label={`ดูรายละเอียด ${row.code}`}>{row.code}</button><div>{row.projectName || "ร่างคำขอ"}</div></td>
               <td>{row.routeName || "—"}<div className={styles.muted}>{row.ownerDuct || "—"} · {row.province || "—"}</div></td>
               <td>{row.serviceCenter || "—"}</td>

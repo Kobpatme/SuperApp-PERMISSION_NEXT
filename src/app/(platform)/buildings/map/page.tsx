@@ -36,10 +36,10 @@ export default async function BuildingMapPage({ searchParams }: { searchParams: 
     nextCursor = result.nextCursor;
   }
   const truncated = Boolean(nextCursor);
-  if (state !== "ready") return <main className="building-map-state" role="status">{state === "not_configured" ? copy.feedback.unavailable : "โหลดข้อมูลแผนที่อาคารไม่สำเร็จ กรุณาลองอีกครั้ง"}</main>;
+  if (state !== "ready") return <div className="building-map-state" role="status">{state === "not_configured" ? copy.feedback.unavailable : "โหลดข้อมูลแผนที่อาคารไม่สำเร็จ กรุณาลองอีกครั้ง"}</div>;
   const [focusData] = await Promise.all([selectedBuildingId
     ? listPermissionBuildings(parseBuildingQuery({ buildingId: selectedBuildingId, limit: "20" })) : Promise.resolve(null)]);
   const allItems = focusData?.items.length ? [...focusData.items, ...items.filter((item) => !focusData.items.some((focus) => focus.id === item.id))] : items;
   const filters = { status: scalar(params, "status"), group: scalar(params, "group"), type: scalar(params, "type"), installType: scalar(params, "installType"), surveyType: scalar(params, "surveyType"), area: scalar(params, "area") };
-  return <main data-ui-screen="buildings"><BuildingsWorkspace buildings={allItems} total={firstPage.total} canCreate={canCreate} initialQuery={scalar(params, "q")} initialFilters={filters} apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} initialView={scalar(params, "view") === "list" ? "list" : "map"} initialSelectedId={selectedBuildingId} initialProvince={scalar(params, "province")} initialMode={scalar(params, "mode")} initialCategory={scalar(params, "category")} initialHeatMetric={scalar(params, "heatMetric")} initialFromDate={scalar(params, "from")} initialToDate={scalar(params, "to")} truncated={truncated} loadedCount={items.length} scopeCap={scopeCap} /></main>;
+  return <div data-ui-screen="buildings"><BuildingsWorkspace buildings={allItems} total={firstPage.total} canCreate={canCreate} initialQuery={scalar(params, "q")} initialFilters={filters} apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} initialView={scalar(params, "view") === "list" ? "list" : "map"} initialSelectedId={selectedBuildingId} initialProvince={scalar(params, "province")} initialMode={scalar(params, "mode")} initialCategory={scalar(params, "category")} initialHeatMetric={scalar(params, "heatMetric")} initialFromDate={scalar(params, "from")} initialToDate={scalar(params, "to")} truncated={truncated} loadedCount={items.length} scopeCap={scopeCap} /></div>;
 }

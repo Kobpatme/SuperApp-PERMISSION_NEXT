@@ -32,11 +32,11 @@ export default async function PoTrackingPage({ searchParams }: { searchParams: P
     canReport ? getPoReport(actor) : Promise.resolve(null),
   ]);
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
-  return <main data-ui-screen="po-tracking">
+  return <div data-ui-screen="po-tracking">
     <PageHeader title="ติดตาม PO" description="ติดตามใบสั่งซื้อ การรับของ ยอดคงค้าง และ ETA จากข้อมูล PO Pending"
       parent={{ label: "ภาพรวม", href: "/" }} />
     {wantsReport && report
       ? <PoTrackingReport report={report} canManage={canCreate} />
       : <PoTrackingList data={data} report={report} today={today} canManage={canCreate} />}
-  </main>;
+  </div>;
 }

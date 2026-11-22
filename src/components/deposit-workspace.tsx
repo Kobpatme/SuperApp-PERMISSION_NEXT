@@ -18,11 +18,19 @@ import { AnimatedNumber } from "@/components/ui/animated-number";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TableRegion } from "@/components/ui/table-region";
+import { SavedViews } from "@/components/ui/saved-views";
+import { BulkBar } from "@/components/ui/bulk-bar";
 
 const money = (value: number) => `฿${value.toLocaleString("th-TH", { maximumFractionDigits: 2 })}`;
 const pageSize = 20;
 const statusOptions = ["new", "fin", "att", "tl_wait", "tl_process", "ret", "clo", "refund_process", "on_service", "off_service_pending", "done", "cancel"];
 type WorkspaceView = "dashboard" | "list" | "on_service" | "done" | "queue" | "analytics";
+type DepositSavedSettings = { query: string; status: string; owner: string; area: string; sort: "default" | "asc" | "desc" };
+const isDepositSavedSettings = (value: unknown): value is DepositSavedSettings => {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<DepositSavedSettings>;
+  return typeof candidate.query === "string" && typeof candidate.status === "string" && typeof candidate.owner === "string" && typeof candidate.area === "string" && ["default", "asc", "desc"].includes(candidate.sort ?? "");
+};
 const itemTotal = (item: DepositItem) => parseMoney(item.deposit) + parseMoney(item.demolish) + parseMoney(item.fee) + parseMoney(item.other);
 const normalized = (value: unknown) => String(value ?? "").trim().toLocaleLowerCase("th-TH");
 function formatDate(value: unknown) {
@@ -47,8 +55,10 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
   const [exportMonth, setExportMonth] = useState("");
   const [exportYear, setExportYear] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
+  const [selection, setSelection] = useState<Set<string>>(new Set());
   const [exportPending, setExportPending] = useState(false), [exportError, setExportError] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
+  const selectAllRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const focusSearch = (event: KeyboardEvent) => {
@@ -84,6 +94,11 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
   const pageCount = Math.max(1, Math.ceil(filteredCount / pageSize));
   const safePage = serverEnabled ? remotePage.data?.page ?? 1 : Math.min(page, pageCount);
   const pageItems = serverEnabled ? remotePage.data?.items ?? [] : filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const itemKey = (item: DepositItem) => String(item.id || item.id_firestore || item.cid || item.no || "");
+  const selectedItems = pageItems.filter((item) => selection.has(itemKey(item)));
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = selectedItems.length > 0 && selectedItems.length < pageItems.length;
+  }, [pageItems.length, selectedItems.length]);
   const localKpis = useMemo(() => getListPageKpiMetrics(filtered), [filtered]);
   const localFinance = useMemo(() => getSidebarFinancialMetrics(filtered), [filtered]);
   const kpis = remotePage.data?.kpis ?? localKpis, finance = remotePage.data?.finance ?? localFinance;
@@ -184,10 +199,12 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
         <select className="ui-building-field" aria-label="กรองเจ้าของงาน" value={ownerFilter} onChange={(event) => { setOwnerFilter(event.target.value); setPage(1); }}><option value="">เจ้าของงานทั้งหมด</option>{owners.map((owner) => <option key={owner}>{owner}</option>)}</select>
         <select className="ui-building-field" aria-label="กรองพื้นที่" value={areaFilter} onChange={(event) => { setAreaFilter(event.target.value); setPage(1); }}><option value="">พื้นที่ทั้งหมด</option>{areas.map((area) => <option key={area}>{area}</option>)}</select>
         {(query || statusFilter || ownerFilter || areaFilter) && <button type="button" className="legacy-clear" onClick={() => { setQuery(""); setStatusFilter(""); setOwnerFilter(""); setAreaFilter(""); setPage(1); }}>ล้างตัวกรอง</button>}
+        <SavedViews storageKey={`permission-next:views:guarantees:${preview ? "preview" : "live"}`} settings={{ query, status: statusFilter, owner: ownerFilter, area: areaFilter, sort: sortNo }} isValidSettings={isDepositSavedSettings} inputId="deposit-saved-view-name" apply={(next) => { setQuery(next.query); setStatusFilter(next.status); setOwnerFilter(next.owner); setAreaFilter(next.area); setSortNo(next.sort); setPage(1); setSelection(new Set()); }}/>
       </div>
-      <section className="legacy-table-card"><header><strong>รายการทั้งหมด</strong><span>{filteredCount.toLocaleString("th-TH")} รายการ</span></header><TableRegion label="รายการเงินประกัน เลื่อนแนวนอนได้" className="deposit-table-wrap"><table className="deposit-table legacy-deposit-table"><caption className="sr-only">รายการเงินประกันตามตัวกรองในขอบเขตสิทธิ์ของคุณ</caption><thead><tr><th scope="col">CID</th><th scope="col" aria-sort={sortNo === "asc" ? "ascending" : sortNo === "desc" ? "descending" : "none"}><button type="button" onClick={() => { setSortNo(sortNo === "asc" ? "desc" : "asc"); setPage(1); }}>NO. {sortNo === "asc" ? "↑" : sortNo === "desc" ? "↓" : "↕"}</button></th><th scope="col">สถานะ</th><th scope="col">อาคาร / ลูกค้า</th><th scope="col">เจ้าของงาน</th><th scope="col">PR NO.</th><th scope="col">วันที่ตั้งเบิก</th><th scope="col">ยอดรวม</th><th scope="col">เงินประกันติดตั้ง</th><th scope="col">พื้นที่</th><th scope="col">ขั้นตอน</th><th scope="col">การดำเนินการ</th></tr></thead><tbody>
+      <BulkBar selectedCount={selectedItems.length} onClear={() => setSelection(new Set())} actions={[]}/>
+      <section className="legacy-table-card"><header><strong>รายการทั้งหมด</strong><span>{filteredCount.toLocaleString("th-TH")} รายการ</span></header><TableRegion label="รายการเงินประกัน เลื่อนแนวนอนได้" className="deposit-table-wrap"><table className="deposit-table legacy-deposit-table"><caption className="sr-only">รายการเงินประกันตามตัวกรองในขอบเขตสิทธิ์ของคุณ</caption><thead><tr><th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือกรายการเงินประกันทุกแถวในหน้านี้" checked={pageItems.length > 0 && selectedItems.length === pageItems.length} onChange={(event) => setSelection(event.target.checked ? new Set(pageItems.map(itemKey)) : new Set())}/></th><th scope="col">CID</th><th scope="col" aria-sort={sortNo === "asc" ? "ascending" : sortNo === "desc" ? "descending" : "none"}><button type="button" onClick={() => { setSortNo(sortNo === "asc" ? "desc" : "asc"); setPage(1); }}>NO. {sortNo === "asc" ? "↑" : sortNo === "desc" ? "↓" : "↕"}</button></th><th scope="col">สถานะ</th><th scope="col">อาคาร / ลูกค้า</th><th scope="col">เจ้าของงาน</th><th scope="col">PR NO.</th><th scope="col">วันที่ตั้งเบิก</th><th scope="col">ยอดรวม</th><th scope="col">เงินประกันติดตั้ง</th><th scope="col">พื้นที่</th><th scope="col">ขั้นตอน</th><th scope="col">การดำเนินการ</th></tr></thead><tbody>
         {pageItems.map((item) => <tr key={item.id || item.id_firestore} tabIndex={0} onClick={() => !preview && item.id && router.push(`/guarantees/${item.id}`)} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (!preview && item.id && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); router.push(`/guarantees/${item.id}`); } }}>
-          <td><button type="button" className="copy-cid" title="คัดลอก CID" onClick={(event) => { event.stopPropagation(); void copyCid(item.cid || ""); }}>{item.cid || "—"}</button></td><td>{item.no || "—"}</td><td><StatusBadge label={workflowLabels[getWorkflowStatusKey(item)] || item.status || ""} tone={depositStatusTone(getWorkflowStatusKey(item))} /></td>
+          <td><input type="checkbox" aria-label={`เลือกรายการ ${item.cid || item.no || itemKey(item)}`} checked={selection.has(itemKey(item))} onClick={(event) => event.stopPropagation()} onChange={() => { const key = itemKey(item); setSelection((current) => { const next = new Set(current); if (next.has(key)) next.delete(key); else next.add(key); return next; }); }}/></td><td><button type="button" className="copy-cid" title="คัดลอก CID" onClick={(event) => { event.stopPropagation(); void copyCid(item.cid || ""); }}>{item.cid || "—"}</button></td><td>{item.no || "—"}</td><td><StatusBadge label={workflowLabels[getWorkflowStatusKey(item)] || item.status || ""} tone={depositStatusTone(getWorkflowStatusKey(item))} /></td>
           <td><TruncatedText text={item.place || "ไม่ระบุอาคาร"} lines={2}/><TruncatedText text={item.customer || "—"} lines={1}/></td><td><span className="owner-badge"><TruncatedText text={item.owner || "—"} lines={1}/></span></td><td><TruncatedText text={item.pr || "—"} lines={1}/></td><td>{formatDate(item.dateReq)}</td><td className="deposit-money">{money(itemTotal(item))}</td><td className="deposit-money">{parseMoney(item.deposit) ? money(parseMoney(item.deposit)) : "—"}</td><td><span className="area-badge"><TruncatedText text={item.area || "—"} lines={1}/></span></td><td><TruncatedText text={workflowLabels[getWorkflowStatusKey(item)]} lines={1}/></td><td>{preview ? <button type="button" className="deposit-link">ดูรายละเอียด</button> : <Link href={`/guarantees/${item.id}`} onClick={(event) => event.stopPropagation()}>ดู / อัปเดต →</Link>}</td>
         </tr>)}</tbody></table>{!pageItems.length && <div className="deposit-empty">ไม่พบรายการที่ตรงกับเงื่อนไข</div>}</TableRegion>
         {filteredCount > pageSize && <footer className="legacy-pagination"><span>แสดง {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredCount)} จาก {filteredCount}</span><div><button type="button" disabled={safePage <= 1} onClick={() => setPage((value) => value - 1)}>← ก่อนหน้า</button><strong>หน้า {safePage} / {pageCount}</strong><button type="button" disabled={safePage >= pageCount} onClick={() => setPage((value) => value + 1)}>ถัดไป →</button></div></footer>}

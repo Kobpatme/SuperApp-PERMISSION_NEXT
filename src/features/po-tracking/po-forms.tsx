@@ -7,7 +7,10 @@ import {
   type PoActionState,
 } from "@/app/(platform)/po-tracking/actions";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/dialog";
 import { FormActions, FormField, FormGrid, FormSection, mapFieldErrors } from "@/components/ui/form";
+import { copy } from "@/lib/copy";
+import { useUnsavedGuard } from "@/lib/use-unsaved-guard";
 import {
   formatQty, poStatusLabels, poUnitLabels, type PoLineView, type PoUnit,
 } from "@/modules/po-tracking/domain";
@@ -105,17 +108,28 @@ export function ManualPoForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const focusNewLine = useRef(false);
   const nextKey = useRef(1);
-  const [state, action, pending] = useActionState(createManualPoAction, initial);
-  useEffect(() => { if (state.ok && state.redirectTo) router.push(state.redirectTo); }, [state, router]);
+  const [dirty, setDirty] = useState(false);
+  const [state, action, pending] = useActionState(async (previous: PoActionState, data: FormData) => {
+    const result = await createManualPoAction(previous, data);
+    if (result.ok) setDirty(false);
+    return result;
+  }, initial);
+  const guard = useUnsavedGuard({ dirty, busy: pending, onConfirm: (_intent, target) => {
+    setDirty(false);
+    if (target) { const url = new URL(target, window.location.href); router.push(`${url.pathname}${url.search}${url.hash}`); }
+    else router.push("/po-tracking");
+  } });
+  const { reset } = guard;
+  useEffect(() => { if (state.ok && state.redirectTo) { reset(); router.push(state.redirectTo); } }, [state, router, reset]);
   useEffect(() => {
     if (focusNewLine.current) {
       formRef.current?.querySelector<HTMLInputElement>(`[name="line-${lines.length - 1}-materialCode"]`)?.focus();
       focusNewLine.current = false;
     }
   }, [lines]);
-  const addLine = () => { focusNewLine.current = true; setLines((current) => [...current, nextKey.current++]); };
-  const removeLine = (key: number) => { setLines((current) => current.length > 1 ? current.filter((item) => item !== key) : current); };
-  return <form ref={formRef} action={action} className="po-form po-manual" aria-busy={pending}>
+  const addLine = () => { focusNewLine.current = true; setDirty(true); setLines((current) => [...current, nextKey.current++]); };
+  const removeLine = (key: number) => { setDirty(true); setLines((current) => current.length > 1 ? current.filter((item) => item !== key) : current); };
+  return <form ref={formRef} action={action} className="po-form po-manual" aria-busy={pending} onChange={() => setDirty(true)}>
     <input type="hidden" name="lineCount" value={lines.length} />
     <p className="po-hint">สร้าง PO ได้หลายรายการในครั้งเดียว ระบบแยกยอดตามหน่วยนับและไม่รวมข้ามหน่วย (M / PC / SET / EA)</p>
     <FormSection legend="ข้อมูลใบสั่งซื้อ" help="ข้อมูลส่วนนี้ใช้ร่วมกันทุกรายการใน PO · ช่องที่มี * จำเป็นต้องกรอก">
@@ -123,7 +137,7 @@ export function ManualPoForm() {
       <FormField label="เลขที่ PO" required controlId="po-new-number" error={mapFieldErrors(state.fieldErrors, "poNumber")}>
         <input className="ui-field-control ui-building-field" id="po-new-number" name="poNumber" maxLength={40} required disabled={pending} placeholder="เช่น PO-2026-001" />
       </FormField>
-      <FormField label="Project code" controlId="po-new-order" error={mapFieldErrors(state.fieldErrors, "orderCode")}>
+      <FormField label={copy.glossary.projectCode} controlId="po-new-order" error={mapFieldErrors(state.fieldErrors, "orderCode")}>
         <input className="ui-field-control ui-building-field" id="po-new-order" name="orderCode" maxLength={60} disabled={pending} placeholder="เช่น HAM026" />
       </FormField>
       <FormField label="รหัสผู้ขาย" controlId="po-new-vendor-code" error={mapFieldErrors(state.fieldErrors, "vendorCode")}>
@@ -179,9 +193,10 @@ export function ManualPoForm() {
 
     {state.message && <p role={state.ok ? "status" : "alert"} className={state.ok ? "po-success" : "po-error"}>{state.message}</p>}
     <FormActions className="po-create-actions">
-      <Button type="button" variant="ghost" onClick={() => router.push("/po-tracking")} disabled={pending}>กลับรายการ PO</Button>
+      <Button type="button" variant="ghost" onClick={() => { if (dirty) guard.requestLeave("cancel"); else router.push("/po-tracking"); }} disabled={pending}>กลับรายการ PO</Button>
       <Button type="submit" variant="primary" pending={pending} pendingLabel="กำลังสร้าง…">สร้าง PO</Button>
     </FormActions>
+    {guard.leaveIntent !== null && <ConfirmDialog open title={copy.unsaved.title} consequence={copy.unsaved.consequence} confirmLabel={copy.unsaved.confirm} pending={pending} onCancel={guard.cancelLeave} onConfirm={guard.confirmLeave} />}
   </form>;
 }
 
@@ -216,7 +231,7 @@ export function ManualLineForm({ line }: { line: PoLineView }) {
           {Object.entries(poStatusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
       </FormField>
-      <FormField label="Project code" controlId="po-edit-order"><input className="ui-field-control ui-building-field" id="po-edit-order" name="orderCode" defaultValue={line.orderCode ?? ""} maxLength={60} disabled={pending} /></FormField>
+      <FormField label={copy.glossary.projectCode} controlId="po-edit-order"><input className="ui-field-control ui-building-field" id="po-edit-order" name="orderCode" defaultValue={line.orderCode ?? ""} maxLength={60} disabled={pending} /></FormField>
       <FormField label="รหัสผู้ขาย" controlId="po-edit-vendor-code"><input className="ui-field-control ui-building-field" id="po-edit-vendor-code" name="vendorCode" defaultValue={line.vendorCode ?? ""} maxLength={60} disabled={pending} /></FormField>
       <FormField label="ชื่อผู้ขาย" controlId="po-edit-vendor-name"><input className="ui-field-control ui-building-field" id="po-edit-vendor-name" name="vendorName" defaultValue={line.vendorName ?? ""} maxLength={300} disabled={pending} /></FormField>
       <FormField label="หมายเหตุ" controlId="po-edit-note"><textarea className="ui-field-control ui-building-field" id="po-edit-note" name="note" defaultValue={line.note} rows={2} maxLength={2000} disabled={pending} /></FormField>

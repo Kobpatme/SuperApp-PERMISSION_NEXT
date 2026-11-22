@@ -168,9 +168,19 @@ it("names a keyboard-focusable overflow region and associates every column with 
   expect(html).toContain('class="ui-table-scroll deposit-table-wrap"');
   expect(html).toContain('role="region" aria-label="รายการเงินประกัน เลื่อนแนวนอนได้" tabindex="0"');
   expect(html).toContain("รายการเงินประกันตามตัวกรองในขอบเขตสิทธิ์ของคุณ");
-  expect((html.match(/<th(?:\s|>)/g) ?? []).length).toBe(12);
-  expect((html.match(/scope="col"/g) ?? []).length).toBe(12);
+  expect((html.match(/<th(?:\s|>)/g) ?? []).length).toBe(13);
+  expect((html.match(/scope="col"/g) ?? []).length).toBe(13);
   expect(nodes.some((node) => node.props.className === "deposit-table-wrap")).toBe(true);
+});
+
+it("offers saved views and page-scoped accessible selection in the list", () => {
+  const items = [{ id: "one", cid: "CID-1", status: "new" } as DepositItem];
+  showList(items);
+  const html = renderedWorkspace(items);
+  expect(html).toContain("มุมมองที่บันทึกไว้");
+  const nodes = workspace(items);
+  expect(nodes.some((node) => node.type === "input" && node.props["aria-label"] === "เลือกรายการเงินประกันทุกแถวในหน้านี้")).toBe(true);
+  expect(nodes.some((node) => node.type === "input" && node.props["aria-label"] === "เลือกรายการ CID-1")).toBe(true);
 });
 
 it("announces the real number-column sort direction through both toggles", () => {
@@ -180,7 +190,7 @@ it("announces the real number-column sort direction through both toggles", () =>
     const header = nodes.find((node) => node.type === "th" && elements(node.props.children as ReactNode).some((child) => child.type === "button"))!;
     expect(header.props["aria-sort"]).toBe(direction);
     const rows = nodes.filter((node) => node.type === "tr" && node.props.tabIndex === 0);
-    expect(rows.map((row) => elements(row.props.children as ReactNode).filter((node) => node.type === "td")[1].props.children)).toEqual(order);
+    expect(rows.map((row) => elements(row.props.children as ReactNode).filter((node) => node.type === "td")[2].props.children)).toEqual(order);
     const button = elements(header.props.children as ReactNode).find((node) => node.type === "button")!;
     (button.props.onClick as () => void)();
     nodes = workspace(items);

@@ -8,6 +8,6 @@ export function RequestShell({ title, description, parent, actions, current = "r
     <PageHeader title={title} description={description} parent={parent} actions={actions} />
     <DuctModuleNav current={current} />
     {utility}
-    <main className={styles.requestShellContent}>{content ?? children}</main>
+    <section className={styles.requestShellContent} aria-label="เนื้อหาคำขอพาดสาย">{content ?? children}</section>
   </div>;
 }

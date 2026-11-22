@@ -6,18 +6,27 @@ import {DatasetWorkspace} from "@/components/map-workspace/dataset-workspace";
 import {NetworkMap,type MapSite} from "@/components/map-workspace/network-map";
 import {styles,Field,ErrorMessage,Button,readWorkspaceApi} from "@/components/map-workspace/ui";
 import {ConfirmDialog} from "@/components/ui/dialog";
+import {ErrorState,type ErrorInfo} from "@/components/ui/error-state";
 import type {Site,RouteLine} from "@/modules/permission-out/domain";
 const api="/api/site-facility/";
-const readApi=<T,>(path:string,init?:RequestInit)=>readWorkspaceApi<T>(api,path,init);
+type ApiFailureBody={code?:unknown;requestId?:unknown};
+class SiteRequestError extends Error{readonly info:ErrorInfo;constructor(info:ErrorInfo){super("Site request failed");this.info=info;}}
+const siteErrorInfo=(error:unknown):ErrorInfo=>error instanceof SiteRequestError?error.info:{};
+const readApi=async<T,>(path:string,init?:RequestInit):Promise<T>=>{
+ const response=await fetch(api+path,{...init,cache:"no-store"});let value:unknown;
+ try{value=await response.json();}catch{value=null;}
+ if(!response.ok){const body:ApiFailureBody=value&&typeof value==="object"?value:{};throw new SiteRequestError({status:response.status,code:typeof body.code==="string"?body.code:undefined,requestId:typeof body.requestId==="string"?body.requestId:response.headers.get("x-request-id")??undefined});}
+ return value as T;
+};
 const post=<T,>(path:string,value:unknown)=>readApi<T>(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(value)});
 type SiteResult={rows:{datasetId:string;baseVersion:string;key:string;data:Site;editVersion:number;opex:string|null}[];total:number;withoutCoordinates:number;yearly:string|null;monthly:string|null;groups:{name:string;count:number;yearly:string}[];page:number};
 export function SiteFacilityWorkspace({view="sites",permissions,canViewRoutes=false}:{view?:string;permissions:string[];canViewRoutes?:boolean}){
  const [toolbarTarget,setToolbarTarget]=useState<HTMLDivElement|null>(null);
  const can=(code:string)=>permissions.includes("*")||permissions.includes(`site_facility.${code}`);
- return <main className={styles.workspace} data-ui-screen="site-facility">
+ return <div className={styles.workspace} data-ui-screen="site-facility">
   <PageHeader title={view==="datasets"?"ชุดข้อมูล Site Facility":"Site Facility & Design"} parent={{label:"ภาพรวม",href:"/"}} actions={view!=="datasets"&&can("site.read")?<div ref={setToolbarTarget} className="ui-map-header-tools"/>:undefined}/>
   {view==="datasets"?(can("dataset.manage")?<DatasetWorkspace moduleId="site-facility" canPublish={can("dataset.publish")} canDownload={can("opex.read")}/>:<p>คุณไม่มีสิทธิ์จัดการชุดข้อมูลไซต์</p>):<Sites canRead={can("site.read")} canUpdate={can("site.update")} canComment={can("comment.create")} canExport={can("report.export")} canViewRoutes={canViewRoutes} showReport={view==="reports"} toolbarTarget={toolbarTarget}/>}
- </main>;
+ </div>;
 }
 function Sites({ canRead, canUpdate, canComment, canExport,canViewRoutes,showReport=false,toolbarTarget }: { canRead: boolean; canUpdate: boolean; canComment: boolean; canExport: boolean;canViewRoutes:boolean;showReport?:boolean;toolbarTarget:HTMLElement|null }) {
   const initialParams = useSearchParams();
@@ -26,11 +35,13 @@ function Sites({ canRead, canUpdate, canComment, canExport,canViewRoutes,showRep
   const [mapRows,setMapRows]=useState<MapSite[]>([]),[mapLimited,setMapLimited]=useState(false);
   const [notices,setNotices]=useState<{id:string;key:string;body:string}[]>([]);
   useEffect(()=>{let active=true;const refresh=()=>readApi<typeof notices>("notifications").then(r=>{if(active)setNotices(r);}).catch(()=>{});void refresh();const timer=setInterval(()=>{if(document.visibilityState==="visible")void refresh();},60000);return()=>{active=false;clearInterval(timer);};},[]);
-  const [query, setQuery] = useState<Record<string, string>>({ q: initialParams.get("q") ?? "", page: "1" }), [result, setResult] = useState<SiteResult | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false), [selected, setSelected] = useState<SiteResult["rows"][number] | null>(null), [revision, setRevision] = useState(0);
-  useEffect(() => { if (!canRead) return; let active = true; Promise.all([readApi<SiteResult>(`sites?${new URLSearchParams(query)}`),readApi<SiteResult & {mapLimited:boolean}>(`sites/map?${new URLSearchParams(query)}`)]).then(([r,m]) => { if (active) { setResult(r); setMapRows(m.rows.map(row=>({...row.data,datasetId:row.datasetId})));setMapLimited(m.mapLimited);setError(""); } }).catch(e => { if (active) setError(e.message); }).finally(() => { if (active) setBusy(false); }); return () => { active = false; }; }, [query, revision, canRead]);
+  const initialQuery={ q: initialParams.get("q") ?? "", page: "1" };
+  const [query, setQuery] = useState<Record<string, string>>(initialQuery), [requestQuery, setRequestQuery] = useState<Record<string,string>>(initialQuery), [result, setResult] = useState<SiteResult | null>(null), [error, setError] = useState<ErrorInfo | null>(null), [busy, setBusy] = useState(true), [searching,setSearching]=useState(true), [selected, setSelected] = useState<SiteResult["rows"][number] | null>(null), [revision, setRevision] = useState(0), [retry,setRetry]=useState(0);
+  useEffect(()=>{if(query===requestQuery)return;const timer=window.setTimeout(()=>setRequestQuery(query),275);return()=>window.clearTimeout(timer);},[query,requestQuery]);
+  useEffect(() => { if (!canRead) return; const controller=new AbortController();Promise.all([readApi<SiteResult>(`sites?${new URLSearchParams(requestQuery)}`,{signal:controller.signal}),readApi<SiteResult & {mapLimited:boolean}>(`sites/map?${new URLSearchParams(requestQuery)}`,{signal:controller.signal})]).then(([r,m]) => { setResult(r); setMapRows(m.rows.map(row=>({...row.data,datasetId:row.datasetId})));setMapLimited(m.mapLimited);setError(null); }).catch(cause => { if(!controller.signal.aborted)setError(siteErrorInfo(cause)); }).finally(() => { if(!controller.signal.aborted){setBusy(false);setSearching(false);} }); return () => controller.abort(); }, [requestQuery, revision, retry, canRead]);
   const [focused,setFocused]=useState<MapSite|null>(null),[routes,setRoutes]=useState<RouteLine[]>([]),[showRoutes,setShowRoutes]=useState(false),[routeError,setRouteError]=useState("");
   useEffect(()=>{if(!showRoutes||!canViewRoutes)return;let active=true;readWorkspaceApi<{items:RouteLine[]}>("/api/permission-out/","network").then(r=>{if(active){setRoutes(r.items);setRouteError("");}}).catch(()=>{if(active)setRouteError("โหลดเส้นทาง MOD 1 ไม่สำเร็จ กรุณาตรวจสิทธิ์หรือเปิดใช้งานโมดูล");});return()=>{active=false;};},[showRoutes,canViewRoutes]);
-  const openSite=useCallback(async(site:MapSite)=>{setFocused(site);try{setSelected(await readApi<SiteResult["rows"][number]>(`sites/${site.datasetId}?${new URLSearchParams({key:site.key})}`));}catch(e){setError((e as Error).message);}},[]);
+  const openSite=useCallback(async(site:MapSite)=>{setFocused(site);try{setSelected(await readApi<SiteResult["rows"][number]>(`sites/${site.datasetId}?${new URLSearchParams({key:site.key})}`));}catch(cause){setError(siteErrorInfo(cause));}},[]);
   if (!canRead) return <p>คุณไม่มีสิทธิ์ดูข้อมูลไซต์</p>;
   return <>
     <div className={styles.canvas}>
@@ -38,11 +49,11 @@ function Sites({ canRead, canUpdate, canComment, canExport,canViewRoutes,showRep
           <details open className="ui-map-filter-card" aria-label="ตัวกรอง Site Facility">
             <summary><h2>ค้นหาและกรองไซต์</h2><span className="ui-map-filter-toggle">ย่อ / ขยาย</span></summary>
             <div className="ui-map-filter-body">
-              <div className="ui-map-filter-fields">{[["q","ค้นหา Site Code หรือชื่อ"],["regional","ภาค"],["area","พื้นที่"],["province","จังหวัด"],["grade","เกรด"],["type","ประเภท"],["owner","เจ้าของ"]].map(([key, title]) => <Field key={key} label={title}><input list={key==="q"?undefined:`pout-${key}-options`} value={query[key] ?? ""} onChange={e => setQuery({ ...query, [key]: e.target.value, page: "1" })} />{key!=="q"&&<datalist id={`pout-${key}-options`}>{facets[key]?.map(value=><option key={value} value={value}/>)}</datalist>}</Field>)}</div>
-              <ErrorMessage error={error}/>
+              <div className="ui-map-filter-fields">{[["q","ค้นหา Site Code หรือชื่อ"],["regional","ภาค"],["area","พื้นที่"],["province","จังหวัด"],["grade","เกรด"],["type","ประเภท"],["owner","เจ้าของ"]].map(([key, title]) => <Field key={key} label={title}><input list={key==="q"?undefined:`pout-${key}-options`} value={query[key] ?? ""} onChange={e => {setQuery({ ...query, [key]: e.target.value, page: "1" });setBusy(true);setSearching(true);}} />{key!=="q"&&<datalist id={`pout-${key}-options`}>{facets[key]?.map(value=><option key={value} value={value}/>)}</datalist>}</Field>)}</div>
+              {error&&<ErrorState embedded error={error} digest={error.requestId} reset={()=>{setBusy(true);setSearching(true);setRetry(value=>value+1);}}/>}
               {canViewRoutes&&<label className="ui-map-filter-check"><input type="checkbox" checked={showRoutes} onChange={e=>setShowRoutes(e.target.checked)}/>แสดงเส้นทาง PEA / UFM</label>}
               <ErrorMessage error={routeError}/>
-              <div className="ui-map-filter-footer"><span role="status">{result?`พบ ${result.total.toLocaleString("th-TH")} ไซต์`:"กำลังโหลดไซต์…"}</span><Button onClick={()=>setQuery({q:"",page:"1"})}>ล้างตัวกรองไซต์</Button></div>
+              <div className="ui-map-filter-footer"><span role="status">{searching?"กำลังค้นหา…":result?`พบ ${result.total.toLocaleString("th-TH")} ไซต์`:"กำลังโหลดไซต์…"}</span><Button onClick={()=>setQuery({q:"",page:"1"})}>ล้างตัวกรองไซต์</Button></div>
             </div>
           </details>
         }/>
@@ -52,7 +63,7 @@ function Sites({ canRead, canUpdate, canComment, canExport,canViewRoutes,showRep
         {canExport&&<a className="ui-button ui-button-secondary" href={`${api}sites/export?${new URLSearchParams(query)}`}>ส่งออก CSV ตามตัวกรองทั้งหมด</a>}
     </div>
     <section className={styles.panel} aria-label="ข้อมูลประกอบไซต์">
-      <details><summary>ความคิดเห็นใหม่ {notices.length >= 100 ? "100+" : notices.length}</summary><ul>{notices.map(n=><li key={n.id}><Button onClick={()=>setQuery({...query,q:n.key,page:"1"})}>{n.key}</Button> {n.body}</li>)}</ul><Button onClick={()=>post<typeof notices>("notifications",{}).then(setNotices).catch(e=>setError(e.message))}>อ่านทั้งหมดแล้ว</Button></details>
+      <details><summary>ความคิดเห็นใหม่ {notices.length >= 100 ? "100+" : notices.length}</summary><ul>{notices.map(n=><li key={n.id}><Button onClick={()=>setQuery({...query,q:n.key,page:"1"})}>{n.key}</Button> {n.body}</li>)}</ul><Button onClick={()=>post<typeof notices>("notifications",{}).then(setNotices).catch(cause=>setError(siteErrorInfo(cause)))}>อ่านทั้งหมดแล้ว</Button></details>
       {result&&result.yearly!==null&&<details open={showReport||undefined}><summary>รายงาน OPEX ตามกลุ่ม</summary><Field label="จัดกลุ่มรายงาน"><select value={query.groupBy ?? "province"} onChange={e=>setQuery({...query,groupBy:e.target.value,page:"1"})}><option value="province">จังหวัด</option><option value="area">พื้นที่</option><option value="owner">เจ้าของ</option><option value="grade">เกรด</option><option value="type">ประเภท</option></select></Field><div className={styles.table}><table className="ui-table"><caption>OPEX รายปีตามตัวกรองทั้งหมด</caption><thead><tr><th scope="col">กลุ่ม</th><th scope="col">ไซต์</th><th scope="col">บาทต่อปี</th></tr></thead><tbody>{result.groups?.map(g=><tr key={g.name}><th scope="row">{g.name || "ไม่ระบุ"}</th><td>{g.count}</td><td>{g.yearly}</td></tr>)}</tbody></table></div></details>}
     </section>
     {result&&<section className={styles.panel} aria-busy={busy}><h2>รายการ Site Facility</h2>      <div className={styles.table} tabIndex={0} role="region" aria-label="รายการไซต์"><table className="ui-table"><caption>Site Facility — หน้า {result.page}</caption><thead><tr>{["Site Code","ชื่อ","จังหวัด","เกรด","ประเภท",...(result.yearly !== null ? ["OPEX รายปี"] : [])].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{result.rows.map(row => <tr key={`${row.datasetId}:${row.key}`}><th scope="row"><Button className={styles.linkButton} onClick={() => {setFocused({...row.data,datasetId:row.datasetId});setSelected(row);}}>{row.data.code||row.key}</Button></th><td>{row.data.name}</td><td>{row.data.province}</td><td>{row.data.grade}</td><td>{row.data.type}</td>{result.yearly !== null && <td>{row.opex ?? "ไม่ระบุ"}</td>}</tr>)}</tbody></table>{!result.rows.length && <p>ไม่พบไซต์ตามตัวกรอง</p>}</div><div className={styles.actions}><Button disabled={result.page <= 1 || busy} onClick={() => setQuery({ ...query, page: String(result.page - 1) })}>ก่อนหน้า</Button><span>หน้า {result.page} / {Math.max(1, Math.ceil(result.total / 50))}</span><Button disabled={result.page * 50 >= result.total || busy} onClick={() => setQuery({ ...query, page: String(result.page + 1) })}>ถัดไป</Button></div></section>}

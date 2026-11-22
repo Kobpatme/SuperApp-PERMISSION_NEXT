@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ManualPoForm } from "./po-forms";
+import { copy } from "@/lib/copy";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {}, refresh: () => {} }) }));
 vi.mock("@/app/(platform)/po-tracking/actions", () => ({
@@ -20,7 +21,7 @@ describe("manual PO form", () => {
     expect(html).toContain('name="line-0-orderedQty"');
     expect(html).toContain('name="line-0-unitPrice"');
     expect(html.match(/<input[^>]+name="line-0-unitPrice"[^>]*>/)?.[0]).not.toContain("required");
-    expect(html).toContain("Project code");
+    expect(html).toContain(copy.glossary.projectCode);
     expect(html).not.toContain('>Order<');
     expect(html).toContain("เพิ่มอีกรายการ");
     expect(html).toContain("สร้าง PO");

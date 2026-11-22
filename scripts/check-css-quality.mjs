@@ -7,6 +7,8 @@ const definitions = new Set(files.flatMap(file => [...fs.readFileSync(file,'utf8
 // next/font/local defines these generated variables in the root layout in CP3.
 for (const file of files.filter(file=>/\.tsx?$/.test(file))) for (const m of fs.readFileSync(file,'utf8').matchAll(/variable:\s*["'](--[\w-]+)["']/g)) definitions.add(m[1]);
 const errors=[];
+const buildingsCss=path.join('src','app','(platform)','buildings','permission-buildings.css');
+if (!files.includes(buildingsCss)) errors.push(`${buildingsCss}: missing from CSS quality scan`);
 for (const file of files.filter(file=>file.endsWith('.css'))) {
   const source=fs.readFileSync(file,'utf8');
   let depth=0, quote='', escaped=false, comment=false;
@@ -25,6 +27,11 @@ for (const file of files) {
   const source=fs.readFileSync(file,'utf8');
   const allowLiteralColors=source.split('\n',5).some(line=>/^\s*(?:\/\/|\/\*|\*)\s*css-quality:\s*allow-literal-colors\b/.test(line));
   const text=source.replace(/\/\*[\s\S]*?\*\//g,'');
+  if (file===buildingsCss) {
+    for (const match of text.matchAll(/z-index\s*:\s*(500|600|700|1200)\b/g)) errors.push(`${file}: untokenized ${match[0]}`);
+    if (/(?:^|[;{])\s*height\s*:\s*calc\(100dvh/.test(text)) errors.push(`${file}: fixed 100dvh workspace lock`);
+    if (/\.permission-search-clear\s*\{[^}]*?(?:width|height)\s*:\s*32px/.test(text)) errors.push(`${file}: search clear target below touch minimum`);
+  }
   if (!file.endsWith('tokens.css') && !allowLiteralColors) for (const m of text.matchAll(/#[\da-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\([^)]*\)/gi)) errors.push(`${file}: literal ${m[0]}`);
   if (file.endsWith('.css')) {
     for (const m of text.matchAll(/font-size\s*:\s*([^;}]+)/g)) {
