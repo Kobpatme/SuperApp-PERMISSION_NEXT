@@ -44,6 +44,6 @@ export function taskQueryCondition(subject: AuthorizationSubject | undefined, fi
 }
 export function csvCell(value: unknown) {
   let text = String(value ?? "");
-  if (/^[\s\u0000-\u001f]*[=+@-]/.test(text)) text = `'${text}`;
+  if (/^[=+@\-\t\r]/.test(text) || /^[\s\u0000-\u001f]+[=+@-]/.test(text)) text = `'${text}`;
   return `"${text.replace(/"/g, '""')}"`;
 }

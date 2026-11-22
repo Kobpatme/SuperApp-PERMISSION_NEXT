@@ -4,12 +4,13 @@ import { getAccessContext } from "./access";
 import { BuildingEditorError, buildingRecordSchema, saveBuildingRecord } from "./building-editor-server";
 import { logEvent } from "./logger";
 import { authenticationRequiredResponse } from "./request-context";
+import { hasSameOrigin } from "@/lib/request-origin";
 
 export async function mutateBuildingRequest(request: Request, id?: string) {
   const access = await getAccessContext("buildings");
   if (!access.userId) return authenticationRequiredResponse({ error: "authentication_required" });
   if (!access.allowed || access.passwordChangeRequired) return NextResponse.json({ error: "forbidden" }, { status: 403 });
-  if (request.headers.get("origin") !== new URL(request.url).origin) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!hasSameOrigin(request)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   if (id && !z.string().uuid().safeParse(id).success) return NextResponse.json({ error: "invalid_building" }, { status: 400 });
   let raw: unknown;
   try { raw = await request.json(); } catch { return NextResponse.json({ error: "invalid_payload" }, { status: 400 }); }

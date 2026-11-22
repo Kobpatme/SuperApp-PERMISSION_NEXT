@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readWorkbook } from "../../../scripts/po-tracking-xlsx.mjs";
-import { excelHeaders, findExcelHeaders, parseExcelRows, planExcelRows, type ExistingExcelLine } from "./excel-domain";
+import { excelExportCellValue, excelHeaders, findExcelHeaders, parseExcelRows, planExcelRows, type ExistingExcelLine } from "./excel-domain";
 import { excelTestRow, makePoWorkbook } from "../../../tests/fixtures/po-excel";
 
 function parsed(overrides: Record<string, string> = {}) {
@@ -59,6 +59,15 @@ describe("Excel PO parsing and duplicate planning", () => {
     const current = { ...existing(), initialReceivedQty: "2", receiptQty: "3" };
     expect(planExcelRows([parsed({ "Actual GR": "5" })], [current])[0].kind).toBe("unchanged");
     expect(planExcelRows([parsed({ "Actual GR": "2" })], [current])[0].kind).toBe("conflict");
+  });
+  it("neutralises dangerous PO Excel export cell prefixes", () => {
+    for (const value of ["=HYPERLINK(x)", "+1+1", "-2+3", "@SUM(A1:A2)", "\tformula", String.fromCharCode(13) + "formula"]) {
+      expect(excelExportCellValue(value)).toBe(`'${value}`);
+    }
+  });
+  it("preserves benign PO Excel Thai text and numbers byte-for-byte", () => {
+    expect(excelExportCellValue("ผู้ขายไทย")).toBe("ผู้ขายไทย");
+    expect(excelExportCellValue(12345)).toBe(12345);
   });
   it("limits malformed uploads and compressed archive expansion", () => {
     expect(() => readWorkbook(Buffer.alloc(10 * 1024 * 1024 + 1))).toThrow("TOO_LARGE");

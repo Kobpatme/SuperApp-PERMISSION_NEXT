@@ -7,6 +7,13 @@ const normalizeHeader = (s: string) => {
   return name === "order" ? "project code" : name;
 };
 export type ExcelCells = Record<number, string>;
+
+/** Convert untrusted text to a literal value before assigning it to an exported workbook cell. */
+export function excelExportCellValue<T>(value: T): T | string {
+  if (typeof value !== "string") return value;
+  return /^[=+@\-\t\r]/.test(value) || /^[\s\u0000-\u001f]+[=+@-]/.test(value) ? `'${value}` : value;
+}
+
 export function findExcelHeaders(rows: { number: number; cells: ExcelCells }[]) {
   for (const row of rows.slice(0, 20)) {
     const columns = new Map<string, number>();

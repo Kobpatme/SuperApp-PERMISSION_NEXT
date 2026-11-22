@@ -7,11 +7,6 @@ const prefixes = ["work", "building", "guarantee", "kpi", "core", "activity", "n
 const codePattern = `((?:${prefixes.join("|")})\\.[a-z0-9_]+\\.[a-z0-9_]+)`;
 /** Only strings passed to an authorization helper are permission checks; audit/log names are ignored. */
 const guards = ["assertAuthorized(", "isAuthorized(", "requirePermission(", "has_scoped_permission("];
-/**
- * 0068 maps these legacy internal labels onto site_facility.* capabilities inside
- * public.pout_access(), so they stay grantable through the site_facility catalog.
- */
-const legacyAliases = new Set(["permission_out.site.read", "permission_out.site.update", "permission_out.comment.create", "permission_out.opex.read"]);
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -47,13 +42,13 @@ describe("capability enforcement coverage", () => {
         used.set(code, [...new Set([...(used.get(code) ?? []), file])]);
       }
     }
-    const missing = [...used.keys()].filter((code) => !known.has(code) && !legacyAliases.has(code)).sort();
+    const missing = [...used.keys()].filter((code) => !known.has(code)).sort();
     const byModule = Object.entries([...used.keys()].reduce<Record<string, number>>((acc, code) => {
       const moduleId = code.split(".")[0];
       acc[moduleId] = (acc[moduleId] ?? 0) + 1;
       return acc;
     }, {}));
-    console.log(JSON.stringify({ catalog: known.size, enforced: used.size, byModule, missing, legacyMapped: [...used.keys()].filter((code) => legacyAliases.has(code)) }, null, 2));
+    console.log(JSON.stringify({ catalog: known.size, enforced: used.size, byModule, missing }, null, 2));
     expect(missing).toEqual([]);
   });
 });

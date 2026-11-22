@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { getAccessContext } from "@/lib/access";
 import { authenticationRequiredResponse } from "@/lib/request-context";
+import { hasSameOrigin } from "@/lib/request-origin";
 import { logEvent } from "@/lib/logger";
 import { createRequest, changeRequest, listRequests, readRequest } from "./requests";
 import { advanceRenewal, changeCancellation, createCancellation, createRenewal, readProcesses, readRenewal, readCancellation, reviewRenewal } from "./processes";
@@ -137,7 +138,7 @@ export async function handleDuctRentalRequest(request: Request, path: string[]) 
       if (data instanceof Response) return data;
       return Response.json({ data }, { headers: noStore });
     }
-    if (request.method !== "POST" || request.headers.get("origin") !== url.origin) throw new DuctError("FORBIDDEN", "คำขอไม่ถูกต้อง", 403);
+    if (request.method !== "POST" || !hasSameOrigin(request)) throw new DuctError("FORBIDDEN", "คำขอไม่ถูกต้อง", 403);
     const key = idSchema.parse(request.headers.get("idempotency-key")!);
     if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
       const body = await limitedBody(request, resource === "assets" ? 2 * 1024 * 1024 + 65536 : 25 * 1024 * 1024 + 65536);

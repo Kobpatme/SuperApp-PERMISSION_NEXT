@@ -7,7 +7,11 @@ describe("overview field skin", () => {
   it("keeps queue search compound and opts normal popup fields in", () => {
     const queue = read("src/components/workspace-queue.tsx");
     expect(queue).toContain('className="queue-search shell-compound-field"');
-    expect(queue).toContain('className="ui-building-field" id="saved-view-name"');
+    // Saved view name input now rendered by child SavedViews component with default inputId="saved-view-name"
+    const savedViews = read("src/components/ui/saved-views.tsx");
+    expect(savedViews).toContain('input className="ui-building-field"');
+    expect(savedViews).toContain('id={inputId}');
+    expect(queue).toContain('SavedViews');
     expect(queue.match(/<select className="ui-building-field"/g)).toHaveLength(2);
     expect(queue).not.toMatch(/<input[^>]*type="checkbox"[^>]*ui-building-field/);
   });

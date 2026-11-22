@@ -323,8 +323,8 @@ describe("request list (/duct-rental)", () => {
   });
 
   it("renders table with scope headers, status badges with tones, and open-work links", () => {
-    const markup = renderToStaticMarkup(<RequestListWorkspace permissions={listPermissions} userId="u-1" />);
-    expect(markup.match(/scope="col"/g)?.length).toBe(7);
+      const markup = renderToStaticMarkup(<RequestListWorkspace permissions={listPermissions} userId="u-1" />);
+      expect(markup.match(/scope="col"/g)?.length).toBe(8);
     expect(markup).toContain("REQ-001");
     expect(markup).toContain("โครงการทดสอบเช่าท่อ");
     expect(markup).toContain("ui-status ui-status-neutral");

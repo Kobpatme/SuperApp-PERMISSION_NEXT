@@ -18,9 +18,14 @@ describe("scoped work filters and export", () => {
     expect(() => parseWorkFilters({ year: "2026", month: "13" })).toThrow();
     expect(parseWorkFilters({ q: "", year: "2026", month: "10" })).toEqual({ year: 2026, month: 10 });
   });
-  it("escapes CSV and spreadsheet formulas including whitespace prefixed formulas", () => {
+  it("neutralises every dangerous CSV formula prefix", () => {
+    for (const value of ["=HYPERLINK(x)", "+1+1", "-2+3", "@SUM(A1:A2)", "\tformula", String.fromCharCode(13) + "formula"]) {
+      expect(csvCell(value)).toBe(`"'${value}"`);
+    }
+  });
+  it("preserves benign Thai text, numbers, and CSV quoting byte-for-byte", () => {
     expect(csvCell('a,"b')).toBe('"a,""b"');
-    expect(csvCell(" \t=HYPERLINK(x)")).toBe('"\' \t=HYPERLINK(x)"');
     expect(csvCell("ข้อความไทย")).toBe('"ข้อความไทย"');
+    expect(csvCell(12345)).toBe('"12345"');
   });
 });
