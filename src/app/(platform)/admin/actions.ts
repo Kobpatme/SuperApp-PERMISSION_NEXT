@@ -877,6 +877,30 @@ export async function resetPasswordAction(_state: AdminActionState, form: FormDa
   return { ok: true, message: "รีเซ็ตรหัสผ่านและออกจากระบบทุกอุปกรณ์แล้ว" };
 }
 
+export async function unlockUserLockoutAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin();
+  if (!access) return denied;
+  const userId = String(form.get("userId") || "");
+  const reason = String(form.get("reason") || "").trim();
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  if (reason.length < 10) return { ok: false, message: "กรุณาระบุเหตุผลอย่างน้อย 10 ตัวอักษร" };
+  const [target] = await getDb().select({ id: profiles.id, email: profiles.email }).from(profiles).where(eq(profiles.id, userId)).limit(1);
+  if (!target) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  const targetPrivileges = await loadUserPrivileges(userId);
+  const [cred] = await getDb().select({ failedAttempts: localCredentials.failedAttempts, lockedUntil: localCredentials.lockedUntil }).from(localCredentials).where(eq(localCredentials.userId, userId)).limit(1);
+  if (!cred || (!cred.lockedUntil && cred.failedAttempts === 0)) {
+    return { ok: false, message: "บัญชีนี้ไม่ได้ถูกล็อกหรือไม่มีการพยายามล้มเหลว" };
+  }
+  const privilegedReason = reason.slice(0, 500);
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.lockout.unlock", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true, previousFailedAttempts: cred.failedAttempts, previousLockedUntil: cred.lockedUntil?.toISOString() ?? null, privilegedReason, targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin } } }, async (tx) => {
+    await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+    await tx.update(localCredentials).set({ failedAttempts: 0, lockedUntil: null, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, userId));
+    await revokeUserSessions(tx, userId, "admin_revoked");
+  });
+  revalidatePath("/admin");
+  return { ok: true, message: `ปลดล็อกบัญชี ${target.email} แล้ว และยกเลิกทุกเซสชัน ผู้ใช้ต้องเข้าสู่ระบบใหม่ค่ะ`};
+}
+
 export async function revokeUserSessionsAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
   const access = await requireAdmin();
   if (!access) return denied;

@@ -12,4 +12,21 @@ describe("password policy", () => {
     expect(validatePassword("1234567890Aa!").ok).toBe(true);
     expect(validatePassword("password123").ok).toBe(false);
   });
+
+  it("rejects additional common passwords from the bundled deny-list", () => {
+    expect(validatePassword("admin123").ok).toBe(false);
+    expect(validatePassword("welcome123").ok).toBe(false);
+    expect(validatePassword("123456").ok).toBe(false);
+    expect(validatePassword("qwerty").ok).toBe(false);
+  });
+
+  it("rejects passwords similar to email or display name", () => {
+    expect(validatePassword("john123!", { email: "john.doe@example.com" }).ok).toBe(false);
+    expect(validatePassword("Somchai123!", { email: "user@example.com", displayName: "Somchai Jaidee" }).ok).toBe(false);
+  });
+
+  it("accepts password not similar to email or display name", () => {
+    expect(validatePassword("Str0ng!Passw0rd", { email: "user@example.com", displayName: "John Doe" }).ok).toBe(true);
+    expect(validatePassword("Str0ng!Passw0rd").ok).toBe(true);
+  });
 });

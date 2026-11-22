@@ -1,16 +1,25 @@
-import { describe, expect, it, afterEach } from "vitest";
-import { getTrustedClientIp } from "./auth-rate-limit";
+import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
+import { getTrustedClientIp, getLoginRateLimit } from "./auth-rate-limit";
 
 const originalProxyCount = process.env.TRUSTED_PROXY_COUNT;
 
 afterEach(() => {
-  if (originalProxyCount === undefined) delete process.env.TRUSTED_PROXY_COUNT;
-  else process.env.TRUSTED_PROXY_COUNT = originalProxyCount;
+  if (originalProxyCount === undefined) {
+    (process as any).env.TRUSTED_PROXY_COUNT = undefined;
+  } else {
+    process.env.TRUSTED_PROXY_COUNT = originalProxyCount;
+  }
+  vi.restoreAllMocks();
+});
+
+beforeEach(() => {
+  // Reset the module-level warning flag between tests
+  (global as any).__proxyWarningLogged = undefined;
 });
 
 describe("trusted client IP", () => {
   it("does not trust forwarded headers by default", () => {
-    delete process.env.TRUSTED_PROXY_COUNT;
+    delete (process as any).env.TRUSTED_PROXY_COUNT;
     expect(getTrustedClientIp(new Headers({ "x-forwarded-for": "203.0.113.10" }))).toBeUndefined();
   });
 

@@ -5,7 +5,7 @@ vi.mock("server-only", () => ({}));
 vi.mock("@/app/(platform)/admin/actions", () => ({
   createPositionAction: () => null, createRoleAction: () => null, createTeamAction: () => null, createUserAction: () => null,
   deleteTeamAction: () => null, deleteRoleAction: () => null, resetPasswordAction: () => null, revokeUserSessionsAction: () => null,
-  updatePositionAction: () => null, updateRolePermissionsAction: () => null, updateTeamAction: () => null, updateUserAccessAction: () => null,
+  unlockUserLockoutAction: () => null, updatePositionAction: () => null, updateRolePermissionsAction: () => null, updateTeamAction: () => null, updateUserAccessAction: () => null,
 }));
 vi.mock("@/app/(platform)/admin/work-actions", () => ({ saveWorkAdminAction: () => null, previewWorkAdminAction: () => null, confirmWorkAdminAction: () => null }));
 vi.mock("@/app/(platform)/work/actions", () => ({ restoreWorkTaskAction: () => null }));

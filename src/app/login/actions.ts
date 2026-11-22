@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { hash, verify } from "@node-rs/argon2";
 import { getDb } from "@/db";
-import { localCredentials, profiles } from "@/db/schema";
+import { localCredentials, passwordHistory, profiles } from "@/db/schema";
 import { revokeUserSessions } from "@/lib/auth-session-service";
 import { createSession, destroySession, getCurrentUser, getSessionFailureReason } from "@/lib/auth";
 import { clearLoginRateLimit, getLoginRateLimit, getTrustedClientIp, recordLoginFailure, type LoginRateLimitKey } from "@/lib/auth-rate-limit";
@@ -83,7 +83,7 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
     }
     if (account.lockedUntil && account.lockedUntil > now) {
       await auditLogin({ action: "auth.login.failure", actorId: account.id, requestId, reason: "account_locked", email, ipAddress, userAgent });
-      return { email, error: genericLoginError };
+      return { email, error: "บัญชีถูกล็อกชั่วคราวจากการพยายามเข้าสู่ระบบผิดพลาดหลายครั้ง กรุณาติดต่อผู้ดูแลระบบเพื่อปลดล็อก หรือรอให้การล็อกหมดอายุ" };
     }
     if (!valid) {
       await getDb().update(localCredentials).set({ failedAttempts: sql`${localCredentials.failedAttempts} + 1`,
@@ -112,15 +112,27 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
 export async function changePasswordAction(_state: LoginState, form: FormData): Promise<LoginState> {
   const user = await getCurrentUser();
   if (!user) redirect(`/login?reason=${await getSessionFailureReason()}`);
+  const currentPassword = String(form.get("currentPassword") || "");
   const password = String(form.get("password") || "");
   const confirm = String(form.get("confirm") || "");
   if (password !== confirm) return { error: copy.auth.passwordMismatch };
-  const passwordCheck = validatePassword(password);
+  const passwordCheck = validatePassword(password, { email: user.email, displayName: user.user_metadata.display_name });
   if (!passwordCheck.ok) return { error: passwordCheck.message };
+  if (!currentPassword) return { error: "กรุณากรอกรหัสผ่านปัจจุบันค่ะ" };
+  const [cred] = await getDb().select({ userId: localCredentials.userId, passwordHash: localCredentials.passwordHash }).from(localCredentials).where(eq(localCredentials.userId, user.id)).limit(1);
+  if (!cred) return { error: copy.auth.genericError };
+  const currentValid = await verify(cred.passwordHash, currentPassword);
+  if (!currentValid) return { error: "รหัสผ่านปัจจุบันไม่ถูกต้องค่ะ" };
+  if (await verify(cred.passwordHash, password)) return { error: "รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านปัจจุบันค่ะ" };
+  const previousHashes = await getDb().select({ passwordHash: passwordHistory.passwordHash }).from(passwordHistory).where(eq(passwordHistory.userId, user.id));
+  for (const row of previousHashes) {
+    if (await verify(row.passwordHash, password)) return { error: "รหัสผ่านนี้เคยใช้ไปแล้ว กรุณาเลือกรหัสผ่านใหม่ค่ะ" };
+  }
   const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, parallelism: 1, outputLen: 32 });
   await runMaterialChange({ audit: { actorId: user.id, moduleId: "core", action: "password.change", entityType: "profile",
     entityId: user.id, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true } } }, async (tx) => {
     await tx.update(localCredentials).set({ passwordHash, mustChangePassword: false, failedAttempts: 0, lockedUntil: null, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, user.id));
+    await tx.insert(passwordHistory).values({ userId: user.id, passwordHash: cred.passwordHash, createdAt: new Date() });
     await revokeUserSessions(tx, user.id, "password_changed");
   });
   await createSession(user.id);

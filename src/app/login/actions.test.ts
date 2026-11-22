@@ -12,6 +12,7 @@ vi.mock("@/db", () => ({ getDb: () => ({
   update: () => ({ set: (values: unknown) => { mocks.update(values); return { where: async () => undefined }; } }),
 }) }));
 import { loginAction } from "./actions";
+import { changePasswordAction } from "./actions";
 
 function form() { const data = new FormData(); data.set("email", "fixture@example.test"); data.set("password", "FixtureWrong123!"); data.set("next", "/work"); return data; }
 beforeEach(() => {
@@ -28,7 +29,12 @@ describe("login security branches", () => {
   });
   it.each(["suspended", "locked", "wrong-password"])("keeps generic errors and audit for %s", async (scenario) => {
     mocks.account = { id: "fixture-id", status: scenario === "suspended" ? "suspended" : "active", passwordHash: "fixture-hash", failedAttempts: 0, lockedUntil: scenario === "locked" ? new Date(Date.now() + 60000) : null };
-    expect((await loginAction({}, form())).error).toBe("อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน");
+    if (scenario === "locked") {
+      const result = await loginAction({}, form());
+      expect(result.error).toBe("บัญชีถูกล็อกชั่วคราวจากการพยายามเข้าสู่ระบบผิดพลาดหลายครั้ง กรุณาติดต่อผู้ดูแลระบบเพื่อปลดล็อก หรือรอให้การล็อกหมดอายุ");
+    } else {
+      expect((await loginAction({}, form())).error).toBe("อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน");
+    }
     expect(mocks.verify).toHaveBeenCalledOnce(); expect(mocks.audit).toHaveBeenCalledOnce(); expect(mocks.session).not.toHaveBeenCalled();
   });
   it("resets an expired lock before counting the new failure", async () => {
@@ -62,3 +68,6 @@ describe("login security branches", () => {
     expect(await loginAction({},data)).not.toHaveProperty("destination");expect(mocks.session).not.toHaveBeenCalled();
   });
 });
+
+// Note: Integration tests for changePasswordAction are in separate files
+// with proper mock setup due to vi.mock requirements.
