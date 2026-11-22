@@ -2,9 +2,10 @@ import { and, eq, gte, ilike, inArray, isNull, lt, or, type SQL } from "drizzle-
 import { z } from "zod";
 import { tasks } from "@/db/schema";
 import type { AuthorizationSubject } from "@/lib/authorization";
+import { workStatusKeys } from "@/lib/status-vocabulary";
 export const workFilterSchema = z.object({
   q: z.string().trim().max(180).optional(), owner: z.string().uuid().optional(), team: z.string().uuid().optional(),
-  status: z.enum(["queued", "in_progress", "blocked", "completed", "cancelled"]).optional(),
+  status: z.enum(workStatusKeys).optional(),
   year: z.coerce.number().int().min(2000).max(2200).optional(), month: z.coerce.number().int().min(1).max(12).optional(),
   source: z.enum(["personal", "assigned", "legacy"]).optional(),
 });

@@ -1,10 +1,11 @@
 import Decimal from "decimal.js";
 import { z } from "zod";
+import { poStatusKeys, poStatusLabels as canonicalPoStatusLabels, type PoStatusKey } from "@/lib/status-vocabulary";
 
 export const poUnits = ["M", "PC", "SET", "EA"] as const;
 export type PoUnit = (typeof poUnits)[number];
-export const poStatuses = ["open", "on_hold", "closed"] as const;
-export type PoStatus = (typeof poStatuses)[number];
+export const poStatuses = poStatusKeys;
+export type PoStatus = PoStatusKey;
 export const poDeliveryStates = ["incomplete", "pending", "partial", "received"] as const;
 export type PoDeliveryState = (typeof poDeliveryStates)[number];
 export const poOrigins = ["import", "manual"] as const;
@@ -15,11 +16,7 @@ export const poOriginLabels: Record<PoOrigin, string> = {
   manual: "สร้างใหม่ในระบบ",
 };
 
-export const poStatusLabels: Record<PoStatus, string> = {
-  open: "ติดตามอยู่",
-  on_hold: "พักรายการ",
-  closed: "ปิดรายการ",
-};
+export const poStatusLabels: Record<PoStatus, string> = canonicalPoStatusLabels;
 export const poDeliveryLabels: Record<PoDeliveryState, string> = {
   incomplete: "ข้อมูลจำนวนไม่ครบ",
   pending: "ยังไม่รับของ",

@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ access: vi.fn(), create: vi.fn(), list: vi.fn(
 vi.mock("@/lib/access", () => ({ getAccessContext: mocks.access }));
 vi.mock("@/lib/request-context", () => ({ authenticationRequiredResponse: () => Response.json({ code: "AUTHENTICATION_REQUIRED" }, { status: 401 }) }));
 vi.mock("../server/requests", () => ({ createRequest: mocks.create, listRequests: mocks.list, changeRequest: vi.fn(), readRequest: vi.fn() }));
-import { handleDuctRentalRequest } from "../server/api";
+import { ductRentalOperationKeys, UNKNOWN_OPERATION_MESSAGE_THAI, handleDuctRentalRequest, resolveDuctRentalOperation } from "../server/api";
 
 describe("duct API uses only verified Core identity", () => {
   const actor = randomUUID();
@@ -34,5 +34,44 @@ describe("duct API uses only verified Core identity", () => {
     const response = await handleDuctRentalRequest(post("not-json"), ["requests"]);
     expect(response.status).toBe(400); expect(await response.json()).toMatchObject({ code: "PAYLOAD" });
     expect(mocks.create).not.toHaveBeenCalled();
+  });
+  it("returns Thai error message for unknown operations with typed handler lookup", async () => {
+    const id = randomUUID();
+    const response = await handleDuctRentalRequest(post("{}"), ["requests", id, "unknown_action"]);
+    expect(response.status).toBe(404);
+    const json = await response.json();
+    expect(json.code).toBe("NOT_FOUND");
+    expect(json.message).toBe(UNKNOWN_OPERATION_MESSAGE_THAI);
+    expect(json.message).toBe("ไม่พบคำสั่งที่ต้องการ");
+  });
+});
+
+describe("duct API dispatcher", () => {
+  const id = randomUUID();
+  it.each([
+    ["GET", ["requests"]], ["GET", ["requests", id]], ["GET", ["requests", id, "summary"]],
+    ["GET", ["requests", id, "nt-template"]], ["GET", ["requests", id, "nt-preview"]],
+    ["GET", ["documents", id]], ["GET", ["assets", id]], ["GET", ["cables"]],
+    ["GET", ["options"]], ["GET", ["settings"]], ["GET", ["tracking"]], ["GET", ["processes"]],
+    ["GET", ["renewals", id]], ["GET", ["cancellations", id]], ["GET", ["signatures"]], ["GET", ["events"]],
+    ["POST", ["requests"]], ["POST", ["requests", id, "documents"]], ["POST", ["requests", id, "nt-form"]],
+    ["POST", ["requests", id, "assign"]], ["POST", ["requests", id, "accept"]], ["POST", ["requests", id, "submit"]],
+    ["POST", ["requests", id, "save"]], ["POST", ["requests", id, "archive"]],
+    ["POST", ["cables"]], ["POST", ["cables", id, "change"]], ["POST", ["renewals"]],
+    ["POST", ["renewals", id, "review"]], ["POST", ["renewals", id, "documents"]],
+    ["POST", ["renewals", id, "advance"]], ["POST", ["renewals", id, "archive"]],
+    ["POST", ["cancellations"]], ["POST", ["cancellations", id, "advance"]],
+    ["POST", ["cancellations", id, "reject"]], ["POST", ["cancellations", id, "archive"]],
+    ["POST", ["signatures", id, "preview"]], ["POST", ["signatures", id, "sign"]],
+    ["POST", ["signatures", id, "revoke"]], ["POST", ["assets"]],
+    ["POST", ["assets", id, "default"]], ["POST", ["assets", id, "archive"]], ["POST", ["settings"]],
+  ] as const)("resolves the UI operation %s %j", (method, path) => {
+    const operation = resolveDuctRentalOperation(method, [...path]);
+    expect(operation).toBeDefined();
+    expect(ductRentalOperationKeys).toContain(operation);
+  });
+
+  it("rejects operations outside the explicit command surface", () => {
+    expect(resolveDuctRentalOperation("POST", ["requests", id, "destroy"])).toBeUndefined();
   });
 });

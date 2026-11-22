@@ -34,7 +34,8 @@ export async function saveBuildingRecord(access: AccessContext, raw: z.infer<typ
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext('building-editor-duplicates'))`);
     const [before] = id ? await tx.select().from(buildings).where(eq(buildings.id, id)).for("update").limit(1) : [];
     if (id && (!before || !isAuthorized(access.subject, "building.record.read", { teamId: before.ownerTeamId }))) throw new BuildingEditorError("not_found");
-    const identity = prepareBuildingInput({ code: input.code || before?.code || `BLD-${buildingId.slice(0, 12)}`, nameTh: input.nameTh.normalize("NFC"),
+    const [allocated] = !id && !input.code ? await tx.execute<{ reference: string }>(sql`select public.next_reference('building') as reference`) : [];
+    const identity = prepareBuildingInput({ code: input.code || before?.code || allocated?.reference, nameTh: input.nameTh.normalize("NFC"),
       nameEn: input.nameEn === undefined ? before?.nameEn ?? undefined : input.nameEn.normalize("NFC"), ownerTeamId: input.ownerTeamId === undefined ? before?.ownerTeamId : input.ownerTeamId });
     if (!isAuthorized(access.subject, id ? "building.record.update" : "building.record.create", { teamId: identity.ownerTeamId, ownerId: access.userId }) ||
       before && !isAuthorized(access.subject, "building.record.update", { teamId: before.ownerTeamId })) throw new BuildingEditorError("forbidden");

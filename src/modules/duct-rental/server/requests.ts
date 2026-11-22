@@ -27,8 +27,9 @@ export async function createRequest(raw: unknown, teamId: string | null, key: st
   delete design.memoUrl; delete design.ductDrawingUrl;
   return mutation(context, key, "request.created", { design, teamId, draft }, async tx => {
     await requirePermission(tx, "duct_rental.request.create", context.actorId, teamId);
-    const year = new Intl.DateTimeFormat("en", { timeZone: "Asia/Bangkok", year: "numeric" }).format(new Date());
-    const id = randomUUID(), code = `RQ-${year}-${id.slice(0, 8).toUpperCase()}`;
+    const id = randomUUID();
+    const [allocated] = await tx.execute<{ reference: string }>(sql`select public.next_reference('duct_request') as reference`);
+    const code = allocated.reference;
     await material(tx, context, "request.created", id, context.actorId, async () => {
       await tx.insert(requests).values({ id, code, ownerId: context.actorId, teamId, design, projectName: design.projectName ?? "", routeName: design.routeName ?? "", ownerDuct: design.ownerDuct ?? "", serviceCenter: design.serviceCenter ?? "", province: design.province ?? "", district: design.district ?? "", requestType: design.requestType ?? "NEW", phaseStatuses: Object.fromEntries(requestPhases.map(phase => [phase, "pending"])) as typeof requests.$inferInsert.phaseStatuses });
     }, undefined, { code, phase: "DESIGN" }, teamId);
