@@ -10,7 +10,7 @@ vi.mock("@/modules/duct-rental/components/use-resource", () => ({ useResource: (
 import { RequestListWorkspace } from "../components/request-list";
 
 describe("Duct Rental request-list production composition", () => {
-  it("renders the real workspace surface, filters, table, tracking summary, and allowed actions", () => {
+  it("renders the real workspace surface, filters, table, and allowed actions without tracking clutter", () => {
     const html = renderToStaticMarkup(createElement(RequestListWorkspace, { permissions: ["duct_rental.request.create", "duct_rental.settings.manage", "duct_rental.module.view"], userId: "user-1" }));
     expect(html.match(/<h1/g)?.length).toBe(1);
     expect(html).toContain("เช่าท่อร้อยสาย");
@@ -18,7 +18,7 @@ describe("Duct Rental request-list production composition", () => {
     expect(html).toContain("คำขอเช่าท่อร้อยสาย");
     expect(html).toContain("สร้างคำขอ");
     expect(html).toContain("ตั้งค่าผู้ประสานงาน");
-    expect(html).toContain("ติดตามทั้งหมด");
+    expect(html).not.toContain("ติดตามทั้งหมด");
     expect(html).toContain("ยังไม่มีคำขอเช่าท่อ");
     expect(html.match(/href="\/duct-rental\/new"/g)?.length).toBe(1);
     expect(html).not.toContain('role="tablist"');

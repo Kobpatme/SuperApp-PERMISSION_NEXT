@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ProcessShell, PhaseProgress, StatusBadge as ProcessStatusBadge } from "../ui-process";
-import { DuctModuleNav, announce } from "../ui-shared";
+import { announce } from "../ui-shared";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { TableRegion } from "@/components/ui/table-region";
@@ -15,7 +15,6 @@ import { addDays, formatDate, getCancelOwner, getRenewOwner, getSlaStatus } from
 import { apiPost, documentUrl, errorText, type Cancellation, type Processes, type Renewal, type RequestDetail, type RequestList } from "./api-client";
 import { AttachmentPicker } from "./attachment-picker";
 import { Modal, Notice, RefreshBar } from "./common";
-const ModuleNav = DuctModuleNav;
 import { PdfViewer } from "./pdf-viewer";
 import { useResource } from "./use-resource";
 import styles from "../ui-shared/ui-shared.module.css";
@@ -59,7 +58,7 @@ export function ProcessList({ kind, permissions }: { kind: "renewal" | "cancella
             : <ButtonLink variant="primary" href="/duct-rental/cancellation/new">ขอยกเลิกการใช้ท่อ</ButtonLink>
           : undefined}
       />
-      <ModuleNav current="requests" />
+      
       <ProcessShell>
         <RefreshBar {...model} refresh={model.refresh} />
         <Notice text={error || model.error} error />
@@ -179,7 +178,7 @@ function RenewalPane({ row, model, paused, pause, reload }: { row: Renewal; mode
   return (
     <>
       <PageHeader title={`ต่อสัญญาปี ${row.year + 543} (${row.year})`} description={renewalLabels[row.status]} parent={{ label: "ต่อสัญญารายปี", href: "/duct-rental/renewal" }} />
-      <ModuleNav current="requests" />
+      
       <RefreshBar {...model} paused={paused} refresh={model.refresh} />
       <Notice text={error} error />
       {row.archivedAt && <Notice text="งานนี้เก็บเข้าประวัติแล้ว" />}
@@ -310,7 +309,7 @@ export function CancellationForm({ selected }: { selected?: string }) {
   return (
     <div className={`${styles.workspace} ${styles.ductSurface} ${styles.ductForm}`} data-ui-screen="duct-rental-cancellation-new">
       <PageHeader title="ขอยกเลิกการใช้ท่อ" parent={{ label: "ยกเลิกการใช้ท่อ", href: "/duct-rental/cancellation" }} />
-      <ModuleNav current="requests" />
+      
       <Notice text={error || list.error || request.error} error />
       <section className={styles.panel}>
         <div className={styles.grid}>
@@ -379,7 +378,7 @@ function CancellationPane({ row, model, paused, pause, reload }: { row: Cancella
   return (
     <>
       <PageHeader title={`ยกเลิกการใช้ท่อ ${row.snapshot.code}`} description={row.snapshot.projectName} parent={{ label: "ยกเลิกการใช้ท่อ", href: "/duct-rental/cancellation" }} />
-      <ModuleNav current="requests" />
+      
       <RefreshBar {...model} paused={paused} refresh={model.refresh} />
       <Notice text={error} error />
       <div className={styles.toolbar}>

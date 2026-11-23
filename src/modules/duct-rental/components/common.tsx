@@ -8,14 +8,13 @@ import styles from "../ui-shared/ui-shared.module.css";
 export const phaseLabels: Record<RequestPhase, string> = { DESIGN: "ออกแบบ", DRAFTSMAN: "เขียนแบบ", PERMISSION_1: "ขออนุญาต 1", INSTALL: "ติดตั้ง", DRAFTSMAN_2: "แบบหลังติดตั้ง", PERMISSION_2: "ขออนุญาต 2", "3RD_PARTY_1": "แจ้งอัตรา", PERMISSION_3: "ชำระเงิน", "3RD_PARTY_2": "สัญญา", COMPLETE: "เสร็จสมบูรณ์" };
 export const phaseViews: Record<RequestPhase, string> = { DESIGN: "design", DRAFTSMAN: "draftsman", PERMISSION_1: "permission", INSTALL: "install", DRAFTSMAN_2: "draftsman2", PERMISSION_2: "permission2", "3RD_PARTY_1": "3rdparty", PERMISSION_3: "permission3", "3RD_PARTY_2": "contract", COMPLETE: "design" };
 
-export { DuctModuleNav, DuctModuleNav as ModuleNav } from "../ui-shared";
-
 /**
- * DuctSyncUtility — compact inline utility row: freshness status + refresh action,
- * always left-aligned (never space-between). Status + button stay together.
+ * DuctSyncUtility — compact failure-state utility row with refresh action.
+ * Healthy/loading states render nothing; offline, error, and edit-paused states
+ * remain visible and keep status + button together.
  *
- * - aria-busy="true" on the container while refreshing
- * - single aria-live="polite" status region; time not re-announced when unchanged
+ * - aria-busy="true" on the container while a visible failure state is busy
+ * - single aria-live="polite" status region for visible failure states
  * - refresh button: secondary, compact, min-height 44px, disabled while loading/paused
  */
 export function DuctSyncUtility({
@@ -43,6 +42,8 @@ export function DuctSyncUtility({
       announcedAtRef.current = at;
     }
   }, [online, error, paused, at]);
+
+  if (online && !error && !paused) return null;
 
   const statusText = !online
     ? "ออฟไลน์ — ข้อมูลอาจยังไม่ล่าสุด"

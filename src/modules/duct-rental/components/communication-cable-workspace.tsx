@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button } from "@/components/ui/button";
-import { Field, ModuleNav, Notice } from "./common";
+import { Field, Notice } from "./common";
 import styles from "../ui-shared/ui-shared.module.css";
 
 const stages = [
@@ -22,7 +22,7 @@ export function CommunicationCableWorkspace({ embedded = false }: { embedded?: b
   const [revision, setRevision] = useState(false);
   const stage = stages[step];
   return <div className={styles.workspace}>
-    {!embedded && <><PageHeader title="พาดสายสื่อสาร" description="ร่างขั้นตอนขอพาดสายกับการไฟฟ้าส่วนภูมิภาคและการไฟฟ้านครหลวง" /><ModuleNav current="communication-cable" /></>}
+    {!embedded && <><PageHeader title="พาดสายสื่อสาร" description="ร่างขั้นตอนขอพาดสายกับการไฟฟ้าส่วนภูมิภาคและการไฟฟ้านครหลวง" /></>}
     <Notice text="แบบร่างสำหรับทบทวนโฟลว์ — ทดลองเลือกขั้นตอนได้ ยังไม่บันทึกคำขอหรือส่งข้อมูลให้หน่วยงาน" />
     <div className={styles.toolbar}>
       <Field label="หน่วยงานที่ติดต่อ"><select value={authority} onChange={event => setAuthority(event.target.value)}><option value="PEA">PEA · การไฟฟ้าส่วนภูมิภาค</option><option value="MEA">MEA · การไฟฟ้านครหลวง</option></select></Field>

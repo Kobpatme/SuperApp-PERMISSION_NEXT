@@ -19,7 +19,7 @@ import { ApiError, apiPost, errorText, type RequestDetail } from "./api-client";
 import { Modal, Notice } from "./common";
 import { useResource } from "./use-resource";
 import { RequestFormShell, RequestStatusBadge, RequestTabs, type RequestTab } from "../ui-request";
-import { DuctModuleNav, DuctSyncUtility, announce } from "../ui-shared";
+import { DuctSyncUtility, announce } from "../ui-shared";
 import styles from "../ui-request/ui-request.module.css";
 export type FormIdentity = { id: string; displayName: string; email: string };
 export type FormOptions = { teams: { id: string; name: string }[]; coordinators: { id: string; display_name: string; email: string; phone: string }[] };
@@ -91,7 +91,6 @@ export function RequestForm({ request, user, permissions, pause, sync }: { reque
   const documents = caps.includes("duct_rental.document.upload") && !readonly ? <Panel title="เอกสารจากทีมออกแบบ"><div className={styles.attachmentStack}><AttachmentPicker label="Memo (ถ้ามี)" file={memo} change={file => { setMemo(file); setDirty(true); pause?.(true); }} /><AttachmentPicker label="แบบท่อจากทีมออกแบบ (ถ้ามี)" file={drawing} change={file => { setDrawing(file); setDirty(true); pause?.(true); }} /></div></Panel> : <EmptyState title="ไม่มีเอกสารที่ต้องแนบ" description="คุณสามารถดำเนินการต่อได้โดยไม่แนบเอกสาร" />;
   return <div className={`${styles.workspace} ${styles.ductSurface} ${styles.ductForm}`} data-ui-screen={request ? "duct-rental-request-edit" : "duct-rental-request-new"}>
     <PageHeader title={request ? `แก้ไขคำขอ ${request.code}` : "สร้างคำขอเช่าท่อร้อยสาย"} parent={{ label: "เช่าท่อร้อยสาย", href: "/duct-rental" }} description="บันทึกร่างได้ และกรอกข้อมูลให้ครบก่อนส่งให้ทีมเขียนแบบ" />
-    <DuctModuleNav current="requests" />
     {sync && <DuctSyncUtility {...sync} paused={busy || dirty} />}
     <div className={styles.formStatus} aria-live="polite"><RequestStatusBadge label={readonly ? "อ่านอย่างเดียว" : dirty ? "ยังไม่ได้บันทึก" : "พร้อมดำเนินการ"} tone={error ? "danger" : dirty ? "warning" : "success"} description={message || undefined} /><StatusBadge label={sync?.online === false ? "ออฟไลน์" : "พร้อมแก้ไข"} tone={sync?.online === false ? "warning" : "info"} /></div>
     <Notice text={error} error /><Notice text={message} />{readonly && <Notice text="คำขอนี้สิ้นสุดแล้ว ข้อมูลออกแบบแสดงแบบอ่านอย่างเดียว" />}

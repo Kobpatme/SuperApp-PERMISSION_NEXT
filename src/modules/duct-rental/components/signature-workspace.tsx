@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SignatureShell } from "../ui-process";
-import { announce, DuctModuleNav } from "../ui-shared";
+import { announce } from "../ui-shared";
 import { PageHeader } from "@/components/ui/page-header";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { apiPost, documentUrl, errorText, type Signing } from "./api-client";
@@ -13,7 +13,6 @@ import { useResource } from "./use-resource";
 import { cropSignaturePixels, isNearWhitePaperPixel } from "../domain/signature-image";
 import { moveSignature, SIGN_NUDGE_STEP, SIGN_OFFSET_MIN, SIGN_OFFSET_MAX, type StampTarget } from "../domain/signature-controls";
 import styles from "../ui-shared/ui-shared.module.css";
-const ModuleNav = DuctModuleNav;
 type Placement = { page: number; x: number; y: number; width: number; height: number; scale: number; rotation: number; signatureOffsetX: number; signatureOffsetY: number; nameOffsetX: number; nameOffsetY: number; dateOffsetX: number; dateOffsetY: number };
 const initial: Placement = { page: 4, x: 0, y: 0, width: 60.7, height: 35.36, scale: 1, rotation: 0, signatureOffsetX: 0, signatureOffsetY: 0, nameOffsetX: 0, nameOffsetY: 0, dateOffsetX: 0, dateOffsetY: 0 };
 export function SignatureWorkspace({ userId, permissions, selected }: { userId: string; permissions: string[]; selected?: string }) {
@@ -47,7 +46,7 @@ export function SignatureWorkspace({ userId, permissions, selected }: { userId: 
     if (!task) return; setBusy(true); setError("");
     try { await apiPost(`signatures/${task.id}/sign`, { ...placement, displayDate, version: task.version, assetId: chosenAsset }); setPreview(null); setPaused(false); setMessage("ลงนามและส่งเอกสารเรียบร้อยแล้ว"); announce("ลงนามและส่งเอกสารเรียบร้อยแล้ว"); await model.refresh(); } catch (reason) { setError(errorText(reason)); } finally { setBusy(false); }
   }
-    return <div className={`${styles.workspace} ${styles.signatureSurface}`} data-ui-screen="duct-rental-tasks"><PageHeader title="งานลงนาม NT Form" description="ลงนามได้เฉพาะเอกสารที่ได้รับมอบหมาย ชื่อผู้ลงนามยืนยันจากบัญชี เลือกวันที่แสดงบนเอกสารได้" parent={{ label: "เช่าท่อร้อยสาย", href: "/duct-rental" }} /><ModuleNav current="requests" />
+    return <div className={`${styles.workspace} ${styles.signatureSurface}`} data-ui-screen="duct-rental-tasks"><PageHeader title="งานลงนาม NT Form" description="ลงนามได้เฉพาะเอกสารที่ได้รับมอบหมาย ชื่อผู้ลงนามยืนยันจากบัญชี เลือกวันที่แสดงบนเอกสารได้" parent={{ label: "เช่าท่อร้อยสาย", href: "/duct-rental" }} />
       <SignatureShell>
       <div className={styles.signatureTools}>
     <DuctTaskToolbar

@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SavedViews } from "@/components/ui/saved-views";
 import { BulkBar } from "@/components/ui/bulk-bar";
 import { WorkspaceIcon } from "@/components/workspace-icon";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -14,18 +13,11 @@ import { SERVICE_CENTER_OPTIONS, REQUEST_TYPE_OPTIONS } from "../schemas/design"
 import { requestPhases, workflowStatus, formatDate } from "../domain/source-policy";
 import type { RequestList } from "./api-client";
 import { useResource } from "./use-resource";
-import { ModuleNav, RefreshBar, phaseLabels, Modal } from "./common";
+import { RefreshBar, phaseLabels, Modal } from "./common";
 import { RequestWorkspace } from "./request-workspace";
-import { TrackingSummary } from "./tracking-workspace";
 import styles from "../ui-shared/ui-shared.module.css";
 
 const emptyFilters = { query: "", phase: "", serviceCenter: "", requestType: "", workflow: "", documents: "" };
-type RequestViewSettings = typeof emptyFilters;
-const isRequestViewSettings = (value: unknown): value is RequestViewSettings => {
-  if (!value || typeof value !== "object") return false;
-  const candidate = value as Partial<RequestViewSettings>;
-  return (Object.keys(emptyFilters) as Array<keyof RequestViewSettings>).every((key) => typeof candidate[key] === "string");
-};
 const workflowLabels: Record<string, string> = { PENDING: "รอรับงาน", ACCEPTED: "กำลังดำเนินการ", ACTIVE: "ใช้งานอยู่", CANCELLED: "ยกเลิกแล้ว" };
 export function RequestListWorkspace({ permissions, userId }: { permissions: string[]; userId: string }) {
   const [filters, setFilters] = useState(emptyFilters), [query, setQuery] = useState(""), [offset, setOffset] = useState(0), [advancedOpen, setAdvancedOpen] = useState(false);
@@ -63,11 +55,9 @@ export function RequestListWorkspace({ permissions, userId }: { permissions: str
           <Button variant="secondary" type="button" aria-expanded={advancedOpen} aria-controls="duct-advanced-filters" onClick={() => setAdvancedOpen(open => !open)}>ตัวกรอง{activeCount > 0 ? ` (${activeCount})` : ""}</Button>
           <div className={styles.requestSecondaryActions}>
             <Button variant="ghost" type="button" disabled={!hasActiveFilters} onClick={clearFilters}>ล้างตัวกรองทั้งหมด</Button>
-            <SavedViews storageKey={`permission-next:views:${userId}:duct-rental:live`} settings={filters} isValidSettings={isRequestViewSettings} inputId="duct-rental-saved-view-name" apply={(next) => { setFilters(next); setQuery(next.query); setOffset(0); setSelection(new Set()); }}/>
             {permissions.includes("duct_rental.settings.manage") && <ButtonLink variant="secondary" href="/duct-rental/settings">ตั้งค่าผู้ประสานงาน</ButtonLink>}
             {permissions.includes("duct_rental.module.view") && <ButtonLink variant="secondary" href="/duct-rental/renewal">ต่อสัญญารายปี</ButtonLink>}
             {permissions.includes("duct_rental.module.view") && <ButtonLink variant="secondary" href="/duct-rental/cancellation">ขอยกเลิกการใช้ท่อ</ButtonLink>}
-            {permissions.includes("duct_rental.module.view") && <ButtonLink variant="ghost" href="/duct-rental/tracking">ติดตามงานต่อสัญญาและยกเลิก</ButtonLink>}
           </div>
           {showToolbarCreate && <ButtonLink className={styles.requestCreateAction} variant="primary" href="/duct-rental/new">สร้างคำขอ</ButtonLink>}
         </div>
@@ -80,9 +70,6 @@ export function RequestListWorkspace({ permissions, userId }: { permissions: str
           {activeFilters.map(key => <button className={styles.filterChip} key={key} type="button" aria-label={`ล้างตัวกรอง ${key}`} onClick={() => { if (key === "query") setQuery(""); filter(key, ""); }}>{key === "query" ? filters.query : key === "phase" ? phaseLabels[filters.phase as keyof typeof phaseLabels] : filters[key]} ×</button>)}
         </div>}
       </section>
-      <div className={styles.requestPanelHeader} aria-label="สรุปการติดตามงาน">
-        <div className={styles.trackingSummary}><TrackingSummary canView={permissions.includes("duct_rental.module.view")} /></div>
-      </div>
       <MetricStrip className={styles.ductMetricStrip} label="สรุปจำนวนคำขอตามตัวกรอง" metrics={[
         { id: "filtered", label: "รายการที่ตรงตัวกรอง", value: model.data?.counts.total ?? "—" },
         { id: "waiting", label: "คิวรอรับงาน", value: model.data?.queues.waiting ?? "—", onClick: () => { setFilters({ ...emptyFilters, workflow: "PENDING" }); setOffset(0); }, active: filters.workflow === "PENDING" },

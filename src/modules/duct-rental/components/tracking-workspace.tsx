@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { TrackingShell } from "../ui-process";
-import { announce, DuctModuleNav, DuctSyncUtility } from "../ui-shared";
+import { announce, DuctSyncUtility } from "../ui-shared";
 const SyncUtility = DuctSyncUtility;
 import { PageHeader } from "@/components/ui/page-header";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -15,7 +15,6 @@ import { PageSkeleton } from "@/components/ui/page-skeleton";
 import { formatDate } from "../domain/source-policy";
 import type { readTracking } from "../server/tracking";
 import { Notice } from "./common";
-const TrackingNav = DuctModuleNav;
 import { useResource } from "./use-resource";
 import styles from "../ui-shared/ui-shared.module.css";
 type Tracking = Awaited<ReturnType<typeof readTracking>>;
@@ -28,7 +27,7 @@ export function TrackingWorkspace({ initialSla = "" }: { initialSla?: string } =
   return (
     <div className={`${styles.workspace} ${styles.ductSurface}`} data-ui-screen="duct-rental-tracking">
       <PageHeader title="ติดตามงานต่อสัญญาและยกเลิก" description="คิวรวม ผู้รับผิดชอบ และกำหนด SLA" parent={{label:"เช่าท่อร้อยสาย",href:"/duct-rental"}} />
-      <TrackingNav current="requests" />
+      
       <TrackingShell>
       <SyncUtility {...model} refresh={model.refresh} />
       <Notice text={model.error} error />

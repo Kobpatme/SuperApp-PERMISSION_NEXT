@@ -27,11 +27,13 @@ describe("duct rental registration", () => {
   it("owns static child navigation metadata in its manifest", () => {
     const manifest = getModule("duct-rental")!;
     expect(manifest.navigationItems).toBeDefined();
-    expect(manifest.navigationItems?.map((item) => item.href)).toEqual([
-      "/duct-rental",
-      "/duct-rental/communication-cable",
+    expect(manifest.navigationItems?.map(({ href, label }) => ({ href, label }))).toEqual([
+      { href: "/duct-rental", label: "เช่าท่อร้อยสาย" },
+      { href: "/duct-rental/communication-cable", label: "พาดสายสื่อสาร" },
+      { href: "/duct-rental/tracking", label: "ติดตามงานต่อสัญญาและยกเลิก" },
+      { href: "/duct-rental/downloads", label: "ศูนย์ดาวน์โหลด" },
     ]);
     expect(manifest.navigationItems?.every((item) => item.activeMatch === "prefix")).toBe(true);
-    expect(manifest.navigationItems).toHaveLength(2);
+    expect(manifest.navigationItems).toHaveLength(4);
   });
 });

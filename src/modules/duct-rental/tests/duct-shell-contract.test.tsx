@@ -88,30 +88,27 @@ beforeEach(() => {
 });
 
 describe("duct shell contract: composition and nav ownership", () => {
-  it("renders PageHeader -> ModuleNav -> dedicated RefreshBar with no moduleHeaderActions band", () => {
+  it("renders PageHeader and content without the removed local module nav", () => {
     const markup = renderToStaticMarkup(<RequestListWorkspace permissions={accessState.permissions} userId="u-1" />);
     expect(markup).toContain("เช่าท่อร้อยสาย");
     expect(markup).toContain('data-ui-screen="duct-rental-request-list"');
     // No giant bordered action band / no dependency on .moduleHeaderActions
     expect(markup).not.toContain("moduleHeaderActions");
-    // ModuleNav is rendered standalone (full-width lightweight), owns its links — two children only
     expect(markup).toContain("เช่าท่อร้อยสาย");
-    expect(markup).toContain("พาดสายสื่อสาร");
+    expect(markup).not.toContain("พาดสายสื่อสาร");
     expect(markup).toContain("ต่อสัญญารายปี");
     expect(markup).toContain("ขอยกเลิกการใช้ท่อ");
-    expect(markup).toContain("ติดตามงานต่อสัญญาและยกเลิก");
-    expect(markup).not.toContain("งานลงนามและลายเซ็น");
-    // RefreshBar present (refresh button text)
-    expect(markup).toContain("อัปเดตข้อมูล");
+    expect(markup).not.toContain("ติดตามงานต่อสัญญาและยกเลิก");
+    expect(markup).not.toContain('aria-label="งานสนับสนุนเช่าท่อและพาดสาย"');
+    // Healthy RefreshBar delegates to a null utility output.
+    expect(markup).not.toContain("อัปเดตข้อมูล");
   });
 
-  it("preserves aria-current on the active ModuleNav link", () => {
+  it("does not render the removed local navigation", () => {
     requestsHolder.value = emptyList;
     const markup = renderToStaticMarkup(<RequestListWorkspace permissions={accessState.permissions} userId="u-1" />);
-    expect(markup).toContain("aria-current=\"page\"");
-    expect(markup).toContain("aria-current=\"page\"");
-    // active link is the request list entry
-    expect(markup.indexOf("เช่าท่อร้อยสาย")).toBeGreaterThan(-1);
+    expect(markup).not.toContain('aria-label="งานสนับสนุนเช่าท่อและพาดสาย"');
+    expect(markup).not.toContain("พาดสายสื่อสาร");
   });
 
   it("gates PageHeader create (primary) and settings (secondary) behind permissions", () => {
@@ -128,14 +125,14 @@ describe("duct shell contract: composition and nav ownership", () => {
     expect(denied).not.toContain('href="/duct-rental/settings"');
   });
 
-  it("shows renewal/cancellation/tracking entry points to module-view-only users, hides them without module view", () => {
+  it("keeps renewal/cancellation actions local but moves tracking to the sidebar", () => {
       const viewOnly = renderToStaticMarkup(<RequestListWorkspace permissions={["duct_rental.module.view"]} userId="u-1" />);
       expect(viewOnly).toContain('href="/duct-rental/renewal"');
       expect(viewOnly).toContain("ต่อสัญญารายปี");
       expect(viewOnly).toContain('href="/duct-rental/cancellation"');
       expect(viewOnly).toContain("ขอยกเลิกการใช้ท่อ");
-      expect(viewOnly).toContain('href="/duct-rental/tracking"');
-      expect(viewOnly).toContain("ติดตามงานต่อสัญญาและยกเลิก");
+      expect(viewOnly).not.toContain('href="/duct-rental/tracking"');
+      expect(viewOnly).not.toContain("ติดตามงานต่อสัญญาและยกเลิก");
       // create/settings mutation links remain gated behind their own perms
       expect(viewOnly).not.toContain('href="/duct-rental/new"');
       expect(viewOnly).not.toContain("ตั้งค่าผู้ประสานงาน");
@@ -145,7 +142,6 @@ describe("duct shell contract: composition and nav ownership", () => {
       expect(noView).not.toContain("ต่อสัญญารายปี");
       expect(noView).not.toContain('href="/duct-rental/cancellation"');
       expect(noView).not.toContain("ขอยกเลิกการใช้ท่อ");
-      // TrackingSummary renders tracking links regardless of permissions; header action link is gated
       expect(noView).not.toContain("ติดตามงานต่อสัญญาและยกเลิก");
     });
 
@@ -159,10 +155,10 @@ describe("duct shell contract: composition and nav ownership", () => {
     expect(cancel).not.toContain("moduleHeaderActions");
   });
 
-  it("tracking workspace renders ModuleNav + RefreshBar in PageHeader-driven shell", () => {
+  it("tracking workspace hides the healthy RefreshBar without changing its shell", () => {
     const markup = renderToStaticMarkup(<TrackingWorkspace />);
     expect(markup).toContain("ติดตามงานต่อสัญญาและยกเลิก");
-    expect(markup).toContain("อัปเดตข้อมูล");
+    expect(markup).not.toContain("อัปเดตข้อมูล");
     expect(markup).not.toContain("moduleHeaderActions");
   });
 });
@@ -211,12 +207,9 @@ describe("duct shell contract: CSS ownership (no route-specific global override)
     expect(cssModules.shared).toContain(".signatureControl{");
   });
 
-  it("ModuleNav owns active/inactive/overflow styling directly with horizontal scroll", () => {
-    expect(cssModules.shared).toContain(".ductModuleNav{");
-    expect(cssModules.shared).toContain("overflow-x:auto");
-    expect(cssModules.shared).toContain("scrollbar-width:none");
-    expect(cssModules.shared).toContain(".ductModuleLink[aria-current=\"page\"]");
-    expect(cssModules.shared).toMatch(/min-height:var\(--size-control-touch\)/);
+  it("removes local ModuleNav styling after navigation moves to the sidebar", () => {
+    expect(cssModules.shared).not.toContain(".ductModuleNav{");
+    expect(cssModules.shared).not.toContain(".ductModuleLink");
   });
 
   it("request form outer layout is two-column with no empty third column and rail collapse", () => {
@@ -256,17 +249,17 @@ describe("duct shell contract: signature toolbar separation", () => {
   });
 });
 
-describe("signature compact tools (deleg_8aa6d18e): PageHeader → ModuleNav → signatureTools grouping", () => {
-  it("renders PageHeader, ModuleNav, then signatureTools grouping RefreshBar, notices, signatureSearch + manage action in exact order", () => {
+describe("signature compact tools: PageHeader → signatureTools grouping", () => {
+  it("renders PageHeader then signature tools without local nav or healthy RefreshBar", () => {
     const markup = renderToStaticMarkup(<SignatureWorkspace userId="u-1" permissions={accessState.permissions} />);
     const header = markup.indexOf("งานลงนาม NT Form");
-    const nav = markup.indexOf("พาดสายสื่อสาร");
-    const refresh = markup.indexOf("อัปเดตข้อมูล");
     const search = markup.indexOf("ค้นหางานลงนาม");
     const manage = markup.indexOf("จัดการลายเซ็นของฉัน");
     expect(header).toBeGreaterThan(-1);
-    expect(header < nav && nav < refresh && refresh < search && search < manage).toBe(true);
-    // No legacy action band; manage action is not promoted into PageHeader or ModuleNav
+    expect(header < search && search < manage).toBe(true);
+    expect(markup).not.toContain("พาดสายสื่อสาร");
+    expect(markup).not.toContain("อัปเดตข้อมูล");
+    // No legacy action band; manage action is not promoted into PageHeader
     expect(markup).not.toContain("moduleHeaderActions");
   });
 
@@ -275,9 +268,7 @@ describe("signature compact tools (deleg_8aa6d18e): PageHeader → ModuleNav →
     const raw = fs.readFileSync(path.resolve(__dirname, "../components/signature-workspace.tsx"), "utf8");
     expect(raw).toContain("styles.signatureTools");
     expect(raw).not.toMatch(/<PageHeader[^>]*\bactions\b/);
-    // ModuleNav is self-closing (owns its links only); the manage action is not a child of it
-    expect(raw).toContain('<ModuleNav current="requests" />');
-    expect(raw).not.toMatch(/<ModuleNav\b[^>]*>[^<]*จัดการลายเซ็นของฉัน/);
+    expect(raw).not.toContain("ModuleNav");
     const allowed = renderToStaticMarkup(<SignatureWorkspace userId="u-1" permissions={accessState.permissions} />);
     const denied = renderToStaticMarkup(<SignatureWorkspace userId="u-1" permissions={["duct_rental.module.view"]} />);
     expect(allowed).toContain("จัดการลายเซ็นของฉัน");
@@ -364,7 +355,7 @@ describe("duct shell contract: attachment stack (one full-width column per picke
   });
 });
 
-describe("duct phase 2: detail shell order (PageHeader → ModuleNav → SyncUtility)", () => {
+describe("duct phase 2: detail shell order without local module nav", () => {
   const detailRow = {
     id: "r-1", code: "REQ-001", projectName: "โครงการทดสอบ", routeName: "เส้นทาง 1",
     ownerDuct: "NT", province: "กรุงเทพฯ", serviceCenter: "BKK 1", phase: "INSTALL",
@@ -373,54 +364,48 @@ describe("duct phase 2: detail shell order (PageHeader → ModuleNav → SyncUti
     capabilities: ["duct_rental.request.update", "duct_rental.document.read"],
   };
 
-  it("RequestWorkspace renders PageHeader → ModuleNav → SyncUtility → PhaseTabs (not RefreshBar before PageHeader)", () => {
+  it("RequestWorkspace renders PageHeader → PhaseTabs without local nav or healthy SyncUtility", () => {
     detailRequestsHolder.value = { data: detailRow, error: "", loading: false, online: true, changed: false, realtime: "connected", refresh: vi.fn() };
     const markup = renderToStaticMarkup(<RequestWorkspace id="r-1" userId="u-1" created />);
     detailRequestsHolder.value = null;
     const header = markup.indexOf("เช่าท่อร้อยสาย");
-    const nav = markup.indexOf("พาดสายสื่อสาร");
-    const refresh = markup.indexOf("อัปเดตข้อมูล");
     const tabs = markup.indexOf("ขั้นตอนคำขอ");
     expect(header).toBeGreaterThan(-1);
-    expect(nav).toBeGreaterThan(-1);
-    expect(refresh).toBeGreaterThan(-1);
     expect(tabs).toBeGreaterThan(-1);
-    expect(header < nav && nav < refresh && refresh < tabs).toBe(true);
-    // RefreshBar must not appear before PageHeader
-    expect(markup.indexOf("อัปเดตข้อมูล")).toBeGreaterThan(markup.indexOf("เช่าท่อร้อยสาย"));
+    expect(header < tabs).toBe(true);
+    expect(markup).not.toContain("พาดสายสื่อสาร");
+    expect(markup).not.toContain("อัปเดตข้อมูล");
   });
 
-  it("RenewalWorkspace renders PageHeader → ModuleNav → SyncUtility → step content", () => {
+  it("RenewalWorkspace renders PageHeader → SyncUtility without local nav", () => {
     const fs = require("fs"); const path = require("path");
     const raw = fs.readFileSync(path.resolve(__dirname, "../components/process-workspace.tsx"), "utf8");
     // RenewalWorkspace delegates SyncUtility to RenewalPane (RefreshBar moved out of wrapper)
     const renewalWorkspace = raw.slice(raw.indexOf("export function RenewalWorkspace"), raw.indexOf("function RenewalPane"));
     expect(renewalWorkspace.indexOf("<RefreshBar")).toBe(-1);
-    // RenewalPane: PageHeader then ModuleNav then RefreshBar
+    // RenewalPane: PageHeader then RefreshBar
     const paneStart = raw.indexOf("function RenewalPane");
     const paneReturn = raw.slice(paneStart, raw.indexOf("function CancellationForm"));
     const h1 = paneReturn.indexOf("<PageHeader");
-    const nav = paneReturn.indexOf('<ModuleNav current="requests" />');
     const refresh = paneReturn.indexOf("<RefreshBar");
     expect(h1).toBeGreaterThan(-1);
-    expect(nav).toBeGreaterThan(h1);
-    expect(refresh).toBeGreaterThan(nav);
+    expect(refresh).toBeGreaterThan(h1);
+    expect(paneReturn).not.toContain("ModuleNav");
   });
 
-  it("CancellationWorkspace renders PageHeader → ModuleNav → SyncUtility → content", () => {
+  it("CancellationWorkspace renders PageHeader → SyncUtility without local nav", () => {
     const fs = require("fs"); const path = require("path");
     const raw = fs.readFileSync(path.resolve(__dirname, "../components/process-workspace.tsx"), "utf8");
     const cancelWorkspace = raw.slice(raw.indexOf("export function CancellationWorkspace"), raw.indexOf("function CancellationPane"));
     expect(cancelWorkspace.indexOf("<RefreshBar")).toBe(-1);
-    // CancellationPane: PageHeader then ModuleNav then RefreshBar
+    // CancellationPane: PageHeader then RefreshBar
     const paneStart = raw.indexOf("function CancellationPane");
     const paneReturn = raw.slice(paneStart);
     const h1 = paneReturn.indexOf("<PageHeader");
-    const nav = paneReturn.indexOf('<ModuleNav current="requests" />');
     const refresh = paneReturn.indexOf("<RefreshBar");
     expect(h1).toBeGreaterThan(-1);
-    expect(nav).toBeGreaterThan(h1);
-    expect(refresh).toBeGreaterThan(nav);
+    expect(refresh).toBeGreaterThan(h1);
+    expect(paneReturn).not.toContain("ModuleNav");
   });
 });
 
@@ -436,12 +421,12 @@ describe("duct phase 2: compact modal does not inject full page shell", () => {
 });
 
 describe("duct phase 2: SyncUtility busy/paused states", () => {
-  it("RefreshBar renders busy label and disabled button when busy", () => {
+  it("hides RefreshBar during a healthy busy state", () => {
     detailRequestsHolder.value = { data: { id: "r-1", code: "REQ-001", projectName: "ทดสอบ", phase: "DESIGN", phaseStatuses: {}, phaseNotes: {}, design: {}, files: [], isSigned: false, cancelledAt: null, documentsIncomplete: false, updatedAt: "2026-10-30T00:00:00.000Z", version: 1, capabilities: [] }, error: "", loading: true, online: true, changed: false, realtime: "connected", refresh: vi.fn(), busy: true };
     const markup = renderToStaticMarkup(<RequestWorkspace id="r-1" userId="u-1" />);
     detailRequestsHolder.value = null;
-    expect(markup).toContain("กำลังอัปเดต…");
-    expect(markup).toContain("disabled");
+    expect(markup).not.toContain("กำลังอัปเดต…");
+    expect(markup).not.toContain("อัปเดตข้อมูล");
   });
 
   it("SyncUtility shows paused status text when paused", () => {
@@ -491,24 +476,24 @@ describe("duct phase 2: filter toolbar in process lists and tracking", () => {
   });
 });
 
-describe("duct phase 2: current renewal/cancellation/tracking nav", () => {
-  it("ModuleNav includes renewal destination and active aria-current matches current prop", () => {
+describe("duct phase 2: process headings without local module nav", () => {
+  it("renders the renewal heading without local nav", () => {
     const markup = renderToStaticMarkup(<ProcessList kind="renewal" permissions={["duct_rental.module.view", "duct_rental.renewal.create"]} />);
     expect(markup).toContain("ต่อสัญญารายปี");
-    expect(markup).toContain('aria-current="page"');
+    expect(markup).not.toContain('aria-label="งานสนับสนุนเช่าท่อและพาดสาย"');
     expect(markup.indexOf("ต่อสัญญารายปี")).toBeGreaterThan(-1);
   });
 
-  it("ModuleNav includes cancellation destination", () => {
+  it("renders the cancellation heading", () => {
     const markup = renderToStaticMarkup(<ProcessList kind="cancellation" permissions={["duct_rental.module.view", "duct_rental.cancellation.create"]} />);
     expect(markup).toContain("ยกเลิกการใช้ท่อ");
   });
 
-  it("tracking workspace shows เช่าท่อร้อยสาย as active nav entry", () => {
+  it("tracking workspace uses only the page breadcrumb, not local module nav", () => {
     const markup = renderToStaticMarkup(<TrackingWorkspace />);
     expect(markup).toContain("เช่าท่อร้อยสาย");
-    expect(markup).toContain("พาดสายสื่อสาร");
-    expect(markup).not.toContain("ติดตามต่อสัญญาและยกเลิก");
+    expect(markup).not.toContain("พาดสายสื่อสาร");
+    expect(markup).not.toContain('aria-label="งานสนับสนุนเช่าท่อและพาดสาย"');
   });
 });
 

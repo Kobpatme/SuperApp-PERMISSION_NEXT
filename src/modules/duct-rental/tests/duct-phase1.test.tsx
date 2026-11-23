@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
@@ -30,7 +30,7 @@ vi.mock("@/modules/duct-rental/components/use-resource", () => ({
   },
 }));
 
-import { DuctModuleNav, DuctSyncUtility } from "../components/common";
+import { DuctSyncUtility } from "../components/common";
 import { RequestListWorkspace } from "../components/request-list";
 import { SignatureWorkspace } from "../components/signature-workspace";
 
@@ -45,75 +45,73 @@ beforeEach(() => {
   requestsHolder.value = null;
 });
 
-describe("Phase 1: ModuleNav renewal destination and aria-current", () => {
-  it("renders the requests destination /duct-rental with current=requests active", () => {
-    const markup = renderToStaticMarkup(<DuctModuleNav current="requests" />);
-    expect(markup).toContain("เช่าท่อร้อยสาย");
-    expect(markup).toContain('href="/duct-rental"');
-    expect(markup).toContain("aria-current=\"page\"");
-    expect(markup).toContain("พาดสายสื่อสาร");
-    expect(markup).toContain('href="/duct-rental/communication-cable"');
-  });
+describe("Phase 1: module destinations live in the sidebar", () => {
+  const renderSites = [
+    "../components/request-form.tsx",
+    "../components/process-workspace.tsx",
+    "../components/signature-workspace.tsx",
+    "../components/tracking-workspace.tsx",
+    "../components/cable-test-workspace.tsx",
+    "../ui-request/RequestShell.tsx",
+  ];
 
-  it("uses semantic nav with aria-label and no text-link underlines", () => {
-    const markup = renderToStaticMarkup(<DuctModuleNav current="requests" />);
-    expect(markup).toMatch(/^<nav/);
-    expect(markup).toContain('aria-label="งานสนับสนุนเช่าท่อและพาดสาย"');
-    // no underline text-decoration in the active/inactive link rendering
-    expect(markup).not.toContain("text-decoration:underline");
-  });
-
-  it("ModuleNav exposes aria-current on active link for every destination", () => {
-    for (const [current, label] of [
-      ["requests", "เช่าท่อร้อยสาย"],
-      ["communication-cable", "พาดสายสื่อสาร"],
-    ] as const) {
-      const markup = renderToStaticMarkup(<DuctModuleNav current={current} />);
-      expect(markup).toContain(label);
-      expect(markup).toContain("aria-current=\"page\"");
+  it("removes DuctModuleNav from every owned render site and deletes its component", () => {
+    for (const path of renderSites) {
+      expect(readFileSync(new URL(path, import.meta.url), "utf8")).not.toContain("DuctModuleNav");
     }
+    expect(existsSync(new URL("../ui-shared/DuctModuleNav.tsx", import.meta.url))).toBe(false);
   });
 
-  it("CSS: ductModuleNav is 48px full-width nav with bottom border, horizontal scroll, brand inset active border", () => {
-    expect(css).toContain(".ductModuleNav{");
-    expect(css).toMatch(/height:48px/);
-    expect(css).toContain("overflow-x:auto");
-    expect(css).toContain("border-bottom:var(--border-width) solid var(--color-border)");
-    expect(css).toContain("background:transparent");
-    expect(css).toContain(".ductModuleLink{");
-    expect(css).toContain("text-decoration:none");
-    expect(css).toContain("min-height:var(--size-control-touch)");
-    expect(css).toMatch(/border-bottom:2px solid var\(--color-brand\)/);
+  it("removes saved views and tracking summary clutter from the request list", () => {
+    const source = readFileSync(new URL("../components/request-list.tsx", import.meta.url), "utf8");
+    expect(source).not.toContain("SavedViews");
+    expect(source).not.toContain("TrackingSummary");
+    expect(source).not.toContain('href="/duct-rental/tracking"');
+  });
+
+  it("provides a download center with active, completed, and progress regions", () => {
+    const source = readFileSync(new URL("../../../app/(platform)/duct-rental/downloads/page.tsx", import.meta.url), "utf8");
+    expect(source).toContain("ศูนย์ดาวน์โหลด");
+    expect(source).toContain("กำลังดำเนินการ");
+    expect(source).toContain("เสร็จสิ้น");
+    expect(source).toContain("<progress");
   });
 });
 
-describe("Phase 1: RefreshBar / DuctSyncUtility busy, live, and layout contract", () => {
-  it("renders status + refresh action left-aligned with gap12 and a single polite live region", () => {
-    const markup = renderToStaticMarkup(<DuctSyncUtility online={true} error="" at="2026-10-30T12:57:00Z" refresh={vi.fn()} />);
-    expect(markup).toContain("อัปเดตล่าสุด");
-    expect(markup).toContain("↻ อัปเดตข้อมูล");
+describe("Phase 1: RefreshBar / DuctSyncUtility failure visibility contract", () => {
+  it.each([
+    { label: "updated data", props: { online: true, error: "", at: "2026-10-30T12:57:00Z", realtime: "connected" } },
+    { label: "connecting data", props: { online: true, error: "", at: "2026-10-30T12:57:00Z", realtime: "connecting" } },
+    { label: "initial loading", props: { online: true, error: "" } },
+  ])("renders nothing for healthy $label state", ({ props }) => {
+    const markup = renderToStaticMarkup(<DuctSyncUtility {...props} refresh={vi.fn()} />);
+    expect(markup).toBe("");
+  });
+
+  it.each([
+    { label: "offline", props: { online: false, error: "" }, status: "ออฟไลน์ — ข้อมูลอาจยังไม่ล่าสุด" },
+    { label: "error", props: { online: true, error: "network failed" }, status: "เชื่อมต่อข้อมูลไม่สำเร็จ" },
+    { label: "paused", props: { online: true, error: "", paused: true }, status: "พักการอัปเดตระหว่างแก้ไข" },
+  ])("keeps $label state visible in a polite live region", ({ props, status }) => {
+    const markup = renderToStaticMarkup(<DuctSyncUtility {...props} refresh={vi.fn()} />);
+    expect(markup).toContain(status);
     expect(markup).toContain('role="status"');
     expect(markup).toContain('aria-live="polite"');
-    expect(markup).toContain("aria-busy=\"false\"");
   });
 
-  it("when busy: aria-busy=true, button disabled, loading label", () => {
+  it("hides the utility while a healthy refresh is busy", () => {
     const markup = renderToStaticMarkup(<DuctSyncUtility online={true} error="" at="2026-10-30T12:57:00Z" refresh={vi.fn()} busy={true} />);
-    expect(markup).toContain("aria-busy=\"true\"");
-    expect(markup).toContain("กำลังอัปเดต…");
-    expect(markup).toContain("disabled");
-    expect(markup).not.toContain("↻ อัปเดตข้อมูล");
+    expect(markup).toBe("");
   });
 
-  it("RefreshBar preserves paused/live callbacks and wires busy from model loading", () => {
+  it("keeps the utility hidden while the healthy model is loading", () => {
     requestsHolder.value = { ...emptyList, loading: true };
     const markup = renderToStaticMarkup(
       <RequestListWorkspace permissions={accessState.permissions} userId="u-1" />
     );
-    // When model.loading is true: button disabled, loading label, aria-busy=true
-    expect(markup).toContain("กำลังอัปเดต…");
-    expect(markup).toContain("disabled");
-    expect(markup).toContain("aria-busy=\"true\"");
+    expect(markup).not.toContain("อัปเดตล่าสุด");
+    expect(markup).not.toContain("อัปเดตข้อมูล");
+    expect(markup).toContain('aria-label="กำลังโหลด"');
   });
 
   it("CSS: ductSyncUtility is left-aligned, gap12, never space-between or margin-block", () => {
@@ -123,6 +121,7 @@ describe("Phase 1: RefreshBar / DuctSyncUtility busy, live, and layout contract"
     expect(css).toContain("margin:0");
     expect(css).not.toMatch(/\.ductSyncUtility[^}]*justify-content:space-between/);
     expect(css).not.toContain(".ductSyncButton{");
+    expect(css).toContain(".ductTaskSync:empty");
     expect(css).toContain(".workspace button:disabled");
   });
 });
@@ -159,15 +158,14 @@ describe("Phase 1: Request List metric and filter interactions", () => {
 });
 
 describe("Phase 1: NT Form single DuctTaskToolbar, permission, and order", () => {
-  it("renders ONE DuctTaskToolbar after ModuleNav: sync | divider | search | manage action", () => {
+  it("renders one DuctTaskToolbar after the page header without a healthy sync row", () => {
     const markup = renderToStaticMarkup(<SignatureWorkspace userId="u-1" permissions={accessState.permissions} />);
-    const nav = markup.indexOf("เช่าท่อร้อยสาย");
-    const refresh = markup.indexOf("อัปเดตข้อมูล");
+    const header = markup.indexOf("งานลงนาม NT Form");
     const search = markup.indexOf("ค้นหางานลงนาม");
     const manage = markup.indexOf("จัดการลายเซ็นของฉัน");
-    expect(nav).toBeGreaterThan(-1);
-    expect(nav < refresh && refresh < search && search < manage).toBe(true);
-    // single bordered toolbar surface, no separate refresh/search rows
+    expect(header).toBeGreaterThan(-1);
+    expect(header < search && search < manage).toBe(true);
+    expect(markup).not.toContain("อัปเดตข้อมูล");
     expect(markup).toContain("ductTaskToolbar");
     expect(markup).toContain("ductTaskDivider");
   });

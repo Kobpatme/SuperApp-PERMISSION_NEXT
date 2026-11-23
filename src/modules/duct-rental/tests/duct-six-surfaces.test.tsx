@@ -255,12 +255,12 @@ const listPermissions = [
 describe("request list (/duct-rental)", () => {
   beforeEach(() => { requestsHolder.value = requestData; });
 
-  it("renders one heading on the shared duct list surface with active module nav", () => {
+  it("renders one heading on the shared duct list surface without local module nav", () => {
     const markup = renderToStaticMarkup(<RequestListWorkspace permissions={listPermissions} userId="u-1" />);
     expect(markup.match(/<h1/g)?.length).toBe(1);
     expect(markup).toContain("เช่าท่อร้อยสาย");
     expect(markup).toContain('data-ui-screen="duct-rental-request-list"');
-    expect(markup).toContain("aria-current=\"page\"");
+    expect(markup).not.toContain('aria-label="งานสนับสนุนเช่าท่อและพาดสาย"');
     expect(markup).toContain("คำขอเช่าท่อ");
     expect(markup).toContain("สร้างคำขอ");
     expect(markup).toContain("ตั้งค่าผู้ประสานงาน");
@@ -276,14 +276,14 @@ describe("request list (/duct-rental)", () => {
     expect(allowed).toContain("ตั้งค่าผู้ประสานงาน");
   });
 
-  it("shows renewal/cancellation/tracking entry points to module-view-only users", () => {
+  it("keeps renewal/cancellation actions local and moves tracking to the sidebar", () => {
       const viewOnly = renderToStaticMarkup(<RequestListWorkspace permissions={["duct_rental.module.view"]} userId="u-1" />);
       expect(viewOnly).toContain('href="/duct-rental/renewal"');
       expect(viewOnly).toContain("ต่อสัญญารายปี");
       expect(viewOnly).toContain('href="/duct-rental/cancellation"');
       expect(viewOnly).toContain("ขอยกเลิกการใช้ท่อ");
-      expect(viewOnly).toContain('href="/duct-rental/tracking"');
-      expect(viewOnly).toContain("ติดตามงานต่อสัญญาและยกเลิก");
+      expect(viewOnly).not.toContain('href="/duct-rental/tracking"');
+      expect(viewOnly).not.toContain("ติดตามงานต่อสัญญาและยกเลิก");
       // create/settings mutation links remain gated behind their own perms
       expect(viewOnly).not.toContain('href="/duct-rental/new"');
       expect(viewOnly).not.toContain("ตั้งค่าผู้ประสานงาน");

@@ -5,7 +5,7 @@ import { cableLabels, cableActionLabels, cablePermission, type CableInput } from
 import type { listCables } from "../server/cables";
 import { apiPost, errorText } from "./api-client";
 import { useResource } from "./use-resource";
-import { Field, Modal, ModuleNav, Notice, RefreshBar, useDuctModalState } from "./common";
+import { Field, Modal, Notice, RefreshBar, useDuctModalState } from "./common";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { TableRegion } from "@/components/ui/table-region";
@@ -22,7 +22,7 @@ export function CableTestWorkspace({permissions,initialDraft}:{permissions:strin
  if(preview)return <div className={`${styles.workspace} ${styles.cableSurface}`} data-ui-screen="duct-rental-communication-cable-preview"><div className={styles.toolbar}><Button variant="ghost" type="button" onClick={()=>setPreview(false)}>กลับรายการพาดสาย</Button></div><CommunicationCableWorkspace embedded/></div>;
  return <div className={`${styles.workspace} ${styles.cableSurface}`} data-ui-screen="duct-rental-communication-cable">
   <PageHeader title="พาดสายสื่อสาร" description="ทดสอบงาน PEA / MEA ด้วยบัญชีเดิม ข้อมูลที่บันทึกจะเก็บในระบบ" actions={permissions.includes("duct_rental.request.create")?<Button variant="primary" type="button" onClick={()=>setEditing(null)}>สร้างคำขอพาดสาย</Button>:undefined}/>
-  <ModuleNav current="communication-cable"/>
+  
   {initialDraft&&<Notice text="มีข้อมูลอ้างอิงจากผลวิเคราะห์เส้นทาง กดสร้างคำขอพาดสายเพื่อตรวจสอบและบันทึกร่าง"/>}
   <Notice text="อยู่ระหว่างทดสอบโฟลว์ — ยังไม่มีการส่งข้อมูลให้ PEA/MEA แนบไฟล์ หรือคำนวณค่าบริการ กรุณาใช้ข้อมูลทดสอบ"/>
   <RefreshBar {...model} paused={editing!==undefined} refresh={model.refresh}/><Notice text={model.error} error/>

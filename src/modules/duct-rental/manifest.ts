@@ -13,5 +13,7 @@ export const ductRentalManifest: ModuleManifest = {
   navigationItems: [
     { href: "/duct-rental", label: "เช่าท่อร้อยสาย", icon: "buildings", activeMatch: "prefix" },
     { href: "/duct-rental/communication-cable", label: "พาดสายสื่อสาร", icon: "work", activeMatch: "prefix" },
+    { href: "/duct-rental/tracking", label: "ติดตามงานต่อสัญญาและยกเลิก", icon: "work", activeMatch: "prefix" },
+    { href: "/duct-rental/downloads", label: "ศูนย์ดาวน์โหลด", icon: "work", activeMatch: "prefix" },
   ],
 };
