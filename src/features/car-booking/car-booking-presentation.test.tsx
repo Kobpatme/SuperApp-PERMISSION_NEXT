@@ -23,15 +23,19 @@ describe("car booking presentation contract", () => {
     expect((user.match(/<header/g) ?? []).length).toBe(0);
     expect(user).not.toContain("ผู้ดูแลระบบจองรถ");
     expect(user).not.toContain("จัดการสิทธิ์จองรถ");
-    expect(admin).toContain("จัดการรถ");
+    expect(admin).toContain("งานผู้ดูแล");
     expect(admin).toContain("จัดสิทธิ์จองรถ");
+    expect(admin).toContain('id="car-booking-admin-tabs" hidden=""');
+    expect(admin).toContain("จัดการรถ");
     expect(admin).toContain("รายงาน OSP");
-    expect(admin).toContain("แดชบอร์ด");
   });
 
-  it("defines contained table scrolling, responsive reflow, and visible focus in module CSS", async () => {
+  it("defines contained tab scrolling, intrinsic month scope, responsive reflow, and visible focus in module CSS", async () => {
     const css = await import("node:fs/promises").then((fs) => fs.readFile(new URL("./car-booking.css", import.meta.url), "utf8"));
+    expect(css).toContain(".cb-tablist");
     expect(css).toContain("overflow-x:auto");
+    expect(css).toContain(".cb-month-scope");
+    expect(css).toContain("width:fit-content");
     expect(css).toContain("@media(max-width:700px)");
     expect(css).toContain(":focus-visible");
     expect(css).toContain("prefers-reduced-motion");

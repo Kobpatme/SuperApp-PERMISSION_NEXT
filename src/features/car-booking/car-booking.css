@@ -144,3 +144,20 @@
 .cb-workspace summary { cursor:pointer; min-height:var(--size-control-touch); padding-block:var(--space-3); }
 .cb-map a { color:var(--color-brand); }
 @media(max-width:700px) { .cb-toolbar nav button { white-space:normal; } .cb-filter > label { min-width:0; flex-basis:100%; } .cb-panel.ui-panel { padding:var(--space-5); } }
+
+/* Car navigation keeps primary work visible and admin work disclosed. */
+.cb-toolbar > .cb-navigation { flex:1 1 auto; min-width:0; max-width:100%; }
+.cb-navigation,.cb-admin-navigation { display:grid; min-width:0; gap:var(--space-2); }
+.cb-tablist { display:flex; align-items:center; gap:var(--space-1); min-width:0; max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-gutter:stable; }
+.cb-tablist > button { flex:0 0 auto; white-space:nowrap; }
+.cb-admin-navigation > button { justify-self:start; }
+.cb-admin-navigation > div { min-width:0; max-width:100%; }
+.cb-admin-tablist { padding-block-start:var(--space-1); border-block-start:var(--border-width) solid var(--color-border); }
+.cb-month-scope { width:fit-content; max-width:100%; }
+.cb-filter.cb-month-scope > label { flex:0 1 auto; min-width:0; width:auto; }
+.cb-month-scope input[type="month"] { width:auto; max-width:100%; }
+.cb-month-scope .cb-muted { flex:0 1 auto; }
+@media(max-width:700px) {
+  .cb-toolbar > .cb-navigation { flex-basis:100%; }
+  .cb-filter.cb-month-scope > label { flex-basis:auto; }
+}

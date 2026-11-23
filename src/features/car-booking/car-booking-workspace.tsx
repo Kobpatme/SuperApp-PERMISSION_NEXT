@@ -29,11 +29,12 @@ const tabs=[{id:"book",label:"จองรถ"},{id:"mine",label:"รายก�
 const adminTabs=[{id:"admin",label:"จัดการรถ"},{id:"all",label:"การจองทั้งหมด"},{id:"parking",label:"ชั้นจอด"},{id:"reports",label:"รายงาน OSP"},{id:"dashboard",label:"แดชบอร์ด"}] as const;
 export function getCarBookingTabs(admin:boolean){return admin?[...tabs,...adminTabs]:[...tabs];}
 type CarBookingTab = { id: string; label: string };
-export function CarBookingTabs({items,selected,disabled,onSelect}:{items:readonly CarBookingTab[];selected:string;disabled:boolean;onSelect:(id:string)=>void}) {
+const isAdminTab=(id:string)=>adminTabs.some(item=>item.id===id);
+export function CarBookingTabs({items,selected,disabled,onSelect,label="เมนูระบบจองรถ",className=""}:{items:readonly CarBookingTab[];selected:string;disabled:boolean;onSelect:(id:string)=>void;label?:string;className?:string}) {
  const onKeyDown=(event:KeyboardEvent<HTMLButtonElement>)=>{
   if(!["ArrowRight","ArrowDown","ArrowLeft","ArrowUp","Home","End"].includes(event.key))return;
   event.preventDefault();
-  const controls=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')??[]);
+  const controls=Array.from(event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(':scope > [role="tab"]')??[]);
   const current=controls.indexOf(event.currentTarget);
   const previous=event.key==="ArrowLeft"||event.key==="ArrowUp";
   const next=event.key==="Home"?0:event.key==="End"?controls.length-1:(current+(previous?-1:1)+controls.length)%controls.length;
@@ -41,7 +42,19 @@ export function CarBookingTabs({items,selected,disabled,onSelect}:{items:readonl
   const item=items[next];
   if(item)onSelect(item.id);
  };
- return <div role="tablist" aria-label="เมนูระบบจองรถ">{items.map(item=>{const active=selected===item.id;return <Button key={item.id} id={`car-booking-tab-${item.id}`} type="button" role="tab" disabled={disabled} variant={active?"primary":"ghost"} aria-selected={active} aria-controls={`car-booking-panel-${item.id}`} tabIndex={active?0:-1} onKeyDown={onKeyDown} onClick={()=>onSelect(item.id)}>{item.label}</Button>;})}</div>;
+ return <div className={`cb-tablist ${className}`.trim()} role="tablist" aria-label={label}>{items.map((item,index)=>{const active=selected===item.id;const tabStop=active||(!items.some(candidate=>candidate.id===selected)&&index===0);return <Button key={item.id} id={`car-booking-tab-${item.id}`} type="button" role="tab" disabled={disabled} variant={active?"primary":"ghost"} aria-selected={active} aria-controls={`car-booking-panel-${item.id}`} tabIndex={tabStop?0:-1} onKeyDown={onKeyDown} onClick={()=>onSelect(item.id)}>{item.label}</Button>;})}</div>;
+}
+export function CarBookingNavigation({admin,selected,disabled,onSelect}:{admin:boolean;selected:string;disabled:boolean;onSelect:(id:string)=>void}) {
+ const adminSelected=isAdminTab(selected);
+ const [adminOpen,setAdminOpen]=useState(()=>adminSelected);
+ const adminVisible=adminOpen||adminSelected;
+ return <div className="cb-navigation">
+  <CarBookingTabs items={tabs} selected={selected} disabled={disabled} onSelect={onSelect}/>
+  {admin&&<div className="cb-admin-navigation">
+   <Button type="button" variant="ghost" disabled={disabled} aria-expanded={adminVisible} aria-controls="car-booking-admin-tabs" onClick={()=>{if(!adminSelected)setAdminOpen(open=>!open);}}>งานผู้ดูแล</Button>
+   <div id="car-booking-admin-tabs" hidden={!adminVisible}><CarBookingTabs items={adminTabs} selected={selected} disabled={disabled} onSelect={onSelect} label="งานผู้ดูแลระบบจองรถ" className="cb-admin-tablist"/></div>
+  </div>}
+ </div>;
 }
 export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:string;admin:boolean;canManageAccess:boolean}) {
  const [tab,setTab]=useState("book"),[cars,setCars]=useState<Vehicle[]>([]),[bookings,setBookings]=useState<Reservation[]>([]),[calendar,setCalendar]=useState<CalendarEvent[]>([]),[floors,setFloors]=useState<string[]>([]),[floorVersion,setFloorVersion]=useState(1);
@@ -86,7 +99,6 @@ export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:strin
   catch(e){setError(e instanceof Error?e.message:"บันทึกไม่สำเร็จ");return false;}
   finally{mutationPending.current=false;setBusy(false);}
    };
- const allTabs=getCarBookingTabs(admin);
  const monthRange=new URLSearchParams(range()),monthStart=Date.parse(monthRange.get("start")!),monthEnd=Date.parse(monthRange.get("end")!);
  const filtered=bookings.filter(b=>(tab==="return" || Date.parse(b.startTime)<monthEnd&&Date.parse(b.endTime)>monthStart)&&(tab==="all" || b.userId===userId)&&(tab!=="return" || b.status==="booked" && Date.parse(b.startTime)<=now)&&(status==="all" || b.status===status)&&`${cars.find(c=>c.car_id===b.carId)?.license_plate || ""} ${b.destination} ${b.employeeName}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
  const checkAvailable=async()=>{
@@ -99,9 +111,9 @@ export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:strin
  };
  return <div className="cb-workspace">
 
-  <div className="cb-toolbar"><CarBookingTabs items={allTabs} selected={tab} disabled={busy} onSelect={next=>{setTab(next);setQuery("");setStatus("all");setError("");setMessage("");}}/>{canManageAccess&&<ButtonLink href="/admin/car-booking" variant="ghost" className="cb-link" aria-disabled={busy || undefined} onClick={event=>{if(busy)event.preventDefault();}}>จัดสิทธิ์จองรถ</ButtonLink>}</div>
+  <div className="cb-toolbar"><CarBookingNavigation admin={admin} selected={tab} disabled={busy} onSelect={next=>{setTab(next);setQuery("");setStatus("all");setError("");setMessage("");}}/>{canManageAccess&&<ButtonLink href="/admin/car-booking" variant="ghost" className="cb-link" aria-disabled={busy || undefined} onClick={event=>{if(busy)event.preventDefault();}}>จัดสิทธิ์จองรถ</ButtonLink>}</div>
   <div id={`car-booking-panel-${tab}`} role="tabpanel" aria-labelledby={`car-booking-tab-${tab}`} tabIndex={0}>
-  {!["reports","dashboard"].includes(tab)&&<div className="cb-filter"><label>เดือนที่แสดง<input className="ui-building-field" type="month" disabled={busy} value={month} onChange={e=>{if(e.target.value){setMonth(e.target.value);setCalendarDate(`${e.target.value}-01`);}}}/></label><Button type="button" disabled={loading || busy} onClick={()=>void refresh()}>โหลดใหม่</Button><span className="cb-muted">เวลาไทย (กรุงเทพฯ)</span></div>}
+  {!["reports","dashboard"].includes(tab)&&<div className="cb-filter cb-month-scope"><label>ขอบเขตรายงาน: เดือนที่แสดง<input className="ui-building-field" type="month" disabled={busy} value={month} onChange={e=>{if(e.target.value){setMonth(e.target.value);setCalendarDate(`${e.target.value}-01`);}}}/></label><Button type="button" disabled={loading || busy} onClick={()=>void refresh()}>โหลดใหม่</Button><span className="cb-muted">กรองตามวันเริ่มใช้รถ (เวลาไทย)</span></div>}
   {message&&<p role="status" className="cb-success">{message}</p>}{error&&!dialog&&<p role="alert" className="cb-error">{error}</p>}{loading&&<p role="status">กำลังโหลดข้อมูล…</p>}
   {tab==="book"&&<Panel className="cb-panel"><h2>จองรถ</h2><p className="cb-muted">เลือกช่วงเวลา ตรวจรถว่าง แล้วระบุปลายทางเพื่อยืนยันการจอง</p><form aria-busy={busy || undefined} onSubmit={async e=>{e.preventDefault();if(await mutate("/api/car-booking/bookings",{carId:selectedCar,destination,intervals:[{startTime:bangkokISO(start),endTime:bangkokISO(end)}]},"POST","จองรถเรียบร้อยแล้ว")){setDestination("");setSelectedCar("");}}}>
    <fieldset className="cb-pending-fields" disabled={busy || loading}>
