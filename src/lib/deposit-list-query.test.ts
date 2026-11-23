@@ -6,7 +6,7 @@ import { getDb } from "@/db";
 import { buildDepositFacetQueries } from "./deposit-list-server";
 import {
   compareDepositListRows, decodeDepositListCursor, depositInstallationSqlPredicate, depositKeysetSqlPredicate,
-  depositListQuery, depositListSqlPredicate, depositMoneySql, encodeDepositListCursor,
+  depositListQuery, depositListSqlPredicate, depositMoneySql, depositRequestYearSql, encodeDepositListCursor,
   type DepositListCursor,
 } from "./deposit-list-query";
 
@@ -140,6 +140,27 @@ describe("guarantee list SQL predicates", () => {
       if (previousClient) globalDb.permissionNextSql = previousClient;
       else delete globalDb.permissionNextSql;
       vi.unstubAllEnvs();
+    }
+  });
+
+  it.runIf(Boolean(process.env.DATABASE_URL))("extracts and groups an ISO request year in PostgreSQL", async () => {
+    const globalDb = globalThis as typeof globalThis & { permissionNextSql?: { end(options?: { timeout?: number }): Promise<void> } };
+    const previousClient = globalDb.permissionNextSql;
+    try {
+      const dateReq = sql`fixture.date_req`;
+      const year = depositRequestYearSql(dateReq);
+      const rows = await getDb().execute<{ value: number }>(sql`
+        select ${year} as value
+        from (values ('2026-03-04')) as fixture(date_req)
+        where ${year} is not null
+        group by 1
+        order by 1 desc
+      `);
+      expect(rows).toEqual([{ value: 2026 }]);
+    } finally {
+      if (globalDb.permissionNextSql && globalDb.permissionNextSql !== previousClient) await globalDb.permissionNextSql.end({ timeout: 0 });
+      if (previousClient) globalDb.permissionNextSql = previousClient;
+      else delete globalDb.permissionNextSql;
     }
   });
 

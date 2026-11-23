@@ -72,6 +72,12 @@ function getNavItems(moduleId: string): NavChildItem[] | undefined {
   return registryModule?.navigationItems;
 }
 
+function moduleNavLabel(item: { name: string; shortLabel: string }) {
+  return /\([^)]*\)/.test(item.name)
+    ? item.shortLabel.replace(/\s*\([^)]*\)\s*$/, "")
+    : item.name;
+}
+
 /**
  * Compute which child href is active for the current route using activeMatch
  * and longest-path-wins resolution. Query matches take precedence over prefix,
@@ -153,6 +159,7 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
       const parentCurrent = active && (!expanded || !currentChildHref);
       const sectionId = hasChildren ? `${idPrefix}-${item.id}` : undefined;
       const destination = `${item.href}${params.get("preview") === "1" ? "?preview=1" : ""}`;
+      const label = moduleNavLabel(item);
       const parentControl = <Link
         className={`sidebar-link ${active ? "active" : ""}`}
         href={destination}
@@ -161,7 +168,7 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
         title={collapsed ? item.name : undefined}
         onClick={onNavigate}
       >
-        <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label">{item.name}</span>
+        <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label" title={!collapsed ? item.name : undefined}>{label}</span>
       </Link>;
       return <div className="sidebar-nav-entry" key={item.href}>
         {!collapsed && items[index - 1]?.group !== item.group && moduleGroupLabels[item.group] && <span className="sidebar-group-label">{moduleGroupLabels[item.group]}</span>}
@@ -170,16 +177,16 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
           <div className="sidebar-subnav" aria-label={`เมนู${item.name}`}>
           {item.id === "work" && workNavigation.map((child) => {
             const childActive = child.href === currentWorkHref;
-            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label">{child.label}</span></Link>;
+            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label" title={!collapsed ? child.label : undefined}>{child.label}</span></Link>;
           })}
           {item.id !== "work" && navItems?.map((child) => {
             const childActive = child.href === currentChildHref;
-            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label">{child.label}</span></Link>;
+            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label" title={!collapsed ? child.label : undefined}>{child.label}</span></Link>;
           })}
           </div>
         </div>}
       </div>;
     })}
-    {canAdmin && <Link className={`sidebar-link ${(pathname === "/admin" || pathname.startsWith("/admin/")) ? "active" : ""}`} href="/admin" aria-current={(pathname === "/admin" || pathname.startsWith("/admin/")) ? "page" : undefined} aria-label={collapsed ? "ผู้ดูแลระบบ" : undefined} title={collapsed ? "ผู้ดูแลระบบ" : undefined} onClick={onNavigate}><WorkspaceIcon name="settings" size={21}/><span className="sidebar-link-label">ผู้ดูแลระบบ</span></Link>}
+    {canAdmin && <Link className={`sidebar-link ${(pathname === "/admin" || pathname.startsWith("/admin/")) ? "active" : ""}`} href="/admin" aria-current={(pathname === "/admin" || pathname.startsWith("/admin/")) ? "page" : undefined} aria-label={collapsed ? "ผู้ดูแลระบบ" : undefined} title={collapsed ? "ผู้ดูแลระบบ" : undefined} onClick={onNavigate}><WorkspaceIcon name="settings" size={21}/><span className="sidebar-link-label" title={!collapsed ? "ผู้ดูแลระบบ" : undefined}>ผู้ดูแลระบบ</span></Link>}
   </nav>;
 }

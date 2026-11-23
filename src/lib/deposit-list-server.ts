@@ -4,7 +4,7 @@ import { getDb, type DatabaseTransaction } from "@/db";
 import { guaranteeWorkItems } from "@/db/schema";
 import { getAccessContext, type AccessContext } from "./access";
 import { depositRowToRecord, depositScopeCondition } from "./deposit-v2-server";
-import { depositInstallationSqlPredicate, depositListSqlPredicate, depositWorkflowSql, depositMoneySql, type DepositListQuery, type DepositListCursor, depositKeysetSqlPredicate, encodeDepositListCursor } from "./deposit-list-query";
+import { depositInstallationSqlPredicate, depositListSqlPredicate, depositWorkflowSql, depositMoneySql, depositRequestYearSql, type DepositListQuery, type DepositListCursor, depositKeysetSqlPredicate, encodeDepositListCursor } from "./deposit-list-query";
 
 const PAGE_SIZE = 20;
 const jsonText = (key: string) => sql`coalesce(btrim(${guaranteeWorkItems.data}->>${key}), '')`;
@@ -31,7 +31,7 @@ async function readSummary(tx: DatabaseTransaction, scope: SQL) {
 }
 export function buildDepositFacetQueries(tx: Pick<DatabaseTransaction, "select">, scope: SQL) {
   const area = sql<string>`coalesce(nullif(btrim(${guaranteeWorkItems.area}),''),${jsonText("area")})`;
-  const year = sql<number>`case when ${jsonText("dateReq")} ~ '^\d{4}-\d{2}-\d{2}' then left(${jsonText("dateReq")},4)::int when ${jsonText("dateReq")} ~ '^\d{1,2}/\d{1,2}/\d{4}' then case when substring(${jsonText("dateReq")} from '^\d{1,2}/\d{1,2}/(\d{4})')::int>2400 then substring(${jsonText("dateReq")} from '^\d{1,2}/\d{1,2}/(\d{4})')::int-543 else substring(${jsonText("dateReq")} from '^\d{1,2}/\d{1,2}/(\d{4})')::int end end`;
+  const year = depositRequestYearSql(jsonText("dateReq"));
   return [tx.select({ value: jsonText("owner") }).from(guaranteeWorkItems).where(and(scope, sql`${jsonText("owner")}<>''`)).groupBy(sql`1`).orderBy(sql`1`), tx.select({ value: area }).from(guaranteeWorkItems).where(and(scope, sql`${area}<>''`)).groupBy(sql`1`).orderBy(sql`1`), tx.select({ value: year }).from(guaranteeWorkItems).where(and(scope, sql`${year} is not null`)).groupBy(sql`1`).orderBy(desc(sql`1`))] as const;
 }
 async function readFacets(tx: DatabaseTransaction, scope: SQL) {

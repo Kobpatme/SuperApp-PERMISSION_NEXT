@@ -192,7 +192,7 @@ describe("collapsed and mobile accessibility", () => {
 
     expect(html).not.toContain('class="sidebar-group-label">งานของฉัน</span>');
     expect(html).not.toContain('class="sidebar-group-label">การดำเนินงาน</span>');
-    expect(html).toContain('<span class="sidebar-link-label">งานของฉัน</span>');
+    expect(html).toContain('title="งานของฉัน">งานของฉัน</span>');
     expect(html).toContain('href="/work/mine"');
     expect(html).not.toContain('aria-label="งานของฉัน"');
     expect(html).toContain("ระบบจองรถ");
@@ -212,6 +212,17 @@ describe("collapsed and mobile accessibility", () => {
     expect(html.indexOf("เช่าท่อและพาดสาย</span>")).toBeLessThan(html.indexOf("ติดตาม PO</span>"));
   });
 
+  it("uses concise module labels and exposes every full label as a title", () => {
+    const html = renderToStaticMarkup(
+      <ModuleNav allowedModuleIds={["site-facility", "duct-rental"]} workNavigation={[]} />,
+    );
+    expect(html).toContain('title="ข้อมูลสถานที่และงานออกแบบ (Site Facility &amp; Design)"');
+    expect(html).toContain('>ข้อมูลสถานที่</span>');
+    expect(html).not.toContain('>ข้อมูลสถานที่ (Site Facility)</span>');
+    expect(html).toContain('title="เช่าท่อและพาดสาย"');
+    expect(html).toContain('title="เช่าท่อร้อยสาย"');
+  });
+
   it("renders a visible label element for every sidebar child link", () => {
     const html = renderToStaticMarkup(
       <ModuleNav
@@ -224,6 +235,6 @@ describe("collapsed and mobile accessibility", () => {
     );
     const childLinks = html.match(/<a class="sidebar-child-link[^>]*>.*?<\/a>/g) ?? [];
     expect(childLinks.length).toBeGreaterThan(0);
-    for (const link of childLinks) expect(link).toContain('<span class="sidebar-link-label">');
+    for (const link of childLinks) expect(link).toContain('<span class="sidebar-link-label"');
   });
 });

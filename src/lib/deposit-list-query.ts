@@ -33,6 +33,18 @@ export function filterDepositList<T extends DepositItem>(items: T[], query: Depo
 /** JSON extraction helper: btrim -> JSON text */
 const jsonText = (key: string) => sql`coalesce(btrim(${guaranteeWorkItems.data}->>${key}), '')`;
 
+/** Request year as SQL (supports ISO and d/m/yyyy, including Buddhist Era years). */
+export function depositRequestYearSql(dateReq: SQL): SQL<number> {
+  return sql<number>`case
+    when ${dateReq} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}' then left(${dateReq},4)::int
+    when ${dateReq} ~ '^[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}' then case
+      when substring(${dateReq} from '^[0-9]{1,2}/[0-9]{1,2}/([0-9]{4})')::int>2400
+        then substring(${dateReq} from '^[0-9]{1,2}/[0-9]{1,2}/([0-9]{4})')::int-543
+      else substring(${dateReq} from '^[0-9]{1,2}/[0-9]{1,2}/([0-9]{4})')::int
+    end
+  end`;
+}
+
 /** Money helper: trim, normalize Thai/full-width digits, reject scientific notation, cast to numeric */
 const money = (key: string) => sql<number>`
   case
