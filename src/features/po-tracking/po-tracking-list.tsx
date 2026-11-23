@@ -86,14 +86,29 @@ export function PoTrackingList({ data, report, today, canManage }: {
         <SavedViews storageKey="permission-next:views:po-tracking:live" settings={savedSettings} isValidSettings={isPoSavedSettings} inputId="po-saved-view-name" apply={(next) => { const params = new URLSearchParams(next); window.history.pushState(null, "", `/po-tracking?${params.toString()}`); window.dispatchEvent(new PopStateEvent("popstate")); }}/>
       </div>
       <BulkBar selectedCount={selectedRows.length} onClear={() => setSelection(new Set())} actions={canManage ? [{ id: "copy", label: "คัดลอกรหัส PO", run: async () => { await navigator.clipboard.writeText(selectedRows.map((row) => `${row.poNumber} ${row.materialCode}`).join("\n")); return { successful: selectedRows.length, failedKeys: [] }; } }] : []}/>
-      {data.rows.length === 0 ? <EmptyState title="ไม่พบรายการ PO" description="ลองปรับคำค้นหาหรือตัวกรอง แล้วค้นหาอีกครั้ง" /> :
-        <TableRegion label="ตารางรายการ PO">
-          <table className="ui-table po-table">
-            <caption className="po-sr-only">รายการใบสั่งซื้อ พร้อมจำนวนสั่ง รับแล้ว ยอดคงค้าง และสถานะติดตาม</caption>
+      <TableRegion label="ตารางรายการ PO">
+        <table className="ui-table po-table">
+          <caption className="po-sr-only">รายการใบสั่งซื้อ พร้อมจำนวนสั่ง รับแล้ว ยอดคงค้าง และสถานะติดตาม</caption>
+          <colgroup>
+            <col className="po-col-select" />
+            <col className="po-col-po" />
+            <col className="po-col-material-code" />
+            <col className="po-col-material-detail" />
+            <col className="po-col-unit" />
+            <col className="po-col-ordered" />
+            <col className="po-col-received" />
+            <col className="po-col-outstanding" />
+            <col className="po-col-eta" />
+            <col className="po-col-status" />
+            <col className="po-col-project" />
+            {data.priceVisible && <col className="po-col-amount" />}
+            <col className="po-col-action" />
+          </colgroup>
             <thead><tr>
               <th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือก PO ทุกแถวในหน้านี้" checked={data.rows.length > 0 && selectedRows.length === data.rows.length} onChange={(event) => setSelection(event.target.checked ? new Set(data.rows.map((row) => row.id)) : new Set())}/></th>
               <th scope="col">PO</th>
-              <th scope="col">วัสดุ</th>
+              <th scope="col">รหัสวัสดุ</th>
+              <th scope="col">รายละเอียดวัสดุ</th>
               <th scope="col">หน่วย</th>
               <th scope="col" className="po-num">สั่ง</th>
               <th scope="col" className="po-num">รับแล้ว</th>
@@ -105,12 +120,13 @@ export function PoTrackingList({ data, report, today, canManage }: {
               <th scope="col"><span className="po-sr-only">เปิดรายละเอียด</span></th>
             </tr></thead>
             <tbody>
-              {data.rows.map((line) => {
+              {data.rows.length === 0 ? <tr><td colSpan={12 + Number(data.priceVisible)} className="po-table-empty"><EmptyState title="ไม่พบรายการ PO" description="ลองปรับคำค้นหาหรือตัวกรอง แล้วค้นหาอีกครั้ง" /></td></tr> : data.rows.map((line) => {
                 const overdue = Boolean(line.etaDate && line.etaDate < today && line.totals.outstanding && Number(line.totals.outstanding) > 0);
                 return <tr key={line.id}>
                   <td><input type="checkbox" aria-label={`เลือก PO ${line.poNumber} ${line.materialCode}`} checked={selection.has(line.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(line.id)) next.delete(line.id); else next.add(line.id); return next; })}/></td>
                   <td><Link className="po-link po-mono" href={`/po-tracking/${line.id}`}>{line.poNumber}</Link><small className="po-sub">{line.origin === "manual" ? poOriginLabels.manual : `แถวต้นทาง ${line.sourceId?.split("!").at(-1) ?? "—"}`}</small></td>
-                  <td className="po-material" title={`${line.materialCode} — ${line.description}`}><strong>{line.materialCode}</strong><span>{line.description}</span></td>
+                  <td className="po-material-code" title={line.materialCode}>{line.materialCode}</td>
+                  <td className="po-material-detail" title={line.description}>{line.description}</td>
                   <td><span className="po-unit">{line.unit}</span></td>
                   <td className="po-num">{formatQty(line.orderedQty)}</td>
                   <td className="po-num">{formatQty(line.totals.received)}{line.receiptCount > 0 && <small className="po-sub">นำเข้า {formatQty(line.initialReceivedQty)} + รับใหม่ {formatQty(line.receiptQty)}</small>}</td>
@@ -124,7 +140,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
               })}
             </tbody>
           </table>
-        </TableRegion>}
+        </TableRegion>
       {pages > 1 && <nav className="po-pagination" aria-label="หน้ารายการ PO">
         {data.page > 1 && <Link href={pageHref(data.query, data.page - 1,data.previousCursor?{before:data.previousCursor}:undefined)}>ก่อนหน้า</Link>}
         <span>หน้า {data.page} จาก {pages}</span>

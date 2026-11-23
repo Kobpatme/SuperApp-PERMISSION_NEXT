@@ -69,22 +69,42 @@ describe("PO tracking presentation", () => {
 
     expect(html).toContain('<td class="po-eta">ส่งแล้วรอทำรับ</td>');
     expect(html).toContain('<td class="po-eta"><span class="po-muted">—</span></td>');
-    expect(poTrackingCss).toMatch(/\.po-eta\s*\{[^}]*min-width:\s*calc\(var\(--size-panel-min\)\s*\/\s*2\);[^}]*white-space:\s*nowrap;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-eta\s*\{[^}]*white-space:\s*nowrap;[^}]*\}/);
   });
 
-  it("keeps material details reachable within a compact two-line column", () => {
-    const material = line({
-      id: "line-material",
-      poNumber: "PO-MATERIAL",
-      materialCode: "U02CFARSS-0012-BE0",
-      description: "Long identifying material description",
-    });
-    const html = renderToStaticMarkup(<PoTrackingList data={{ rows: [material], total: 1, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
+  it("maps each PO line to separate material code and detail columns", () => {
+    const materialRows = [
+      line({ id: "line-material-1", poNumber: "PO-MATERIAL-1", materialCode: "U02CFARSS-0012-BE0", description: "First material description" }),
+      line({ id: "line-material-2", poNumber: "PO-MATERIAL-2", materialCode: "UBAT-OUTDO12-40A", description: "Battery OUTDO 12V 40A" }),
+    ];
+    const html = renderToStaticMarkup(<PoTrackingList data={{ rows: materialRows, total: 2, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
+    const body = html.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
 
-    expect(html).toContain('class="po-material" title="U02CFARSS-0012-BE0 — Long identifying material description"');
-    expect(poTrackingCss).toMatch(/\.po-material\s*\{[^}]*width:\s*calc\(var\(--size-panel-min\)\s*\/\s*1\.5\);[^}]*min-width:\s*calc\(var\(--size-panel-min\)\s*\/\s*1\.5\);[^}]*max-width:\s*calc\(var\(--size-panel-min\)\s*\/\s*1\.5\);[^}]*\}/);
-    expect(poTrackingCss).toMatch(/\.po-material strong,\s*\.po-material span\s*\{[^}]*overflow:\s*hidden;[^}]*text-overflow:\s*ellipsis;[^}]*white-space:\s*nowrap;[^}]*\}/);
+    expect(html).toContain('<colgroup><col class="po-col-select"/><col class="po-col-po"/><col class="po-col-material-code"/><col class="po-col-material-detail"/>');
+    expect(html.match(/<col class=/g)).toHaveLength(13);
+    expect(html).toContain('<th scope="col">รหัสวัสดุ</th><th scope="col">รายละเอียดวัสดุ</th>');
+    expect(body.match(/<tr/g)).toHaveLength(materialRows.length);
+    expect(body).toContain('<td class="po-material-code" title="UBAT-OUTDO12-40A">UBAT-OUTDO12-40A</td><td class="po-material-detail" title="Battery OUTDO 12V 40A">Battery OUTDO 12V 40A</td>');
+    expect(poTrackingCss).toMatch(/\.po-table\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*calc\(var\(--size-panel-min\)\s*\*\s*4\);[^}]*table-layout:\s*fixed;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-select\s*\{[^}]*width:\s*48px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-po\s*\{[^}]*width:\s*10%;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-material-code\s*\{[^}]*width:\s*12%;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-material-detail\s*\{[^}]*width:\s*18%;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-ordered,\s*\.po-col-received,\s*\.po-col-outstanding\s*\{[^}]*width:\s*5%;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-eta,\s*\.po-col-status\s*\{[^}]*width:\s*9%;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-action\s*\{[^}]*width:\s*64px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-table td:last-child \.po-link\s*\{[^}]*min-height:\s*var\(--size-control-touch\);[^}]*\}/);
+    expect(poTrackingCss).not.toMatch(/\.po-table td:first-child\s*\{[^}]*min-width:\s*140px/);
+    expect(poTrackingCss).toMatch(/\.po-material-detail\s*\{[^}]*overflow-wrap:\s*break-word;[^}]*\}/);
     expect(poTrackingCss).toMatch(/\.po-results \.po-table \.po-num\s*\{[^}]*padding-inline:\s*var\(--space-2\);[^}]*\}/);
+  });
+
+  it("spans every visible PO list column in the empty state", () => {
+    const withoutPrice = renderToStaticMarkup(<PoTrackingList data={{ rows: [], total: 0, page: 1, pageSize: 50, priceVisible: false, query, orders: [] }} report={null} today="2026-11-10" />);
+    const withPrice = renderToStaticMarkup(<PoTrackingList data={{ rows: [], total: 0, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
+
+    expect(withoutPrice).toContain('<td colSpan="12" class="po-table-empty">');
+    expect(withPrice).toContain('<td colSpan="13" class="po-table-empty">');
   });
 
   it("shows amounts only when price is visible", () => {
