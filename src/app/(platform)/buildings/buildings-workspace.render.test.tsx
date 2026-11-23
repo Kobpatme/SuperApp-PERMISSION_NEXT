@@ -86,7 +86,28 @@ describe("BuildingsWorkspace rendered contract", () => {
     expect(html).toContain('<option value="Check Permission">รอตรวจสอบ</option>');
   });
 
-  it("keeps the six summary cards while moving map controls into the closed filter panel", () => {
+  it("keeps all six aggregate values in the disclosure body, outside summary", () => {
+    const html = renderToStaticMarkup(<BuildingsWorkspace
+      buildings={[building]}
+      total={925}
+      aggregates={{ statuses: { "Permission Confirmed": 158, MOU: 216, "Check Permission": 548, "อาคารปิดถาวร": 3 }, hasCoordinates: 1 }}
+      initialView="list"
+    />);
+    const disclosure = html.match(/<details class="permission-overview-summary"[\s\S]*?<\/details>/)?.[0];
+    const summary = disclosure?.match(/<summary>[\s\S]*?<\/summary>/)?.[0];
+    expect(disclosure).toBeDefined();
+    expect(summary).toBeDefined();
+    expect(summary).not.toContain("permission-overview-summary-values");
+    expect(disclosure).toMatch(/<\/summary><div class="permission-overview-summary-values"/);
+    expect(summary).toContain("สรุปอาคาร");
+    expect(summary).toContain("925 อาคาร · มีพิกัด 1");
+    for (const label of ["อาคารทั้งหมด", "ยืนยันแล้ว", "MOU", "รอตรวจสอบ", "ปิดถาวร", "มีพิกัด"]) expect(html).toContain(label);
+    for (const value of ["925", "158", "216", "548", "3", "1"]) expect(html).toContain(value);
+    expect(html).not.toContain('aria-pressed="true">ยืนยันแล้ว');
+    expect((html.match(/aria-label="กรองตามสถานะ"/g) ?? []).length).toBe(0);
+  });
+
+  it("orders the command bar and keeps saved views with map controls in the filter panel", () => {
     const html = renderToStaticMarkup(<BuildingsWorkspace
       buildings={[building]}
       total={925}
@@ -98,19 +119,25 @@ describe("BuildingsWorkspace rendered contract", () => {
       initialFromDate="2026-01-01"
       initialToDate="2026-12-31"
       initialFiltersOpen
+      canCreate
     />);
     const closedHtml = renderToStaticMarkup(<BuildingsWorkspace buildings={[building]} total={925} initialView="map" />);
     expect(closedHtml).toContain('aria-expanded="false"');
-    expect(closedHtml).not.toContain('class="permission-filterbar"');
+    expect(closedHtml).not.toContain('class="permission-filterbar');
     expect(html).toContain('aria-expanded="true"');
     expect(html).toContain('aria-controls="permission-filters"');
-    expect(html).toContain('class="permission-overview-summary"');
-    expect((html.match(/class="permission-overview-summary/g) ?? []).length).toBe(1);
-    expect(html).toContain("อาคารทั้งหมด");
-    expect(html).toContain("มีพิกัด");
-    expect(html).not.toContain('class="permission-toolbar-metrics"');
-    expect(html).not.toContain('class="permission-unified-map-tools"');
-    expect(html).not.toContain('class="permission-unified-map-summary"');
+    expect(html).toContain('class="permission-saved-views-section"');
+    expect(html).toContain("มุมมองที่บันทึกไว้");
+    expect((html.match(/aria-label="กรองตามสถานะ"/g) ?? []).length).toBe(1);
+    const searchIndex = html.indexOf('class="permission-search"');
+    const filterIndex = html.indexOf('class="permission-filter-toggle"');
+    const modeIndex = html.indexOf('class="permission-view-toggle"');
+    const createIndex = html.indexOf('href="/buildings/new"');
+    const savedViewsIndex = html.indexOf('class="permission-saved-views-section"');
+    expect(searchIndex).toBeLessThan(filterIndex);
+    expect(filterIndex).toBeLessThan(modeIndex);
+    expect(modeIndex).toBeLessThan(createIndex);
+    expect(createIndex).toBeLessThan(savedViewsIndex);
     expect(html).toContain('aria-label="กรองตามจังหวัด"');
     expect(html).toContain('aria-label="เลือกมุมมองแผนที่"');
     expect(html).toContain('aria-label="กรองตามหมวดค่าใช้จ่าย"');
@@ -128,6 +155,24 @@ describe("BuildingsWorkspace rendered contract", () => {
     expect(html).not.toContain("สูงสุด 2,000 อาคาร");
   });
 
+
+  it("uses deterministic toolbar and row grids at desktop and mobile widths", () => {
+    const presentation = readFileSync(new URL("./buildings-presentation.css", import.meta.url), "utf8");
+    expect(presentation).not.toContain(".permission-filter-toggle { grid-column:1 / -1");
+    expect(presentation).toContain(".permission-commandbar { display:grid; grid-template-columns:minmax(240px,1fr) auto auto auto;");
+    expect(presentation).toContain(".permission-overview-card { grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) auto;");
+    expect(presentation).toContain("@media(max-width:640px)");
+    expect(presentation).toContain(".permission-overview-card-actions { grid-column:1 / -1; grid-row:3; }");
+  });
+
+  it("keeps the expanded summary full-width with responsive value tracks", () => {
+    const presentation = readFileSync(new URL("./buildings-presentation.css", import.meta.url), "utf8");
+    expect(presentation).toMatch(/\.permission-workspace \.permission-overview-summary \{[^}]*display:block;[^}]*grid-column:1 \/ -1;[^}]*width:100%/);
+    expect(presentation).toContain("grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))");
+    for (const stylesheet of [css, presentation]) {
+      expect(stylesheet).not.toMatch(/\.permission-overview-summary\s*\{[^}]*grid-template-columns:repeat\(6/);
+    }
+  });
 
   it("uses shared depth only on outer surfaces and keeps data rows flat", () => {
     const presentation = readFileSync(new URL("./buildings-presentation.css", import.meta.url), "utf8");

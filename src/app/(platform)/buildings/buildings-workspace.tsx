@@ -248,19 +248,31 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
   return <section className="permission-workspace" data-ui-screen="buildings" data-view={view} aria-label="จัดการข้อมูลอาคาร">
     <header className="permission-toolbar permission-overview-toolbar">
       <PageHeader parent={{ label: "ภาพรวม", href: "/" }} title="ข้อมูลอาคาร" description="ค้นหาอาคาร ตรวจสอบตำแหน่ง ค่าใช้จ่าย ใบเสนอราคา และเอกสารภายใน" />
-      <div className="permission-search-actions ui-form-controls">
-        <div className="permission-search">
-          <span aria-hidden="true">⌕</span><input id={SEARCH_INPUT_ID} ref={searchRef} role="combobox" aria-expanded={searchOpen} aria-haspopup="listbox" aria-controls={searchOpen ? SEARCH_LISTBOX_ID : undefined} aria-activedescendant={activeSearchId} value={query} onChange={(event) => { setQuery(event.target.value.slice(0, 120)); setSuggestionIndex(-1); }} onFocus={() => setFocused(true)} onKeyDown={searchKeyDown}
-            onBlur={() => window.setTimeout(() => setFocused(false), 130)} placeholder="ค้นหาอาคาร... ภาษาไทย หรือ English" aria-label="ค้นหาอาคาร" autoComplete="off" />
-          {query && <button type="button" className="permission-search-clear" onClick={() => { setQuery(""); searchRef.current?.focus(); }} aria-label="ล้างการค้นหา">×</button>}
-          {searchOpen && <div id={SEARCH_LISTBOX_ID} className="permission-autocomplete" role="listbox" aria-label="ผลการค้นหาอาคาร">{suggestions.length ? suggestions.map((item, index) => <button id={searchOptionId(item.id)} type="button" role="option" aria-selected={suggestionIndex === index} key={item.id} onMouseDown={(event) => event.preventDefault()} onClick={() => openBuilding(item)}><i className={`permission-status-dot ${statusClass(item.status)}`} /><span className="permission-autocomplete-copy"><TruncatedText text={item.nameTh} lines={1}/><TruncatedText text={[item.nameEn, item.area, item.status].filter(Boolean).join(" · ")} lines={1}/></span></button>) : <p>ไม่พบอาคารที่ตรงกับคำค้นหา</p>}</div>}
+      <div className="permission-commandbar" aria-label="เครื่องมือข้อมูลอาคาร">
+        <div className="permission-search-actions ui-form-controls">
+          <div className="permission-search">
+            <span aria-hidden="true">⌕</span><input id={SEARCH_INPUT_ID} ref={searchRef} role="combobox" aria-expanded={searchOpen} aria-haspopup="listbox" aria-controls={searchOpen ? SEARCH_LISTBOX_ID : undefined} aria-activedescendant={activeSearchId} value={query} onChange={(event) => { setQuery(event.target.value.slice(0, 120)); setSuggestionIndex(-1); }} onFocus={() => setFocused(true)} onKeyDown={searchKeyDown}
+              onBlur={() => window.setTimeout(() => setFocused(false), 130)} placeholder="ค้นหาอาคาร... ภาษาไทย หรือ English" aria-label="ค้นหาอาคาร" autoComplete="off" />
+            {query && <button type="button" className="permission-search-clear" onClick={() => { setQuery(""); searchRef.current?.focus(); }} aria-label="ล้างการค้นหา">×</button>}
+            {searchOpen && <div id={SEARCH_LISTBOX_ID} className="permission-autocomplete" role="listbox" aria-label="ผลการค้นหาอาคาร">{suggestions.length ? suggestions.map((item, index) => <button id={searchOptionId(item.id)} type="button" role="option" aria-selected={suggestionIndex === index} key={item.id} onMouseDown={(event) => event.preventDefault()} onClick={() => openBuilding(item)}><i className={`permission-status-dot ${statusClass(item.status)}`} /><span className="permission-autocomplete-copy"><TruncatedText text={item.nameTh} lines={1}/><TruncatedText text={[item.nameEn, item.area, item.status].filter(Boolean).join(" · ")} lines={1}/></span></button>) : <p>ไม่พบอาคารที่ตรงกับคำค้นหา</p>}</div>}
+          </div>
         </div>
+        <button type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
+        <div className="permission-view-toggle" role="group" aria-label="สลับมุมมอง"><button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>รายการ</button><button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>แผนที่</button></div>
+        {canCreate && <Link className="btn-primary permission-create-action" href="/buildings/new">เพิ่มอาคาร</Link>}
       </div>
-      <div className="permission-overview-actions" aria-label="มุมมองข้อมูลอาคาร"><div className="permission-view-toggle" role="group" aria-label="สลับมุมมอง"><button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>แผนที่</button><button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>รายการ</button></div><SavedViews storageKey="permission-next:views:buildings:live" settings={{ query, ...filters }} isValidSettings={isBuildingSavedSettings} inputId="buildings-saved-view-name" apply={(next) => { const { query: nextQuery, ...nextFilters } = next; setQuery(nextQuery); setFilters(nextFilters); setView("list"); setSelection(new Set()); }}/>{canCreate && <Link className="btn-primary" href="/buildings/new">เพิ่มอาคาร</Link>}</div>
-      <button type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
-
     </header>
-    <section className="permission-overview-summary" aria-label="สรุปอาคาร"><div><strong>{number(total)}</strong><span>อาคารทั้งหมด</span></div>{statuses.map((status) => <button type="button" key={status} className={filters.status === status ? "active" : ""} aria-pressed={filters.status === status} onClick={() => setFilter("status", filters.status === status ? "" : status)}><strong>{aggregates ? number(aggregates.statuses[status] ?? 0) : `จาก ${number(loadedCount)} รายการที่โหลด`}</strong><StatusBadge label={statusLabel(status)} tone={statusTone(status)} /></button>)}<div><strong>{aggregates ? number(aggregates.hasCoordinates) : `จาก ${number(loadedCount)} รายการที่โหลด`}</strong><span>มีพิกัด</span></div></section>
+    <details className="permission-overview-summary">
+      <summary>
+        <strong>สรุปอาคาร</strong>
+        <span>{number(total)} อาคาร{aggregates ? ` · มีพิกัด ${number(aggregates.hasCoordinates)}` : " · เปิดดูรายละเอียดจากรายการที่โหลด"}</span>
+      </summary>
+      <div className="permission-overview-summary-values" aria-label="สรุปอาคารทั้งหมด">
+        <div><strong>{number(total)}</strong><span>อาคารทั้งหมด</span></div>
+        {statuses.map((status) => <div key={status}><strong>{aggregates ? number(aggregates.statuses[status] ?? 0) : `จาก ${number(loadedCount)} รายการที่โหลด`}</strong><StatusBadge label={statusLabel(status)} tone={statusTone(status)} /></div>)}
+        <div><strong>{aggregates ? number(aggregates.hasCoordinates) : `จาก ${number(loadedCount)} รายการที่โหลด`}</strong><span>มีพิกัด</span></div>
+      </div>
+    </details>
 
     {filtersOpen && <div id="permission-filters" className="permission-filterbar ui-form-controls">
       {(Object.keys(fieldLabels) as FilterKey[]).map((key) => <label className="ui-field" key={key}>
@@ -277,6 +289,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
       <label className="permission-map-filter ui-field"><span className="permission-filter-label ui-field-label">มีผลตั้งแต่</span><input className="ui-building-field" type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} aria-label="กรองวันที่เริ่มต้น" /></label>
       <label className="permission-map-filter ui-field"><span className="permission-filter-label ui-field-label">ถึงวันที่</span><input className="ui-building-field" type="date" value={toDate} onChange={(event) => setToDate(event.target.value)} aria-label="กรองวันที่สิ้นสุด" /></label>
       <button type="button" className="permission-reset" onClick={reset} disabled={!query && activeFilterCount === 0}>รีเซ็ต</button>
+      <div className="permission-saved-views-section"><SavedViews storageKey="permission-next:views:buildings:live" settings={{ query, ...filters }} isValidSettings={isBuildingSavedSettings} inputId="buildings-saved-view-name" apply={(next) => { const { query: nextQuery, ...nextFilters } = next; setQuery(nextQuery); setFilters(nextFilters); setView("list"); setSelection(new Set()); }}/></div>
     </div>}
     {selectedDetailFilters.length > 0 && <div className="permission-filter-chips" aria-label="ตัวกรองที่เลือก">
        {selectedDetailFilters.map((key) => <button type="button" key={key} onClick={() => setFilter(key, "")}>{fieldLabels[key]}: <TruncatedText text={filters[key]} lines={1}/> ×</button>)}
