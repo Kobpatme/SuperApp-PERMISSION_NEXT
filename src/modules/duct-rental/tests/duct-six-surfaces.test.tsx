@@ -312,14 +312,17 @@ describe("request list (/duct-rental)", () => {
       expect(markup).toContain("ใช้งานอยู่ในตัวกรอง");
     });
 
-  it("renders scoped filter toolbar: ui-filter, ductFilterSearch, submit ค้นหา before contiguous ล้างตัวกรองทั้งหมด", () => {
+  it("renders scoped command bar: search submit before filter, secondary actions, and one create primary", () => {
     const markup = renderToStaticMarkup(<RequestListWorkspace permissions={listPermissions} userId="u-1" />);
-    expect(markup).toContain("ui-filter");
+    expect(markup).toContain("requestCommandBar");
     expect(markup).toContain("ductFilterSearch");
     expect(markup).toContain(">ค้นหา<");
     expect(markup).toContain(">ล้างตัวกรองทั้งหมด<");
-    expect(markup.indexOf(">ค้นหา<") < markup.indexOf(">ล้างตัวกรองทั้งหมด<")).toBe(true);
-    expect(markup).toContain("ตัวกรองขั้นสูง");
+    expect(markup.indexOf(">ค้นหา<") < markup.indexOf(">ตัวกรอง<")).toBe(true);
+    expect(markup.indexOf(">ตัวกรอง<") < markup.indexOf(">ล้างตัวกรองทั้งหมด<")).toBe(true);
+    expect(markup).toContain(">ตัวกรอง<");
+    expect(markup.match(/href="\/duct-rental\/new"/g)?.length).toBe(1);
+    expect(markup.match(/ui-button-primary/g)?.length).toBe(1);
   });
 
   it("renders table with scope headers, status badges with tones, and open-work links", () => {

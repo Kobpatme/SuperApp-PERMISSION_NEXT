@@ -136,26 +136,25 @@ describe("Phase 1: Request List metric and filter interactions", () => {
     expect(markup).toContain("เอกสารค้าง");
   });
 
-  it("renders search 280-520 scoped filter with ค้นหา before ตัวกรองขั้นสูง before ล้างตัวกรองทั้งหมด and advanced divider", () => {
+  it("renders flexible search before secondary filter and clear actions", () => {
     requestsHolder.value = emptyList;
     const markup = renderToStaticMarkup(<RequestListWorkspace permissions={accessState.permissions} userId="u-1" />);
     expect(markup).toContain('role="search"');
     expect(markup).toContain("ductFilterSearch");
     expect(markup).toContain(">ค้นหา<");
-    expect(markup).toContain("ตัวกรองขั้นสูง");
+    expect(markup).toContain(">ตัวกรอง<");
+    const searchButton = markup.match(/<button\b[^>]*>ค้นหา<\/button>/)?.[0];
+    expect(searchButton).toMatch(/\bclass="ui-button ui-button-secondary"/);
     const clearButton = markup.match(/<button\b[^>]*>ล้างตัวกรองทั้งหมด<\/button>/)?.[0];
     expect(clearButton).toBeDefined();
     expect(clearButton).toMatch(/\bdisabled=""/);
     expect(clearButton).toMatch(/\btype="button"/);
     expect(clearButton).toMatch(/\bclass="ui-button ui-button-ghost"/);
-    // desktop toolbar order: search, Search, Advanced Filter, Clear (all one row)
-    expect(markup.indexOf(">ค้นหา<") < markup.indexOf("ตัวกรองขั้นสูง")).toBe(true);
-    expect(markup.indexOf("ตัวกรองขั้นสูง") < markup.indexOf("ล้างตัวกรองทั้งหมด")).toBe(true);
-    // advanced panel renders below a divider only when opened; toggle attributes preserved
+    expect(markup.indexOf(">ค้นหา<") < markup.indexOf(">ตัวกรอง<")).toBe(true);
+    expect(markup.indexOf(">ตัวกรอง<") < markup.indexOf("ล้างตัวกรองทั้งหมด")).toBe(true);
     expect(markup).toContain("duct-advanced-filters");
     expect(markup).toContain('aria-expanded="false"');
     expect(markup).toContain('aria-controls="duct-advanced-filters"');
-    expect(markup.indexOf(">ค้นหา<") < markup.indexOf(">ล้างตัวกรองทั้งหมด<")).toBe(true);
   });
 });
 
@@ -229,16 +228,13 @@ describe("Phase 1: Responsive CSS (desktop/tablet/mobile)", () => {
       expect(markup).toContain("metricGrid");
     });
 
-  it("workflow summary is one start-aligned header group (label + phase indicator together, no far-right status)", () => {
+  it("removes the separate workflow disclosure because phase lives in the filter panel", () => {
     requestsHolder.value = emptyList;
     const markup = renderToStaticMarkup(<RequestListWorkspace permissions={accessState.permissions} userId="u-1" />);
-    // accessible disclosure semantics preserved
-    expect(markup).toMatch(/<details[^>]*class="[^"]*workflowDisclosure[^"]*">/);
-    expect(markup).toContain("<summary>");
-    expect(markup).toContain("ขั้นตอนงาน · 10 ขั้นตอน");
-    expect(markup).not.toContain("แสดงเมื่อเปิด");
-    expect(css).toMatch(/\.workflowDisclosure\s*summary\s*\{[^}]*justify-content:flex-start/);
-    expect(css).not.toMatch(/\.workflowDisclosure\s*summary\s*\{[^}]*justify-content:space-between/);
+    expect(markup).not.toContain("workflowDisclosure");
+    expect(markup).not.toContain("ขั้นตอนงาน · 10 ขั้นตอน");
+    expect(css).not.toContain(".workflowDisclosure");
+    expect(css).toContain(".requestFilters{");
   });
 
   it("task toolbar stacks on narrow screens and hides the divider", () => {
