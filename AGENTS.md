@@ -44,7 +44,8 @@ Run commands from the repository root:
 - Type-check: `npm run typecheck`
 - Run the DB/network/browser-free test subset: `npm test -- --exclude "**/*.integration.test.ts"`
 - Run the complete agent ship gate: `npm run verify`
+- Import closure (also part of `verify`): `npm run check:imports` — reads the committed tree (HEAD), not the working tree, and fails when committed code imports a module that is missing from the commit. A failure means `git add` the reported file before committing; do not work around it.
 
-`npm run verify` runs only lint, type-checking, the unit-safe Vitest subset, and the CSS quality check. Do not add or run DB-backed scripts (including `*:db`, `test:position-scope`, or other integration suites) or browser tests (`test:e2e`, `*:browser`, or Playwright) in this ship gate; they require isolated infrastructure, may write database state, or launch a browser. Run those only in their explicitly provisioned gates.
+`npm run verify` runs only lint, type-checking, the unit-safe Vitest subset, the CSS quality check, the import-closure gate above, and its fixture test. Do not add or run DB-backed scripts (including `*:db`, `test:position-scope`, or other integration suites) or browser tests (`test:e2e`, `*:browser`, or Playwright) in this ship gate; they require isolated infrastructure, may write database state, or launch a browser. Run those only in their explicitly provisioned gates.
 
 Definition of Done for an agent handoff: report the artifact path(s), every command actually run, and the last 20 lines of the real command output.
