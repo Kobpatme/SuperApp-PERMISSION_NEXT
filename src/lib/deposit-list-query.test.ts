@@ -1,6 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
 import { PgDialect } from "drizzle-orm/pg-core";
-import { and } from "drizzle-orm";
+import { and, sql } from "drizzle-orm";
+import { getDb } from "@/db";
+import { buildDepositFacetQueries } from "./deposit-list-server";
 import {
   compareDepositListRows, decodeDepositListCursor, depositInstallationSqlPredicate, depositKeysetSqlPredicate,
   depositListQuery, depositListSqlPredicate, depositMoneySql, encodeDepositListCursor,
@@ -120,6 +123,24 @@ describe("guarantee list SQL predicates", () => {
     expect(money.sql).toContain("btrim(");
     expect(money.sql).toContain("translate(");
     expect(money.sql).not.toContain("[eE]");
+  });
+
+  it("groups and orders facets by the selected value instead of repeated parameterized expressions", async () => {
+    const globalDb = globalThis as typeof globalThis & { permissionNextSql?: { end(options?: { timeout?: number }): Promise<void> } };
+    const previousClient = globalDb.permissionNextSql;
+    vi.stubEnv("DATABASE_URL", "postgres://127.0.0.1:5432/fixture");
+    try {
+      const queries = buildDepositFacetQueries(getDb(), sql`true`).map((query) => query.toSQL().sql.replace(/\s+/g, " "));
+      expect(queries).toHaveLength(3);
+      expect(queries[0]).toContain("group by 1 order by 1");
+      expect(queries[1]).toContain("group by 1 order by 1");
+      expect(queries[2]).toContain("group by 1 order by 1 desc");
+    } finally {
+      if (globalDb.permissionNextSql && globalDb.permissionNextSql !== previousClient) await globalDb.permissionNextSql.end({ timeout: 0 });
+      if (previousClient) globalDb.permissionNextSql = previousClient;
+      else delete globalDb.permissionNextSql;
+      vi.unstubAllEnvs();
+    }
   });
 
   it("uses stable keysets across an inserted row and sort-key ties", () => {

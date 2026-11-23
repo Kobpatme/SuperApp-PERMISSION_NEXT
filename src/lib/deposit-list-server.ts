@@ -29,10 +29,13 @@ async function readSummary(tx: DatabaseTransaction, scope: SQL) {
   const installationOutstandingAmount = numeric(row?.installationOutstandingAmount), removalOutstandingAmount = numeric(row?.removalOutstandingAmount), feeAmount = numeric(row?.feeAmount), otherAmount = numeric(row?.otherAmount);
   return { total: row?.totalCount ?? 0, kpis: { totalCount: row?.totalCount ?? 0, activeWorkCount: row?.activeWorkCount ?? 0, completedCount: row?.completedCount ?? 0, nonRefundableCostAmount: feeAmount + otherAmount, feeAmount, otherAmount, installationDepositAmount: numeric(row?.installationDepositAmount), onServiceRemovalAmount: numeric(row?.onServiceRemovalAmount) }, finance: { totalPaymentAmount: numeric(row?.totalPaymentAmount), installationOutstandingAmount, removalOutstandingAmount, totalOutstandingAmount: installationOutstandingAmount + removalOutstandingAmount } };
 }
-async function readFacets(tx: DatabaseTransaction, scope: SQL) {
+export function buildDepositFacetQueries(tx: Pick<DatabaseTransaction, "select">, scope: SQL) {
   const area = sql<string>`coalesce(nullif(btrim(${guaranteeWorkItems.area}),''),${jsonText("area")})`;
   const year = sql<number>`case when ${jsonText("dateReq")} ~ '^\d{4}-\d{2}-\d{2}' then left(${jsonText("dateReq")},4)::int when ${jsonText("dateReq")} ~ '^\d{1,2}/\d{1,2}/\d{4}' then case when substring(${jsonText("dateReq")} from '^\d{1,2}/\d{1,2}/(\d{4})')::int>2400 then substring(${jsonText("dateReq")} from '^\d{1,2}/\d{1,2}/(\d{4})')::int-543 else substring(${jsonText("dateReq")} from '^\d{1,2}/\d{1,2}/(\d{4})')::int end end`;
-  const [owners, areas, years] = await Promise.all([tx.select({ value: jsonText("owner") }).from(guaranteeWorkItems).where(and(scope, sql`${jsonText("owner")}<>''`)).groupBy(jsonText("owner")).orderBy(jsonText("owner")), tx.select({ value: area }).from(guaranteeWorkItems).where(and(scope, sql`${area}<>''`)).groupBy(area).orderBy(area), tx.selectDistinct({ value: year }).from(guaranteeWorkItems).where(and(scope, sql`${year} is not null`)).orderBy(desc(year))]);
+  return [tx.select({ value: jsonText("owner") }).from(guaranteeWorkItems).where(and(scope, sql`${jsonText("owner")}<>''`)).groupBy(sql`1`).orderBy(sql`1`), tx.select({ value: area }).from(guaranteeWorkItems).where(and(scope, sql`${area}<>''`)).groupBy(sql`1`).orderBy(sql`1`), tx.select({ value: year }).from(guaranteeWorkItems).where(and(scope, sql`${year} is not null`)).groupBy(sql`1`).orderBy(desc(sql`1`))] as const;
+}
+async function readFacets(tx: DatabaseTransaction, scope: SQL) {
+  const [owners, areas, years] = await Promise.all(buildDepositFacetQueries(tx, scope));
   return { owners: owners.map(row => String(row.value)), areas: areas.map(row => row.value), years: years.map(row => row.value).filter(Boolean) };
 }
 /** Full filtered result for CSV export; all predicates execute in PostgreSQL. */
