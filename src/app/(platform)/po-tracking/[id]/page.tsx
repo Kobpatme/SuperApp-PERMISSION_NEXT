@@ -21,7 +21,7 @@ export default async function PoTrackingDetailPage({ params }: { params: Promise
   const priceVisible = isAuthorized(access.subject, poPermissions.priceRead);
   return <div data-ui-screen="po-tracking-detail">
     <PageHeader title={`PO ${data.line.poNumber}`} description={`${data.line.materialCode} · ${data.line.description}`}
-      parent={{ label: "ติดตาม PO", href: "/po-tracking" }} />
+      parent={{ label: "ติดตาม PO", href: "/po-tracking" }} breadcrumbMode="parent-only" />
     <PoLineDetail line={{ ...toPoLineViewDto(data.line), importSnapshot: data.line.importSnapshot }} receipts={data.receipts} importRun={data.importRun}
       priceVisible={priceVisible}
       canRecord={isAuthorized(access.subject, poPermissions.receiptRecord)}

@@ -36,7 +36,7 @@ export default async function PoTrackingPage({ searchParams }: { searchParams: P
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
   return <div data-ui-screen="po-tracking">
     <PageHeader title="ติดตาม PO" description="ติดตามใบสั่งซื้อ การรับของ ยอดคงค้าง และ ETA จากข้อมูล PO Pending"
-      parent={{ label: "ภาพรวม", href: "/" }} />
+      parent={{ label: "ภาพรวม", href: "/" }} breadcrumbMode="hidden" />
     {wantsReport && report
       ? <PoTrackingReport report={report} canManage={canCreate} />
       : <PoTrackingList data={clientData} report={report} today={today} canManage={canCreate} />}

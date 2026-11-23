@@ -1,18 +1,22 @@
 import Link from "next/link";
 import { TruncatedText } from "@/components/ui/truncated-text";
 
-export function PageHeader({ title, description, eyebrow, parent, actions, className, rowClassName }: {
- title: string; description?: string; eyebrow?: string; parent?: { label: string; href: string }; actions?: React.ReactNode; className?: string; rowClassName?: string;
+type BreadcrumbMode = "full" | "parent-only" | "hidden";
+
+export function PageHeader({ title, description, eyebrow, parent, actions, className, rowClassName, breadcrumbMode = "full" }: {
+ title: string; description?: string; eyebrow?: string; parent?: { label: string; href: string }; actions?: React.ReactNode; className?: string; rowClassName?: string; breadcrumbMode?: BreadcrumbMode;
 }) {
   return (
     <header className={`page-heading ui-page-header border-b border-[var(--color-border)] pb-2 ${className ?? ""}`.trim()} data-ui="page-header">
       <div className={`page-heading-row flex flex-wrap items-start gap-2 ${rowClassName ?? "justify-between"}`}>
         <div className="page-heading-content min-w-0 flex-1">
-          {parent && (
+          {parent && breadcrumbMode !== "hidden" && (
             <nav aria-label="เส้นทางนำทาง" className="page-heading-breadcrumb flex items-center gap-1 text-xs text-[var(--color-text-muted)]">
               <Link className="underline-offset-4 hover:text-[var(--color-brand)] hover:underline" href={parent.href}>{parent.label}</Link>
-              <span aria-hidden="true"> / </span>
-              <span aria-current="page" className="font-semibold text-[var(--color-text)]">{title}</span>
+              {breadcrumbMode === "full" && <>
+                <span aria-hidden="true"> / </span>
+                <span aria-current="page" className="font-semibold text-[var(--color-text)]">{title}</span>
+              </>}
             </nav>
           )}
           {eyebrow && <p className="eyebrow text-sm font-bold text-[var(--color-brand)]">{eyebrow}</p>}

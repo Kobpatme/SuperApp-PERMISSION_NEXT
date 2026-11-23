@@ -40,7 +40,7 @@ describe("car booking route and workspace composition", () => {
 
     expect((html.match(/<h1/g) ?? []).length).toBe(1);
     expect((html.match(/<header/g) ?? []).length).toBe(1);
-    expect((html.match(/aria-label=\"เส้นทางนำทาง\"/g) ?? []).length).toBe(1);
+    expect((html.match(/aria-label=\"เส้นทางนำทาง\"/g) ?? []).length).toBe(0);
     expect(html).toContain("จองและคืนรถ บันทึกการเดินทาง และรายงานการใช้รถ OSP");
     expect(html).toContain(scope);
     expect(html).toContain("เดือนที่แสดง");

@@ -25,7 +25,7 @@ export default async function NewBuildingPage() {
   const allowedTeams = grants.some((grant) => grant.scope === "ALL") ? rows : rows.filter((team) => scopeTeamIds.has(team.id));
   const canCreateWithoutTeam = grants.some((grant) => grant.scope === "ALL");
   return <div className="building-form-page building-create-page" data-ui-screen="building-create">
-   <PageHeader title={copy.buildingEditor.createTitle} description={copy.buildingEditor.createDescription} parent={{ label: copy.pages.buildings, href: "/buildings" }} className="page-enter" />
+   <PageHeader title={copy.buildingEditor.createTitle} description={copy.buildingEditor.createDescription} parent={{ label: copy.pages.buildings, href: "/buildings" }} breadcrumbMode="parent-only" className="page-enter" />
    <BuildingCreateForm apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} teams={allowedTeams} canCreateWithoutTeam={canCreateWithoutTeam} />
   </div>;
 }

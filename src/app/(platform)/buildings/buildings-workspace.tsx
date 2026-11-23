@@ -247,7 +247,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
 
   return <section className="permission-workspace" data-ui-screen="buildings" data-view={view} aria-label="จัดการข้อมูลอาคาร">
     <header className="permission-toolbar permission-overview-toolbar">
-      <PageHeader parent={{ label: "ภาพรวม", href: "/" }} title="ข้อมูลอาคาร" description="ค้นหาอาคาร ตรวจสอบตำแหน่ง ค่าใช้จ่าย ใบเสนอราคา และเอกสารภายใน" />
+      <PageHeader parent={{ label: "ภาพรวม", href: "/" }} breadcrumbMode="hidden" title="ข้อมูลอาคาร" description="ค้นหาอาคาร ตรวจสอบตำแหน่ง ค่าใช้จ่าย ใบเสนอราคา และเอกสารภายใน" />
       <div className="permission-commandbar" aria-label="เครื่องมือข้อมูลอาคาร">
         <div className="permission-search-actions ui-form-controls">
           <div className="permission-search">
