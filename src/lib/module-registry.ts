@@ -83,7 +83,8 @@ export const modules = defineModuleRegistry([
     purpose: "ติดตามการจัดซื้อและรับของ", repository: "ข้อมูล/PO Pending Max.xlsx",
     accent: "blue", searchTerms: ["po", "pending", "รับของ", "จัดซื้อ", "vendor", "eta"],
     navigationItems: [
-      { href: "/po-tracking", label: "ติดตาม PO", icon: "work", activeMatch: "prefix" },
+      { href: "/po-tracking", label: "ติดตาม PO", icon: "work", activeMatch: "exact" },
+      { href: "/po-tracking/stock", label: "Stock", icon: "info", activeMatch: "prefix" },
     ],
   },
 ]);

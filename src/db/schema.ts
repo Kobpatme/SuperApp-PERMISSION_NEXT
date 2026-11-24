@@ -480,5 +480,31 @@ export const poReceipts = pgTable("po_receipts", {
   check("po_receipts_quantity_check", sql`${t.quantity} > 0`),
   check("po_receipts_void_check", sql`(${t.voidedAt} is null and ${t.voidedBy} is null and ${t.voidReason} is null) or (${t.voidedAt} is not null and ${t.voidedBy} is not null and ${t.voidReason} is not null)`)]);
 
+export const stockImportRuns = pgTable("stock_import_runs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  sourceSystem: text("source_system").notNull(), entityType: text("entity_type").notNull(),
+  sourceFilename: text("source_filename").notNull(), sourceSheet: text("source_sheet").notNull(), fileHash: text("file_hash").notNull(),
+  businessSnapshotDate: date("business_snapshot_date").notNull(), status: text("status").notNull().default("pending"),
+  sourceRowCount: integer("source_row_count").notNull().default(0), importedRowCount: integer("imported_row_count").notNull().default(0),
+  rejectedRowCount: integer("rejected_row_count").notNull().default(0), duplicateRowCount: integer("duplicate_row_count").notNull().default(0),
+  totalsByUnit: jsonb("totals_by_unit").$type<Record<string, string>>().notNull().default({}), approvedBy: text("approved_by").notNull(),
+  startedAt: timestamp("started_at", { withTimezone: true }), importedAt: timestamp("imported_at", { withTimezone: true }),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, t => [uniqueIndex("stock_import_runs_identity_key").on(t.fileHash, t.sourceSheet, t.businessSnapshotDate),
+  check("stock_import_runs_sheet_check", sql`${t.sourceSheet} = 'Data'`)]);
+
+export const stockLocationBalances = pgTable("stock_location_balances", {
+  id: uuid("id").defaultRandom().primaryKey(), importRunId: uuid("import_run_id").notNull().references(() => stockImportRuns.id, { onDelete: "restrict" }),
+  sourceRowNumber: integer("source_row_number").notNull(), sourceId: text("source_id").notNull(), sourceChecksum: text("source_checksum").notNull(),
+  materialCode: text("material_code").notNull(), materialDescription: text("material_description").notNull(), plant: text("plant").notNull(),
+  unrestrictedQty: numeric("unrestricted_qty", { precision: 18, scale: 4 }), unit: text("unit").notNull(), sloc: text("sloc").notNull(),
+  locationDescription: text("location_description"), materialGroup: text("material_group"), type: text("type"),
+  rawPayload: jsonb("raw_payload").$type<Record<string, unknown>>().notNull(), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, t => [uniqueIndex("stock_location_balances_source_key").on(t.importRunId, t.sourceRowNumber),
+  uniqueIndex("stock_location_balances_natural_key").on(t.importRunId, t.materialCode, t.plant, t.sloc, t.unit),
+  index("stock_location_balances_list_idx").on(t.importRunId, t.materialCode, t.unit),
+  index("stock_location_balances_plant_idx").on(t.importRunId, t.plant, t.sloc),
+  index("stock_location_balances_group_idx").on(t.importRunId, t.materialGroup)]);
+
 export type PoLineRow = typeof poLines.$inferSelect;
 export type PoReceiptRow = typeof poReceipts.$inferSelect;
