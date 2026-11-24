@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { StockDetail, StockList } from "./stock-view";
+import { StockDetail, StockList, StockListControls } from "./stock-view";
 import type { StockDetailDto, StockListDto } from "@/modules/po-tracking/stock/service";
 
 const provenance = {
@@ -39,6 +39,7 @@ const listPageSource = readFileSync(new URL("../../../app/(platform)/po-tracking
 const detailPageSource = readFileSync(new URL("../../../app/(platform)/po-tracking/stock/[material]/page.tsx", import.meta.url), "utf8");
 const errorSource = readFileSync(new URL("../../../app/(platform)/po-tracking/stock/error.tsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("./stock.css", import.meta.url), "utf8");
+const centralCss = readFileSync(new URL("../../../styles/ui.css", import.meta.url), "utf8");
 
 function expectNoTechnicalChatter(value: string) {
   for (const label of ["Checksum", "Stock_23-11-26.xlsx", "Data", "15,102", "ปฏิเสธ", "Unrestricted", "Matl Group", "Description (ต้นฉบับ)", "Type (ต้นฉบับ)", "migration", "dry-run"]) {
@@ -76,6 +77,29 @@ describe("stock presentation", () => {
     expectNoTechnicalChatter(html);
   });
 
+  it("renders every Stock detail field as accessible compact rows in the popup variant", () => {
+    const html = renderToStaticMarkup(<StockDetail data={detailData} variant="sheet" />);
+
+    expect(html).toContain('class="stock-detail-cards stock-location-cards"');
+    expect(html).toContain('aria-label="สต็อกตามโรงงานและสถานที่จัดเก็บ"');
+    expect(html).toContain('class="stock-detail-cards stock-po-cards"');
+    for (const value of ["โรงงาน", "P1", "สถานที่จัดเก็บ", "S1", "รายละเอียดสถานที่", "Original label", "ประเภท", "INS", "จำนวน", "2 PC", "PO-1", "3 PC", "ETA", "รอยืนยัน", "สถานะ"]) {
+      expect(html).toContain(value);
+    }
+    expect(html).not.toContain("stock-location-table");
+    expect(html).not.toContain("stock-po-table");
+  });
+
+  it("provides one compact header control cluster without removing GET search and filters", () => {
+    const html = renderToStaticMarkup(<StockListControls data={listData} />);
+
+    expect(html).toContain('class="stock-header-controls"');
+    expect(html).toContain("<strong>วันที่ข้อมูล</strong> 23/11/2569");
+    expect(html).toContain('method="get"');
+    for (const name of ["q", "plant", "sloc", "materialGroup", "unit"]) expect(html).toContain(`name="${name}"`);
+    expect(html).toContain("ตัวกรองเพิ่มเติม");
+  });
+
   it("removes system chatter from Stock shells without changing the access gate", () => {
     const shellCopy = `${listPageSource}\n${detailPageSource}\n${errorSource}`;
 
@@ -95,5 +119,29 @@ describe("stock presentation", () => {
     expect(css).toContain(".stock-table");
     expect(css).toContain(".stock-num");
     expect(css).toContain("@media");
+  });
+
+  it("overrides central and native dialog width constraints for a true mobile fullscreen sheet", () => {
+    expect(centralCss).toContain('.ui-dialog[data-dialog-size="wide"] { width: min(800px, calc(100vw - 32px)); }');
+    expect(centralCss).toContain("margin: 0;");
+    const mobileSheet = css.match(/@media \(max-width: 800px\)[\s\S]*?\.stock-detail-sheet\.ui-dialog\[data-dialog-size="wide"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+
+    for (const declaration of ["inset: 0;", "width: 100vw;", "max-width: 100vw;", "height: 100dvh;", "max-height: 100dvh;", "margin: 0;", "box-sizing: border-box;"]) {
+      expect(mobileSheet).toContain(declaration);
+    }
+  });
+
+  it("keeps popup content width fluid instead of inheriting a fixed table minimum", () => {
+    expect(css).toContain(".stock-detail-sheet .stock-workspace");
+    expect(css).toContain(".stock-detail-cards");
+    expect(css).toMatch(/\.stock-detail-sheet \.stock-workspace\s*\{[^}]*min-width:\s*0;/);
+    expect(css).not.toMatch(/\.stock-detail-sheet[^}]*min-width:\s*720px/);
+  });
+
+  it("composes list controls in the Stock page header and omits their old list rows", () => {
+    expect(listPageSource).toContain("actions={data ? <StockListControls data={data} /> : undefined}");
+    expect(listPageSource).toContain("<StockWorkspace data={data} controlsInHeader />");
+    expect(css).toContain(".stock-page-header");
+    expect(css).toContain(".stock-header-controls");
   });
 });

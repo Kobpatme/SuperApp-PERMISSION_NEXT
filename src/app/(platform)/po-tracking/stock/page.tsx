@@ -5,7 +5,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { getAccessContext } from "@/lib/access";
 import { stockListQuerySchema } from "@/modules/po-tracking/stock/domain";
 import { listStock } from "@/modules/po-tracking/stock/service";
-import { StockList } from "@/features/po-tracking/stock/stock-view";
+import { StockWorkspace } from "@/features/po-tracking/stock/stock-workspace";
+import { StockListControls } from "@/features/po-tracking/stock/stock-view";
 
 export const metadata: Metadata = { title: "สต็อกวัสดุ" };
 
@@ -29,13 +30,15 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
 
   return <div data-ui-screen="po-tracking-stock">
     <PageHeader
+      className="stock-page-header"
       title="สต็อกวัสดุ"
       description="ตรวจสอบจำนวนวัสดุแยกตามวันที่ข้อมูล โรงงาน และสถานที่จัดเก็บ"
       parent={{ label: "ติดตาม PO", href: "/po-tracking" }}
       breadcrumbMode="parent-only"
+      actions={data ? <StockListControls data={data} /> : undefined}
     />
     {data
-      ? <StockList data={data} />
+      ? <StockWorkspace data={data} controlsInHeader />
       : <EmptyState title="ยังไม่มีข้อมูลสต็อกวัสดุ" description="กรุณาติดต่อผู้ดูแลเพื่อเตรียมข้อมูลสต็อกวัสดุ" />}
   </div>;
 }
