@@ -24,6 +24,7 @@ import {
   roleAssignmentDenial,
   scopeContainmentDenial,
   scopeEscalations,
+  selectedTeamIdsByCapability as guardSelectedTeams,
   scopesByCapability as guardScopeCollapse,
   scopeRank as guardScopeRank,
   selfAccessChangeDenial,
@@ -51,6 +52,7 @@ function actorPrivileges(access: AdminAccess): PrivilegeActor {
     isPlatformAdmin: Boolean(access.isPlatformAdmin),
     capabilities: guardCapabilityCodes(grants),
     scopesByCapability: guardScopeCollapse(grants),
+    selectedTeamIdsByCapability: guardSelectedTeams(grants),
   };
 }
 
@@ -87,6 +89,7 @@ async function loadAssignmentPrivileges(userId: string) {
   const rows = await getDb().select({
     id: userRoleAssignments.id, roleId: userRoleAssignments.roleId, source: userRoleAssignments.source, roleCode: roles.code,
     capability: rolePermissions.permissionCode, grantPermission: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType,
+    selectedTeamId: dataScopeGrants.selectedTeamId,
   })
     .from(userRoleAssignments)
     .innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
@@ -94,13 +97,13 @@ async function loadAssignmentPrivileges(userId: string) {
     .leftJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
     .where(and(eq(userRoleAssignments.userId, userId), activeAssignmentWindow(now)));
   const assignments = new Map<string, { id: string; roleId: string; roleCode: string; source: string;
-    capabilities: Set<string>; scopesByCapability: Record<string, DataScopeType> }>();
+    capabilities: Set<string>; scopesByCapability: Record<string, DataScopeType>; selectedTeamIdsByCapability: Record<string, Set<string>> }>();
   for (const row of rows) {
     const key = String(row.id ?? "");
     let assignment = assignments.get(key);
     if (!assignment) {
       assignment = { id: key, roleId: String(row.roleId ?? ""), roleCode: String(row.roleCode ?? ""),
-        source: String(row.source ?? "position"), capabilities: new Set<string>(), scopesByCapability: {} };
+        source: String(row.source ?? "position"), capabilities: new Set<string>(), scopesByCapability: {}, selectedTeamIdsByCapability: {} };
       assignments.set(key, assignment);
     }
     if (!row.capability) continue;
@@ -113,15 +116,22 @@ async function loadAssignmentPrivileges(userId: string) {
     assignment.capabilities.add(row.capability);
     const current = assignment.scopesByCapability[row.capability];
     if (!current || guardScopeRank(scope) > guardScopeRank(current)) assignment.scopesByCapability[row.capability] = scope;
+    if (scope === "SELECTED_TEAMS" && row.selectedTeamId) {
+      (assignment.selectedTeamIdsByCapability[row.capability] ??= new Set()).add(row.selectedTeamId);
+    }
   }
   const list = [...assignments.values()];
+  const selectedTeamGrants = list.flatMap((item) => Object.entries(item.selectedTeamIdsByCapability)
+    .flatMap(([permission, ids]) => [...ids].map((selectedTeamId) => ({ permission, scope: "SELECTED_TEAMS" as const, selectedTeamId }))));
   return {
     isPlatformAdmin: list.some((item) => item.roleCode === PLATFORM_ADMIN_ROLE_CODE),
     capabilities: [...new Set(list.flatMap((item) => [...item.capabilities]))],
     scopesByCapability: guardScopeCollapse(list.flatMap((item) =>
       Object.entries(item.scopesByCapability).map(([permission, scope]) => ({ permission, scope })))),
+    selectedTeamIdsByCapability: guardSelectedTeams(selectedTeamGrants),
     assignments: list.map((item) => ({ id: item.id, roleId: item.roleId, roleCode: item.roleCode, source: item.source,
-      capabilities: [...item.capabilities].sort(), scopesByCapability: item.scopesByCapability })),
+      capabilities: [...item.capabilities].sort(), scopesByCapability: item.scopesByCapability,
+      selectedTeamIdsByCapability: Object.fromEntries(Object.entries(item.selectedTeamIdsByCapability).map(([code, ids]) => [code, [...ids].sort()])) })),
   };
 }
 
@@ -167,6 +177,16 @@ function uniformScopes(capabilities: readonly string[], scopeType: DataScopeType
   return Object.fromEntries(capabilities.map((code) => [code, scopeType]));
 }
 
+function selectedTeamsForCapabilities(capabilities: readonly string[], scopes: Readonly<Record<string, DataScopeType>>,
+  selectedTeamIds: readonly string[]) {
+  return Object.fromEntries(capabilities.filter((code) => scopes[code] === "SELECTED_TEAMS").map((code) => [code, [...selectedTeamIds]]));
+}
+
+function grantPlanContainment(actor: PrivilegeActor) {
+  return actor.isPlatformAdmin ? { isPlatformAdmin: true as const } : { isPlatformAdmin: false as const,
+    scopesByCapability: actor.scopesByCapability, selectedTeamIdsByCapability: actor.selectedTeamIdsByCapability };
+}
+
 function normalizeRoleCode(value: string) {
   return value.trim().toLocaleLowerCase("en-US").replace(/[^a-z0-9_-]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "");
 }
@@ -198,8 +218,14 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
   // inside what the actor holds, otherwise a TEAM-scope administrator could mint a
   // puppet account with ALL-scope access and then use it.
   const positionScope = scopeOf(position.scopeType);
+  const positionTeams = positionScope === "SELECTED_TEAMS"
+    ? await getDb().select({ teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, position.id))
+    : [];
+  const positionTeamIds = positionTeams.map((row) => row.teamId);
+  const positionScopes = uniformScopes(positionCapabilities, positionScope);
   const scopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
-    scopesByCapability: uniformScopes(positionCapabilities, positionScope), defaultScope: positionScope });
+    scopesByCapability: positionScopes,
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, positionScopes, positionTeamIds), defaultScope: positionScope });
   if (scopeDenial) {
     await recordRejectedAdminAction({ actorId: access.userId, action: "user.create", entityType: "profile", reasonCode: scopeDenial.code,
       reason: scopeDenial.message, metadata: { positionId, roleCode: positionRole.code, scopeType: positionScope } });
@@ -222,11 +248,7 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
   }
   if (position.scopeType === "TEAM" && !/^[0-9a-f-]{36}$/i.test(teamId)) return { ok: false, message: "ตำแหน่งนี้ต้องกำหนดทีม" };
   if (teamId && !(await getDb().select({ id: teams.id }).from(teams).where(and(eq(teams.id, teamId), eq(teams.isActive, true))).limit(1)).length) return { ok: false, message: "ไม่พบทีมที่เลือก" };
-  const positionTeams = position.scopeType === "SELECTED_TEAMS"
-    ? await getDb().select({ teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, position.id))
-    : [];
   if (position.scopeType === "SELECTED_TEAMS" && positionTeams.length === 0) return { ok: false, message: "ตำแหน่งนี้ยังไม่ได้เลือกทีมสำหรับขอบเขตหลายทีม" };
-  const positionTeamIds = positionTeams.map((row) => row.teamId);
   try {
     const passwordHash = await hash(password, passwordOptions);
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.create", entityType: "profile", entityId: id,
@@ -269,8 +291,10 @@ export async function createPositionAction(_state: AdminActionState, form: FormD
       reason: positionDenial.message, metadata: { roleId } });
     return { ok: false, message: positionDenial.message };
   }
+  const createPositionScopes = uniformScopes(positionCapabilities, scope.scopeType);
   const positionScopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
-    scopesByCapability: uniformScopes(positionCapabilities, scope.scopeType), defaultScope: scope.scopeType });
+    scopesByCapability: createPositionScopes,
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, createPositionScopes, scope.selectedTeamIds), defaultScope: scope.scopeType });
   if (positionScopeDenial) {
     await recordRejectedAdminAction({ actorId: access.userId, action: "position.create", entityType: "position", reasonCode: positionScopeDenial.code,
       reason: positionScopeDenial.message, metadata: { roleId, scopeType: scope.scopeType } });
@@ -314,8 +338,10 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
       reasonCode: updatePositionDenial.code, reason: updatePositionDenial.message, metadata: { roleId } });
     return { ok: false, message: updatePositionDenial.message };
   }
+  const updatePositionScopes = uniformScopes(positionCapabilities, scope.scopeType);
   const positionScopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
-    scopesByCapability: uniformScopes(positionCapabilities, scope.scopeType), defaultScope: scope.scopeType });
+    scopesByCapability: updatePositionScopes,
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, updatePositionScopes, scope.selectedTeamIds), defaultScope: scope.scopeType });
   if (positionScopeDenial) {
     await recordRejectedAdminAction({ actorId: access.userId, action: "position.update", entityType: "position", entityId: positionId,
       reasonCode: positionScopeDenial.code, reason: positionScopeDenial.message, metadata: { roleId, scopeType: scope.scopeType } });
@@ -365,7 +391,7 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
       .from(userRoleAssignments).innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
       .where(and(inArray(userRoleAssignments.userId, affectedUserIds), activeAssignmentWindow(now)))
     : [];
-  const expiringAssignments = holderAssignments.filter((row) => row.roleId === before.roleId);
+  const expiringAssignments = holderAssignments.filter((row) => row.roleId === before.roleId && row.source === "position");
   const holdersWithRoleChange = grantsPlatformAdmin
     ? affectedUserIds
     : [...new Set(expiringAssignments.map((row) => row.userId))];
@@ -394,7 +420,7 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
       // The revocation itself: every live assignment the holders hold on the old role
       // must stop being in force, not just lose its session.
       await tx.update(userRoleAssignments).set({ validUntil: now })
-        .where(and(eq(userRoleAssignments.roleId, before.roleId), inArray(userRoleAssignments.userId, affectedUserIds),
+        .where(and(eq(userRoleAssignments.roleId, before.roleId), eq(userRoleAssignments.source, "position"), inArray(userRoleAssignments.userId, affectedUserIds),
           lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now))));
     }
     if (grantsPlatformAdmin && affectedUserIds.length) {
@@ -402,7 +428,8 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
       // their membership of the new role exists, so it is written here rather than
       // being implied by the position row.
       const grantValues = buildGrantValues({ capabilityCodes: positionCapabilities,
-        defaultScope: { scopeType: scope.scopeType, selectedTeamIds: scope.selectedTeamIds }, overrides: [] });
+        defaultScope: { scopeType: scope.scopeType, selectedTeamIds: scope.selectedTeamIds }, overrides: [],
+        containment: grantPlanContainment(actor) });
       for (const userId of affectedUserIds) {
         const [assignment] = await tx.insert(userRoleAssignments).values({ userId, roleId, teamId: null, source: "position", createdBy: access.userId })
           .returning({ id: userRoleAssignments.id });
@@ -693,13 +720,15 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
   const nextIsPlatformAdmin = status === "active" && position.roleCode === PLATFORM_ADMIN_ROLE_CODE;
   const nextScopes: Record<string, DataScopeType> = Object.fromEntries(roleCapabilityCodes.map((code) => [code, requestedScope.scopeType]));
   for (const override of scopeOverrides) nextScopes[override.permissionCode] = override.scopeType;
+  const nextSelectedTeamIds = selectedTeamsForCapabilities(roleCapabilityCodes, nextScopes, requestedScope.selectedTeamIds);
   const confirmEmail = String(form.get("confirmEmail") || "");
   const privilegedReason = String(form.get("reason") || "");
 
   if (userId === access.userId) {
     // Reducing your own access stays allowed; widening it or becoming root does not.
     const selfDenial = selfAccessChangeDenial({ actor, next: { isPlatformAdmin: nextIsPlatformAdmin,
-      capabilities: status === "active" ? roleCapabilityCodes : [], scopesByCapability: nextScopes, defaultScope: requestedScope.scopeType } });
+      capabilities: status === "active" ? roleCapabilityCodes : [], scopesByCapability: nextScopes,
+      selectedTeamIdsByCapability: nextSelectedTeamIds, defaultScope: requestedScope.scopeType } });
     if (selfDenial) {
       await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
         reasonCode: selfDenial.code, reason: selfDenial.message, metadata: { roleCode: position.roleCode, status } });
@@ -715,7 +744,7 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     // Same rule as access-request approval: the capability may be shared, but the
     // data scope attached to it must stay inside the actor's own scope.
     const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilityCodes,
-      scopesByCapability: nextScopes, defaultScope: requestedScope.scopeType });
+      scopesByCapability: nextScopes, selectedTeamIdsByCapability: nextSelectedTeamIds, defaultScope: requestedScope.scopeType });
     if (scopeDenial) {
       await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
         reasonCode: scopeDenial.code, reason: scopeDenial.message,
@@ -731,10 +760,11 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     const currentScopeEscalations = actor.isPlatformAdmin ? [] : scopeEscalations(actor, {
       capabilities: targetPrivileges.capabilities,
       scopesByCapability: targetPrivileges.scopesByCapability,
+      selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability,
       defaultScope: "OWN",
     });
     const currentScopeDenial = actor.isPlatformAdmin ? null : scopeContainmentDenial({ actor, capabilities: targetPrivileges.capabilities,
-      scopesByCapability: targetPrivileges.scopesByCapability, defaultScope: "OWN" });
+      scopesByCapability: targetPrivileges.scopesByCapability, selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability, defaultScope: "OWN" });
     if (currentMissing.length || currentScopeDenial) {
       const scopeDetails = currentScopeEscalations.map((code) =>
         `${code} (บัญชีมี ${targetPrivileges.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);
@@ -776,15 +806,13 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
       if (!other) return { ok: false, message: "เปลี่ยนสิทธิ์ของตนเองจะทำให้ไม่เหลือทางจัดการสิทธิ์ ต้องให้ผู้ดูแลระบบอีกคนยืนยัน" };
     }
   }
+  const assignmentNow = new Date();
   const beforeGrants = await getDb().select({ permissionCode: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType, selectedTeamId: dataScopeGrants.selectedTeamId })
     .from(userRoleAssignments).innerJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
-    .where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil), eq(userRoleAssignments.source, "position")));
-  // Grants created by approving an access request are real grants. If re-saving
-  // this user's access left them alive, the UI would say every session was revoked
-  // while the user kept the elevated rights, so the edit replaces all of them.
-  const replacedAssignments = await getDb().select({ id: userRoleAssignments.id, source: userRoleAssignments.source, roleId: userRoleAssignments.roleId })
+    .where(and(eq(userRoleAssignments.userId, userId), eq(userRoleAssignments.source, "position"), activeAssignmentWindow(assignmentNow)));
+  const preservedAssignments = await getDb().select({ id: userRoleAssignments.id, source: userRoleAssignments.source, roleId: userRoleAssignments.roleId })
     .from(userRoleAssignments)
-    .where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil), ne(userRoleAssignments.source, "position")));
+    .where(and(eq(userRoleAssignments.userId, userId), ne(userRoleAssignments.source, "position"), activeAssignmentWindow(assignmentNow)));
 
   const removesAdminAccess = before.roleCode === "platform_admin" && (position.roleCode !== "platform_admin" || status !== "active");
   const normalizedTeamId = teamId || null;
@@ -803,8 +831,9 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.access.update", entityType: "profile",
       entityId: userId, requestId: crypto.randomUUID(), before: { ...before, currentAssignments: targetPrivileges.assignments }, after,
       metadata: { sessionsRevoked: accessChanged || statusChanged,
-        ...(accessChanged ? { expiredAssignments: targetPrivileges.assignments } : {}),
-        ...(replacedAssignments.length ? { replacedAssignments: replacedAssignments.map((row) => ({ id: row.id, source: row.source, roleId: row.roleId })) } : {}),
+        ...(accessChanged && targetPrivileges.assignments.some((item) => item.source === "position")
+          ? { expiredAssignments: targetPrivileges.assignments.filter((item) => item.source === "position") } : {}),
+        ...(preservedAssignments.length ? { preservedAssignments: preservedAssignments.map((row) => ({ id: row.id, source: row.source, roleId: row.roleId })) } : {}),
         ...(privilegedReason ? { privilegedReason } : {}) } } }, async (tx) => {
       const now = new Date();
       // The DB-level platform_admin assignment guard reads the acting identity.
@@ -818,25 +847,26 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
       }
       await tx.update(profiles).set({ email, displayName, employeeCode: employeeCode || null, status, positionId, updatedAt: now }).where(eq(profiles.id, userId));
       if (accessChanged) {
-        // Every grant the account holds is replaced by the assignment saved here,
-        // whatever created it (position, an approved access request, or a manual
-        // grant). Leaving a non-position grant alive was a silent privilege
-        // retention: the audit claimed the sessions were revoked, the rights were not.
-        await tx.update(userRoleAssignments).set({ validUntil: now }).where(and(eq(userRoleAssignments.userId, userId), isNull(userRoleAssignments.validUntil)));
+        // Replace only position-managed access. Manual and approved-request grants
+        // remain independent, while every active/time-boxed position row is closed
+        // before the single replacement is inserted.
+        await tx.update(userRoleAssignments).set({ validUntil: now }).where(and(eq(userRoleAssignments.userId, userId),
+          eq(userRoleAssignments.source, "position"), activeAssignmentWindow(now)));
         await tx.delete(userTeams).where(eq(userTeams.userId, userId));
         if (normalizedTeamId) await tx.insert(userTeams).values({ userId, teamId: normalizedTeamId, isPrimary: true });
         const [assignment] = await tx.insert(userRoleAssignments).values({ userId, roleId: position.roleId, teamId: normalizedTeamId, source: "position", createdBy: access.userId })
           .returning({ id: userRoleAssignments.id });
-        const grantValues = buildGrantValues({ capabilityCodes: roleCapabilityCodes, defaultScope: requestedScope, overrides: scopeOverrides });
+        const grantValues = buildGrantValues({ capabilityCodes: roleCapabilityCodes, defaultScope: requestedScope, overrides: scopeOverrides,
+          containment: grantPlanContainment(actor) });
         if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId: assignment.id })));
       }
       if ((accessChanged || statusChanged) && userId !== access.userId) await revokeUserSessions(tx, userId, "admin_revoked");
     });
     revalidatePath("/admin");
-    const replacedNote = accessChanged && replacedAssignments.length
-      ? ` สิทธิ์ที่ได้จากการอนุมัติคำขอเดิม ${replacedAssignments.length} รายการถูกแทนที่แล้ว`
+    const preservedNote = accessChanged && preservedAssignments.length
+      ? ` สิทธิ์อิสระจากคำขอหรือการกำหนดด้วยตนเอง ${preservedAssignments.length} รายการถูกคงไว้`
       : "";
-    return { ok: true, message: `บันทึกข้อมูลและสิทธิ์ของ ${displayName} แล้ว${replacedNote}` };
+    return { ok: true, message: `บันทึกข้อมูลและสิทธิ์ของ ${displayName} แล้ว${preservedNote}` };
   } catch (error) {
     if (error instanceof Error && error.message === "LAST_PLATFORM_ADMIN") return { ok: false, message: "ไม่สามารถลดสิทธิ์ผู้ดูแลระบบคนสุดท้ายได้" };
     console.error("Unable to update user access", error);
@@ -900,10 +930,12 @@ export async function unlockUserLockoutAction(_state: AdminActionState, form: Fo
   const currentScopeEscalations = actor.isPlatformAdmin ? [] : scopeEscalations(actor, {
     capabilities: targetPrivileges.capabilities,
     scopesByCapability: targetAssignments.scopesByCapability,
+    selectedTeamIdsByCapability: targetAssignments.selectedTeamIdsByCapability,
     defaultScope: "OWN",
   });
   const currentScopeDenial = actor.isPlatformAdmin ? null : scopeContainmentDenial({ actor,
-    capabilities: targetPrivileges.capabilities, scopesByCapability: targetAssignments.scopesByCapability, defaultScope: "OWN" });
+    capabilities: targetPrivileges.capabilities, scopesByCapability: targetAssignments.scopesByCapability,
+    selectedTeamIdsByCapability: targetAssignments.selectedTeamIdsByCapability, defaultScope: "OWN" });
   if (!actor.isPlatformAdmin && (targetPrivileges.isPlatformAdmin || currentMissing.length || currentScopeDenial)) {
     const scopeDetails = currentScopeEscalations.map((code) =>
       `${code} (บัญชีมี ${targetAssignments.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);

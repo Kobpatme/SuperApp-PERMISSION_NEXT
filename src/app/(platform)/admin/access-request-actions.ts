@@ -14,7 +14,9 @@ import { createNotification } from "@/lib/notifications";
 import { accessDecisionNotification, dataScopeLabel, validateAccessDecision, validateAccessReason } from "@/lib/access-request-domain";
 import { parseAssignmentScope, parseCapabilityScopeOverrides } from "@/lib/admin-access-contract";
 import { buildGrantValues, unsupportedFallbackScope } from "@/lib/assignment-grant-plan";
-import { accessRequestApprovalDenial, capabilityCodes as guardCapabilityCodes, scopesByCapability as guardScopesByCapability, type PrivilegeActor } from "@/lib/admin-privilege-guard";
+import { accessRequestApprovalDenial, capabilityCodes as guardCapabilityCodes,
+  scopesByCapability as guardScopesByCapability, selectedTeamIdsByCapability as guardSelectedTeams,
+  type PrivilegeActor } from "@/lib/admin-privilege-guard";
 import type { AdminActionState } from "./actions";
 
 const uuidPattern = /^[0-9a-f-]{36}$/i;
@@ -82,8 +84,8 @@ async function auditRejectedDecision(actorId: string, requestId: string, error: 
  * Approval grants the chosen role, its data scope and any per-capability scope in
  * the same transaction as the decision, the notification and the audit entry.
  * The grant is stored with source "access_request" so it is attributable to this
- * decision; an administrator who later re-saves the user's access replaces every
- * grant the account holds, so a copy of the same rights is never silently retained.
+ * decision. Later position edits preserve this independent assignment and report it
+ * as retained in the audit metadata.
  *
  * An approver can never approve their own request, grant more than they hold, or
  * hand out platform_admin; a dedicated capability gates the queue.
@@ -95,7 +97,8 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
   }
   const grants = access.subject?.grants ?? [];
   const actor: PrivilegeActor = { userId: access.userId, isPlatformAdmin: Boolean(access.isPlatformAdmin),
-    capabilities: guardCapabilityCodes(grants), scopesByCapability: guardScopesByCapability(grants) };
+    capabilities: guardCapabilityCodes(grants), scopesByCapability: guardScopesByCapability(grants),
+    selectedTeamIdsByCapability: guardSelectedTeams(grants) };
   const requestId = String(form.get("requestId") || "");
   if (!uuidPattern.test(requestId)) return { ok: false, message: "ไม่พบคำขอที่ต้องการพิจารณา" };
   const decision = String(form.get("decision") || "");
@@ -152,13 +155,18 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
       // The approver may grant only what they already hold, and never platform_admin.
       const requestedScopes: Record<string, DataScopeType> = Object.fromEntries(capabilityCodes.map((code) => [code, requestedScope.scopeType]));
       for (const override of scopeOverrides) requestedScopes[override.permissionCode] = override.scopeType;
+      const requestedSelectedTeams = Object.fromEntries(capabilityCodes.filter((code) => requestedScopes[code] === "SELECTED_TEAMS")
+        .map((code) => [code, [...requestedScope.selectedTeamIds]]));
       const approvalDenial = accessRequestApprovalDenial({ actor, requesterId: request.requesterId, roleCode: role.code,
-        roleCapabilities: capabilityCodes, scopesByCapability: requestedScopes, defaultScope: requestedScope.scopeType });
+        roleCapabilities: capabilityCodes, scopesByCapability: requestedScopes,
+        selectedTeamIdsByCapability: requestedSelectedTeams, defaultScope: requestedScope.scopeType });
       if (approvalDenial) throw new Error(`GUARD|${approvalDenial.code}|${approvalDenial.message}`);
       const [assignment] = await tx.insert(userRoleAssignments).values({ userId: request.requesterId, roleId: role.id,
         teamId: requestedScope.scopeType === "TEAM" ? teamId : null, source: "access_request", createdBy: access.userId })
         .returning({ id: userRoleAssignments.id });
-      const grantValues = buildGrantValues({ capabilityCodes, defaultScope: requestedScope, overrides: scopeOverrides });
+      const grantValues = buildGrantValues({ capabilityCodes, defaultScope: requestedScope, overrides: scopeOverrides,
+        containment: actor.isPlatformAdmin ? { isPlatformAdmin: true } : { isPlatformAdmin: false,
+          scopesByCapability: actor.scopesByCapability, selectedTeamIdsByCapability: actor.selectedTeamIdsByCapability } });
       if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId: assignment.id })));
       await tx.update(accessRequests).set({ status: "approved", decidedBy: access.userId, decidedAt, decisionNote: validated.note, grantedRoleId: role.id }).where(eq(accessRequests.id, requestId));
       await revokeUserSessions(tx, request.requesterId, "admin_revoked");

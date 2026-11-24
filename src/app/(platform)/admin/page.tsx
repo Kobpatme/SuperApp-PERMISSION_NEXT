@@ -124,7 +124,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const current = sections.find(item=>item.id===params.section) ?? sections[0];
   return (
     <div className="admin-page" data-ui-screen="admin">
-      <PageHeader title="ผู้ดูแลระบบ" description="การจัดการภายในแอป: บัญชี สิทธิ์ และการตั้งค่าพื้นที่ทำงาน" parent={{ label: "ภาพรวม", href: "/" }} actions={permissionsGranted.users ? <ButtonLink variant="primary" href="/admin/car-booking">สิทธิ์ระบบจองรถ</ButtonLink> : undefined} />
+      <PageHeader title="ผู้ดูแลระบบ" description="การจัดการภายในแอป: บัญชี สิทธิ์ และการตั้งค่าพื้นที่ทำงาน" parent={{ label: "ภาพรวม", href: "/" }} actions={<>{canReadUsers && <ButtonLink variant="primary" href="/admin/users">จัดการผู้ใช้</ButtonLink>}{permissionsGranted.users && <ButtonLink variant="secondary" href="/admin/car-booking">สิทธิ์ระบบจองรถ</ButtonLink>}</>} />
       <div className="admin-layout">
         <nav className="admin-navigation" aria-label="ส่วนจัดการระบบ">
           {[...new Set(sections.map(item => item.group))].map(group => (

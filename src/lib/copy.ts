@@ -31,6 +31,7 @@ export const copy = {
   },
   pages: {
       admin: "ผู้ดูแลระบบ",
+      admin_users: "ผู้ดูแลระบบ · ผู้ใช้",
       buildings_map: "แผนที่อาคาร",
       buildings_new: "เพิ่มอาคาร",
       buildings: "ข้อมูลอาคาร",

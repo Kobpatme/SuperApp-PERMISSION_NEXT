@@ -116,8 +116,8 @@ function install(script: SelectStep[]) {
   };
 }
 
-function grant(permission: string, scope: "OWN" | "TEAM" | "SELECTED_TEAMS" | "ALL") {
-  return { permission, scope };
+function grant(permission: string, scope: "OWN" | "TEAM" | "SELECTED_TEAMS" | "ALL", selectedTeamId?: string) {
+  return { permission, scope, selectedTeamId };
 }
 
 function actorAccess(input: { grants: ReturnType<typeof grant>[]; isPlatformAdmin?: boolean; userId?: string }) {
@@ -202,6 +202,31 @@ describe("F1: grants to another account are scope-contained", () => {
     expect(result.message).toContain("ขอบเขตข้อมูล");
     expect(rejectedAudits("user.create")[0].metadata).toMatchObject({ reasonCode: "SCOPE_NOT_CONTAINED" });
     expect(mocks.writes.filter((write) => write.kind === "insert")).toHaveLength(0);
+  });
+});
+
+describe("G5: direct selected-team mutation containment", () => {
+  it("rejects a peer-team request with no mutation side effects", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "SELECTED_TEAMS", TEAM_ID)] });
+    const peerTeamId = "77777777-7777-4777-8777-777777777777";
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "SELECTED_TEAMS", roleCode: "viewer" }] },
+      { table: "position_selected_teams", rows: [{ teamId: TEAM_ID }] },
+      { table: "teams", rows: [{ id: peerTeamId }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: null, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", status: "active", scopeType: "SELECTED_TEAMS", selectedTeamId: peerTeamId,
+    }));
+    expect(result.ok).toBe(false);
+    expect(rejectedAudits("user.access.update")[0].metadata).toMatchObject({ reasonCode: "SELECTED_TEAMS_NOT_CONTAINED" });
+    expect(mocks.writes).toHaveLength(0);
+    expect(mocks.revokes).toHaveLength(0);
   });
 });
 
@@ -356,8 +381,8 @@ describe("A1: a position's platform_admin revocation actually expires the holder
   });
 });
 
-describe("F3: changing access revokes grants created by access-request approval", () => {
-  it("expires every assignment source, not only the position one", async () => {
+describe("F3: changing position access preserves independent grants", () => {
+  it("expires only position assignments and audits preserved access-request grants", async () => {
     const { updateUserAccessAction } = await import("./actions");
     mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
     install([
@@ -365,10 +390,17 @@ describe("F3: changing access revokes grants created by access-request approval"
       { table: "role_permissions", rows: [{ code: "work.task.read" }] },
       { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
         positionId: null, teamId: null, roleCode: null, assignmentRoleId: null }] },
-      { table: "user_role_assignments", rows: [{ id: "assignment-approved", roleId: ROLE_ID, source: "access_request",
-        roleCode: "viewer", capability: "work.task.read", grantPermission: null, scopeType: "OWN" }] },
+      { table: "user_role_assignments", rows: [
+        { id: "assignment-approved", roleId: ROLE_ID, source: "access_request", roleCode: "viewer",
+          capability: "work.task.read", grantPermission: null, scopeType: "OWN" },
+        { id: "assignment-manual", roleId: OTHER_ROLE_ID, source: "manual", roleCode: "manual_viewer",
+          capability: "work.task.read", grantPermission: null, scopeType: "OWN" },
+      ] },
       { table: "user_role_assignments", rows: [{ permissionCode: null, scopeType: "OWN", selectedTeamId: null }] },
-      { table: "user_role_assignments", rows: [{ id: "assignment-approved", source: "access_request", roleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [
+        { id: "assignment-approved", source: "access_request", roleId: ROLE_ID },
+        { id: "assignment-manual", source: "manual", roleId: OTHER_ROLE_ID },
+      ] },
       { table: "position_selected_teams", rows: [] },
     ]);
     mocks.returning = [{ id: "assignment-new" }];
@@ -377,20 +409,25 @@ describe("F3: changing access revokes grants created by access-request approval"
       teamId: "", status: "active", scopeType: "OWN",
     }));
     expect(result.ok).toBe(true);
-    expect(result.message).toContain("แทนที่");
+    expect(result.message).toContain("คงไว้");
     const expiry = mocks.writes.find((write) => write.kind === "update" && write.table === "user_role_assignments");
     expect(expiry).toBeDefined();
     const where = sqlText(expiry?.where);
     expect(where).toContain("valid_until");
-    expect(where).not.toContain("source");
+    expect(where).toContain("valid_from");
+    expect(where).toContain("source");
     expect(mocks.audits.find((audit) => audit.action === "user.access.update")?.metadata)
-      .toMatchObject({ replacedAssignments: [{ id: "assignment-approved", source: "access_request", roleId: ROLE_ID }] });
-    // A reviewer must be able to reconstruct what the edit removed, not only what it set.
+      .toMatchObject({ preservedAssignments: [
+        { id: "assignment-approved", source: "access_request", roleId: ROLE_ID },
+        { id: "assignment-manual", source: "manual", roleId: OTHER_ROLE_ID },
+      ] });
+    // Independent assignments stay effective and are not reported as removed.
     const audit = mocks.audits.find((item) => item.action === "user.access.update");
-    const removedAssignment = expect.objectContaining({ roleCode: "viewer", capabilities: ["work.task.read"],
+    const preservedAssignment = expect.objectContaining({ roleCode: "viewer", source: "access_request", capabilities: ["work.task.read"],
       scopesByCapability: { "work.task.read": "OWN" } });
-    expect(audit?.before).toMatchObject({ currentAssignments: [removedAssignment] });
-    expect(audit?.metadata).toMatchObject({ expiredAssignments: [removedAssignment] });
+    expect(audit?.before).toMatchObject({ currentAssignments: expect.arrayContaining([preservedAssignment,
+      expect.objectContaining({ source: "manual", roleCode: "manual_viewer" })]) });
+    expect(audit?.metadata).not.toHaveProperty("expiredAssignments");
   });
 });
 

@@ -19,6 +19,8 @@ export type PrivilegeActor = {
   capabilities: readonly string[];
   /** Widest data scope the actor holds for each capability. */
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  /** Resolved SELECTED_TEAMS membership per capability from active grants. */
+  selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
 };
 
 export type PrivilegeTarget = {
@@ -53,6 +55,19 @@ export function scopesByCapability(grants: ReadonlyArray<{ permission: string; s
     const current = result[grant.permission];
     if (!current || scopeRank(grant.scope) > scopeRank(current)) result[grant.permission] = grant.scope;
   }
+  return result;
+}
+
+export function selectedTeamIdsByCapability(
+  grants: ReadonlyArray<{ permission: string; scope: DataScopeType; selectedTeamId?: string }>,
+) {
+  const result: Record<string, string[]> = {};
+  for (const grant of grants) {
+    if (grant.scope !== "SELECTED_TEAMS" || !grant.selectedTeamId) continue;
+    const ids = result[grant.permission] ?? (result[grant.permission] = []);
+    if (!ids.includes(grant.selectedTeamId)) ids.push(grant.selectedTeamId);
+  }
+  for (const ids of Object.values(result)) ids.sort();
   return result;
 }
 
@@ -96,6 +111,7 @@ export type NextAccess = {
   capabilities: readonly string[];
   /** Scope requested per capability; omitted capabilities use `defaultScope`. */
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   defaultScope?: DataScopeType;
 };
 
@@ -114,7 +130,8 @@ export function selfAccessChangeDenial(input: { actor: PrivilegeActor; next: Nex
   if (added.length) {
     return { code: "SELF_CAPABILITY_ESCALATION", message: `เปลี่ยนสิทธิ์ของตนเองให้สูงขึ้นไม่ได้ (เพิ่มความสามารถ: ${formatCodes(added)})` };
   }
-  const widened = scopeEscalations(actor, { capabilities: next.capabilities, scopesByCapability: next.scopesByCapability, defaultScope: next.defaultScope });
+  const widened = scopeEscalations(actor, { capabilities: next.capabilities, scopesByCapability: next.scopesByCapability,
+    selectedTeamIdsByCapability: next.selectedTeamIdsByCapability, defaultScope: next.defaultScope });
   if (widened.length) {
     return { code: "SELF_SCOPE_ESCALATION", message: `ขยายขอบเขตข้อมูลของตนเองเกินกว่าที่มีอยู่ไม่ได้: ${formatCodes(widened)}` };
   }
@@ -124,7 +141,8 @@ export function selfAccessChangeDenial(input: { actor: PrivilegeActor; next: Nex
 /** Capability codes whose requested scope rank exceeds the actor's own scope for that capability. */
 export function scopeEscalations(
   actor: PrivilegeActor,
-  requested: { capabilities: readonly string[]; scopesByCapability?: Readonly<Record<string, DataScopeType>>; defaultScope?: DataScopeType },
+  requested: { capabilities: readonly string[]; scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+    selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>; defaultScope?: DataScopeType },
 ) {
   if (actor.isPlatformAdmin) return [];
   const actorScopes = actor.scopesByCapability ?? {};
@@ -133,30 +151,33 @@ export function scopeEscalations(
     if (!requestedScope) return false;
     const actorScope = actorScopes[code];
     if (!actorScope) return scopeRank(requestedScope) > scopeRank("OWN");
-    return scopeRank(requestedScope) > scopeRank(actorScope);
+    if (scopeRank(requestedScope) > scopeRank(actorScope)) return true;
+    if (requestedScope !== "SELECTED_TEAMS" || actorScope === "ALL") return false;
+    const requestedIds = requested.selectedTeamIdsByCapability?.[code] ?? [];
+    const actorIds = new Set(actor.selectedTeamIdsByCapability?.[code] ?? []);
+    return requestedIds.length === 0 || requestedIds.some((id) => !actorIds.has(id));
   });
 }
 
-/**
- * Containment for grants made to someone else (access-request approval, manual grant).
- *
- * LIMITATION — this compares the scope RANK per capability, never the selected team
- * SET. An actor holding SELECTED_TEAMS for teams {A} can therefore grant
- * SELECTED_TEAMS to someone scoped to teams {B}: same rank, different set. Closing
- * that needs the grant's `selected_team_id` content in the actor's own effective
- * grants, which the RBAC model does not resolve today. Do not treat a pass here as
- * full containment; see the follow-up note at the end of this file.
- */
+/** Containment for grants made to someone else, including selected-team sets. */
 export function scopeContainmentDenial(input: {
   actor: PrivilegeActor;
   capabilities: readonly string[];
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   defaultScope?: DataScopeType;
 }): GuardFailure | null {
-  const widened = scopeEscalations(input.actor, { capabilities: input.capabilities, scopesByCapability: input.scopesByCapability, defaultScope: input.defaultScope });
+  const widened = scopeEscalations(input.actor, { capabilities: input.capabilities, scopesByCapability: input.scopesByCapability,
+    selectedTeamIdsByCapability: input.selectedTeamIdsByCapability, defaultScope: input.defaultScope });
   if (!widened.length) return null;
   const first = widened[0];
   const requestedScope = input.scopesByCapability?.[first] ?? input.defaultScope ?? "OWN";
+  if (requestedScope === "SELECTED_TEAMS" && input.actor.scopesByCapability?.[first] === "SELECTED_TEAMS") {
+    const actorIds = new Set(input.actor.selectedTeamIdsByCapability?.[first] ?? []);
+    const extra = (input.selectedTeamIdsByCapability?.[first] ?? []).filter((id) => !actorIds.has(id));
+    return { code: "SELECTED_TEAMS_NOT_CONTAINED",
+      message: `ให้ขอบเขตทีมที่เลือกไม่ได้ เพราะมีทีมที่อยู่นอกสิทธิ์ของคุณ: ${formatCodes(extra.length ? extra : ["ไม่พบทีมที่อนุญาต"])}` };
+  }
   return {
     code: "SCOPE_NOT_CONTAINED",
     message: `ให้ขอบเขตข้อมูล ${scopeLabelTh(requestedScope)} ไม่ได้ เพราะคุณเองไม่มีขอบเขตระดับนั้น`,
@@ -273,6 +294,7 @@ export function accessRequestApprovalDenial(input: {
   roleCode: string;
   roleCapabilities: readonly string[];
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+  selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   defaultScope: DataScopeType;
 }): GuardFailure | null {
   const { actor, requesterId, roleCode, roleCapabilities, defaultScope } = input;
@@ -287,23 +309,8 @@ export function accessRequestApprovalDenial(input: {
   if (missing.length) {
     return { code: "ACCESS_REQUEST_NOT_CONTAINED", message: `อนุมัติไม่ได้ เพราะบทบาทที่ให้มีความสามารถที่คุณไม่มี: ${formatCodes(missing)}` };
   }
-  const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilities, scopesByCapability: input.scopesByCapability, defaultScope });
+  const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilities, scopesByCapability: input.scopesByCapability,
+    selectedTeamIdsByCapability: input.selectedTeamIdsByCapability, defaultScope });
   if (scopeDenial) return { code: "ACCESS_REQUEST_SCOPE_NOT_CONTAINED", message: scopeDenial.message };
   return null;
 }
-
-/**
- * FOLLOW-UP (open, intentionally not modelled here) — scope containment is a rank test.
- *
- * `scopeContainmentDenial` / `scopeEscalations` compare `scopeRank` per capability:
- * OWN < TEAM < SELECTED_TEAMS < ALL. They do not compare the SET of teams a
- * SELECTED_TEAMS grant names, so "grant SELECTED_TEAMS for teams I do not hold" passes
- * as contained. Fixing that requires carrying `data_scope_grants.selected_team_id`
- * through the actor's effective grants (and widening `PrivilegeActor`), which is a
- * model change outside this hotfix. Until then, treat containment as a rank ceiling,
- * not full containment — see `admin-privilege-guard.test.ts`
- * ("documents the SELECTED_TEAMS set limitation").
- */
-export const ADMIN_PRIVILEGE_GUARD_FOLLOW_UPS = [
-  "Scope containment compares scope rank per capability, not the selected team set: SELECTED_TEAMS for one team set can be granted by an actor holding SELECTED_TEAMS for a different set.",
-] as const;

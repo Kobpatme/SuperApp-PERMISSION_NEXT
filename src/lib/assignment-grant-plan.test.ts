@@ -4,12 +4,12 @@ import { buildGrantValues, unsupportedFallbackScope } from "@/lib/assignment-gra
 
 describe("assignment grant plan", () => {
   it("keeps one default row when no capability is narrowed", () => {
-    expect(buildGrantValues({ capabilityCodes: ["core.user.manage"], defaultScope: { scopeType: "ALL", selectedTeamIds: [] }, overrides: [] }))
+    expect(buildGrantValues({ capabilityCodes: ["core.user.manage"], defaultScope: { scopeType: "ALL", selectedTeamIds: [] }, overrides: [], containment: { isPlatformAdmin: true } }))
       .toEqual([{ permissionCode: null, scopeType: "ALL" }]);
   });
 
   it("expands a selected-team default into one row per team", () => {
-    expect(buildGrantValues({ capabilityCodes: ["core.user.manage"], defaultScope: { scopeType: "SELECTED_TEAMS", selectedTeamIds: ["t1", "t2"] }, overrides: [] }))
+    expect(buildGrantValues({ capabilityCodes: ["core.user.manage"], defaultScope: { scopeType: "SELECTED_TEAMS", selectedTeamIds: ["t1", "t2"] }, overrides: [], containment: { isPlatformAdmin: true } }))
       .toEqual([
         { permissionCode: null, scopeType: "SELECTED_TEAMS", selectedTeamId: "t1" },
         { permissionCode: null, scopeType: "SELECTED_TEAMS", selectedTeamId: "t2" },
@@ -21,6 +21,7 @@ describe("assignment grant plan", () => {
       capabilityCodes: ["core.user.manage", "core.role.manage"],
       defaultScope: { scopeType: "ALL", selectedTeamIds: [] },
       overrides: [{ permissionCode: "core.role.manage", scopeType: "OWN" }],
+      containment: { isPlatformAdmin: true },
     })).toEqual([
       { permissionCode: "core.user.manage", scopeType: "ALL" },
       { permissionCode: "core.role.manage", scopeType: "OWN" },
@@ -32,7 +33,17 @@ describe("assignment grant plan", () => {
       capabilityCodes: ["core.user.manage"],
       defaultScope: { scopeType: "ALL", selectedTeamIds: ["t1"] },
       overrides: [{ permissionCode: "core.user.manage", scopeType: "SELECTED_TEAMS" }],
+      containment: { isPlatformAdmin: true },
     })).toEqual([{ permissionCode: "core.user.manage", scopeType: "SELECTED_TEAMS", selectedTeamId: "t1" }]);
+  });
+
+  it("rejects selected teams outside the actor's resolved set", () => {
+    expect(() => buildGrantValues({
+      capabilityCodes: ["work.task.read"],
+      defaultScope: { scopeType: "SELECTED_TEAMS", selectedTeamIds: ["team-a", "team-peer"] },
+      overrides: [],
+      containment: { isPlatformAdmin: false, selectedTeamIdsByCapability: { "work.task.read": ["team-a"] } },
+    })).toThrowError("SELECTED_TEAMS_NOT_CONTAINED");
   });
 
   it("flags a capability that cannot take the fallback scope", () => {

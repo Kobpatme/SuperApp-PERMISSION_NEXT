@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  ADMIN_PRIVILEGE_GUARD_FOLLOW_UPS,
+
   accessRequestApprovalDenial,
   passwordResetDenial,
   privilegedOperationDenial,
@@ -198,14 +198,27 @@ describe("grant collapsing", () => {
   });
 });
 
-describe("known limitation: containment is a scope-rank test (A6 follow-up)", () => {
-  it("documents the SELECTED_TEAMS set limitation instead of pretending full containment", () => {
-    // Same rank, different team set. This is deliberately still allowed: closing it
-    // needs `selected_team_id` in the actor's effective grants, a model change that
-    // the hotfix does not make. The limitation is recorded in the guard itself.
-    const selectedTeamsActor = actor({ capabilities: ["work.task.read"], scopesByCapability: { "work.task.read": "SELECTED_TEAMS" } });
+describe("selected-team set containment", () => {
+  const selectedTeamsActor = actor({ capabilities: ["work.task.read"], scopesByCapability: { "work.task.read": "SELECTED_TEAMS" },
+    selectedTeamIdsByCapability: { "work.task.read": ["team-a", "team-b"] } });
+
+  it("rejects a malicious direct request for a peer team", () => {
+    const denial = scopeContainmentDenial({ actor: selectedTeamsActor, capabilities: ["work.task.read"],
+      selectedTeamIdsByCapability: { "work.task.read": ["team-b", "team-c"] }, defaultScope: "SELECTED_TEAMS" });
+    expect(denial?.code).toBe("SELECTED_TEAMS_NOT_CONTAINED");
+    expect(denial?.message).toContain("team-c");
+  });
+
+  it("allows a subset and treats ALL as unbounded", () => {
     expect(scopeContainmentDenial({ actor: selectedTeamsActor, capabilities: ["work.task.read"],
-      scopesByCapability: { "work.task.read": "SELECTED_TEAMS" }, defaultScope: "SELECTED_TEAMS" })).toBeNull();
-    expect(ADMIN_PRIVILEGE_GUARD_FOLLOW_UPS.some((item) => item.includes("selected team set"))).toBe(true);
+      selectedTeamIdsByCapability: { "work.task.read": ["team-b"] }, defaultScope: "SELECTED_TEAMS" })).toBeNull();
+    expect(scopeContainmentDenial({ actor: actor({ capabilities: ["work.task.read"], scopesByCapability: { "work.task.read": "ALL" } }),
+      capabilities: ["work.task.read"], selectedTeamIdsByCapability: { "work.task.read": ["team-z"] }, defaultScope: "SELECTED_TEAMS" })).toBeNull();
+  });
+
+  it("fails closed when actor team rights are unresolved", () => {
+    expect(scopeContainmentDenial({ actor: actor({ capabilities: ["work.task.read"], scopesByCapability: { "work.task.read": "SELECTED_TEAMS" } }),
+      capabilities: ["work.task.read"], selectedTeamIdsByCapability: { "work.task.read": ["team-a"] }, defaultScope: "SELECTED_TEAMS" })?.code)
+      .toBe("SELECTED_TEAMS_NOT_CONTAINED");
   });
 });

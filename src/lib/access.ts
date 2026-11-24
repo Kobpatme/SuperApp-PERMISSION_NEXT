@@ -47,6 +47,73 @@ function legacyUiRole(roleCodes: readonly string[]): Role | undefined {
   if (roleCodes.includes("viewer")) return "viewer";
 }
 
+export type EffectiveGrantSource = "position" | "access_request" | "manual";
+export type EffectiveGrantRow = {
+  assignmentId: string;
+  source: EffectiveGrantSource;
+  roleId: string;
+  roleCode: string;
+  roleName: string;
+  permission: string;
+  scope: string;
+  selectedTeamId: string | null;
+};
+export type EffectiveGrantProvenance = Pick<EffectiveGrantRow, "assignmentId" | "source" | "roleId" | "roleCode" | "roleName">;
+export type EffectiveGrantSummary = {
+  permission: string;
+  /** Exact runtime alternatives; scopes are not flattened because OWN and TEAM can both be material. */
+  grants: Array<{ scope: DataScopeType; selectedTeamId: string | null; provenance: EffectiveGrantProvenance[] }>;
+};
+
+/** Pure runtime-compatible merge: invalid scopes fail closed and duplicate effective rows retain provenance. */
+export function summarizeEffectiveGrantRows(rows: readonly EffectiveGrantRow[]): EffectiveGrantSummary[] {
+  const permissions = new Map<string, Map<string, EffectiveGrantSummary["grants"][number]>>();
+  for (const row of rows) {
+    if (!isDataScope(row.scope)) continue;
+    const byGrant = permissions.get(row.permission) ?? new Map<string, EffectiveGrantSummary["grants"][number]>();
+    permissions.set(row.permission, byGrant);
+    const selectedTeamId = row.scope === "SELECTED_TEAMS" ? row.selectedTeamId : null;
+    if (row.scope === "SELECTED_TEAMS" && !selectedTeamId) continue;
+    const key = `${row.scope}\u0000${selectedTeamId ?? ""}`;
+    const grant = byGrant.get(key) ?? { scope: row.scope, selectedTeamId, provenance: [] };
+    byGrant.set(key, grant);
+    if (!grant.provenance.some((item) => item.assignmentId === row.assignmentId)) {
+      grant.provenance.push({ assignmentId: row.assignmentId, source: row.source, roleId: row.roleId, roleCode: row.roleCode, roleName: row.roleName });
+    }
+  }
+  const rank: Record<DataScopeType, number> = { OWN: 0, TEAM: 1, SELECTED_TEAMS: 2, ALL: 3 };
+  return [...permissions.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([permission, byGrant]) => ({
+    permission,
+    grants: [...byGrant.values()]
+      .map((grant) => ({ ...grant, provenance: grant.provenance.sort((a, b) => a.source.localeCompare(b.source) || a.assignmentId.localeCompare(b.assignmentId)) }))
+      .sort((a, b) => rank[a.scope] - rank[b.scope] || String(a.selectedTeamId ?? "").localeCompare(String(b.selectedTeamId ?? ""))),
+  }));
+}
+
+/** Typed admin read model; contains authorization facts only, never profile/private domain data. */
+export async function getEffectiveGrants(userId: string, requestId = crypto.randomUUID()): Promise<EffectiveGrantSummary[]> {
+  try {
+    if (!process.env.DATABASE_URL) throw new Error("Database connection configuration is unavailable");
+    const now = new Date();
+    const rows = await getDb().select({
+      assignmentId: userRoleAssignments.id, source: userRoleAssignments.source, roleId: rolesTable.id,
+      roleCode: rolesTable.code, roleName: rolesTable.name, permission: rolePermissions.permissionCode,
+      scope: dataScopeGrants.scopeType, selectedTeamId: dataScopeGrants.selectedTeamId,
+    }).from(userRoleAssignments)
+      .innerJoin(profiles, and(eq(profiles.id, userRoleAssignments.userId), eq(profiles.status, "active")))
+      .innerJoin(rolesTable, eq(rolesTable.id, userRoleAssignments.roleId))
+      .innerJoin(rolePermissions, eq(rolePermissions.roleId, userRoleAssignments.roleId))
+      .innerJoin(dataScopeGrants, and(eq(dataScopeGrants.assignmentId, userRoleAssignments.id),
+        or(isNull(dataScopeGrants.permissionCode), eq(dataScopeGrants.permissionCode, rolePermissions.permissionCode))))
+      .where(and(eq(userRoleAssignments.userId, userId), lte(userRoleAssignments.validFrom, now),
+        or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now))));
+    return summarizeEffectiveGrantRows(rows as EffectiveGrantRow[]);
+  } catch (error) {
+    logEvent("error", "authorization.grants.load_failed", { requestId, userId, errorType: error instanceof Error ? error.name : "unknown" });
+    throw new AuthorizationGrantLoadError(requestId, { cause: error });
+  }
+}
+
 export async function loadAuthorizationSubject(userId: string, requestId = crypto.randomUUID()) {
   if (!process.env.DATABASE_URL) return undefined;
   try {

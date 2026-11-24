@@ -9,6 +9,11 @@ export type GrantPlanInput = {
   capabilityCodes: readonly string[];
   defaultScope: { scopeType: DataScopeType; selectedTeamIds: readonly string[] };
   overrides: readonly GrantOverride[];
+  containment: { isPlatformAdmin: true } | {
+    isPlatformAdmin: false;
+    scopesByCapability?: Readonly<Record<string, DataScopeType>>;
+    selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+  };
 };
 
 /**
@@ -17,6 +22,18 @@ export type GrantPlanInput = {
  * one row per capability, and SELECTED_TEAMS then expands per team.
  */
 export function buildGrantValues(input: GrantPlanInput): GrantValue[] {
+  if (!input.containment.isPlatformAdmin) {
+    for (const code of input.capabilityCodes) {
+      const scopeType = input.overrides.find((item) => item.permissionCode === code)?.scopeType ?? input.defaultScope.scopeType;
+      if (scopeType !== "SELECTED_TEAMS") continue;
+      const actorScope = input.containment.scopesByCapability?.[code];
+      if (actorScope === "ALL") continue;
+      const allowed = new Set(input.containment.selectedTeamIdsByCapability?.[code] ?? []);
+      if (!input.defaultScope.selectedTeamIds.length || input.defaultScope.selectedTeamIds.some((id) => !allowed.has(id))) {
+        throw new Error("SELECTED_TEAMS_NOT_CONTAINED");
+      }
+    }
+  }
   if (!input.overrides.length) {
     return input.defaultScope.scopeType === "SELECTED_TEAMS"
       ? input.defaultScope.selectedTeamIds.map((selectedTeamId) => ({ permissionCode: null, scopeType: "SELECTED_TEAMS", selectedTeamId }))
