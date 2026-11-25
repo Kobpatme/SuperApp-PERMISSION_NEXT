@@ -45,55 +45,192 @@ const base: AdminUserListProps = {
     { moduleId: "guarantees", moduleName: "เงินประกัน", code: "guarantee.case.read", labelTh: "ดูเงินประกัน", descriptionTh: "ดูรายการเงินประกัน", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
   ],
   selectedUserId: "u2",
-  effectiveAccess: [
-    { permission: "guarantee.case.read", grants: [{ scope: "OWN", selectedTeamId: null, provenance: [{ assignmentId: "a1", source: "access_request", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }] }] },
-  ],
+  effectiveAccessByUser: {
+    u1: [{ permission: "core.user.manage", grants: [{ scope: "ALL", selectedTeamId: null, provenance: [{ assignmentId: "p1", source: "position", roleId: "r1", roleCode: "platform_admin", roleName: "ผู้ดูแล" }] }] }],
+    u2: [{ permission: "guarantee.case.read", grants: [{ scope: "OWN", selectedTeamId: null, provenance: [{ assignmentId: "a1", source: "access_request", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }, { assignmentId: "m1", source: "manual", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }] }] }],
+  },
+  effectiveAccessErrorsByUser: {},
+  platformAdminUserIds: ["u1"],
+  sessions: [{ userId: "u1", count: 2 }, { userId: "u2", count: 1 }],
   canManageUsers: true,
 };
 
 describe("user-centric admin", () => {
-  it("renders the person workflow, real effective access, and advanced-admin link", () => {
+  it("renders the searchable user list with a status filter", () => {
     const html = renderToStaticMarkup(<AdminUserList {...base} />);
-    expect(html).toContain("เลือกผู้ใช้");
-    expect(html).toContain("สิทธิ์ที่มีผลจริง");
-    expect(html).toContain("ดูเงินประกัน");
-    expect(html).toContain("จากคำขอสิทธิ์");
+    expect(html).toContain("ค้นหาผู้ใช้");
+    expect(html).toContain("สถานะบัญชี");
+    expect(html).toContain('value="inactive"');
+    expect(html).toContain("จัดการสิทธิ์");
     expect(html).toContain('href="/admin"');
-    expect(html).toContain("การตั้งค่าขั้นสูง");
   });
 
-  it("searches users and opens the selected account editor", async () => {
-    expect(filterAdminUsers(base.users, base.teams, "staff@example.invalid").map((user) => user.id)).toEqual(["u2"]);
+  it("searches name, email, employee id, position, and team and filters by status", () => {
+    expect(filterAdminUsers(base.users, base.teams, "staff@example.invalid", "all").map((user) => user.id)).toEqual(["u2"]);
+    expect(filterAdminUsers(base.users, base.teams, "S-2", "inactive").map((user) => user.id)).toEqual(["u2"]);
+    expect(filterAdminUsers(base.users, base.teams, "ปฏิบัติการ", "active").map((user) => user.id)).toEqual(["u1"]);
+    expect(filterAdminUsers(base.users, base.teams, "", "active").map((user) => user.id)).toEqual(["u1"]);
+  });
+
+  it("opens a native labelled drawer with job-set guidance and every access source", async () => {
     const host = document.createElement("div");
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const editButtons = [...host.querySelectorAll<HTMLButtonElement>("button")].filter((button) => button.textContent?.includes("แก้ไขบัญชี"));
+    const editButtons = [...host.querySelectorAll<HTMLButtonElement>("button")].filter((button) => button.textContent?.includes("จัดการสิทธิ์"));
     expect(editButtons).toHaveLength(2);
     await act(async () => editButtons[1].click());
-    expect(host.querySelector("dialog[open]")?.textContent).toContain("staff@example.invalid");
-    expect(host.querySelector('select[name="userId"]')).not.toBeNull();
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]");
+    expect(drawer?.getAttribute("aria-labelledby")).toBeTruthy();
+    expect(drawer?.textContent).toContain("ชุดงาน = สิทธิ์ตามหน้าที่");
+    expect(drawer?.textContent).toContain("ทีมหลัก = ขอบเขตข้อมูล");
+    expect(drawer?.textContent).toContain("มาจากชุดงาน");
+    expect(drawer?.textContent).toContain("เพิ่มเฉพาะบุคคล · แก้ไม่ได้");
+    expect(drawer?.textContent).toContain("คำขอที่อนุมัติ");
+    expect(drawer?.querySelector(".admin-module-access-item input[type=\"checkbox\"]")).toBeNull();
+    expect(drawer?.querySelector(".admin-module-access-item")?.getAttribute("role")).toBe("status");
+    expect(drawer?.textContent).toContain("ดูเงินประกัน");
+    expect(drawer?.textContent).toContain("เฉพาะงานของผู้ใช้");
+    expect(drawer?.textContent).toContain("1 เซสชัน");
     act(() => root.unmount());
     host.remove();
   });
 
-  it("does not misreport implicit platform-admin access as no rights", () => {
-    const html = renderToStaticMarkup(<AdminUserList {...base} selectedUserId="u2" selectedIsPlatformAdmin effectiveAccess={[]} />);
-    expect(html).toContain("เข้าถึงทุกโมดูลตามนโยบายระบบ");
-    expect(html).not.toContain("บัญชีนี้ยังไม่มีสิทธิ์ที่มีผลในขณะนี้");
+  it("requires the review checkbox before a non-sensitive change can be saved", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const name = host.querySelector<HTMLInputElement>('dialog[open] input[name="displayName"]');
+    await act(async () => { if (name) { const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set; setter?.call(name, "พนักงานแก้ไข"); name.dispatchEvent(new Event("input", { bubbles: true })); } });
+    const form = host.querySelector<HTMLFormElement>(".admin-user-drawer-form");
+    await act(async () => form?.requestSubmit());
+    const dialogs = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")];
+    const review = dialogs.find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"));
+    expect(review?.textContent).not.toContain("เฉพาะบุคคล");
+    const confirm = [...(review?.querySelectorAll<HTMLButtonElement>("button") ?? [])].find((button) => button.textContent === "ยืนยันและบันทึก");
+    expect(confirm?.disabled).toBe(true);
+    const checkbox = review?.querySelector<HTMLInputElement>('input[type="checkbox"]');
+    await act(async () => checkbox?.click());
+    expect(confirm?.disabled).toBe(false);
+    act(() => root.unmount());
+    host.remove();
   });
 
-  it("fails closed when effective grants cannot be loaded", () => {
-    const html = renderToStaticMarkup(<AdminUserList {...base} effectiveAccess={null} effectiveAccessError="req-123" />);
-    expect(html).toContain("โหลดสิทธิ์ที่มีผลจริงไม่สำเร็จ");
-    expect(html).toContain("req-123");
-    expect(html).not.toContain("บัญชีนี้ยังไม่มีสิทธิ์ที่มีผลในขณะนี้");
+  it("keeps revoke submit disabled until the reason reaches 10 trimmed characters", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const securityTab = [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+      .find((button) => button.textContent === "บัญชีและเซสชัน");
+    await act(async () => securityTab?.click());
+    const revokeButton = [...host.querySelectorAll<HTMLButtonElement>("button")]
+      .find((button) => button.textContent?.includes("เพิกถอนทุกเซสชัน"));
+    await act(async () => revokeButton?.click());
+    const dialog = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")]
+      .find((item) => item.textContent?.includes("เพิกถอนทุกเซสชัน?"));
+    expect(dialog?.textContent).toContain("อย่างน้อย 10 ตัวอักษร");
+    const reason = dialog?.querySelector<HTMLTextAreaElement>('textarea[name="reason"]');
+    const email = dialog?.querySelector<HTMLInputElement>('input[name="confirmEmail"]');
+    const submit = [...(dialog?.querySelectorAll<HTMLButtonElement>("button") ?? [])]
+      .find((button) => button.textContent === "ยืนยันเพิกถอน");
+    await act(async () => {
+      if (reason) {
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(reason, "123456789");
+        reason.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      if (email) {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(email, "staff@example.invalid");
+        email.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    expect(submit?.disabled).toBe(true);
+    await act(async () => {
+      if (reason) {
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(reason, "1234567890");
+        reason.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+    expect(submit?.disabled).toBe(false);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("supports roving tab focus with arrows, Home, and End", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const tabs = [...host.querySelectorAll<HTMLButtonElement>('.admin-user-tabs [role="tab"]')];
+    expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1]);
+
+    await act(async () => tabs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })));
+    expect(tabs[1].getAttribute("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(tabs[1]);
+    expect(tabs.map((tab) => tab.tabIndex)).toEqual([-1, 0]);
+
+    await act(async () => tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true })));
+    expect(document.activeElement).toBe(tabs[0]);
+    await act(async () => tabs[0].dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true })));
+    expect(document.activeElement).toBe(tabs[1]);
+    await act(async () => tabs[1].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })));
+    expect(document.activeElement).toBe(tabs[0]);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("keeps technical role and capability codes collapsed by default", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const advanced = [...host.querySelectorAll<HTMLDetailsElement>("details")].find((item) => item.textContent?.includes("ขั้นสูง · บทบาทและรหัสสิทธิ์"));
+    expect(advanced?.open).toBe(false);
+    expect(advanced?.textContent).toContain("guarantee.case.read");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("does not misreport implicit platform-admin access as no rights", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ ผู้ดูแล"));
+    await act(async () => edit?.click());
+    expect(host.querySelector("dialog[open]")?.textContent).toContain("เข้าถึงทุกโมดูลตามนโยบายระบบ");
+    expect(host.querySelector("dialog[open]")?.textContent).not.toContain("บัญชีนี้ยังไม่มีสิทธิ์ที่มีผลในขณะนี้");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("fails closed when effective grants cannot be loaded", async () => {
+    const props = { ...base, effectiveAccessByUser: { ...base.effectiveAccessByUser, u2: null }, effectiveAccessErrorsByUser: { u2: "req-123" } };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    expect(host.querySelector("dialog[open]")?.textContent).toContain("โหลดสิทธิ์ที่มีผลจริงไม่สำเร็จ");
+    expect(host.querySelector("dialog[open]")?.textContent).toContain("req-123");
+    act(() => root.unmount());
+    host.remove();
   });
 
   it("keeps capability-scope controls visible and includes them in the review model", () => {
     const source = readFileSync(resolve("src/components/admin-user-list.tsx"), "utf8");
     expect(source).toContain('name={`capScope.${code}`}');
-    expect(source).toContain("capScope.${capability.code}");
+    expect(source).toContain('key.startsWith("capScope.")');
     expect(source).not.toContain("capabilityDiff={{ added: [], removed: [] }}");
   });
 

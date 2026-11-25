@@ -1,9 +1,9 @@
 import "../admin.css";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { and, asc, eq, gt, isNull, lte, or } from "drizzle-orm";
+import { and, asc, count, eq, gt, isNull, lte, or } from "drizzle-orm";
 import { getDb } from "@/db";
-import { dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
+import { authSessions, dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
 import { AdminUserList } from "@/components/admin-user-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { adminCapabilityCatalog } from "@/lib/admin-access-contract";
@@ -57,25 +57,19 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
   ]);
 
   const requestedUserId = typeof params.userId === "string" && /^[0-9a-f-]{36}$/i.test(params.userId) ? params.userId : undefined;
-  const selectedUser = canManageUsers ? userRows.find((user) => user.id === requestedUserId) ?? userRows[0] : undefined;
-  let effectiveAccess: EffectiveGrantSummary[] | null = selectedUser ? [] : null;
-  let effectiveAccessError: string | undefined;
-  let selectedIsPlatformAdmin = false;
-  if (selectedUser) {
-    const [platformAdminAssignment] = await getDb().select({ id: userRoleAssignments.id }).from(userRoleAssignments)
-      .innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
-      .where(and(eq(userRoleAssignments.userId, selectedUser.id), eq(roles.code, "platform_admin"),
-        lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now))))
-      .limit(1);
-    selectedIsPlatformAdmin = Boolean(platformAdminAssignment);
-    try {
-      effectiveAccess = await getEffectiveGrants(selectedUser.id);
-    } catch (error) {
-      if (!(error instanceof AuthorizationGrantLoadError)) throw error;
-      effectiveAccess = null;
-      effectiveAccessError = error.requestId;
-    }
-  }
+  const effectiveAccessByUser: Record<string, EffectiveGrantSummary[] | null> = {};
+  const effectiveAccessErrorsByUser: Record<string, string | undefined> = {};
+  const effectiveResults = canManageUsers ? await Promise.all(userRows.map(async (user) => {
+    try { return { id: user.id, access: await getEffectiveGrants(user.id) }; }
+    catch (error) { if (!(error instanceof AuthorizationGrantLoadError)) throw error; return { id: user.id, access: null, requestId: error.requestId }; }
+  })) : [];
+  for (const result of effectiveResults) { effectiveAccessByUser[result.id] = result.access; effectiveAccessErrorsByUser[result.id] = result.requestId; }
+  const [platformAdminRows, sessionRows] = canManageUsers ? await Promise.all([
+    getDb().select({ userId: userRoleAssignments.userId }).from(userRoleAssignments).innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
+      .where(and(eq(roles.code, "platform_admin"), lte(userRoleAssignments.validFrom, now), or(isNull(userRoleAssignments.validUntil), gt(userRoleAssignments.validUntil, now)))),
+    getDb().select({ userId: authSessions.userId, count: count() }).from(authSessions)
+      .where(and(gt(authSessions.expiresAt, now), isNull(authSessions.revokedAt))).groupBy(authSessions.userId),
+  ]) : [[], []];
 
   return (
     <div className="admin-page" data-ui-screen="admin-users">
@@ -88,10 +82,11 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
         userScopes={userScopeRows}
         capabilities={adminCapabilityCatalog}
         positionTeams={positionTeamRows}
-        selectedUserId={selectedUser?.id}
-        selectedIsPlatformAdmin={selectedIsPlatformAdmin}
-        effectiveAccess={effectiveAccess}
-        effectiveAccessError={effectiveAccessError}
+        selectedUserId={requestedUserId}
+        effectiveAccessByUser={effectiveAccessByUser}
+        effectiveAccessErrorsByUser={effectiveAccessErrorsByUser}
+        platformAdminUserIds={[...new Set(platformAdminRows.map((row) => row.userId))]}
+        sessions={sessionRows}
         canManageUsers={canManageUsers}
       />
     </div>

@@ -185,6 +185,15 @@ describe("access request approval", () => {
     expect(accessRequestApprovalDenial({ actor: narrow, requesterId: "u-2", roleCode: "viewer", roleCapabilities: ["work.task.read"],
       defaultScope: "OWN", scopesByCapability: { "work.task.read": "ALL" } })?.code).toBe("ACCESS_REQUEST_SCOPE_NOT_CONTAINED");
   });
+
+  it("fails closed when TEAM identity is omitted", () => {
+    const teamApprover = actor({ capabilities: ["core.access_request.approve", "work.task.read"],
+      scopesByCapability: { "work.task.read": "TEAM" }, teamIds: ["team-a"] });
+    const denial = accessRequestApprovalDenial({ actor: teamApprover, requesterId: "u-2", roleCode: "viewer",
+      roleCapabilities: ["work.task.read"], defaultScope: "TEAM" });
+    expect(denial?.code).toBe("ACCESS_REQUEST_SCOPE_NOT_CONTAINED");
+    expect(denial?.message).toContain("ทีมนอกขอบเขต");
+  });
 });
 
 describe("grant collapsing", () => {

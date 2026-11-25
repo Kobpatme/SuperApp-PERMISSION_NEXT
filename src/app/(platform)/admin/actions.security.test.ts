@@ -120,13 +120,13 @@ function grant(permission: string, scope: "OWN" | "TEAM" | "SELECTED_TEAMS" | "A
   return { permission, scope, selectedTeamId };
 }
 
-function actorAccess(input: { grants: ReturnType<typeof grant>[]; isPlatformAdmin?: boolean; userId?: string }) {
+function actorAccess(input: { grants: ReturnType<typeof grant>[]; isPlatformAdmin?: boolean; userId?: string; teamIds?: string[] }) {
   const userId = input.userId ?? ACTOR_ID;
   return {
     userId, email: "actor@example.test", displayName: "Actor", role: input.isPlatformAdmin ? "admin" : "manager",
     permissions: input.grants.map((item) => item.permission), passwordChangeRequired: false, isDevelopmentSession: false,
     isPlatformAdmin: Boolean(input.isPlatformAdmin),
-    subject: { userId, teamIds: [], grants: input.grants, isPlatformAdmin: Boolean(input.isPlatformAdmin) },
+    subject: { userId, teamIds: input.teamIds ?? [], grants: input.grants, isPlatformAdmin: Boolean(input.isPlatformAdmin) },
   };
 }
 
@@ -480,6 +480,156 @@ describe("A2: an access edit must contain the target's CURRENT privileges", () =
   });
 });
 
+describe("A3: session revocation is contained and explained", () => {
+  it("rejects revocation when the target has privileges outside the actor boundary", async () => {
+    const { revokeUserSessionsAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")], teamIds: [TEAM_ID] });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test" }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-strong", roleId: ROLE_ID, source: "manual", roleCode: "manager",
+        capability: "core.role.manage", grantPermission: null, scopeType: "ALL", teamId: TEAM_ID }] },
+    ]);
+    const result = await revokeUserSessionsAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, reason: "ตรวจสอบเหตุการณ์ผิดปกติของบัญชี",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("core.role.manage");
+    expect(rejectedAudits("user.sessions.revoke")[0].metadata).toMatchObject({ reasonCode: "CURRENT_ACCESS_NOT_CONTAINED" });
+    expect(mocks.revokes).toHaveLength(0);
+  });
+
+  it("revokes a contained target when a server-validated reason is supplied", async () => {
+    const { revokeUserSessionsAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")], teamIds: [TEAM_ID] });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test" }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-contained", roleId: ROLE_ID, source: "position", roleCode: "viewer",
+        capability: "work.task.read", grantPermission: null, scopeType: "TEAM", teamId: TEAM_ID }] },
+    ]);
+    const result = await revokeUserSessionsAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, reason: "ตรวจสอบเหตุการณ์ผิดปกติของบัญชี",
+    }));
+    expect(result.ok).toBe(true);
+    expect(mocks.revokes).toEqual([{ userId: TARGET_ID, reason: "admin_revoked" }]);
+    expect(mocks.audits.find((audit) => audit.action === "user.sessions.revoke")?.metadata)
+      .toMatchObject({ allSessions: true, privilegedReason: "ตรวจสอบเหตุการณ์ผิดปกติของบัญชี" });
+  });
+});
+
+describe("A4: TEAM scope follows team identity", () => {
+  it("rejects creating an account on a primary team outside the actor's own team set", async () => {
+    const { createUserAction } = await import("./actions");
+    const peerTeamId = "77777777-7777-4777-8777-777777777777";
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")], teamIds: [TEAM_ID] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "TEAM", isActive: true }] },
+      { table: "roles", rows: [{ code: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "teams", rows: [{ id: peerTeamId }] },
+    ]);
+    const result = await createUserAction({ ok: false, message: "" }, form({
+      displayName: "Peer User", email: "peer@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: peerTeamId, password: VALID_PASSWORD,
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ทีมนอกขอบเขต");
+    expect(rejectedAudits("user.create")[0].metadata).toMatchObject({ reasonCode: "TEAM_NOT_CONTAINED" });
+    expect(mocks.writes.filter((write) => write.kind === "insert")).toHaveLength(0);
+  });
+
+  it("rejects assigning a peer team outside the actor's own team set", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    const peerTeamId = "77777777-7777-4777-8777-777777777777";
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")], teamIds: [TEAM_ID] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "TEAM", roleCode: "viewer" }] },
+      { table: "teams", rows: [{ id: peerTeamId }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: TEAM_ID, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-current", roleId: ROLE_ID, source: "position", roleCode: "viewer",
+        capability: "work.task.read", grantPermission: null, scopeType: "TEAM", teamId: TEAM_ID }] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: peerTeamId, status: "active", scopeType: "TEAM",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ทีมนอกขอบเขต");
+    expect(rejectedAudits("user.access.update")[0].metadata).toMatchObject({ reasonCode: "TEAM_NOT_CONTAINED" });
+    expect(mocks.writes).toHaveLength(0);
+  });
+
+  it("rejects a TEAM capability override whose primary team is outside the actor's team set", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    const peerTeamId = "77777777-7777-4777-8777-777777777777";
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")], teamIds: [TEAM_ID] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "OWN", roleCode: "viewer" }] },
+      { table: "teams", rows: [{ id: peerTeamId }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: TEAM_ID, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-current", roleId: ROLE_ID, source: "position", roleCode: "viewer",
+        capability: "work.task.read", grantPermission: null, scopeType: "OWN", teamId: TEAM_ID }] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: peerTeamId, status: "active", scopeType: "OWN", "capScope.work.task.read": "TEAM",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ทีมนอกขอบเขต");
+    expect(rejectedAudits("user.access.update")[0].metadata).toMatchObject({ reasonCode: "TEAM_NOT_CONTAINED" });
+    expect(mocks.writes).toHaveLength(0);
+  });
+
+  it("allows assigning a primary team in the actor's own team set", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "TEAM")], teamIds: [TEAM_ID] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "TEAM", roleCode: "viewer" }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: TEAM_ID, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-current", roleId: ROLE_ID, source: "position", roleCode: "viewer",
+        capability: "work.task.read", grantPermission: null, scopeType: "TEAM", teamId: TEAM_ID }] },
+      { table: "user_role_assignments", rows: [{ permissionCode: null, scopeType: "TEAM", selectedTeamId: null }] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: TEAM_ID, status: "active", scopeType: "TEAM",
+    }));
+    expect(result.ok).toBe(true);
+    expect(rejectedAudits("user.access.update")).toHaveLength(0);
+  });
+});
+
+describe("A5: an administrator cannot suspend their own account", () => {
+  it("rejects self-suspension and records the attempt", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "OWN")], userId: ACTOR_ID });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "OWN", roleCode: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "actor@example.test", displayName: "Actor", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: null, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-self", roleId: ROLE_ID, source: "position", roleCode: "viewer",
+        capability: "work.task.read", grantPermission: null, scopeType: "OWN", teamId: null }] },
+    ]);
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: ACTOR_ID, displayName: "Actor", email: "actor@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", status: "inactive", scopeType: "OWN",
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ระงับบัญชีของตนเองไม่ได้");
+    expect(rejectedAudits("user.access.update")[0].metadata).toMatchObject({ reasonCode: "SELF_SUSPENSION_FORBIDDEN" });
+    expect(mocks.revokes).toHaveLength(0);
+  });
+});
+
 describe("F7: a deactivated administrator is still an administrator to the guards", () => {
   it("resetPasswordAction demands the privileged confirmation for an inactive platform_admin", async () => {
     const { resetPasswordAction } = await import("./actions");
@@ -532,8 +682,8 @@ describe("F5/F8: the reserved role code cannot be taken", () => {
 });
 
 describe("F9: access-request approval guards", () => {
-  function approverAccess() {
-    return actorAccess({ grants: [grant("core.access_request.approve", "ALL"), grant("work.task.read", "TEAM")] });
+  function approverAccess(teamIds: string[] = []) {
+    return actorAccess({ grants: [grant("core.access_request.approve", "ALL"), grant("work.task.read", "TEAM")], teamIds });
   }
 
   it("refuses to approve your own request and audits the attempt", async () => {
@@ -570,6 +720,47 @@ describe("F9: access-request approval guards", () => {
     expect((audits[0].values as { metadata: Record<string, unknown> }).metadata)
       .toMatchObject({ reasonCode: "ACCESS_REQUEST_SCOPE_NOT_CONTAINED" });
     expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "user_role_assignments")).toBe(false);
+  });
+
+  it("denies a TEAM approval for a primary team outside the approver's teams", async () => {
+    const { decideAccessRequestAction } = await import("./access-request-actions");
+    const peerTeamId = "77777777-7777-4777-8777-777777777777";
+    mocks.access = approverAccess([TEAM_ID]);
+    install([
+      { table: "access_requests", rows: [{ id: "request-peer", requesterId: TARGET_ID, moduleId: "work", status: "pending", reason: "need it" }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "teams", rows: [{ id: peerTeamId }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+    const result = await decideAccessRequestAction({ ok: false, message: "" }, form({
+      requestId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa", decision: "approve", roleId: ROLE_ID,
+      scopeType: "TEAM", teamId: peerTeamId,
+    }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ทีมนอกขอบเขต");
+    const audits = mocks.writes.filter((write) => write.kind === "insert" && write.table === "audit_logs");
+    expect((audits[0].values as { metadata: Record<string, unknown> }).metadata)
+      .toMatchObject({ reasonCode: "ACCESS_REQUEST_SCOPE_NOT_CONTAINED" });
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "user_role_assignments")).toBe(false);
+  });
+
+  it("allows a TEAM approval for a primary team inside the approver's teams", async () => {
+    const { decideAccessRequestAction } = await import("./access-request-actions");
+    mocks.access = approverAccess([TEAM_ID]);
+    install([
+      { table: "access_requests", rows: [{ id: "request-contained", requesterId: TARGET_ID, moduleId: "work", status: "pending", reason: "need it" }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+    mocks.returning = [{ id: "assignment-new" }];
+    const result = await decideAccessRequestAction({ ok: false, message: "" }, form({
+      requestId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", decision: "approve", roleId: ROLE_ID,
+      scopeType: "TEAM", teamId: TEAM_ID,
+    }));
+    expect(result.ok).toBe(true);
+    expect(mocks.writes.find((write) => write.kind === "insert" && write.table === "user_role_assignments")?.values)
+      .toMatchObject({ teamId: TEAM_ID });
   });
 
   it("states the acting identity before writing an approved assignment", async () => {

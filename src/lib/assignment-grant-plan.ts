@@ -9,10 +9,13 @@ export type GrantPlanInput = {
   capabilityCodes: readonly string[];
   defaultScope: { scopeType: DataScopeType; selectedTeamIds: readonly string[] };
   overrides: readonly GrantOverride[];
+  /** Requested primary-team identity for each capability whose resolved scope is TEAM. */
+  teamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   containment: { isPlatformAdmin: true } | {
     isPlatformAdmin: false;
     scopesByCapability?: Readonly<Record<string, DataScopeType>>;
     selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+    teamIds?: readonly string[];
   };
 };
 
@@ -25,8 +28,18 @@ export function buildGrantValues(input: GrantPlanInput): GrantValue[] {
   if (!input.containment.isPlatformAdmin) {
     for (const code of input.capabilityCodes) {
       const scopeType = input.overrides.find((item) => item.permissionCode === code)?.scopeType ?? input.defaultScope.scopeType;
-      if (scopeType !== "SELECTED_TEAMS") continue;
       const actorScope = input.containment.scopesByCapability?.[code];
+      if (scopeType === "TEAM") {
+        const requestedTeamIds = input.teamIdsByCapability?.[code];
+        if (!requestedTeamIds?.length) throw new Error("TEAM_NOT_CONTAINED");
+        if (actorScope === "ALL") continue;
+        const allowed = new Set(actorScope === "SELECTED_TEAMS"
+          ? input.containment.selectedTeamIdsByCapability?.[code] ?? []
+          : input.containment.teamIds ?? []);
+        if (requestedTeamIds.some((id) => !allowed.has(id))) throw new Error("TEAM_NOT_CONTAINED");
+        continue;
+      }
+      if (scopeType !== "SELECTED_TEAMS") continue;
       if (actorScope === "ALL") continue;
       const allowed = new Set(input.containment.selectedTeamIdsByCapability?.[code] ?? []);
       if (!input.defaultScope.selectedTeamIds.length || input.defaultScope.selectedTeamIds.some((id) => !allowed.has(id))) {

@@ -21,6 +21,8 @@ export type PrivilegeActor = {
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
   /** Resolved SELECTED_TEAMS membership per capability from active grants. */
   selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+  /** Teams in the actor's current identity context (primary and delegated memberships). */
+  teamIds?: readonly string[];
 };
 
 export type PrivilegeTarget = {
@@ -112,6 +114,7 @@ export type NextAccess = {
   /** Scope requested per capability; omitted capabilities use `defaultScope`. */
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
   selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+  teamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   defaultScope?: DataScopeType;
 };
 
@@ -131,7 +134,8 @@ export function selfAccessChangeDenial(input: { actor: PrivilegeActor; next: Nex
     return { code: "SELF_CAPABILITY_ESCALATION", message: `เปลี่ยนสิทธิ์ของตนเองให้สูงขึ้นไม่ได้ (เพิ่มความสามารถ: ${formatCodes(added)})` };
   }
   const widened = scopeEscalations(actor, { capabilities: next.capabilities, scopesByCapability: next.scopesByCapability,
-    selectedTeamIdsByCapability: next.selectedTeamIdsByCapability, defaultScope: next.defaultScope });
+    selectedTeamIdsByCapability: next.selectedTeamIdsByCapability, teamIdsByCapability: next.teamIdsByCapability,
+    defaultScope: next.defaultScope });
   if (widened.length) {
     return { code: "SELF_SCOPE_ESCALATION", message: `ขยายขอบเขตข้อมูลของตนเองเกินกว่าที่มีอยู่ไม่ได้: ${formatCodes(widened)}` };
   }
@@ -142,7 +146,8 @@ export function selfAccessChangeDenial(input: { actor: PrivilegeActor; next: Nex
 export function scopeEscalations(
   actor: PrivilegeActor,
   requested: { capabilities: readonly string[]; scopesByCapability?: Readonly<Record<string, DataScopeType>>;
-    selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>; defaultScope?: DataScopeType },
+    selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+    teamIdsByCapability?: Readonly<Record<string, readonly string[]>>; defaultScope?: DataScopeType },
 ) {
   if (actor.isPlatformAdmin) return [];
   const actorScopes = actor.scopesByCapability ?? {};
@@ -152,6 +157,15 @@ export function scopeEscalations(
     const actorScope = actorScopes[code];
     if (!actorScope) return scopeRank(requestedScope) > scopeRank("OWN");
     if (scopeRank(requestedScope) > scopeRank(actorScope)) return true;
+    if (requestedScope === "TEAM") {
+      const requestedIds = requested.teamIdsByCapability?.[code];
+      if (!requestedIds?.length) return true;
+      if (actorScope === "ALL") return false;
+      const actorIds = new Set(actorScope === "SELECTED_TEAMS"
+        ? actor.selectedTeamIdsByCapability?.[code] ?? []
+        : actor.teamIds ?? []);
+      return requestedIds.some((id) => !actorIds.has(id));
+    }
     if (requestedScope !== "SELECTED_TEAMS" || actorScope === "ALL") return false;
     const requestedIds = requested.selectedTeamIdsByCapability?.[code] ?? [];
     const actorIds = new Set(actor.selectedTeamIdsByCapability?.[code] ?? []);
@@ -165,13 +179,19 @@ export function scopeContainmentDenial(input: {
   capabilities: readonly string[];
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
   selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+  teamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   defaultScope?: DataScopeType;
 }): GuardFailure | null {
   const widened = scopeEscalations(input.actor, { capabilities: input.capabilities, scopesByCapability: input.scopesByCapability,
-    selectedTeamIdsByCapability: input.selectedTeamIdsByCapability, defaultScope: input.defaultScope });
+    selectedTeamIdsByCapability: input.selectedTeamIdsByCapability, teamIdsByCapability: input.teamIdsByCapability,
+    defaultScope: input.defaultScope });
   if (!widened.length) return null;
   const first = widened[0];
   const requestedScope = input.scopesByCapability?.[first] ?? input.defaultScope ?? "OWN";
+  if (requestedScope === "TEAM") {
+    return { code: "TEAM_NOT_CONTAINED",
+      message: "กำหนดทีมหลักนี้ไม่ได้ เพราะเป็นทีมนอกขอบเขตที่บัญชีของคุณได้รับอนุญาต" };
+  }
   if (requestedScope === "SELECTED_TEAMS" && input.actor.scopesByCapability?.[first] === "SELECTED_TEAMS") {
     const actorIds = new Set(input.actor.selectedTeamIdsByCapability?.[first] ?? []);
     const extra = (input.selectedTeamIdsByCapability?.[first] ?? []).filter((id) => !actorIds.has(id));
@@ -295,6 +315,7 @@ export function accessRequestApprovalDenial(input: {
   roleCapabilities: readonly string[];
   scopesByCapability?: Readonly<Record<string, DataScopeType>>;
   selectedTeamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
+  teamIdsByCapability?: Readonly<Record<string, readonly string[]>>;
   defaultScope: DataScopeType;
 }): GuardFailure | null {
   const { actor, requesterId, roleCode, roleCapabilities, defaultScope } = input;
@@ -310,7 +331,7 @@ export function accessRequestApprovalDenial(input: {
     return { code: "ACCESS_REQUEST_NOT_CONTAINED", message: `อนุมัติไม่ได้ เพราะบทบาทที่ให้มีความสามารถที่คุณไม่มี: ${formatCodes(missing)}` };
   }
   const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilities, scopesByCapability: input.scopesByCapability,
-    selectedTeamIdsByCapability: input.selectedTeamIdsByCapability, defaultScope });
+    selectedTeamIdsByCapability: input.selectedTeamIdsByCapability, teamIdsByCapability: input.teamIdsByCapability, defaultScope });
   if (scopeDenial) return { code: "ACCESS_REQUEST_SCOPE_NOT_CONTAINED", message: scopeDenial.message };
   return null;
 }

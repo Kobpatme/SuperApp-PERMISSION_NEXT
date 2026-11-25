@@ -98,7 +98,7 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
   const grants = access.subject?.grants ?? [];
   const actor: PrivilegeActor = { userId: access.userId, isPlatformAdmin: Boolean(access.isPlatformAdmin),
     capabilities: guardCapabilityCodes(grants), scopesByCapability: guardScopesByCapability(grants),
-    selectedTeamIdsByCapability: guardSelectedTeams(grants) };
+    selectedTeamIdsByCapability: guardSelectedTeams(grants), teamIds: access.subject?.teamIds ?? [] };
   const requestId = String(form.get("requestId") || "");
   if (!uuidPattern.test(requestId)) return { ok: false, message: "ไม่พบคำขอที่ต้องการพิจารณา" };
   const decision = String(form.get("decision") || "");
@@ -157,16 +157,21 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
       for (const override of scopeOverrides) requestedScopes[override.permissionCode] = override.scopeType;
       const requestedSelectedTeams = Object.fromEntries(capabilityCodes.filter((code) => requestedScopes[code] === "SELECTED_TEAMS")
         .map((code) => [code, [...requestedScope.selectedTeamIds]]));
+      const requestedTeamIds = Object.fromEntries(capabilityCodes.filter((code) => requestedScopes[code] === "TEAM")
+        .map((code) => [code, teamId ? [teamId] : []]));
       const approvalDenial = accessRequestApprovalDenial({ actor, requesterId: request.requesterId, roleCode: role.code,
         roleCapabilities: capabilityCodes, scopesByCapability: requestedScopes,
-        selectedTeamIdsByCapability: requestedSelectedTeams, defaultScope: requestedScope.scopeType });
+        selectedTeamIdsByCapability: requestedSelectedTeams, teamIdsByCapability: requestedTeamIds,
+        defaultScope: requestedScope.scopeType });
       if (approvalDenial) throw new Error(`GUARD|${approvalDenial.code}|${approvalDenial.message}`);
       const [assignment] = await tx.insert(userRoleAssignments).values({ userId: request.requesterId, roleId: role.id,
-        teamId: requestedScope.scopeType === "TEAM" ? teamId : null, source: "access_request", createdBy: access.userId })
+        teamId: Object.keys(requestedTeamIds).length ? teamId : null, source: "access_request", createdBy: access.userId })
         .returning({ id: userRoleAssignments.id });
       const grantValues = buildGrantValues({ capabilityCodes, defaultScope: requestedScope, overrides: scopeOverrides,
+        teamIdsByCapability: requestedTeamIds,
         containment: actor.isPlatformAdmin ? { isPlatformAdmin: true } : { isPlatformAdmin: false,
-          scopesByCapability: actor.scopesByCapability, selectedTeamIdsByCapability: actor.selectedTeamIdsByCapability } });
+          scopesByCapability: actor.scopesByCapability, selectedTeamIdsByCapability: actor.selectedTeamIdsByCapability,
+          teamIds: actor.teamIds } });
       if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId: assignment.id })));
       await tx.update(accessRequests).set({ status: "approved", decidedBy: access.userId, decidedAt, decisionNote: validated.note, grantedRoleId: role.id }).where(eq(accessRequests.id, requestId));
       await revokeUserSessions(tx, request.requesterId, "admin_revoked");

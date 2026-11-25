@@ -17,10 +17,12 @@ import { validatePassword } from "@/lib/password-policy";
 import { activeAssignmentWindow } from "@/lib/assignment-window";
 import {
   PLATFORM_ADMIN_ROLE_CODE,
+  PRIVILEGED_REASON_MIN_LENGTH,
   capabilityCodes as guardCapabilityCodes,
   missingCapabilities,
   passwordResetDenial,
   privilegedOperationDenial,
+  privilegedReason,
   roleAssignmentDenial,
   scopeContainmentDenial,
   scopeEscalations,
@@ -53,6 +55,7 @@ function actorPrivileges(access: AdminAccess): PrivilegeActor {
     capabilities: guardCapabilityCodes(grants),
     scopesByCapability: guardScopeCollapse(grants),
     selectedTeamIdsByCapability: guardSelectedTeams(grants),
+    teamIds: access.subject?.teamIds ?? [],
   };
 }
 
@@ -87,7 +90,8 @@ async function loadUserPrivileges(userId: string) {
 async function loadAssignmentPrivileges(userId: string) {
   const now = new Date();
   const rows = await getDb().select({
-    id: userRoleAssignments.id, roleId: userRoleAssignments.roleId, source: userRoleAssignments.source, roleCode: roles.code,
+    id: userRoleAssignments.id, roleId: userRoleAssignments.roleId, teamId: userRoleAssignments.teamId,
+    source: userRoleAssignments.source, roleCode: roles.code,
     capability: rolePermissions.permissionCode, grantPermission: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType,
     selectedTeamId: dataScopeGrants.selectedTeamId,
   })
@@ -96,14 +100,15 @@ async function loadAssignmentPrivileges(userId: string) {
     .leftJoin(rolePermissions, eq(rolePermissions.roleId, userRoleAssignments.roleId))
     .leftJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
     .where(and(eq(userRoleAssignments.userId, userId), activeAssignmentWindow(now)));
-  const assignments = new Map<string, { id: string; roleId: string; roleCode: string; source: string;
+  const assignments = new Map<string, { id: string; roleId: string; teamId: string | null; roleCode: string; source: string;
     capabilities: Set<string>; scopesByCapability: Record<string, DataScopeType>; selectedTeamIdsByCapability: Record<string, Set<string>> }>();
   for (const row of rows) {
     const key = String(row.id ?? "");
     let assignment = assignments.get(key);
     if (!assignment) {
-      assignment = { id: key, roleId: String(row.roleId ?? ""), roleCode: String(row.roleCode ?? ""),
-        source: String(row.source ?? "position"), capabilities: new Set<string>(), scopesByCapability: {}, selectedTeamIdsByCapability: {} };
+      assignment = { id: key, roleId: String(row.roleId ?? ""), teamId: row.teamId ? String(row.teamId) : null,
+        roleCode: String(row.roleCode ?? ""), source: String(row.source ?? "position"), capabilities: new Set<string>(),
+        scopesByCapability: {}, selectedTeamIdsByCapability: {} };
       assignments.set(key, assignment);
     }
     if (!row.capability) continue;
@@ -123,13 +128,17 @@ async function loadAssignmentPrivileges(userId: string) {
   const list = [...assignments.values()];
   const selectedTeamGrants = list.flatMap((item) => Object.entries(item.selectedTeamIdsByCapability)
     .flatMap(([permission, ids]) => [...ids].map((selectedTeamId) => ({ permission, scope: "SELECTED_TEAMS" as const, selectedTeamId }))));
+  const teamIdsByCapability = Object.fromEntries([...new Set(list.flatMap((item) => [...item.capabilities]))].map((code) => [code,
+    [...new Set(list.filter((item) => item.scopesByCapability[code] === "TEAM" && item.teamId)
+      .map((item) => item.teamId as string))].sort()]));
   return {
     isPlatformAdmin: list.some((item) => item.roleCode === PLATFORM_ADMIN_ROLE_CODE),
     capabilities: [...new Set(list.flatMap((item) => [...item.capabilities]))],
     scopesByCapability: guardScopeCollapse(list.flatMap((item) =>
       Object.entries(item.scopesByCapability).map(([permission, scope]) => ({ permission, scope })))),
     selectedTeamIdsByCapability: guardSelectedTeams(selectedTeamGrants),
-    assignments: list.map((item) => ({ id: item.id, roleId: item.roleId, roleCode: item.roleCode, source: item.source,
+    teamIdsByCapability,
+    assignments: list.map((item) => ({ id: item.id, roleId: item.roleId, teamId: item.teamId, roleCode: item.roleCode, source: item.source,
       capabilities: [...item.capabilities].sort(), scopesByCapability: item.scopesByCapability,
       selectedTeamIdsByCapability: Object.fromEntries(Object.entries(item.selectedTeamIdsByCapability).map(([code, ids]) => [code, [...ids].sort()])) })),
   };
@@ -182,9 +191,23 @@ function selectedTeamsForCapabilities(capabilities: readonly string[], scopes: R
   return Object.fromEntries(capabilities.filter((code) => scopes[code] === "SELECTED_TEAMS").map((code) => [code, [...selectedTeamIds]]));
 }
 
+function primaryTeamForCapabilities(capabilities: readonly string[], scopes: Readonly<Record<string, DataScopeType>>, teamId: string) {
+  return Object.fromEntries(capabilities.filter((code) => scopes[code] === "TEAM").map((code) => [code, teamId ? [teamId] : []]));
+}
+
+/** TEAM positions are templates; use the actor's contained identities until a user supplies the concrete primary team. */
+function actorTeamIdentitiesForCapabilities(actor: PrivilegeActor, capabilities: readonly string[],
+  scopes: Readonly<Record<string, DataScopeType>>) {
+  return Object.fromEntries(capabilities.filter((code) => scopes[code] === "TEAM").map((code) => [code,
+    actor.scopesByCapability?.[code] === "SELECTED_TEAMS"
+      ? actor.selectedTeamIdsByCapability?.[code] ?? []
+      : actor.teamIds ?? []]));
+}
+
 function grantPlanContainment(actor: PrivilegeActor) {
   return actor.isPlatformAdmin ? { isPlatformAdmin: true as const } : { isPlatformAdmin: false as const,
-    scopesByCapability: actor.scopesByCapability, selectedTeamIdsByCapability: actor.selectedTeamIdsByCapability };
+    scopesByCapability: actor.scopesByCapability, selectedTeamIdsByCapability: actor.selectedTeamIdsByCapability,
+    teamIds: actor.teamIds };
 }
 
 function normalizeRoleCode(value: string) {
@@ -223,9 +246,12 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
     : [];
   const positionTeamIds = positionTeams.map((row) => row.teamId);
   const positionScopes = uniformScopes(positionCapabilities, positionScope);
+  if (positionScope === "TEAM" && !/^[0-9a-f-]{36}$/i.test(teamId)) return { ok: false, message: "ตำแหน่งนี้ต้องกำหนดทีม" };
+  if (teamId && !(await getDb().select({ id: teams.id }).from(teams).where(and(eq(teams.id, teamId), eq(teams.isActive, true))).limit(1)).length) return { ok: false, message: "ไม่พบทีมที่เลือก" };
   const scopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
     scopesByCapability: positionScopes,
-    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, positionScopes, positionTeamIds), defaultScope: positionScope });
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, positionScopes, positionTeamIds),
+    teamIdsByCapability: primaryTeamForCapabilities(positionCapabilities, positionScopes, teamId), defaultScope: positionScope });
   if (scopeDenial) {
     await recordRejectedAdminAction({ actorId: access.userId, action: "user.create", entityType: "profile", reasonCode: scopeDenial.code,
       reason: scopeDenial.message, metadata: { positionId, roleCode: positionRole.code, scopeType: positionScope } });
@@ -246,8 +272,6 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
       return { ok: false, message: privilegedDenial.message };
     }
   }
-  if (position.scopeType === "TEAM" && !/^[0-9a-f-]{36}$/i.test(teamId)) return { ok: false, message: "ตำแหน่งนี้ต้องกำหนดทีม" };
-  if (teamId && !(await getDb().select({ id: teams.id }).from(teams).where(and(eq(teams.id, teamId), eq(teams.isActive, true))).limit(1)).length) return { ok: false, message: "ไม่พบทีมที่เลือก" };
   if (position.scopeType === "SELECTED_TEAMS" && positionTeams.length === 0) return { ok: false, message: "ตำแหน่งนี้ยังไม่ได้เลือกทีมสำหรับขอบเขตหลายทีม" };
   try {
     const passwordHash = await hash(password, passwordOptions);
@@ -294,7 +318,9 @@ export async function createPositionAction(_state: AdminActionState, form: FormD
   const createPositionScopes = uniformScopes(positionCapabilities, scope.scopeType);
   const positionScopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
     scopesByCapability: createPositionScopes,
-    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, createPositionScopes, scope.selectedTeamIds), defaultScope: scope.scopeType });
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, createPositionScopes, scope.selectedTeamIds),
+    teamIdsByCapability: actorTeamIdentitiesForCapabilities(actor, positionCapabilities, createPositionScopes),
+    defaultScope: scope.scopeType });
   if (positionScopeDenial) {
     await recordRejectedAdminAction({ actorId: access.userId, action: "position.create", entityType: "position", reasonCode: positionScopeDenial.code,
       reason: positionScopeDenial.message, metadata: { roleId, scopeType: scope.scopeType } });
@@ -341,7 +367,9 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
   const updatePositionScopes = uniformScopes(positionCapabilities, scope.scopeType);
   const positionScopeDenial = scopeContainmentDenial({ actor, capabilities: positionCapabilities,
     scopesByCapability: updatePositionScopes,
-    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, updatePositionScopes, scope.selectedTeamIds), defaultScope: scope.scopeType });
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(positionCapabilities, updatePositionScopes, scope.selectedTeamIds),
+    teamIdsByCapability: actorTeamIdentitiesForCapabilities(actor, positionCapabilities, updatePositionScopes),
+    defaultScope: scope.scopeType });
   if (positionScopeDenial) {
     await recordRejectedAdminAction({ actorId: access.userId, action: "position.update", entityType: "position", entityId: positionId,
       reasonCode: positionScopeDenial.code, reason: positionScopeDenial.message, metadata: { roleId, scopeType: scope.scopeType } });
@@ -721,14 +749,22 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
   const nextScopes: Record<string, DataScopeType> = Object.fromEntries(roleCapabilityCodes.map((code) => [code, requestedScope.scopeType]));
   for (const override of scopeOverrides) nextScopes[override.permissionCode] = override.scopeType;
   const nextSelectedTeamIds = selectedTeamsForCapabilities(roleCapabilityCodes, nextScopes, requestedScope.selectedTeamIds);
+  const nextTeamIds = primaryTeamForCapabilities(roleCapabilityCodes, nextScopes, teamId);
   const confirmEmail = String(form.get("confirmEmail") || "");
   const privilegedReason = String(form.get("reason") || "");
 
   if (userId === access.userId) {
+    if (status === "inactive") {
+      const message = "ระงับบัญชีของตนเองไม่ได้ กรุณาให้ผู้ดูแลระบบคนอื่นดำเนินการ";
+      await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
+        reasonCode: "SELF_SUSPENSION_FORBIDDEN", reason: message, metadata: { roleCode: position.roleCode, status } });
+      return { ok: false, message };
+    }
     // Reducing your own access stays allowed; widening it or becoming root does not.
     const selfDenial = selfAccessChangeDenial({ actor, next: { isPlatformAdmin: nextIsPlatformAdmin,
       capabilities: status === "active" ? roleCapabilityCodes : [], scopesByCapability: nextScopes,
-      selectedTeamIdsByCapability: nextSelectedTeamIds, defaultScope: requestedScope.scopeType } });
+      selectedTeamIdsByCapability: nextSelectedTeamIds, teamIdsByCapability: nextTeamIds,
+      defaultScope: requestedScope.scopeType } });
     if (selfDenial) {
       await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
         reasonCode: selfDenial.code, reason: selfDenial.message, metadata: { roleCode: position.roleCode, status } });
@@ -744,7 +780,8 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     // Same rule as access-request approval: the capability may be shared, but the
     // data scope attached to it must stay inside the actor's own scope.
     const scopeDenial = scopeContainmentDenial({ actor, capabilities: roleCapabilityCodes,
-      scopesByCapability: nextScopes, selectedTeamIdsByCapability: nextSelectedTeamIds, defaultScope: requestedScope.scopeType });
+      scopesByCapability: nextScopes, selectedTeamIdsByCapability: nextSelectedTeamIds,
+      teamIdsByCapability: nextTeamIds, defaultScope: requestedScope.scopeType });
     if (scopeDenial) {
       await recordRejectedAdminAction({ actorId: access.userId, action: "user.access.update", entityType: "profile", entityId: userId,
         reasonCode: scopeDenial.code, reason: scopeDenial.message,
@@ -761,10 +798,12 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
       capabilities: targetPrivileges.capabilities,
       scopesByCapability: targetPrivileges.scopesByCapability,
       selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability,
+      teamIdsByCapability: targetPrivileges.teamIdsByCapability,
       defaultScope: "OWN",
     });
     const currentScopeDenial = actor.isPlatformAdmin ? null : scopeContainmentDenial({ actor, capabilities: targetPrivileges.capabilities,
-      scopesByCapability: targetPrivileges.scopesByCapability, selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability, defaultScope: "OWN" });
+      scopesByCapability: targetPrivileges.scopesByCapability, selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability,
+      teamIdsByCapability: targetPrivileges.teamIdsByCapability, defaultScope: "OWN" });
     if (currentMissing.length || currentScopeDenial) {
       const scopeDetails = currentScopeEscalations.map((code) =>
         `${code} (บัญชีมี ${targetPrivileges.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);
@@ -857,7 +896,7 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
         const [assignment] = await tx.insert(userRoleAssignments).values({ userId, roleId: position.roleId, teamId: normalizedTeamId, source: "position", createdBy: access.userId })
           .returning({ id: userRoleAssignments.id });
         const grantValues = buildGrantValues({ capabilityCodes: roleCapabilityCodes, defaultScope: requestedScope, overrides: scopeOverrides,
-          containment: grantPlanContainment(actor) });
+          teamIdsByCapability: nextTeamIds, containment: grantPlanContainment(actor) });
         if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId: assignment.id })));
       }
       if ((accessChanged || statusChanged) && userId !== access.userId) await revokeUserSessions(tx, userId, "admin_revoked");
@@ -931,11 +970,13 @@ export async function unlockUserLockoutAction(_state: AdminActionState, form: Fo
     capabilities: targetPrivileges.capabilities,
     scopesByCapability: targetAssignments.scopesByCapability,
     selectedTeamIdsByCapability: targetAssignments.selectedTeamIdsByCapability,
+    teamIdsByCapability: targetAssignments.teamIdsByCapability,
     defaultScope: "OWN",
   });
   const currentScopeDenial = actor.isPlatformAdmin ? null : scopeContainmentDenial({ actor,
     capabilities: targetPrivileges.capabilities, scopesByCapability: targetAssignments.scopesByCapability,
-    selectedTeamIdsByCapability: targetAssignments.selectedTeamIdsByCapability, defaultScope: "OWN" });
+    selectedTeamIdsByCapability: targetAssignments.selectedTeamIdsByCapability,
+    teamIdsByCapability: targetAssignments.teamIdsByCapability, defaultScope: "OWN" });
   if (!actor.isPlatformAdmin && (targetPrivileges.isPlatformAdmin || currentMissing.length || currentScopeDenial)) {
     const scopeDetails = currentScopeEscalations.map((code) =>
       `${code} (บัญชีมี ${targetAssignments.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);
@@ -966,24 +1007,52 @@ export async function revokeUserSessionsAction(_state: AdminActionState, form: F
   const access = await requireAdmin();
   if (!access) return denied;
   const userId = String(form.get("userId") || "");
-  if (!/^[0-9a-f-]{36}$/i.test(userId)) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  const reject = async (reasonCode: string, message: string, metadata?: Record<string, unknown>) => {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.sessions.revoke", entityType: "profile",
+      entityId: /^[0-9a-f-]{36}$/i.test(userId) ? userId : undefined, reasonCode, reason: message, metadata });
+    return { ok: false, message };
+  };
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return reject("INVALID_TARGET", "ไม่พบบัญชีผู้ใช้");
+  const validatedReason = privilegedReason(String(form.get("reason") || ""));
+  if (validatedReason.length < PRIVILEGED_REASON_MIN_LENGTH) {
+    return reject("REASON_REQUIRED", `กรุณาระบุเหตุผลอย่างน้อย ${PRIVILEGED_REASON_MIN_LENGTH} ตัวอักษร`);
+  }
   const [target] = await getDb().select({ id: profiles.id, email: profiles.email }).from(profiles).where(eq(profiles.id, userId)).limit(1);
-  if (!target) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
-  const targetPrivileges = await loadUserPrivileges(userId);
+  if (!target) return reject("TARGET_NOT_FOUND", "ไม่พบบัญชีผู้ใช้");
+
+  const actor = actorPrivileges(access);
+  const targetPrivileges = await loadAssignmentPrivileges(userId);
   if (userId !== access.userId && targetPrivileges.isPlatformAdmin) {
     const guardFailure = privilegedOperationDenial({ operation: "admin_session_revoke", actorUserId: access.userId,
-      actorIsPlatformAdmin: Boolean(access.isPlatformAdmin), targetUserId: userId, targetEmail: target.email, targetIsPlatformAdmin: true,
-      confirmEmail: String(form.get("confirmEmail") || ""),
-      reason: String(form.get("reason") || "") });
-    if (guardFailure) {
-      await recordRejectedAdminAction({ actorId: access.userId, action: "user.sessions.revoke", entityType: "profile", entityId: userId,
-        reasonCode: guardFailure.code, reason: guardFailure.message, metadata: { targetIsPlatformAdmin: true } });
-      return { ok: false, message: guardFailure.message };
+      actorIsPlatformAdmin: actor.isPlatformAdmin, targetUserId: userId, targetEmail: target.email, targetIsPlatformAdmin: true,
+      confirmEmail: String(form.get("confirmEmail") || ""), reason: validatedReason });
+    if (guardFailure) return reject(guardFailure.code, guardFailure.message, { targetIsPlatformAdmin: true });
+  }
+
+  if (!actor.isPlatformAdmin) {
+    const currentMissing = missingCapabilities(actor.capabilities, targetPrivileges.capabilities);
+    const currentScopeEscalations = scopeEscalations(actor, { capabilities: targetPrivileges.capabilities,
+      scopesByCapability: targetPrivileges.scopesByCapability,
+      selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability,
+      teamIdsByCapability: targetPrivileges.teamIdsByCapability, defaultScope: "OWN" });
+    const currentScopeDenial = scopeContainmentDenial({ actor, capabilities: targetPrivileges.capabilities,
+      scopesByCapability: targetPrivileges.scopesByCapability,
+      selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability,
+      teamIdsByCapability: targetPrivileges.teamIdsByCapability, defaultScope: "OWN" });
+    if (currentMissing.length || currentScopeDenial) {
+      const scopeDetails = currentScopeEscalations.map((code) =>
+        `${code} (บัญชีมี ${targetPrivileges.scopesByCapability[code] ?? "OWN"}, คุณมี ${actor.scopesByCapability?.[code] ?? "OWN"})`);
+      const message = currentMissing.length
+        ? `ยกเลิกเซสชันบัญชีนี้ไม่ได้ เพราะบัญชีนี้มีความสามารถที่คุณไม่มีอยู่: ${currentMissing.slice(0, 3).join(", ")}`
+        : `ยกเลิกเซสชันบัญชีนี้ไม่ได้ เพราะบัญชีนี้มีขอบเขตทีมหรือข้อมูลสูงกว่าที่คุณมี: ${scopeDetails.slice(0, 3).join(", ")}`;
+      return reject(currentMissing.length ? "CURRENT_ACCESS_NOT_CONTAINED" : "CURRENT_SCOPE_NOT_CONTAINED", message,
+        { targetCapabilities: targetPrivileges.capabilities, targetScopes: targetPrivileges.scopesByCapability,
+          targetTeamIds: targetPrivileges.teamIdsByCapability, missingCapabilities: currentMissing });
     }
   }
-  const privilegedReason = String(form.get("reason") || "").trim().slice(0, 500);
-  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.sessions.revoke", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { allSessions: true,
-    ...(targetPrivileges.isPlatformAdmin && privilegedReason ? { privilegedReason } : {}) } } }, async (tx) => {
+
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.sessions.revoke", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(),
+    metadata: { allSessions: true, privilegedReason: validatedReason, targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin } } }, async (tx) => {
     await revokeUserSessions(tx, userId, "admin_revoked");
   });
   revalidatePath("/admin");

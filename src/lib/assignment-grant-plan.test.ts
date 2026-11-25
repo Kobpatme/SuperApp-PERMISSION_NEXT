@@ -46,6 +46,16 @@ describe("assignment grant plan", () => {
     })).toThrowError("SELECTED_TEAMS_NOT_CONTAINED");
   });
 
+  it("rejects a TEAM grant outside the actor's identity teams", () => {
+    expect(() => buildGrantValues({
+      capabilityCodes: ["work.task.read"],
+      defaultScope: { scopeType: "TEAM", selectedTeamIds: [] },
+      overrides: [],
+      teamIdsByCapability: { "work.task.read": ["team-peer"] },
+      containment: { isPlatformAdmin: false, scopesByCapability: { "work.task.read": "TEAM" }, teamIds: ["team-a"] },
+    })).toThrowError("TEAM_NOT_CONTAINED");
+  });
+
   it("flags a capability that cannot take the fallback scope", () => {
     const restricted = adminCapabilityCatalog.find((item) => !item.allowedScopes.includes("ALL"));
     expect(restricted).toBeTruthy();
