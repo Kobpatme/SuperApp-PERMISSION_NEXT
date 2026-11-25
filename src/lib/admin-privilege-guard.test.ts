@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 
   accessRequestApprovalDenial,
+  jobTemplateAssignmentDenial,
   passwordResetDenial,
   privilegedOperationDenial,
   roleAssignmentDenial,
@@ -18,6 +19,26 @@ function actor(overrides: Partial<PrivilegeActor> = {}): PrivilegeActor {
 }
 
 const platformAdminActor = actor({ userId: "root-1", isPlatformAdmin: true, capabilities: [] });
+
+describe("job template containment", () => {
+  it("denies a team-KPI template when the actor lacks kpi.team.read", () => {
+    const denial = jobTemplateAssignmentDenial({
+      actor: actor({
+        capabilities: ["work.task.read", "work.task.create", "work.task.update", "work.note.create", "work.task.assign", "work.report.read", "kpi.score.read"],
+        scopesByCapability: {
+          "work.task.read": "TEAM", "work.task.create": "TEAM", "work.task.update": "TEAM", "work.note.create": "TEAM",
+          "work.task.assign": "TEAM", "work.report.read": "TEAM", "kpi.score.read": "OWN",
+        },
+        teamIds: ["team-1"],
+      }),
+      templateKey: "section",
+      teamId: "team-1",
+      selectedTeamIds: [],
+    });
+    expect(denial?.code).toBe("ROLE_NOT_CONTAINED");
+    expect(denial?.message).toContain("kpi.team.read");
+  });
+});
 
 describe("role containment", () => {
   it("rejects self-elevation to platform_admin for a non platform_admin actor", () => {

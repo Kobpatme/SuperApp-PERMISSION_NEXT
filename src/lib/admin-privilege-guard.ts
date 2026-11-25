@@ -1,4 +1,5 @@
 import type { DataScopeType } from "@/lib/authorization";
+import { findJobTemplatePreset, jobTemplateScopes, type JobTemplateKey } from "@/lib/job-template-presets";
 
 /**
  * Server-side containment rules for Core administration.
@@ -170,6 +171,34 @@ export function scopeEscalations(
     const requestedIds = requested.selectedTeamIdsByCapability?.[code] ?? [];
     const actorIds = new Set(actor.selectedTeamIdsByCapability?.[code] ?? []);
     return requestedIds.length === 0 || requestedIds.some((id) => !actorIds.has(id));
+  });
+}
+
+export function jobTemplateAssignmentDenial(input: {
+  actor: PrivilegeActor;
+  templateKey: JobTemplateKey;
+  teamId?: string;
+  selectedTeamIds: readonly string[];
+}): GuardFailure | null {
+  const template = findJobTemplatePreset(input.templateKey);
+  if (!template) return { code: "JOB_TEMPLATE_NOT_FOUND", message: "ไม่พบชุดงานมาตรฐานที่เลือก" };
+  const capabilities = template.capabilities.map((grant) => grant.code);
+  const capabilityDenial = roleAssignmentDenial({ actor: input.actor, roleCode: template.roleCode, roleCapabilities: capabilities });
+  if (capabilityDenial) return capabilityDenial;
+  const scopes = jobTemplateScopes(template);
+  const selectedTeamIdsByCapability = Object.fromEntries(template.capabilities
+    .filter((grant) => grant.scopeType === "SELECTED_TEAMS")
+    .map((grant) => [grant.code, [...input.selectedTeamIds]]));
+  const teamIdsByCapability = Object.fromEntries(template.capabilities
+    .filter((grant) => grant.scopeType === "TEAM")
+    .map((grant) => [grant.code, input.teamId ? [input.teamId] : []]));
+  return scopeContainmentDenial({
+    actor: input.actor,
+    capabilities,
+    scopesByCapability: scopes,
+    selectedTeamIdsByCapability,
+    teamIdsByCapability,
+    defaultScope: template.defaultScopeType,
   });
 }
 

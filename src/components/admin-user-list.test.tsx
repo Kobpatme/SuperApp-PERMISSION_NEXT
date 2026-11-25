@@ -96,6 +96,87 @@ describe("user-centric admin", () => {
     host.remove();
   });
 
+  it("renders the three owner-defined job templates with visibility and KPI explanations", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      positions: [
+        ...base.positions,
+        { id: "p-staff", code: "work-staff", name: "พนักงานงาน", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+        { id: "p-section", code: "work-section", name: "หัวหน้าส่วนงาน", scopeType: "TEAM", roleId: "r-section", roleCode: "work_section", roleName: "หัวหน้าส่วน" },
+        { id: "p-manager", code: "work-manager", name: "ผู้จัดการงาน", scopeType: "SELECTED_TEAMS", roleId: "r-manager", roleCode: "work_manager", roleName: "ผู้จัดการ" },
+      ],
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]");
+    expect(drawer?.textContent).toContain("พนักงาน");
+    expect(drawer?.textContent).toContain("หัวหน้าส่วน");
+    expect(drawer?.textContent).toContain("ผู้จัดการ");
+    expect(drawer?.textContent).toContain("เห็นงานใคร");
+    expect(drawer?.textContent).toContain("เฉพาะงานของตนเอง");
+    expect(drawer?.textContent).toContain("KPI ของตนเอง");
+    expect(drawer?.textContent).toContain("KPI ทีม");
+    const closeBtn = drawer?.querySelector("button[aria-label='ปิด']") ?? drawer?.querySelector("button");
+    if (closeBtn) act(() => (closeBtn as HTMLElement).click());
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("shows a status note and applies nothing when a job template has no bound position", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const dialog = host.querySelector<HTMLDialogElement>("dialog[open]");
+    expect(dialog).toBeTruthy();
+    const templateSelect = dialog!.querySelector<HTMLSelectElement>('select[name="jobTemplate"]')!;
+    await act(async () => {
+      templateSelect.value = "staff";
+      templateSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(dialog?.textContent).toContain("ยังไม่มีตําแหน่งที่ผูกกับชุดงานนี้");
+    expect(dialog?.textContent).toContain("(role: work_staff)");
+    expect(dialog?.querySelector<HTMLSelectElement>('select[name="positionId"]')?.value).toBe("p2");
+    expect(dialog?.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("OWN");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("applies the bound position and warns when its scope differs from the template default", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      positions: [
+        ...base.positions,
+        { id: "p-staff", code: "work-staff", name: "พนักงานงาน", scopeType: "TEAM", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+      ],
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const dialog = host.querySelector<HTMLDialogElement>("dialog[open]");
+    expect(dialog).toBeTruthy();
+    const templateSelect = dialog!.querySelector<HTMLSelectElement>('select[name="jobTemplate"]')!;
+    await act(async () => {
+      templateSelect.value = "staff";
+      templateSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(dialog?.textContent).toContain("ตําแหน่งนี้มีขอบเขตต่างจากค่าเริ่มต้นของชุดงาน");
+    expect(dialog?.textContent).toContain("(role: work_staff)");
+    expect(dialog?.querySelector<HTMLSelectElement>('select[name="positionId"]')?.value).toBe("p-staff");
+    expect(dialog?.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("TEAM");
+    act(() => root.unmount());
+    host.remove();
+  });
+
   it("requires the review checkbox before a non-sensitive change can be saved", async () => {
     const host = document.createElement("div");
     document.body.append(host);
