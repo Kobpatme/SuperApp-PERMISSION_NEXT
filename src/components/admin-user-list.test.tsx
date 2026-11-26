@@ -7,10 +7,17 @@ import { resolve } from "node:path";
 import postcss from "postcss";
 import { describe, expect, it, vi } from "vitest";
 
+const actionMocks = vi.hoisted(() => ({
+  grantManualAccess: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "บันทึกแล้ว" })),
+  revokeManualAccess: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "บันทึกแล้ว" })),
+}));
+
 vi.mock("server-only", () => ({}));
 vi.mock("@/app/(platform)/admin/actions", () => ({
   createUserAction: () => null,
+  grantManualAccess: actionMocks.grantManualAccess,
   resetPasswordAction: () => null,
+  revokeManualAccess: actionMocks.revokeManualAccess,
   revokeUserSessionsAction: () => null,
   unlockUserLockoutAction: () => null,
   updateUserAccessAction: () => null,
@@ -35,6 +42,9 @@ const base: AdminUserListProps = {
     { roleId: "r1", code: "core.user.manage", description: "จัดการผู้ใช้" },
     { roleId: "r2", code: "guarantee.case.read", description: "ดูเงินประกัน" },
   ],
+  manualRoles: [
+    { id: "r2", code: "staff_role", name: "เจ้าหน้าที่เงินประกัน", description: "อ่านรายการเงินประกัน", capabilityCodes: ["guarantee.case.read"] },
+  ],
   userScopes: [
     { userId: "u1", permissionCode: null, scopeType: "ALL", selectedTeamId: null },
     { userId: "u2", permissionCode: null, scopeType: "OWN", selectedTeamId: null },
@@ -43,11 +53,16 @@ const base: AdminUserListProps = {
   capabilities: [
     { moduleId: "core", moduleName: "ระบบกลาง", code: "core.user.manage", labelTh: "จัดการผู้ใช้", descriptionTh: "จัดการบัญชีผู้ใช้", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "administrative" },
     { moduleId: "guarantees", moduleName: "เงินประกัน", code: "guarantee.case.read", labelTh: "ดูเงินประกัน", descriptionTh: "ดูรายการเงินประกัน", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
+    { moduleId: "buildings", moduleName: "ข้อมูลอาคาร", code: "building.record.read", labelTh: "ดูข้อมูลอาคาร", descriptionTh: "ดูรายการอาคาร", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
+    { moduleId: "work", moduleName: "งานและ KPI", code: "work.task.read", labelTh: "ดูงาน", descriptionTh: "ดูรายการงาน", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
   ],
   selectedUserId: "u2",
   effectiveAccessByUser: {
     u1: [{ permission: "core.user.manage", grants: [{ scope: "ALL", selectedTeamId: null, provenance: [{ assignmentId: "p1", source: "position", roleId: "r1", roleCode: "platform_admin", roleName: "ผู้ดูแล" }] }] }],
-    u2: [{ permission: "guarantee.case.read", grants: [{ scope: "OWN", selectedTeamId: null, provenance: [{ assignmentId: "a1", source: "access_request", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }, { assignmentId: "m1", source: "manual", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }] }] }],
+    u2: [
+      { permission: "guarantee.case.read", grants: [{ scope: "OWN", selectedTeamId: null, provenance: [{ assignmentId: "a1", source: "access_request", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }, { assignmentId: "m1", source: "manual", roleId: "r2", roleCode: "staff_role", roleName: "เจ้าหน้าที่" }] }] },
+      { permission: "work.task.read", grants: [{ scope: "OWN", selectedTeamId: null, provenance: [{ assignmentId: "m2", source: "manual", roleId: "r-work", roleCode: "work_viewer", roleName: "ผู้ดูงาน" }] }] },
+    ],
   },
   effectiveAccessErrorsByUser: {},
   platformAdminUserIds: ["u1"],
@@ -72,7 +87,7 @@ describe("user-centric admin", () => {
     expect(filterAdminUsers(base.users, base.teams, "", "active").map((user) => user.id)).toEqual(["u1"]);
   });
 
-  it("opens a native labelled drawer with job-set guidance and every access source", async () => {
+  it("renders inherited modules checked and disabled with their source badge", async () => {
     const host = document.createElement("div");
     document.body.append(host);
     const root = createRoot(host);
@@ -81,17 +96,84 @@ describe("user-centric admin", () => {
     expect(editButtons).toHaveLength(2);
     await act(async () => editButtons[1].click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog[open]");
-    expect(drawer?.getAttribute("aria-labelledby")).toBeTruthy();
-    expect(drawer?.textContent).toContain("ตำแหน่ง = สิทธิ์ตามหน้าที่");
-    expect(drawer?.textContent).toContain("ทีมหลัก = ขอบเขตข้อมูล");
-    expect(drawer?.textContent).toContain("มาจากชุดงาน");
-    expect(drawer?.textContent).toContain("เพิ่มเฉพาะบุคคล · แก้ไม่ได้");
-    expect(drawer?.textContent).toContain("คำขอที่อนุมัติ");
-    expect(drawer?.querySelector(".admin-module-access-item input[type=\"checkbox\"]")).toBeNull();
-    expect(drawer?.querySelector(".admin-module-access-item")?.getAttribute("role")).toBe("status");
-    expect(drawer?.textContent).toContain("ดูเงินประกัน");
-    expect(drawer?.textContent).toContain("เฉพาะงานของผู้ใช้");
-    expect(drawer?.textContent).toContain("1 เซสชัน");
+    const inherited = drawer?.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="guarantees"]');
+    const manual = drawer?.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="work"]');
+    const available = drawer?.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]');
+    expect(inherited?.checked).toBe(true);
+    expect(inherited?.disabled).toBe(true);
+    expect(inherited?.closest("label")?.textContent).toContain("คำขอที่อนุมัติ");
+    expect(inherited?.closest("label")?.textContent).toContain("แก้ที่นี่ไม่ได้ (มาจากชุดงาน/คำขอที่อนุมัติ)");
+    expect(manual?.checked).toBe(true);
+    expect(manual?.disabled).toBe(false);
+    expect(available?.checked).toBe(false);
+    expect(available?.disabled).toBe(false);
+    expect(drawer?.textContent).not.toContain("เพิ่มสิทธิ์โมดูล");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("keeps module ticks client-side and reviews real added and removed module names", async () => {
+    actionMocks.grantManualAccess.mockClear();
+    actionMocks.revokeManualAccess.mockClear();
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const building = host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')!;
+    const work = host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="work"]')!;
+    await act(async () => building.click());
+    await act(async () => work.click());
+    expect(building.checked).toBe(true);
+    expect(work.checked).toBe(false);
+    expect(actionMocks.grantManualAccess).not.toHaveBeenCalled();
+    expect(actionMocks.revokeManualAccess).not.toHaveBeenCalled();
+
+    const reviewButton = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก");
+    expect(reviewButton?.disabled).toBe(false);
+    await act(async () => reviewButton?.click());
+    const review = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"));
+    expect(review?.textContent).toContain("ข้อมูลอาคาร");
+    expect(review?.textContent).toContain("ไม่ได้รับสิทธิ์เฉพาะบุคคล");
+    expect(review?.textContent).toContain("เพิ่มสิทธิ์เฉพาะบุคคล");
+    expect(review?.textContent).toContain("งานและ KPI");
+    expect(review?.textContent).toContain("ถอดสิทธิ์เฉพาะบุคคล");
+    expect(actionMocks.grantManualAccess).not.toHaveBeenCalled();
+    expect(actionMocks.revokeManualAccess).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("confirming once grants and revokes exactly the changed modules with one reason", async () => {
+    actionMocks.grantManualAccess.mockClear();
+    actionMocks.revokeManualAccess.mockClear();
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="work"]')?.click());
+    await act(async () => [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก")?.click());
+    const review = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"))!;
+    const reason = review.querySelector<HTMLTextAreaElement>('textarea[name="reason"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(reason, "ปรับสิทธิ์ตามหน้าที่รับผิดชอบล่าสุด");
+      reason.dispatchEvent(new Event("input", { bubbles: true }));
+      review.querySelector<HTMLInputElement>('.admin-review-check input[type="checkbox"]')?.click();
+    });
+    const confirm = [...review.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ยืนยันและบันทึก");
+    expect(confirm?.disabled).toBe(false);
+    await act(async () => confirm?.click());
+    expect(actionMocks.grantManualAccess).toHaveBeenCalledTimes(1);
+    expect(actionMocks.revokeManualAccess).toHaveBeenCalledTimes(1);
+    const grantData = actionMocks.grantManualAccess.mock.calls[0][1] as FormData;
+    const revokeData = actionMocks.revokeManualAccess.mock.calls[0][1] as FormData;
+    expect(Object.fromEntries(grantData.entries())).toMatchObject({ moduleId: "buildings", reason: "ปรับสิทธิ์ตามหน้าที่รับผิดชอบล่าสุด" });
+    expect(grantData.has("roleId")).toBe(false);
+    expect(Object.fromEntries(revokeData.entries())).toMatchObject({ assignmentId: "m2", reason: "ปรับสิทธิ์ตามหน้าที่รับผิดชอบล่าสุด" });
     act(() => root.unmount());
     host.remove();
   });
@@ -441,5 +523,125 @@ describe("user-centric admin", () => {
     expect(usersPage).not.toContain("permissionsGranted.audit");
     expect(usersPage).not.toContain("permissionsGranted.roles");
     expect(usersPage).not.toContain("permissionsGranted.teams");
+  });
+
+  it("grants module with scope OWN by default and no selectedTeamIds", async () => {
+    actionMocks.grantManualAccess.mockClear();
+    actionMocks.revokeManualAccess.mockClear();
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')?.click());
+    await act(async () => [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก")?.click());
+    const review = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"))!;
+    const reason = review.querySelector<HTMLTextAreaElement>('textarea[name="reason"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(reason, "เหตุผลทดสอบการยืนยัน");
+      reason.dispatchEvent(new Event("input", { bubbles: true }));
+      review.querySelector<HTMLInputElement>('.admin-review-check input[type="checkbox"]')?.click();
+    });
+    const confirm = [...review.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ยืนยันและบันทึก");
+    expect(confirm?.disabled).toBe(false);
+    await act(async () => confirm?.click());
+    expect(actionMocks.grantManualAccess).toHaveBeenCalledTimes(1);
+    const grantData = actionMocks.grantManualAccess.mock.calls[0][1] as FormData;
+    expect(grantData.get("scopeType")).toBe("OWN");
+    expect(grantData.getAll("selectedTeamIds")).toEqual([]);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("disables confirm when TEAM scope chosen without a team", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      selectedUserId: "u2",
+      positionTeams: [{ positionId: "p2", teamId: "t1" }],
+      users: base.users.map((u) => u.id === "u2" ? { ...u, teamId: null } : u),
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
+    await act(async () => {
+      const scopeSelect = drawer.querySelector<HTMLSelectElement>('select[name="scopeType"]')!;
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(scopeSelect, "TEAM");
+      scopeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const reviewButton = [...drawer.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก");
+    expect(reviewButton?.disabled).toBe(true);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("disables confirm when SELECTED_TEAMS chosen without teams", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
+    await act(async () => {
+      const scopeSelect = drawer.querySelector<HTMLSelectElement>('select[name="scopeType"]')!;
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(scopeSelect, "SELECTED_TEAMS");
+      scopeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    const reviewButton = [...drawer.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก");
+    expect(reviewButton?.disabled).toBe(true);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("keeps review open on failed grant and renders role=alert", async () => {
+    actionMocks.grantManualAccess.mockImplementation(async () => ({
+      ok: false,
+      message: "ต้องเลือกทีมหนึ่งทีม",
+    }));
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')?.click());
+    await act(async () => [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก")?.click());
+    const review = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"))!;
+    const reason = review.querySelector<HTMLTextAreaElement>('textarea[name="reason"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set?.call(reason, "เหตุผลทดสอบการยืนยันที่ล้มเหลว");
+      reason.dispatchEvent(new Event("input", { bubbles: true }));
+      review.querySelector<HTMLInputElement>('.admin-review-check input[type="checkbox"]')?.click();
+    });
+    const confirm = [...review.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ยืนยันและบันทึก");
+    expect(confirm?.disabled).toBe(false);
+    await act(async () => confirm?.click());
+    expect(actionMocks.grantManualAccess).toHaveBeenCalledTimes(1);
+    await act(async () => {});
+    await new Promise((r) => setTimeout(r, 200));
+    await act(async () => {});
+    const reviewStillOpen = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].some((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"));
+    const alert = host.querySelector('[role="alert"]');
+    expect(reviewStillOpen).toBe(true);
+    expect(alert?.textContent).toContain("ต้องเลือกทีมหนึ่งทีม");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("shows live reason character counter and blocking reason when confirm disabled", () => {
+    const source = readFileSync(resolve("src/components/admin-user-list.tsx"), "utf8");
+    expect(source).toContain("ตอนนี้ ${reason.trim().length})");
+    expect(source).toContain("admin-review-block-reason");
+    expect(source).toContain("aria-live=\"polite\"");
+  });
+
+  it("review diff shows capability Thai labels not raw codes", () => {
+    const source = readFileSync(resolve("src/components/admin-user-list.tsx"), "utf8");
+    expect(source).toContain("catalog.get(code)?.labelTh ?? code");
   });
 });

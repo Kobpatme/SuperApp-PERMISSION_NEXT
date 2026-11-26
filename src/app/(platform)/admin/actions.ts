@@ -15,6 +15,7 @@ import { dataScopeTypes, type DataScopeType } from "@/lib/authorization";
 import { runMaterialChange } from "@/lib/material-change";
 import { validatePassword } from "@/lib/password-policy";
 import { activeAssignmentWindow } from "@/lib/assignment-window";
+import { modules } from "@/lib/module-registry";
 import {
   PLATFORM_ADMIN_ROLE_CODE,
   PRIVILEGED_REASON_MIN_LENGTH,
@@ -679,6 +680,170 @@ export async function deleteTeamAction(_state: AdminActionState, form: FormData)
   });
   revalidatePath("/admin");
   return { ok: true, message: `ลบทีม ${team.name} แล้ว โดยเก็บประวัติงานและ KPI เดิมไว้` };
+}
+
+type ResolvedManualModuleRole = { id: string; code: string; name: string; capabilityCodes: string[] };
+
+async function resolveManualModuleRole(moduleId: string): Promise<ResolvedManualModuleRole> {
+  const moduleDefinition = modules.find((item) => item.id === moduleId);
+  if (!moduleDefinition) throw new Error("ไม่พบโมดูลที่เลือก");
+  if (!moduleDefinition.entryPermissions.length) throw new Error(`โมดูล ${moduleDefinition.name} ยังไม่ได้กำหนดสิทธิ์เข้าใช้งาน`);
+
+  const rows = await getDb().select({ id: roles.id, code: roles.code, name: roles.name, capability: rolePermissions.permissionCode })
+    .from(roles).innerJoin(rolePermissions, eq(rolePermissions.roleId, roles.id));
+  const grouped = new Map<string, ResolvedManualModuleRole>();
+  for (const row of rows) {
+    if (row.code === PLATFORM_ADMIN_ROLE_CODE) continue;
+    const role = grouped.get(row.id) ?? { id: row.id, code: row.code, name: row.name, capabilityCodes: [] };
+    if (!role.capabilityCodes.includes(row.capability)) role.capabilityCodes.push(row.capability);
+    grouped.set(row.id, role);
+  }
+  const entryOrder = new Map(moduleDefinition.entryPermissions.map((capability, index) => [capability, index]));
+  const candidates = [...grouped.values()].map((role) => ({
+    role,
+    entryIndex: Math.min(...role.capabilityCodes.map((capability) => entryOrder.get(capability) ?? Number.POSITIVE_INFINITY)),
+  })).filter((candidate) => Number.isFinite(candidate.entryIndex));
+  candidates.sort((left, right) => left.role.capabilityCodes.length - right.role.capabilityCodes.length
+    || left.entryIndex - right.entryIndex || left.role.code.localeCompare(right.role.code, "en") || left.role.id.localeCompare(right.role.id, "en"));
+  const resolved = candidates[0]?.role;
+  if (!resolved) throw new Error(`ไม่มีบทบาทที่ให้สิทธิ์เข้าโมดูล ${moduleDefinition.name}`);
+  return { ...resolved, capabilityCodes: resolved.capabilityCodes.sort() };
+}
+
+export async function grantManualAccess(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin();
+  if (!access) return denied;
+  const userId = String(form.get("userId") || "");
+  const requestedRoleId = String(form.get("roleId") || "");
+  const moduleId = String(form.get("moduleId") || "");
+  const reason = privilegedReason(String(form.get("reason") || ""));
+  const reject = async (reasonCode: string, message: string, metadata?: Record<string, unknown>) => {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.manual_access.grant", entityType: "user_role_assignment",
+      entityId: /^[0-9a-f-]{36}$/i.test(userId) ? userId : undefined, reasonCode, reason: message, metadata });
+    return { ok: false, message };
+  };
+  if (!/^[0-9a-f-]{36}$/i.test(userId) || (!moduleId && !/^[0-9a-f-]{36}$/i.test(requestedRoleId))) return reject("INVALID_INPUT", "ผู้ใช้หรือบทบาทไม่ถูกต้อง");
+  if (reason.length < PRIVILEGED_REASON_MIN_LENGTH) return reject("REASON_REQUIRED", `กรุณาระบุเหตุผลอย่างน้อย ${PRIVILEGED_REASON_MIN_LENGTH} ตัวอักษร`);
+
+  let role: ResolvedManualModuleRole | undefined;
+  if (moduleId) {
+    try { role = await resolveManualModuleRole(moduleId); }
+    catch (error) {
+      const message = error instanceof Error ? error.message : "ไม่สามารถหาบทบาทสำหรับโมดูลนี้ได้";
+      return reject("MODULE_ROLE_NOT_FOUND", message, { moduleId });
+    }
+  } else {
+    const [selectedRole] = await getDb().select({ id: roles.id, code: roles.code, name: roles.name }).from(roles).where(eq(roles.id, requestedRoleId)).limit(1);
+    if (!selectedRole) return reject("ROLE_NOT_FOUND", "ไม่พบบทบาทที่เลือก", { roleId: requestedRoleId });
+    role = { ...selectedRole, capabilityCodes: [] };
+  }
+  const roleId = role.id;
+  if (role.code === PLATFORM_ADMIN_ROLE_CODE) return reject("ROLE_FORBIDDEN", "เพิ่มบทบาท platform_admin ด้วยตนเองไม่ได้", { roleId, roleCode: role.code });
+  if (!moduleId) role.capabilityCodes = await roleCapabilityCodes(role.id);
+  const capabilityCodes = role.capabilityCodes;
+  const actor = actorPrivileges(access);
+  const assignmentDenial = roleAssignmentDenial({ actor, roleCode: role.code, roleCapabilities: capabilityCodes });
+  if (assignmentDenial) return reject(assignmentDenial.code, assignmentDenial.message, { roleId, roleCode: role.code, capabilityCodes });
+
+  let requestedScope: ReturnType<typeof parseAssignmentScope>;
+  try { requestedScope = parseAssignmentScope(form.get("scopeType"), form.getAll("selectedTeamIds")); }
+  catch { return reject("INVALID_SCOPE", "ขอบเขตข้อมูลไม่ถูกต้อง หรือยังไม่ได้เลือกทีมสำหรับขอบเขตหลายทีม", { roleId }); }
+  const unsupported = unsupportedFallbackScope(capabilityCodes, requestedScope.scopeType, []);
+  if (unsupported) return reject("SCOPE_NOT_ALLOWED", `สิทธิ์ “${unsupported.label}” ไม่รองรับขอบเขต ${dataScopeLabel(requestedScope.scopeType)}`, { roleId, scopeType: requestedScope.scopeType });
+  const teamIds = requestedScope.selectedTeamIds;
+  if (requestedScope.scopeType === "TEAM" && teamIds.length !== 1) return reject("TEAM_REQUIRED", "ขอบเขต TEAM ต้องเลือกทีมหนึ่งทีม", { roleId });
+  if (teamIds.length) {
+    const activeTeams = await getDb().select({ id: teams.id }).from(teams).where(and(inArray(teams.id, teamIds), eq(teams.isActive, true)));
+    if (activeTeams.length !== teamIds.length) return reject("TEAM_INVALID", "มีทีมที่เลือกไม่พร้อมใช้งาน", { roleId, teamIds });
+  }
+  const scopes = uniformScopes(capabilityCodes, requestedScope.scopeType);
+  const selectedTeamIdsByCapability = selectedTeamsForCapabilities(capabilityCodes, scopes, teamIds);
+  const teamIdsByCapability = requestedScope.scopeType === "TEAM"
+    ? Object.fromEntries(capabilityCodes.map((code) => [code, teamIds]))
+    : {};
+  const scopeDenial = scopeContainmentDenial({ actor, capabilities: capabilityCodes, scopesByCapability: scopes,
+    selectedTeamIdsByCapability, teamIdsByCapability, defaultScope: requestedScope.scopeType });
+  if (scopeDenial) return reject(scopeDenial.code, scopeDenial.message, { roleId, roleCode: role.code, scopeType: requestedScope.scopeType, teamIds });
+  const [target] = await getDb().select({ id: profiles.id, email: profiles.email }).from(profiles).where(eq(profiles.id, userId)).limit(1);
+  if (!target) return reject("TARGET_NOT_FOUND", "ไม่พบบัญชีผู้ใช้", { roleId });
+
+  const assignmentId = crypto.randomUUID();
+  const grantValues = buildGrantValues({ capabilityCodes, defaultScope: requestedScope, overrides: [], teamIdsByCapability,
+    containment: grantPlanContainment(actor) });
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.manual_access.grant",
+    entityType: "user_role_assignment", entityId: assignmentId, requestId: crypto.randomUUID(),
+    before: { assignmentId: null, userId, roleId: role.id, roleName: role.name, granted: false },
+    after: { assignmentId, userId, roleId: role.id, roleName: role.name, roleCode: role.code, scopeType: requestedScope.scopeType,
+      selectedTeamIds: teamIds, capabilityCodes }, metadata: { sessionsRevoked: true, privilegedReason: reason } } }, async (tx) => {
+    await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+    await tx.insert(userRoleAssignments).values({ id: assignmentId, userId, roleId: role.id,
+      teamId: requestedScope.scopeType === "TEAM" ? teamIds[0] : null, source: "manual", createdBy: access.userId });
+    if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId })));
+    await revokeUserSessions(tx, userId, "admin_revoked");
+  });
+  revalidatePath("/admin");
+  return { ok: true, message: `เพิ่มบทบาท ${role.name} ให้ ${target.email} แล้ว ผู้ใช้ต้องเข้าสู่ระบบใหม่` };
+}
+
+export async function revokeManualAccess(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin();
+  if (!access) return denied;
+  const assignmentId = String(form.get("assignmentId") || "");
+  const reason = privilegedReason(String(form.get("reason") || ""));
+  const reject = async (reasonCode: string, message: string, metadata?: Record<string, unknown>) => {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "user.manual_access.revoke", entityType: "user_role_assignment",
+      entityId: /^[0-9a-f-]{36}$/i.test(assignmentId) ? assignmentId : undefined, reasonCode, reason: message, metadata });
+    return { ok: false, message };
+  };
+  if (!/^[0-9a-f-]{36}$/i.test(assignmentId)) return reject("INVALID_ASSIGNMENT", "ไม่พบสิทธิ์ที่ต้องการถอด");
+  if (reason.length < PRIVILEGED_REASON_MIN_LENGTH) return reject("REASON_REQUIRED", `กรุณาระบุเหตุผลอย่างน้อย ${PRIVILEGED_REASON_MIN_LENGTH} ตัวอักษร`);
+
+  const rows = await getDb().select({ id: userRoleAssignments.id, userId: userRoleAssignments.userId, source: userRoleAssignments.source,
+    roleId: userRoleAssignments.roleId, teamId: userRoleAssignments.teamId, roleCode: roles.code, roleName: roles.name,
+    capability: rolePermissions.permissionCode, grantPermission: dataScopeGrants.permissionCode,
+    scopeType: dataScopeGrants.scopeType, selectedTeamId: dataScopeGrants.selectedTeamId })
+    .from(userRoleAssignments).innerJoin(roles, eq(roles.id, userRoleAssignments.roleId))
+    .leftJoin(rolePermissions, eq(rolePermissions.roleId, userRoleAssignments.roleId))
+    .leftJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
+    .where(and(eq(userRoleAssignments.id, assignmentId), activeAssignmentWindow(new Date())));
+  const first = rows[0];
+  if (!first) return reject("ASSIGNMENT_NOT_FOUND", "ไม่พบสิทธิ์ที่ต้องการถอด");
+  if (first.source !== "manual") return reject("SOURCE_FORBIDDEN", "ถอดได้เฉพาะสิทธิ์ที่เพิ่มด้วยตนเองเท่านั้น", { source: first.source, userId: first.userId });
+
+  const effectiveRows = rows.filter((row) => row.capability && row.scopeType && (!row.grantPermission || row.grantPermission === row.capability));
+  const capabilityCodes = [...new Set(effectiveRows.map((row) => row.capability as string))].sort();
+  const scopesByCapability: Record<string, DataScopeType> = {};
+  const selectedTeamIdsByCapability: Record<string, string[]> = {};
+  const teamIdsByCapability: Record<string, string[]> = {};
+  for (const row of effectiveRows) {
+    const code = row.capability as string;
+    const scope = scopeOf(row.scopeType as string);
+    const current = scopesByCapability[code];
+    if (!current || guardScopeRank(scope) > guardScopeRank(current)) scopesByCapability[code] = scope;
+    if (scope === "SELECTED_TEAMS" && row.selectedTeamId) (selectedTeamIdsByCapability[code] ??= []).push(row.selectedTeamId);
+    if (scope === "TEAM" && first.teamId) teamIdsByCapability[code] = [first.teamId];
+  }
+  const actor = actorPrivileges(access);
+  const assignmentDenial = roleAssignmentDenial({ actor, roleCode: first.roleCode, roleCapabilities: capabilityCodes });
+  const scopeDenial = assignmentDenial ? null : scopeContainmentDenial({ actor, capabilities: capabilityCodes, scopesByCapability,
+    selectedTeamIdsByCapability, teamIdsByCapability, defaultScope: "OWN" });
+  const containmentDenial = assignmentDenial ?? scopeDenial;
+  if (containmentDenial) return reject(containmentDenial.code, containmentDenial.message,
+    { userId: first.userId, roleId: first.roleId, roleCode: first.roleCode, capabilityCodes, scopesByCapability });
+
+  const before = { assignmentId, userId: first.userId, roleId: first.roleId, roleName: first.roleName, roleCode: first.roleCode,
+    capabilityCodes, scopesByCapability, selectedTeamIdsByCapability, teamIdsByCapability };
+  const now = new Date();
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.manual_access.revoke",
+    entityType: "user_role_assignment", entityId: assignmentId, requestId: crypto.randomUUID(), before,
+    after: { assignmentId, revoked: true }, metadata: { sessionsRevoked: true, privilegedReason: reason } } }, async (tx) => {
+    await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+    await tx.update(userRoleAssignments).set({ validUntil: now }).where(and(eq(userRoleAssignments.id, assignmentId),
+      eq(userRoleAssignments.source, "manual"), activeAssignmentWindow(now)));
+    await revokeUserSessions(tx, first.userId, "admin_revoked");
+  });
+  revalidatePath("/admin");
+  return { ok: true, message: `ถอดบทบาท ${first.roleName} แล้ว ผู้ใช้ต้องเข้าสู่ระบบใหม่` };
 }
 
 export async function updateUserAccessAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {

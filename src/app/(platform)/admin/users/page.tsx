@@ -29,7 +29,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
   const params = await searchParams;
   const now = new Date();
-  const [userRows, positionRows, teamRows, rolePermissionRows, userScopeRows, positionTeamRows] = await Promise.all([
+  const [userRows, positionRows, teamRows, rolePermissionRows, userScopeRows, positionTeamRows, manualRoleRows] = await Promise.all([
     getDb().select({
       id: profiles.id, email: profiles.email, displayName: profiles.displayName, employeeCode: profiles.employeeCode,
       status: profiles.status, positionId: profiles.positionId, positionName: positions.name, positionRoleCode: roles.code, teamId: userTeams.teamId,
@@ -54,7 +54,22 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
     canManageUsers
       ? getDb().select({ positionId: positionSelectedTeams.positionId, teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams)
       : Promise.resolve([]),
+    canManageUsers
+      ? getDb().select({ id: roles.id, code: roles.code, name: roles.name, description: roles.description,
+          permissionCode: rolePermissions.permissionCode }).from(roles)
+          .leftJoin(rolePermissions, eq(rolePermissions.roleId, roles.id)).orderBy(asc(roles.name), asc(rolePermissions.permissionCode))
+      : Promise.resolve([]),
   ]);
+
+  const actorCapabilityCodes = new Set(access.subject?.grants.map((grant) => grant.permission) ?? []);
+  const manualRoleMap = new Map<string, { id: string; code: string; name: string; description: string | null; capabilityCodes: string[] }>();
+  for (const row of manualRoleRows) {
+    if (row.code === "platform_admin" || !row.permissionCode) continue;
+    const role = manualRoleMap.get(row.id) ?? { id: row.id, code: row.code, name: row.name, description: row.description, capabilityCodes: [] };
+    role.capabilityCodes.push(row.permissionCode);
+    manualRoleMap.set(row.id, role);
+  }
+  const manualRoles = [...manualRoleMap.values()].filter((role) => access.isPlatformAdmin || role.capabilityCodes.every((code) => actorCapabilityCodes.has(code)));
 
   const requestedUserId = typeof params.userId === "string" && /^[0-9a-f-]{36}$/i.test(params.userId) ? params.userId : undefined;
   const effectiveAccessByUser: Record<string, EffectiveGrantSummary[] | null> = {};
@@ -79,6 +94,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
         positions={positionRows}
         teams={teamRows}
         rolePermissions={rolePermissionRows}
+        manualRoles={manualRoles}
         userScopes={userScopeRows}
         capabilities={adminCapabilityCatalog}
         positionTeams={positionTeamRows}

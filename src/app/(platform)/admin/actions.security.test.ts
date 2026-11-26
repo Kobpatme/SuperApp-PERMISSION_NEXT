@@ -381,6 +381,127 @@ describe("A1: a position's platform_admin revocation actually expires the holder
   });
 });
 
+describe("manual role assignments", () => {
+  const ASSIGNMENT_ID = "77777777-7777-4777-8777-777777777777";
+  const reason = "เพิ่มสิทธิ์ให้รับผิดชอบงานแทนชั่วคราว";
+
+  it("resolves a module entry capability to the deterministic fewest-capability role", async () => {
+    const { grantManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("building.record.read", "OWN"), grant("work.task.read", "OWN")] });
+    install([
+      { table: "roles", rows: [
+        { id: ROLE_ID, code: "wide_viewer", name: "Wide viewer", capability: "building.record.read" },
+        { id: ROLE_ID, code: "wide_viewer", name: "Wide viewer", capability: "work.task.read" },
+        { id: OTHER_ROLE_ID, code: "building_viewer", name: "Building viewer", capability: "building.record.read" },
+      ] },
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test" }] },
+    ]);
+    mocks.returning = [{ id: ASSIGNMENT_ID }];
+    const result = await grantManualAccess({ ok: false, message: "" }, form({ userId: TARGET_ID, moduleId: "buildings", scopeType: "OWN", reason }));
+    expect(result.ok).toBe(true);
+    expect(mocks.writes.find((write) => write.kind === "insert" && write.table === "user_role_assignments")?.values)
+      .toMatchObject({ roleId: OTHER_ROLE_ID, source: "manual" });
+  });
+
+  it("fails clearly when no role carries the module entry capability", async () => {
+    const { grantManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([{ table: "roles", rows: [{ id: ROLE_ID, code: "work_viewer", name: "Work viewer", capability: "work.task.read" }] }]);
+    const result = await grantManualAccess({ ok: false, message: "" }, form({ userId: TARGET_ID, moduleId: "buildings", scopeType: "OWN", reason }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ไม่มีบทบาทที่ให้สิทธิ์เข้าโมดูล");
+    expect(rejectedAudits("user.manual_access.grant")[0].metadata).toMatchObject({ reasonCode: "MODULE_ROLE_NOT_FOUND", moduleId: "buildings" });
+    expect(mocks.writes.some((write) => write.table === "user_role_assignments")).toBe(false);
+  });
+
+  it("refuses platform_admin even for a platform administrator", async () => {
+    const { grantManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([{ table: "roles", rows: [{ id: ROLE_ID, code: "platform_admin", name: "Platform admin" }] }]);
+    const result = await grantManualAccess({ ok: false, message: "" }, form({ userId: TARGET_ID, roleId: ROLE_ID, scopeType: "ALL", reason }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("platform_admin");
+    expect(rejectedAudits("user.manual_access.grant")[0].metadata).toMatchObject({ reasonCode: "ROLE_FORBIDDEN" });
+    expect(mocks.writes.some((write) => write.table === "user_role_assignments")).toBe(false);
+  });
+
+  it("refuses a manual grant outside the actor's capability containment", async () => {
+    const { grantManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")] });
+    install([
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+    const result = await grantManualAccess({ ok: false, message: "" }, form({ userId: TARGET_ID, roleId: ROLE_ID, scopeType: "OWN", reason }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ความสามารถ");
+    expect(rejectedAudits("user.manual_access.grant")[0].metadata).toMatchObject({ reasonCode: "ROLE_NOT_CONTAINED" });
+    expect(mocks.revokes).toHaveLength(0);
+  });
+
+  it("refuses to revoke a position-managed assignment", async () => {
+    const { revokeManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "OWN")] });
+    install([{ table: "user_role_assignments", rows: [{ id: ASSIGNMENT_ID, userId: TARGET_ID, source: "position",
+      roleId: ROLE_ID, roleCode: "viewer", roleName: "Viewer", teamId: null, capability: "work.task.read",
+      grantPermission: null, scopeType: "OWN", selectedTeamId: null }] }]);
+    const result = await revokeManualAccess({ ok: false, message: "" }, form({ assignmentId: ASSIGNMENT_ID, reason }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("เฉพาะสิทธิ์ที่เพิ่มด้วยตนเอง");
+    expect(rejectedAudits("user.manual_access.revoke")[0].metadata).toMatchObject({ reasonCode: "SOURCE_FORBIDDEN" });
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "user_role_assignments")).toBe(false);
+  });
+
+  it("inserts a manual assignment and grants, audits it, and revokes sessions", async () => {
+    const { grantManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "SELECTED_TEAMS", TEAM_ID)] });
+    install([
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test" }] },
+    ]);
+    mocks.returning = [{ id: ASSIGNMENT_ID }];
+    const result = await grantManualAccess({ ok: false, message: "" }, form({
+      userId: TARGET_ID, roleId: ROLE_ID, scopeType: "SELECTED_TEAMS", selectedTeamIds: [TEAM_ID], reason,
+    }));
+    expect(result.ok).toBe(true);
+    const assignmentWrite = mocks.writes.find((write) => write.kind === "insert" && write.table === "user_role_assignments");
+    expect(assignmentWrite?.values).toMatchObject({ userId: TARGET_ID, roleId: ROLE_ID, source: "manual", createdBy: ACTOR_ID });
+    const writtenAssignmentId = (assignmentWrite?.values as { id: string }).id;
+    expect(mocks.writes.find((write) => write.kind === "insert" && write.table === "data_scope_grants")?.values)
+      .toEqual([{ assignmentId: writtenAssignmentId, permissionCode: null, scopeType: "SELECTED_TEAMS", selectedTeamId: TEAM_ID }]);
+    expect(mocks.audits.find((audit) => audit.action === "user.manual_access.grant")).toMatchObject({
+      entityId: writtenAssignmentId,
+      before: { assignmentId: null, userId: TARGET_ID, roleId: ROLE_ID, roleName: "Viewer", granted: false },
+      after: { assignmentId: writtenAssignmentId, userId: TARGET_ID, roleId: ROLE_ID, roleName: "Viewer",
+        scopeType: "SELECTED_TEAMS", selectedTeamIds: [TEAM_ID], capabilityCodes: ["work.task.read"] },
+      metadata: { sessionsRevoked: true, privilegedReason: reason },
+    });
+    expect(mocks.revokes).toEqual([{ userId: TARGET_ID, reason: "admin_revoked" }]);
+  });
+
+  it("expires a contained manual assignment, audits before and after, and revokes sessions", async () => {
+    const { revokeManualAccess } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "OWN")] });
+    install([{ table: "user_role_assignments", rows: [{ id: ASSIGNMENT_ID, userId: TARGET_ID, source: "manual",
+      roleId: ROLE_ID, roleCode: "viewer", roleName: "Viewer", teamId: null, capability: "work.task.read",
+      grantPermission: "work.task.read", scopeType: "OWN", selectedTeamId: null }] }]);
+    const result = await revokeManualAccess({ ok: false, message: "" }, form({ assignmentId: ASSIGNMENT_ID, reason }));
+    expect(result.ok).toBe(true);
+    expect(mocks.writes.find((write) => write.kind === "update" && write.table === "user_role_assignments")?.values)
+      .toMatchObject({ validUntil: expect.any(Date) });
+    expect(mocks.audits.find((audit) => audit.action === "user.manual_access.revoke")).toMatchObject({
+      entityId: ASSIGNMENT_ID,
+      before: { assignmentId: ASSIGNMENT_ID, userId: TARGET_ID, roleId: ROLE_ID, roleName: "Viewer",
+        capabilityCodes: ["work.task.read"] },
+      after: { assignmentId: ASSIGNMENT_ID, revoked: true },
+      metadata: { sessionsRevoked: true, privilegedReason: reason },
+    });
+    expect(mocks.revokes).toEqual([{ userId: TARGET_ID, reason: "admin_revoked" }]);
+  });
+});
+
 describe("F3: changing position access preserves independent grants", () => {
   it("expires only position assignments and audits preserved access-request grants", async () => {
     const { updateUserAccessAction } = await import("./actions");
