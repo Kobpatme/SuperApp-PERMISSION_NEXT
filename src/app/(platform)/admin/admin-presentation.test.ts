@@ -9,10 +9,9 @@ describe("Admin shared presentation contract", () => {
   });
 
   it("groups tasks in the approved user-centered navigation hierarchy", () => {
-    expect(pageSource).toContain('group:"บัญชีและองค์กร"');
-    expect(pageSource).toContain('group:"สิทธิ์และการเข้าถึง"');
-    expect(pageSource).toContain('group:"ตั้งค่าพื้นที่ทำงาน"');
-    expect(pageSource).toContain('group:"ตรวจสอบและกู้คืน"');
+    expect(pageSource).toContain(
+      'const groupOrder = ["คนและตำแหน่ง", "สิทธิ์", "กติกางาน", "โมดูล", "ระบบ", "ตรวจสอบ"] as const;',
+    );
     expect(pageSource).toContain('href={`/admin?section=${item.id}`}');
   });
 
