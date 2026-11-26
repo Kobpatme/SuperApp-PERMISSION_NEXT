@@ -113,7 +113,9 @@ describe("user-centric admin", () => {
     const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const choices = [...host.querySelectorAll<HTMLInputElement>('input[name="positionChoice"]')];
-    expect(choices.map((choice) => choice.parentElement?.textContent?.trim())).toEqual(["Staff", "Section", "Manager", "กำหนดเอง"]);
+    expect(choices.map((choice) => choice.parentElement?.querySelector("strong")?.textContent)).toEqual(["Staff", "Section", "Manager", "กำหนดเอง"]);
+    expect(choices.map((choice) => choice.parentElement?.querySelector("small")?.textContent)).toEqual(["เห็นงานของตัวเอง", "เห็นงานของคนในทีม", "เห็นงานของทุกทีมที่ได้รับมอบหมาย", "เลือกตำแหน่งเดิมที่มีอยู่"]);
+    expect(choices.every((choice) => choice.parentElement?.querySelector('.admin-position-choice-check[aria-hidden="true"]')?.textContent === "✓")).toBe(true);
     expect(choices.every((choice) => !choice.checked)).toBe(true);
     act(() => root.unmount());
     host.remove();
@@ -165,6 +167,11 @@ describe("user-centric admin", () => {
     const custom = host.querySelector<HTMLSelectElement>('select[aria-label="ตำแหน่งกำหนดเองหรือเดิม"]');
     expect([...custom!.options].map((option) => option.textContent)).toEqual(["ผู้ดูแลระบบ", "เจ้าหน้าที่"]);
     expect(custom?.value).toBe("p2");
+    const customRow = host.querySelector<HTMLInputElement>('input[value="custom"]')?.closest("label");
+    expect(customRow?.nextElementSibling).toBe(custom?.closest("label"));
+    expect(customRow?.parentElement?.className).toBe("admin-position-choice-list");
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="staff"]')?.click());
+    expect(host.querySelector('.admin-custom-position')).toBeNull();
     expect(host.querySelector("dialog[open]")?.textContent).not.toContain("ยังไม่มีตำแหน่งที่ผูกกับตัวเลือกนี้");
     act(() => root.unmount());
     host.remove();
