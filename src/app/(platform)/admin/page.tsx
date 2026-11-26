@@ -2,16 +2,15 @@ import "./admin.css";
 import { copy } from "@/lib/copy";
 import type { Metadata } from "next";
 export const metadata: Metadata = { title: copy.pages.admin };
-import { and, asc, count, desc, eq, gt, gte, ilike, isNull, lte, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, gte, ilike, isNull, lte, or } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
-import { auditLogs, accessRequests, authSessions, dataScopeGrants, kpiEventJobs, outboxMessages, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
+import { auditLogs, accessRequests, authSessions, dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
 import { AdminWorkspace } from "@/components/admin-workspace";
 import { AuthorizationGrantLoadError, getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import { adminCapabilityCatalog } from "@/lib/admin-access-contract";
 
-import { getWorkspaceData } from "@/lib/workspace-server";
 import { getWorkAdminData } from "@/lib/work-admin-read";
 import { WorkAdminPanels } from "@/features/work/components/admin-panels";
 import { businessDateSchema } from "@/lib/work-admin-domain";
@@ -72,13 +71,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       requesterName: profiles.displayName, requesterEmail: profiles.email })
       .from(accessRequests).innerJoin(profiles, eq(profiles.id, accessRequests.requesterId)).orderBy(desc(accessRequests.createdAt)).limit(50) : Promise.resolve([]),
   ]);
-  const diagnostics = permissionsGranted.audit ? (await getWorkspaceData()).snapshot.sources : [];
-  const [kpiQueue] = permissionsGranted.audit ? await getDb().select({
-    waiting: sql<number>`count(*) filter(where ${outboxMessages.payload} ? 'activityEventId' and (${kpiEventJobs.id} is null or (${kpiEventJobs.status}<>'completed' and ${kpiEventJobs.attemptCount}<8)))::int`,
-    failed: sql<number>`count(*) filter(where ${kpiEventJobs.status}='failed' and ${kpiEventJobs.attemptCount}>=8)::int`,
-    legacy: sql<number>`count(*) filter(where not (${outboxMessages.payload} ? 'activityEventId'))::int`,
-  }).from(outboxMessages).leftJoin(kpiEventJobs, sql`${kpiEventJobs.activityEventId}::text=${outboxMessages.payload}->>'activityEventId'`)
-    .where(eq(outboxMessages.topic, "work.task.completed.v1")).catch(() => []) : [];
   const moduleState = permissionsGranted.modules ? await readModuleSettings() : { available: false, rows: [] };
   const moduleName = (id: string) => modules.find((module) => module.id === id)?.name ?? id;
   const moduleVisibleRoleCount = (module: (typeof modules)[number]) => {
@@ -104,92 +96,88 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     id: row.id, requesterName: row.requesterName || "ผู้ใช้", moduleName: moduleName(row.moduleId), status: row.status,
     note: row.decisionNote, decidedAt: row.decidedAt?.toISOString() ?? null,
   }));
-  const groupOrder = ["คนและตำแหน่ง", "สิทธิ์", "กติกางาน", "โมดูล", "ระบบ", "ตรวจสอบ"] as const;
   const sections = [
-    { id:"overview", label:"ภาพรวม", group:null, allowed:true, description:"เลือกส่วนที่ต้องการจัดการ หรือตรวจสถานะข้อมูล", count:null },
-    { id:"positions", label:"ตำแหน่ง", group:"คนและตำแหน่ง", allowed:permissionsGranted.positions, description:"กำหนดตำแหน่ง บทบาท และขอบเขตข้อมูลเริ่มต้น", count:positionRows.length },
-    { id:"teams", label:"ทีม", group:"คนและตำแหน่ง", allowed:permissionsGranted.teams, description:"จัดทีมสำหรับมอบหมายงานและกำหนดขอบเขตข้อมูล", count:teamRows.length },
-    { id:"access-requests", label:"คำขอสิทธิ์", group:"สิทธิ์", allowed:permissionsGranted.accessRequests, description:"พิจารณาคำขอใช้โมดูลจากผู้ใช้ และมอบสิทธิ์เมื่ออนุมัติ", count:pendingAccessRequests.length },
-    { id:"roles", label:"บทบาทและรหัสสิทธิ์", group:"สิทธิ์", allowed:permissionsGranted.roles && access.isPlatformAdmin, description:"สำหรับดูแลทางเทคนิค: ปรับบทบาทและรหัสสิทธิ์ของระบบ", count:roleRows.length },
-    { id:"kpi", label:"KPI และ SLA", group:"กติกางาน", allowed:workAdmin.granted.kpi, description:"จัดการ Main KPI, Sub KPI และจำนวนวัน SLA", count:workAdmin.catalog.length },
-    { id:"personal-kpi", label:"KPI รายบุคคล", group:"กติกางาน", allowed:workAdmin.granted.kpi, description:"กำหนด KPI และน้ำหนักของผู้รับผิดชอบแต่ละคน", count:null },
-    { id:"calendar", label:"วันหยุด", group:"กติกางาน", allowed:workAdmin.granted.calendar, description:"จัดการวันหยุดที่ใช้คำนวณกำหนดส่งงาน", count:workAdmin.calendar.length },
-    { id:"recalculate", label:"คำนวณงานใหม่", group:"กติกางาน", allowed:workAdmin.granted.kpi, description:"ตรวจผลกระทบก่อนคำนวณกำหนดส่ง หรือดูตัวอย่าง KPI งานเก่า", count:null },
-    { id:"modules", label:"การเปิดใช้โมดูล", group:"โมดูล", allowed:permissionsGranted.modules, description:"ควบคุมการเปิดใช้งาน โดยเก็บสิทธิ์และประวัติข้อมูลไว้", count:modules.length },
-    { id:"announcement", label:"ประกาศ", group:"ระบบ", allowed:workAdmin.granted.announcement, description:"จัดการข้อความประกาศบนหน้าแรก", count:workAdmin.announcements.length },
-    { id:"systems", label:"ลิงก์ระบบ", group:"ระบบ", allowed:workAdmin.granted.systems, description:"จัดการทางลัดและผู้ที่มองเห็นแต่ละระบบ", count:workAdmin.links.length },
-    { id:"restore", label:"กู้คืนงาน", group:"ตรวจสอบ", allowed:access.permissions.includes("work.task.delete") && access.permissions.includes("work.task.manage"), description:"ตรวจและกู้คืนงานที่ถูกซ่อนจากรายการ", count:workAdmin.deleted.length },
-    { id:"audit", label:"ประวัติการเปลี่ยนแปลง", group:"ตรวจสอบ", allowed:permissionsGranted.audit, description:"ค้นหาและตรวจการเปลี่ยนแปลงในระบบ", count:null },
+    { id:"overview", label:"ภาพรวม", allowed:true, description:"" },
+    { id:"positions", label:"ตำแหน่ง", allowed:permissionsGranted.positions, description:"กำหนดตำแหน่ง บทบาท และขอบเขตข้อมูลเริ่มต้น" },
+    { id:"teams", label:"ทีม", allowed:permissionsGranted.teams, description:"จัดทีมสำหรับมอบหมายงานและกำหนดขอบเขตข้อมูล" },
+    { id:"access-requests", label:"คำขอสิทธิ์", allowed:permissionsGranted.accessRequests, description:"พิจารณาคำขอใช้โมดูลจากผู้ใช้ และมอบสิทธิ์เมื่ออนุมัติ" },
+    { id:"roles", label:"บทบาทและรหัสสิทธิ์", allowed:permissionsGranted.roles && access.isPlatformAdmin, description:"สำหรับดูแลทางเทคนิค: ปรับบทบาทและรหัสสิทธิ์ของระบบ" },
+    { id:"kpi", label:"KPI และ SLA", allowed:workAdmin.granted.kpi, description:"จัดการ Main KPI, Sub KPI และจำนวนวัน SLA" },
+    { id:"personal-kpi", label:"KPI รายบุคคล", allowed:workAdmin.granted.kpi, description:"กำหนด KPI และน้ำหนักของผู้รับผิดชอบแต่ละคน" },
+    { id:"calendar", label:"วันหยุด", allowed:workAdmin.granted.calendar, description:"จัดการวันหยุดที่ใช้คำนวณกำหนดส่งงาน" },
+    { id:"recalculate", label:"คำนวณงานใหม่", allowed:workAdmin.granted.kpi, description:"ตรวจผลกระทบก่อนคำนวณกำหนดส่ง หรือดูตัวอย่าง KPI งานเก่า" },
+    { id:"modules", label:"การเปิดใช้โมดูล", allowed:permissionsGranted.modules, description:"ควบคุมการเปิดใช้งาน โดยเก็บสิทธิ์และประวัติข้อมูลไว้" },
+    { id:"announcement", label:"ประกาศ", allowed:workAdmin.granted.announcement, description:"จัดการข้อความประกาศบนหน้าแรก" },
+    { id:"systems", label:"ลิงก์ระบบ", allowed:workAdmin.granted.systems, description:"จัดการทางลัดและผู้ที่มองเห็นแต่ละระบบ" },
+    { id:"restore", label:"กู้คืนงาน", allowed:access.permissions.includes("work.task.delete") && access.permissions.includes("work.task.manage"), description:"ตรวจและกู้คืนงานที่ถูกซ่อนจากรายการ" },
+    { id:"audit", label:"ประวัติการเปลี่ยนแปลง", allowed:permissionsGranted.audit, description:"ค้นหาและตรวจการเปลี่ยนแปลงในระบบ" },
   ].filter(item=>item.allowed);
   const current = sections.find(item=>item.id===params.section) ?? sections[0];
-  const visibleGroups = groupOrder.filter((group) => sections.some((item) => item.group === group));
-  const roleSection = sections.find((item) => item.id === "roles");
+  const additionalSections = sections.filter((item) => !["overview", "positions", "teams"].includes(item.id));
+  const positionsTeamsOnly = params.positionsTeamsOnly === "true";
+  const positionsTeamsSection = params.section === "teams" && permissionsGranted.teams
+    ? "teams"
+    : permissionsGranted.positions ? "positions" : permissionsGranted.teams ? "teams" : null;
+  const adminModulesOnly = params.adminModulesOnly === "true";
+  const moduleAdminSurfaces: Record<string, { href: string; label: string }> = {
+    "car-booking": { href: "/admin/car-booking", label: "สิทธิ์ระบบจองรถ" },
+    work: { href: "/admin?section=kpi", label: "KPI และ SLA" },
+    buildings: { href: "/buildings/quotation-settings", label: "ตั้งค่าใบเสนอราคา" },
+    guarantees: { href: "/guarantees", label: "จัดการเงินประกัน" },
+    "po-tracking": { href: "/po-tracking/stock", label: "Stock" },
+    "permission-out": { href: "/permission-out", label: "จัดการ Permission Out" },
+    "site-facility": { href: "/site-facility", label: "จัดการ Site Facility" },
+    "duct-rental": { href: "/duct-rental/settings", label: "ตั้งค่าระบบเช่าท่อ" },
+  };
+  const workspaceProps = {
+    users: userRows,
+    positions: positionRows,
+    roles: roleRows,
+    teams: teamRows,
+    rolePermissions: rolePermissionRows,
+    userScopes: userScopeRows,
+    sessions: sessionRows,
+    auditRows: auditRows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() })),
+    capabilities: adminCapabilityCatalog,
+    permissionsGranted,
+    positionTeams: positionTeamRows,
+    filterPositionId: typeof params.positionId === "string" && /^[0-9a-f-]{36}$/i.test(params.positionId) ? params.positionId : undefined,
+  };
+  if (positionsTeamsOnly) {
+    if (!positionsTeamsSection) redirect("/admin");
+    return <div className="admin-page" data-ui-screen="admin">
+      <PageHeader title="ตำแหน่งและทีม" parent={{ label: "ผู้ดูแลระบบ", href: "/admin" }} />
+      <nav className="admin-tabs" aria-label="ตำแหน่งและทีม" role="tablist">
+        {permissionsGranted.positions && <Link href="/admin/positions-teams?tab=positions" role="tab" aria-selected={positionsTeamsSection === "positions"}>ตำแหน่ง</Link>}
+        {permissionsGranted.teams && <Link href="/admin/positions-teams?tab=teams" role="tab" aria-selected={positionsTeamsSection === "teams"}>ทีม</Link>}
+      </nav>
+      <AdminWorkspace section={positionsTeamsSection} {...workspaceProps} />
+    </div>;
+  }
+  if (adminModulesOnly) {
+    return <div className="admin-page" data-ui-screen="admin">
+      <PageHeader title="โมดูล" parent={{ label: "ผู้ดูแลระบบ", href: "/admin" }} />
+      <ul className="admin-module-directory">
+        {modules.map((module) => {
+          const surface = moduleAdminSurfaces[module.id];
+          return <li key={module.id}>
+            <strong>{module.name}</strong>
+            {surface ? <Link href={surface.href}>{surface.label}</Link> : <span>ยังไม่มีตั้งค่าในระบบ</span>}
+          </li>;
+        })}
+      </ul>
+    </div>;
+  }
   return (
     <div className="admin-page" data-ui-screen="admin">
-      <PageHeader title="ผู้ดูแลระบบ" description="การจัดการภายในแอป: บัญชี สิทธิ์ และการตั้งค่าพื้นที่ทำงาน" parent={{ label: "ภาพรวม", href: "/" }} actions={<>{canReadUsers && <ButtonLink variant="primary" href="/admin/users">จัดการผู้ใช้</ButtonLink>}{permissionsGranted.users && <ButtonLink variant="secondary" href="/admin/car-booking">สิทธิ์ระบบจองรถ</ButtonLink>}</>} />
-      <div className="admin-layout">
-        <nav className="admin-navigation" aria-label="ส่วนจัดการระบบ">
-          <Link href="/admin" aria-current={current.id === "overview" ? "page" : undefined}>ภาพรวม</Link>
-          {visibleGroups.map(group => (
-            <div className="admin-navigation-group" key={group}>
-              <span>{group}</span>
-              {sections.filter(item => item.group === group && item.id !== "roles").map(item => (
-                <Link key={item.id} href={`/admin?section=${item.id}`} aria-current={current.id === item.id ? "page" : undefined}>{item.label}</Link>
-              ))}
-              {group === "สิทธิ์" && roleSection?.id === "roles" && (
-                <details open={current.id === "roles"}>
-                  <summary>ขั้นสูง</summary>
-                  <Link href="/admin?section=roles" aria-current={current.id === "roles" ? "page" : undefined}>ดูแลบทบาทและรหัสสิทธิ์</Link>
-                </details>
-              )}
-            </div>
-          ))}
-        </nav>
-        <div className="admin-content" key={current.id}>
-          {current.id === "overview" ? (
-            <>
-              <section className="admin-overview">
-                <h2>ภาพรวมผู้ดูแล</h2>
-                <p>เลือกงานตามหมวดการดูแลระบบ · แสดงเฉพาะส่วนที่คุณมีสิทธิ์เข้าถึง</p>
-                <div className="admin-overview-groups">
-                  {visibleGroups.map(group => (
-                    <section className="admin-overview-group" key={group} aria-labelledby={`overview-${group}`}>
-                      <h3 id={`overview-${group}`}>{group}</h3>
-                      <div className="admin-overview-grid">
-                        {sections.filter(item => item.group === group && item.id !== "roles").map(item => (
-                          <Link key={item.id} href={`/admin?section=${item.id}`} className="admin-overview-link">
-                            <span><strong>{item.label}</strong><small>{item.description}</small></span>
-                            {item.count !== null && <b>{item.count}<span className="sr-only"> รายการ</span></b>}
-                            <span aria-hidden="true">→</span>
-                          </Link>
-                        ))}
-                      </div>
-                      {group === "สิทธิ์" && roleSection?.id === "roles" && (
-                        <details className="admin-panel">
-                          <summary>ขั้นสูง</summary>
-                          <h4>สำหรับดูแลทางเทคนิค: บทบาทและรหัสสิทธิ์</h4>
-                          <p>ใช้เมื่อต้องปรับโครงสร้างสิทธิ์ของระบบเท่านั้น</p>
-                          <ButtonLink href="/admin?section=roles" variant="secondary">เปิดส่วนดูแลทางเทคนิค</ButtonLink>
-                        </details>
-                      )}
-                    </section>
-                  ))}
-                </div>
-              </section>
-              {permissionsGranted.audit && (
-                <details className="admin-panel">
-                  <summary>สถานะการเชื่อมต่อข้อมูล</summary>
-                  <ul>
-                    {kpiQueue && <li>คิว KPI · รอประมวลผล {kpiQueue.waiting} · ต้องตรวจสอบ {kpiQueue.failed} · รายการเก่าที่ต้องทบทวน {kpiQueue.legacy}</li>}
-                    {!kpiQueue && <li>สถานะคิว KPI ยังไม่พร้อมใช้งาน</li>}
-                    {diagnostics.map(source => (
-                      <li key={source.moduleId}><code>{source.moduleId}</code> · {source.status === "ready" ? "พร้อมใช้งาน" : "ยังไม่พร้อมใช้งาน"}</li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-            </>
-          ) : (
+      <PageHeader title="ผู้ดูแลระบบ" parent={{ label: "ภาพรวม", href: "/" }} />
+      <nav className="admin-primary-menu" aria-label="เมนูผู้ดูแลระบบ">
+        {canReadUsers && <Link href="/admin/users">ผู้ใช้</Link>}
+        {(permissionsGranted.positions || permissionsGranted.teams) && <Link href="/admin/positions-teams">ตำแหน่งและทีม</Link>}
+        <Link href="/admin/modules">โมดูล</Link>
+      </nav>
+      <div className="admin-content" key={current.id}>
+          {current.id === "overview" ? null : (
             <>
               {current.id !== "roles" && <div className="admin-section-heading"><h2>{current.label}</h2><p>{current.description}</p></div>}
               {current.id === "audit" && permissionsGranted.audit && (
@@ -221,29 +209,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <AdminAccessRequests requests={pendingAccessRequests} history={accessRequestHistory}
               roles={roleCapabilityOptions} teams={teamRows.map((team) => ({ id: team.id, name: team.name }))} />
           )}
-          {current.id === "roles" ? (
-            <details className="admin-panel" open>
-              <summary>ขั้นสูง</summary>
-              <div className="admin-section-heading">
-                <h2>สำหรับดูแลทางเทคนิค: บทบาทและรหัสสิทธิ์</h2>
-                <p>ใช้เมื่อต้องปรับโครงสร้างสิทธิ์ของระบบเท่านั้น</p>
-              </div>
-              <AdminWorkspace section={current.id} users={userRows} positions={positionRows} roles={roleRows} teams={teamRows} rolePermissions={rolePermissionRows}
-                userScopes={userScopeRows} sessions={sessionRows} auditRows={auditRows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }))}
-                capabilities={adminCapabilityCatalog} permissionsGranted={permissionsGranted} positionTeams={positionTeamRows}
-                filterPositionId={typeof params.positionId === "string" && /^[0-9a-f-]{36}$/i.test(params.positionId) ? params.positionId : undefined}
-              />
-            </details>
-          ) : (
-            <AdminWorkspace section={current.id} users={userRows} positions={positionRows} roles={roleRows} teams={teamRows} rolePermissions={rolePermissionRows}
-              userScopes={userScopeRows} sessions={sessionRows} auditRows={auditRows.map((row) => ({ ...row, createdAt: row.createdAt.toISOString() }))}
-              capabilities={adminCapabilityCatalog} permissionsGranted={permissionsGranted} positionTeams={positionTeamRows}
-              filterPositionId={typeof params.positionId === "string" && /^[0-9a-f-]{36}$/i.test(params.positionId) ? params.positionId : undefined}
-            />
-          )}
+          {current.id === "roles" && <div className="admin-section-heading"><h2>บทบาทและรหัสสิทธิ์</h2><p>{current.description}</p></div>}
+          <AdminWorkspace section={current.id} {...workspaceProps} />
           <WorkAdminPanels section={current.id} data={workAdmin} />
-        </div>
       </div>
+      <details className="admin-more">
+        <summary>ตั้งค่าเพิ่มเติม</summary>
+        <ul>
+          {additionalSections.map((item) => <li key={item.id}><Link href={`/admin?section=${item.id}`}>{item.label}</Link></li>)}
+        </ul>
+      </details>
     </div>
   );
 }
