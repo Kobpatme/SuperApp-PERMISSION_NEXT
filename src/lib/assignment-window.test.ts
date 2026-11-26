@@ -13,7 +13,9 @@ describe("role assignment active window", () => {
     // The old query only rendered `valid_until is null`; both alternatives are required.
     expect(rendered).toContain("is null or");
     expect(rendered).toContain(">");
-    expect(query.params).toContainEqual(now);
+    expect(rendered.match(/::timestamptz/g)).toHaveLength(2);
+    expect(query.params).toEqual([now.toISOString(), now.toISOString()]);
+    expect(query.params.some((param) => param instanceof Date)).toBe(false);
   });
 
   it("matches the row-level predicate used in tests and reports", () => {

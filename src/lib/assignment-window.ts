@@ -10,7 +10,8 @@ import { userRoleAssignments } from "@/db/schema";
  * answers "who holds this role" must use this window instead.
  */
 export function activeAssignmentWindow(now: Date): SQL {
-  return sql`${userRoleAssignments.validFrom} <= ${now} and (${userRoleAssignments.validUntil} is null or ${userRoleAssignments.validUntil} > ${now})`;
+  const timestamp = now.toISOString();
+  return sql`${userRoleAssignments.validFrom} <= ${timestamp}::timestamptz and (${userRoleAssignments.validUntil} is null or ${userRoleAssignments.validUntil} > ${timestamp}::timestamptz)`;
 }
 
 /** Row-level twin of `activeAssignmentWindow` for tests and in-memory filtering. */
