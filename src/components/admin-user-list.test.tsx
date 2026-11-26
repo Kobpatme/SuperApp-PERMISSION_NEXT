@@ -27,8 +27,8 @@ const base: AdminUserListProps = {
     { id: "u2", email: "staff@example.invalid", displayName: "พนักงาน", employeeCode: "S-2", status: "inactive", positionId: "p2", positionName: "เจ้าหน้าที่", positionRoleCode: "staff_role", teamId: "t1" },
   ],
   positions: [
-    { id: "p1", code: "admin", name: "ผู้ดูแลระบบ", scopeType: "ALL", roleId: "r1", roleName: "ผู้ดูแล" },
-    { id: "p2", code: "staff", name: "เจ้าหน้าที่", scopeType: "OWN", roleId: "r2", roleName: "เจ้าหน้าที่" },
+    { id: "p1", code: "platform_admin", name: "ผู้ดูแลระบบ", scopeType: "ALL", roleId: "r1", roleName: "ผู้ดูแล" },
+    { id: "p2", code: "guarantee_officer", name: "เจ้าหน้าที่", scopeType: "OWN", roleId: "r2", roleName: "เจ้าหน้าที่" },
   ],
   teams: [{ id: "t1", code: "ops", name: "ปฏิบัติการ" }],
   rolePermissions: [
@@ -82,7 +82,7 @@ describe("user-centric admin", () => {
     await act(async () => editButtons[1].click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog[open]");
     expect(drawer?.getAttribute("aria-labelledby")).toBeTruthy();
-    expect(drawer?.textContent).toContain("ชุดงาน = สิทธิ์ตามหน้าที่");
+    expect(drawer?.textContent).toContain("ตำแหน่ง = สิทธิ์ตามหน้าที่");
     expect(drawer?.textContent).toContain("ทีมหลัก = ขอบเขตข้อมูล");
     expect(drawer?.textContent).toContain("มาจากชุดงาน");
     expect(drawer?.textContent).toContain("เพิ่มเฉพาะบุคคล · แก้ไม่ได้");
@@ -96,14 +96,14 @@ describe("user-centric admin", () => {
     host.remove();
   });
 
-  it("renders the three owner-defined job templates with visibility and KPI explanations", async () => {
+  it("renders Staff, Section, Manager, and custom in the owner's order without a silent selection", async () => {
     const props: AdminUserListProps = {
       ...base,
       positions: [
         ...base.positions,
-        { id: "p-staff", code: "work-staff", name: "พนักงานงาน", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
-        { id: "p-section", code: "work-section", name: "หัวหน้าส่วนงาน", scopeType: "TEAM", roleId: "r-section", roleCode: "work_section", roleName: "หัวหน้าส่วน" },
-        { id: "p-manager", code: "work-manager", name: "ผู้จัดการงาน", scopeType: "SELECTED_TEAMS", roleId: "r-manager", roleCode: "work_manager", roleName: "ผู้จัดการ" },
+        { id: "p-staff", code: "staff", name: "Staff", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+        { id: "p-section", code: "section", name: "Section", scopeType: "TEAM", roleId: "r-section", roleCode: "work_section", roleName: "หัวหน้าส่วน" },
+        { id: "p-manager", code: "manager", name: "Manager", scopeType: "SELECTED_TEAMS", roleId: "r-manager", roleCode: "work_manager", roleName: "ผู้จัดการ" },
       ],
     };
     const host = document.createElement("div");
@@ -112,48 +112,25 @@ describe("user-centric admin", () => {
     await act(async () => root.render(<AdminUserList {...props} />));
     const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
-    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]");
-    expect(drawer?.textContent).toContain("พนักงาน");
-    expect(drawer?.textContent).toContain("หัวหน้าส่วน");
-    expect(drawer?.textContent).toContain("ผู้จัดการ");
-    expect(drawer?.textContent).toContain("เห็นงานใคร");
-    expect(drawer?.textContent).toContain("เฉพาะงานของตนเอง");
-    expect(drawer?.textContent).toContain("KPI ของตนเอง");
-    expect(drawer?.textContent).toContain("KPI ทีม");
-    const closeBtn = drawer?.querySelector("button[aria-label='ปิด']") ?? drawer?.querySelector("button");
-    if (closeBtn) act(() => (closeBtn as HTMLElement).click());
+    const choices = [...host.querySelectorAll<HTMLInputElement>('input[name="positionChoice"]')];
+    expect(choices.map((choice) => choice.parentElement?.textContent?.trim())).toEqual(["Staff", "Section", "Manager", "กำหนดเอง"]);
+    expect(choices.every((choice) => !choice.checked)).toBe(true);
     act(() => root.unmount());
     host.remove();
   });
 
-  it("shows a status note and applies nothing when a job template has no bound position", async () => {
-    const host = document.createElement("div");
-    document.body.append(host);
-    const root = createRoot(host);
-    await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
-    await act(async () => edit?.click());
-    const dialog = host.querySelector<HTMLDialogElement>("dialog[open]");
-    expect(dialog).toBeTruthy();
-    const templateSelect = dialog!.querySelector<HTMLSelectElement>('select[name="jobTemplate"]')!;
-    await act(async () => {
-      templateSelect.value = "staff";
-      templateSelect.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    expect(dialog?.textContent).toContain("ยังไม่มีตําแหน่งที่ผูกกับชุดงานนี้");
-    expect(dialog?.textContent).toContain("(role: work_staff)");
-    expect(dialog?.querySelector<HTMLSelectElement>('select[name="positionId"]')?.value).toBe("p2");
-    expect(dialog?.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("OWN");
-    act(() => root.unmount());
-    host.remove();
-  });
-
-  it("applies the bound position and warns when its scope differs from the template default", async () => {
+  it.each([
+    ["staff", "p-staff", "OWN"],
+    ["section", "p-section", "TEAM"],
+    ["manager", "p-manager", "SELECTED_TEAMS"],
+  ])("selecting %s binds its position and expected scope", async (choice, positionId, scopeType) => {
     const props: AdminUserListProps = {
       ...base,
       positions: [
         ...base.positions,
-        { id: "p-staff", code: "work-staff", name: "พนักงานงาน", scopeType: "TEAM", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+        { id: "p-staff", code: "staff", name: "Staff", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+        { id: "p-section", code: "section", name: "Section", scopeType: "TEAM", roleId: "r-section", roleCode: "work_section", roleName: "หัวหน้าส่วน" },
+        { id: "p-manager", code: "manager", name: "Manager", scopeType: "SELECTED_TEAMS", roleId: "r-manager", roleCode: "work_manager", roleName: "ผู้จัดการ" },
       ],
     };
     const host = document.createElement("div");
@@ -162,17 +139,127 @@ describe("user-centric admin", () => {
     await act(async () => root.render(<AdminUserList {...props} />));
     const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
-    const dialog = host.querySelector<HTMLDialogElement>("dialog[open]");
-    expect(dialog).toBeTruthy();
-    const templateSelect = dialog!.querySelector<HTMLSelectElement>('select[name="jobTemplate"]')!;
+    await act(async () => host.querySelector<HTMLInputElement>(`input[name="positionChoice"][value="${choice}"]`)?.click());
+    expect(host.querySelector<HTMLInputElement>('input[name="positionId"]')?.value).toBe(positionId);
+    expect(host.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe(scopeType);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("custom lists only legacy positions, preserves the current legacy binding, and never shows the unbound warning", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      positions: [
+        ...base.positions,
+        { id: "p-staff", code: "staff", name: "Staff", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+      ],
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    expect(host.querySelector("dialog[open]")?.textContent).toContain("ตำแหน่งปัจจุบัน: เจ้าหน้าที่");
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="custom"]')?.click());
+    const custom = host.querySelector<HTMLSelectElement>('select[aria-label="ตำแหน่งกำหนดเองหรือเดิม"]');
+    expect([...custom!.options].map((option) => option.textContent)).toEqual(["ผู้ดูแลระบบ", "เจ้าหน้าที่"]);
+    expect(custom?.value).toBe("p2");
+    expect(host.querySelector("dialog[open]")?.textContent).not.toContain("ยังไม่มีตำแหน่งที่ผูกกับตัวเลือกนี้");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("keeps a standard binding and scope unchanged until a custom legacy position is selected", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      users: base.users.map((user) => user.id === "u1" ? { ...user, positionId: "p-staff", positionName: "ผู้ดูแลระบบ" } : user),
+      positions: [
+        ...base.positions,
+        { id: "p-staff", code: "staff", name: "Staff", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+      ],
+      selectedUserId: "u1",
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ ผู้ดูแล"));
+    await act(async () => edit?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="custom"]')?.click());
+
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
+    const review = [...drawer.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก");
+    expect(drawer.textContent).toContain("เลือกตําแหน่งเดิมก่อนจึงจะบันทึกได้");
+    expect(drawer.querySelector<HTMLInputElement>('input[name="positionId"]')?.value).toBe("p-staff");
+    expect(drawer.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("ALL");
+    expect(review?.disabled).toBe(true);
+    await act(async () => drawer.querySelector<HTMLFormElement>("form")?.requestSubmit());
+    expect([...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].some((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"))).toBe(false);
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("applies a selected legacy position's own scope and reviews the real before and after", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      users: base.users.map((user) => user.id === "u1" ? { ...user, positionId: "p-staff", positionName: "ผู้ดูแลระบบ" } : user),
+      positions: [
+        ...base.positions,
+        { id: "p-staff", code: "staff", name: "Staff", scopeType: "OWN", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+      ],
+      selectedUserId: "u1",
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ ผู้ดูแล"));
+    await act(async () => edit?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="custom"]')?.click());
+    const custom = host.querySelector<HTMLSelectElement>('select[aria-label="ตำแหน่งกำหนดเองหรือเดิม"]')!;
     await act(async () => {
-      templateSelect.value = "staff";
-      templateSelect.dispatchEvent(new Event("change", { bubbles: true }));
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set?.call(custom, "p2");
+      custom.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    expect(dialog?.textContent).toContain("ตําแหน่งนี้มีขอบเขตต่างจากค่าเริ่มต้นของชุดงาน");
-    expect(dialog?.textContent).toContain("(role: work_staff)");
-    expect(dialog?.querySelector<HTMLSelectElement>('select[name="positionId"]')?.value).toBe("p-staff");
-    expect(dialog?.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("TEAM");
+
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
+    expect(drawer.querySelector<HTMLInputElement>('input[name="positionId"]')?.value).toBe("p2");
+    expect(drawer.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("OWN");
+    await act(async () => drawer.querySelector<HTMLFormElement>("form")?.requestSubmit());
+    const review = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"))!;
+    const positionRow = [...review.querySelectorAll<HTMLTableRowElement>("tbody tr")].find((row) => row.querySelector("th")?.textContent === "ชุดงาน");
+    const scopeRow = [...review.querySelectorAll<HTMLTableRowElement>("tbody tr")].find((row) => row.querySelector("th")?.textContent === "ขอบเขตข้อมูล");
+    expect(positionRow?.textContent).toContain("ผู้ดูแลระบบ");
+    expect(positionRow?.textContent).toContain("เจ้าหน้าที่");
+    expect(scopeRow?.textContent).toContain("ทุกข้อมูลในระบบ");
+    expect(scopeRow?.textContent).toContain("เฉพาะงานของผู้ใช้");
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("warns for an unbound standard choice and scope mismatch without exposing a role code", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      positions: [
+        ...base.positions,
+        { id: "p-staff", code: "staff", name: "Staff", scopeType: "TEAM", roleId: "r-staff", roleCode: "work_staff", roleName: "พนักงาน" },
+      ],
+    };
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...props} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="section"]')?.click());
+    const dialog = host.querySelector<HTMLDialogElement>("dialog[open]")!;
+    expect(dialog.textContent).toContain("ยังไม่มีตำแหน่งที่ผูกกับตัวเลือกนี้");
+    expect(dialog.textContent).not.toContain("work_section");
+    await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="staff"]')?.click());
+    expect(dialog.textContent).toContain("ตำแหน่งนี้มีขอบเขตต่างจากค่าเริ่มต้นของตัวเลือก");
+    expect(dialog.querySelector<HTMLSelectElement>('select[name="scopeType"]')?.value).toBe("TEAM");
+    expect(dialog.textContent).not.toContain("work_staff");
     act(() => root.unmount());
     host.remove();
   });
@@ -267,16 +354,25 @@ describe("user-centric admin", () => {
     host.remove();
   });
 
-  it("keeps technical role and capability codes collapsed by default", async () => {
+  it("keeps position and capability codes only inside the closed advanced disclosure", async () => {
+    const props: AdminUserListProps = {
+      ...base,
+      positions: base.positions.map((position) => position.id === "p2" ? { ...position, code: "legacy_position_code_123" } : position),
+    };
     const host = document.createElement("div");
     document.body.append(host);
     const root = createRoot(host);
-    await act(async () => root.render(<AdminUserList {...base} />));
+    await act(async () => root.render(<AdminUserList {...props} />));
     const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
-    const advanced = [...host.querySelectorAll<HTMLDetailsElement>("details")].find((item) => item.textContent?.includes("ขั้นสูง · บทบาทและรหัสสิทธิ์"));
+    const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
+    const advanced = [...drawer.querySelectorAll<HTMLDetailsElement>("details")].find((item) => item.textContent?.includes("ขั้นสูง · บทบาทและรหัสสิทธิ์"));
     expect(advanced?.open).toBe(false);
+    expect(advanced?.textContent).toContain("legacy_position_code_123");
     expect(advanced?.textContent).toContain("guarantee.case.read");
+    const normalFlow = drawer.cloneNode(true) as HTMLDialogElement;
+    normalFlow.querySelector(".admin-user-advanced")?.remove();
+    expect(normalFlow.textContent).not.toContain("legacy_position_code_123");
     act(() => root.unmount());
     host.remove();
   });
