@@ -44,6 +44,8 @@ jobs:
       - run: npm run check:contrast
       - run: node scripts/check-ui-copy.mjs
       - run: npm test
+      - name: Check car booking acceptance grants (read-only)
+        run: npm run check:car:grants -- --allow-missing-roles
       - run: npm run test:documents
       - run: npm run test:permission-out:db
       - name: Verify PO schema, receipts and reviewed Excel import on disposable databases
