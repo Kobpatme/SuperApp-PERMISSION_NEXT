@@ -17,11 +17,15 @@ import { businessDateSchema } from "@/lib/work-admin-domain";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { AdminModuleSettings } from "@/components/admin-module-settings";
+import { BookingAcceptanceForm, AdminModuleSettings } from "@/components/admin-module-settings";
+import { PricingPolicyForm } from "@/components/quotation-form";
+import { PoExcelForm } from "@/features/po-tracking/po-excel-form";
 import { AdminAccessRequests } from "@/components/admin-access-requests";
 import { readModuleSettings } from "@/lib/module-lifecycle";
 import { modules } from "@/lib/module-registry";
 import { effectiveModuleEnabled } from "@/lib/module-lifecycle-contract";
+import { listPricingPolicies } from "@/lib/quotation-server";
+import { readBookingAcceptanceSetting } from "@/lib/car-booking-maintenance";
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
   let access: Awaited<ReturnType<typeof getIdentityAccessContext>>;
@@ -119,16 +123,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     ? "teams"
     : permissionsGranted.positions ? "positions" : permissionsGranted.teams ? "teams" : null;
   const adminModulesOnly = params.adminModulesOnly === "true";
-  const moduleAdminSurfaces: Record<string, { href: string; label: string }> = {
-    "car-booking": { href: "/admin/car-booking", label: "สิทธิ์ระบบจองรถ" },
-    work: { href: "/admin?section=kpi", label: "KPI และ SLA" },
-    buildings: { href: "/buildings/quotation-settings", label: "ตั้งค่าใบเสนอราคา" },
-    guarantees: { href: "/guarantees", label: "จัดการเงินประกัน" },
-    "po-tracking": { href: "/po-tracking/stock", label: "Stock" },
-    "permission-out": { href: "/permission-out", label: "จัดการ Permission Out" },
-    "site-facility": { href: "/site-facility", label: "จัดการ Site Facility" },
-    "duct-rental": { href: "/duct-rental/settings", label: "ตั้งค่าระบบเช่าท่อ" },
-  };
   const workspaceProps = {
     users: userRows,
     positions: positionRows,
@@ -155,17 +149,40 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     </div>;
   }
   if (adminModulesOnly) {
+    if (!permissionsGranted.modules) redirect("/admin");
+    const [bookingAcceptance, pricingPolicies] = await Promise.all([
+      readBookingAcceptanceSetting({ actorId: access.userId }),
+      access.isPlatformAdmin ? listPricingPolicies().catch(() => null) : Promise.resolve(null),
+    ]);
+    const canImportPo = isAuthorized(access.subject, "po_tracking.import.manage");
     return <div className="admin-page" data-ui-screen="admin">
       <PageHeader title="โมดูล" parent={{ label: "ผู้ดูแลระบบ", href: "/admin" }} />
-      <ul className="admin-module-directory">
-        {modules.map((module) => {
-          const surface = moduleAdminSurfaces[module.id];
-          return <li key={module.id}>
-            <strong>{module.name}</strong>
-            {surface ? <Link href={surface.href}>{surface.label}</Link> : <span>ยังไม่มีตั้งค่าในระบบ</span>}
-          </li>;
-        })}
-      </ul>
+      <div className="admin-module-directory">
+        {modules.map((module) => <section className="admin-panel" key={module.id}>
+          <h2>{module.name}</h2>
+          {module.id === "car-booking" ? bookingAcceptance === null
+            ? <p role="alert">ยังใช้สวิตช์รับจองใหม่ไม่ได้ กรุณาตรวจสอบ migration</p>
+            : <BookingAcceptanceForm acceptNewBookings={bookingAcceptance} />
+          : module.id === "buildings" ? access.isPlatformAdmin
+            ? pricingPolicies === null ? <p role="alert">โหลดค่าตั้งไม่ได้ กรุณาตรวจฐานข้อมูลและ migration</p> : <>
+              <PricingPolicyForm />
+              <h3>ค่าตั้งที่อนุมัติแล้ว</h3>
+              {!pricingPolicies.length && <p>ยังไม่มีค่าตั้งที่อนุมัติ ใบเสนอราคาจะบันทึกได้เฉพาะร่าง</p>}
+              <ol>{pricingPolicies.map(row => <li key={row.id}>{row.approvedAt.toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })} · {String(row.config.reason)}</li>)}</ol>
+            </>
+            : <p>ไม่มีสิทธิ์อนุมัติค่าตั้งใบเสนอราคา</p>
+          : module.id === "po-tracking" ? <>
+              <h3>นำเข้าและกระทบยอด PO</h3>
+              {canImportPo ? <PoExcelForm /> : <p>ไม่มีสิทธิ์นำเข้าและกระทบยอด PO</p>}
+              <h3>Stock</h3>
+              <p>ยังไม่มีตั้งค่าในระบบ</p>
+            </>
+          : module.id === "work" ? workAdmin.granted.kpi
+            ? <WorkAdminPanels section="kpi" data={workAdmin} />
+            : <p>ไม่มีสิทธิ์จัดการ KPI และ SLA</p>
+          : <p>ยังไม่มีตั้งค่าในระบบ</p>}
+        </section>)}
+      </div>
     </div>;
   }
   return (

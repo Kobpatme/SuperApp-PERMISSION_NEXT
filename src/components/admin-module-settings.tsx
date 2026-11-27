@@ -4,7 +4,7 @@ import { AdminActionForm } from "@/components/admin-action-form";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { useActionState } from "react";
-import { setModuleEnabledAction } from "@/app/(platform)/admin/module-actions";
+import { setBookingAcceptanceAction, setModuleEnabledAction } from "@/app/(platform)/admin/module-actions";
 
 type Item = {
   id: string;
@@ -79,4 +79,16 @@ export function AdminModuleSettings({ items, available }: { items: Item[]; avail
       </div>
     </Panel>
   );
+}
+
+export function BookingAcceptanceForm({ acceptNewBookings }: { acceptNewBookings: boolean }) {
+  const [state, action, pending] = useActionState(setBookingAcceptanceAction, { ok: false, message: "" });
+  return <AdminActionForm action={action}>
+    <input type="hidden" name="acceptNewBookings" value={String(!acceptNewBookings)} />
+    <p>สถานะปัจจุบัน: {acceptNewBookings ? "รับจองใหม่" : "หยุดรับจองใหม่"}</p>
+    <Button type="submit" variant={acceptNewBookings ? "danger" : "secondary"} disabled={pending}>
+      {pending ? "กำลังบันทึก…" : acceptNewBookings ? "หยุดรับจองใหม่" : "เปิดรับจองใหม่"}
+    </Button>
+    {state.message && <p role={state.ok ? "status" : "alert"}>{state.message}</p>}
+  </AdminActionForm>;
 }

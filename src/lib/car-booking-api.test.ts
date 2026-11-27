@@ -1,6 +1,7 @@
 import { beforeEach,afterEach, describe, expect, it, vi } from "vitest";
-const mocks=vi.hoisted(()=>({access:vi.fn(),create:vi.fn(),returned:vi.fn(),cancel:vi.fn(),logs:vi.fn(),readLogs:vi.fn(),read:vi.fn(),listKeyset:vi.fn(),reportKeyset:vi.fn(),report:vi.fn(),dashboard:vi.fn(),calendar:vi.fn(),cars:vi.fn(),save:vi.fn(),settings:vi.fn(),saveSettings:vi.fn()}));
+const mocks=vi.hoisted(()=>({access:vi.fn(),acceptance:vi.fn(),create:vi.fn(),returned:vi.fn(),cancel:vi.fn(),logs:vi.fn(),readLogs:vi.fn(),read:vi.fn(),listKeyset:vi.fn(),reportKeyset:vi.fn(),report:vi.fn(),dashboard:vi.fn(),calendar:vi.fn(),cars:vi.fn(),save:vi.fn(),settings:vi.fn(),saveSettings:vi.fn()}));
 vi.mock("@/lib/car-booking-settings",()=>({readCarSettings:mocks.settings,saveCarSettings:mocks.saveSettings}));
+vi.mock("@/lib/car-booking-maintenance",()=>({acceptsNewCarBookings:mocks.acceptance,carBookingPausedMessage:"ระบบหยุดรับการจองใหม่ชั่วคราว ยังสามารถคืนรถ ยกเลิก และบันทึกการเดินทางได้"}));
 vi.mock("@/lib/access",()=>({getAccessContext:mocks.access}));
 vi.mock("@/lib/car-booking-report-service",()=>({readOspReport:mocks.report,readOspReportKeyset:mocks.reportKeyset,readCarDashboard:mocks.dashboard,reportFilterSchema:{parse:(value:unknown)=>value}}));
 vi.mock("@/lib/car-booking-service",()=>({createCarBookings:mocks.create,returnCarBooking:mocks.returned,cancelCarBooking:mocks.cancel,addCarBookingLog:mocks.logs,readCarBookingLogs:mocks.readLogs,readCarBookings:mocks.read,listCarBookingsKeyset:mocks.listKeyset,readCarCalendar:mocks.calendar,readCars:mocks.cars,saveCar:mocks.save}));
@@ -8,7 +9,7 @@ import { handleCarBookingRequest } from "./car-booking-api";
 import { CarBookingError } from "./car-booking-input";
 const actorId=crypto.randomUUID();
 const request=(body:unknown={},origin="https://workspace.example")=>new Request("https://workspace.example/api/car-booking/bookings",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify(body)});
-beforeEach(()=>{vi.stubEnv("APP_ORIGIN","https://workspace.example");vi.stubEnv("TRUSTED_PROXY_COUNT","0");vi.resetAllMocks();mocks.access.mockResolvedValue({userId:actorId,displayName:"พนักงาน",allowed:true,passwordChangeRequired:false});mocks.create.mockResolvedValue({ids:[]});});
+beforeEach(()=>{vi.stubEnv("APP_ORIGIN","https://workspace.example");vi.stubEnv("TRUSTED_PROXY_COUNT","0");vi.resetAllMocks();mocks.access.mockResolvedValue({userId:actorId,displayName:"พนักงาน",allowed:true,passwordChangeRequired:false});mocks.acceptance.mockImplementation(()=>process.env.CAR_BOOKING_ACCEPT_NEW_BOOKINGS!=="false");mocks.create.mockResolvedValue({ids:[]});});
 afterEach(()=>vi.unstubAllEnvs());
 describe("car booking direct API boundary",()=>{
   it("pauses new bookings server-side while return, cancel, and logs remain available",async()=>{

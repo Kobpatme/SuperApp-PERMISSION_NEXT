@@ -36,6 +36,14 @@ export const carBookingLogs = pgTable("car_booking_logs", {
   createdBy: uuid("created_by").notNull().references(() => profiles.id), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 }, t => [uniqueIndex("car_booking_logs_legacy_id_key").on(t.legacyId), index("car_booking_log_booking_idx").on(t.bookingId, t.logTime, t.id)]);
 
+export const carBookingSettings = pgTable("car_booking_settings", {
+  id: integer("id").primaryKey(),
+  parkingFloors: text("parking_floors").array().notNull(),
+  acceptNewBookings: boolean("accept_new_bookings").notNull().default(true),
+  version: integer("version").notNull().default(1),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [check("car_booking_settings_singleton_check", sql`${t.id} = 1`)]);
+
 export const profiles = pgTable("profiles", {
   id: uuid("id").primaryKey(), employeeCode: text("employee_code"), email: text("email").notNull(),
   displayName: text("display_name"), positionId: uuid("position_id"), status: text("status").notNull().default("active"), ...timestamps,

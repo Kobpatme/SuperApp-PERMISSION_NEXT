@@ -67,22 +67,26 @@ describe("Admin shared presentation contract", () => {
     expect(pageSource).toContain("<AdminWorkspace");
   });
 
-  it("lists module admin surfaces from the registry with an honest fallback", () => {
+  it("renders real module settings and an honest non-link fallback", () => {
     expect(modulesPageSource).toContain("adminModulesOnly");
     expect(pageSource).toContain("modules.map");
     expect(pageSource).toContain("module.name");
+    expect(pageSource).toContain("<PricingPolicyForm />");
+    expect(pageSource).toContain("<PoExcelForm />");
+    expect(pageSource).toContain('<WorkAdminPanels section="kpi" data={workAdmin} />');
+    expect(pageSource).toContain("<BookingAcceptanceForm");
     expect(pageSource).toContain("ยังไม่มีตั้งค่าในระบบ");
+    expect(pageSource).toContain('isAuthorized(access.subject, "po_tracking.import.manage")');
+    expect(pageSource).toContain("workAdmin.granted.kpi");
+    expect(pageSource).toContain("access.isPlatformAdmin");
     for (const route of [
       "/admin/car-booking",
       "/admin?section=kpi",
       "/buildings/quotation-settings",
       "/guarantees",
       "/po-tracking/stock",
-      "/permission-out",
-      "/site-facility",
-      "/duct-rental/settings",
     ]) {
-      expect(pageSource).toContain(route);
+      expect(pageSource).not.toContain(route);
     }
   });
 });

@@ -7,6 +7,7 @@ import { readCarSettings,saveCarSettings } from "@/lib/car-booking-settings";
 import { readOspReportKeyset,readCarDashboard,reportFilterSchema } from "@/lib/car-booking-report-service";
 import { readOspSync,requestOspSync } from "@/lib/car-booking-osp-jobs";
 import { addCarBookingLog, cancelCarBooking, createCarBookings, readCarBookingLogs, listCarBookingsKeyset, readCarCalendar, readCars, returnCarBooking, saveCar } from "@/lib/car-booking-service";
+import { hasSameOrigin } from "@/lib/request-origin";
 
 const headers={"Cache-Control":"no-store"};
 type Operation="bookings"|"return"|"cancel"|"logs"|"gps"|"cars"|"calendar"|"settings"|"reports"|"dashboard"|"osp-sync";
@@ -17,7 +18,7 @@ export async function handleCarBookingRequest(request:Request,operation:Operatio
     if(!access.userId)return authenticationRequiredResponse({error:"AUTHENTICATION_REQUIRED",message:"กรุณาเข้าสู่ระบบ"});
     if(!access.allowed || access.passwordChangeRequired)return Response.json({error:"FORBIDDEN",message:"คุณไม่มีสิทธิ์ใช้งานระบบจองรถ"},{status:403,headers});
     const write=request.method!=="GET";
-    if(write && request.headers.get("origin")!==new URL(request.url).origin)throw new CarBookingError("FORBIDDEN","คำขอไม่ถูกต้อง",403);
+    if(write && !hasSameOrigin(request))throw new CarBookingError("FORBIDDEN","คำขอไม่ถูกต้อง",403);
     if(id)z.string().uuid().parse(id);
     const context={actorId:access.userId,displayName:access.displayName,requestId};
     const url=new URL(request.url),range={startTime:url.searchParams.get("start"),endTime:url.searchParams.get("end")};
@@ -40,7 +41,7 @@ export async function handleCarBookingRequest(request:Request,operation:Operatio
         const page=await listCarBookingsKeyset(context,url.searchParams.get("view")==="active"?{view:"active"}:range,pageSize,url.searchParams.get("after")??undefined,url.searchParams.get("before")??undefined);
         return Response.json({data:page.rows,page:{offset:0,limit:page.pageSize,nextOffset:null,nextCursor:page.nextCursor,previousCursor:page.previousCursor,total:page.total}},{headers});
       }
-      const data=operation==="settings"?{...await readCarSettings(context),acceptNewBookings:acceptsNewCarBookings()}
+      const data=operation==="settings"?{...await readCarSettings(context),acceptNewBookings:await acceptsNewCarBookings(context)}
         :operation==="calendar"?await readCarCalendar(range,context)
         :operation==="cars"?await readCars(context,url.searchParams.has("start") || url.searchParams.has("end")?range:undefined)
         :operation==="logs" || operation==="gps"?await readCarBookingLogs(id!,context,operation==="gps",offset):undefined;
@@ -48,7 +49,7 @@ export async function handleCarBookingRequest(request:Request,operation:Operatio
       const page=["bookings","logs","gps"].includes(operation)&&Array.isArray(data)?{offset,limit:1000,nextOffset:data.length===1000?offset+1000:null}:undefined;
       return Response.json({data,page},{headers});
     }
-    if(operation==="bookings"&&!acceptsNewCarBookings())throw new CarBookingError("BOOKING_PAUSED",carBookingPausedMessage,503);
+    if(operation==="bookings"&&!await acceptsNewCarBookings(context))throw new CarBookingError("BOOKING_PAUSED",carBookingPausedMessage,503);
     let raw:unknown={};
     if(operation!=="cancel") {
       if(!request.headers.get("content-type")?.startsWith("application/json"))throw new CarBookingError("PAYLOAD","คำขอไม่ถูกต้อง");

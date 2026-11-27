@@ -68,9 +68,9 @@ async function material<T>(tx:DatabaseTransaction,context:CarBookingContext,acti
 }
 export async function createCarBookings(raw:unknown,context:CarBookingContext) {
   const input=bookingInputSchema.parse(raw); assertBatchIntervals(input.intervals);
+  if(!await acceptsNewCarBookings(context))throw new CarBookingError("BOOKING_PAUSED",carBookingPausedMessage,503);
   let plate="ที่เลือก";
   return transaction(context,async tx=>{
-    if(!acceptsNewCarBookings())throw new CarBookingError("BOOKING_PAUSED",carBookingPausedMessage,503);
     const car=await lockCar(tx,input.carId);
     plate=car.licensePlate;
     if (!car.isActive) throw new CarBookingError("CAR_INACTIVE","รถคันนี้ถูกปิดใช้งาน",409);
