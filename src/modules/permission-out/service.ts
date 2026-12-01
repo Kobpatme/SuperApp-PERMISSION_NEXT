@@ -72,17 +72,26 @@ export async function stageDataset(actor: Actor, input: { datasetId?: string; na
     if (values.datasetId) {
       const [dataset] = await tx.execute<{ id: string }>(sql`select d.id from public.pout_datasets d where d.id=${values.datasetId} and d.kind=${values.kind} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id)`);
       if (!dataset) throw new PermissionOutError("ไม่พบชุดข้อมูลหรือไม่มีสิทธิ์", 404);
-    } else await permit(tx, actor, "dataset.manage", null);
+    } else {
+      // authz-contract: A — creation has no dataset object yet.
+      await permit(tx, actor, "dataset.manage", null);
+    }
   });
-  if (values.kind === "sites") await context(actor, tx => permit(tx, actor, "opex.read", null));
   if(!values.datasetId&&values.teamId&&!(await listAssignmentTeams(actor)).some(t=>t.id===values.teamId))throw new PermissionOutError("ไม่มีสิทธิ์เลือกทีมนี้",403);
   const parsed = await parseUpload(file, values.kind);
   return context(actor, async tx => {
     if (values.datasetId) {
       const [dataset] = await tx.execute<{ id: string; owner: string; team: string | null; kind: string }>(sql`select d.id,d.owner_id as owner,d.team_id as team,d.kind from public.pout_datasets d where d.id=${values.datasetId} and d.kind=${values.kind} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id)`);
       if (!dataset) throw new PermissionOutError("ไม่พบชุดข้อมูลหรือไม่มีสิทธิ์", 404);
-    } else await permit(tx, actor, "dataset.manage", null);
-    if (values.kind === "sites") await permit(tx, actor, "opex.read", null);
+      if (values.kind === "sites") await permit(tx, actor, "opex.read", dataset.owner, dataset.team);
+    } else {
+      // authz-contract: A — creation has no dataset object yet.
+      await permit(tx, actor, "dataset.manage", null);
+      if (values.kind === "sites") {
+        // authz-contract: A — OPEX is a global capability during creation.
+        await permit(tx, actor, "opex.read", null);
+      }
+    }
     let datasetId = values.datasetId ?? randomUUID();
     // Serializes import creation/checksum checks without exposing source rows.
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${values.datasetId ? `pout-dataset:${datasetId}` : `pout-name:${actor.userId}:${values.kind}:${values.name}`}))`);
@@ -91,7 +100,7 @@ export async function stageDataset(actor: Actor, input: { datasetId?: string; na
       const [found] = await tx.execute<{id:string}>(sql`select id from public.pout_datasets where owner_id=${actor.userId} and name=${values.name} and kind=${values.kind}`);
       datasetId = found.id;
     }
-    const [dataset] = await tx.execute<{ id: string; kind: string; active: string | null }>(sql`select id,kind,active_version_id as active from public.pout_datasets where id=${datasetId} for update`);
+    const [dataset] = await tx.execute<{ id: string; kind: string; active: string | null }>(sql`select d.id,d.kind,d.active_version_id as active from public.pout_datasets d where d.id=${datasetId} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id) for update`);
     if (!dataset || dataset.kind !== values.kind) throw new PermissionOutError("ไม่พบชุดข้อมูลหรือประเภทไม่ตรงกัน", 404);
     const [existing] = await tx.execute<{ id: string; report: Record<string, unknown> }>(sql`select id,report from public.pout_versions where dataset_id=${datasetId} and checksum=${parsed.checksum} and (id=${dataset.active}::uuid or baseline_version_id is not distinct from ${dataset.active}::uuid) order by created_at desc limit 1`);
     if (existing) return { datasetId, versionId: existing.id, report: existing.report, reused: true };
@@ -125,9 +134,8 @@ export async function downloadSourceFile(actor:Actor,versionId:string) {
 export async function publishDataset(actor: Actor, datasetId: string, versionId: string, expectedVersion: number) {
   uuid.parse(datasetId); uuid.parse(versionId); z.number().int().positive().parse(expectedVersion);
   return context(actor, async tx => {
-    await permit(tx, actor, "dataset.publish", null);
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`pout-dataset:${datasetId}`}))`);
-    const [dataset] = await tx.execute<{ active: string | null; version: number }>(sql`select active_version_id as active,version from public.pout_datasets where id=${datasetId} and (kind='sites')=${actor.module==="site-facility"} for update`);
+    const [dataset] = await tx.execute<{ active: string | null; version: number; owner: string; team: string | null }>(sql`select d.active_version_id as active,d.version,d.owner_id as owner,d.team_id as team from public.pout_datasets d where d.id=${datasetId} and (d.kind='sites')=${actor.module==="site-facility"} and public.pout_access(${capability(actor,"dataset.publish")},d.owner_id,d.team_id) for update`);
     if (!dataset) throw new PermissionOutError("ไม่พบชุดข้อมูล", 404);
     if (dataset.active === versionId) return { published: true };
     if (dataset.version !== expectedVersion) throw new PermissionOutError("ชุดข้อมูลถูกเปลี่ยนแล้ว กรุณาโหลดใหม่", 409);
@@ -146,7 +154,9 @@ export async function listFormulas(actor: Actor) {
 }
 export async function createFormula(actor: Actor, input: unknown) {
   const formula = formulaSchema.parse(input), id = randomUUID();
-  return context(actor, async tx => { await permit(tx, actor, "formula.manage", null); return change(tx, actor, "formula.created", id, { formula }, async () => { await tx.execute(sql`insert into public.pout_formulas(id,parameters,created_by) values(${id},${json(formula)},${actor.userId})`); return { id }; }); });
+  return context(actor, async tx => {
+    // authz-contract: A — formula is a new object at authorization time.
+    await permit(tx, actor, "formula.manage", null); return change(tx, actor, "formula.created", id, { formula }, async () => { await tx.execute(sql`insert into public.pout_formulas(id,parameters,created_by) values(${id},${json(formula)},${actor.userId})`); return { id }; }); });
 }
 export const analysisInputSchema = z.object({ title: z.string().trim().min(1).max(200),teamId:uuid.nullable().default(null),sourceProjectId:uuid.nullable().default(null), baseVersions: z.array(uuid).max(30).default([]), compareVersions: z.array(uuid).max(30).default([]), options: analysisOptionsSchema, idempotencyKey: uuid });
 export type ProjectSnapshot = { sourceSha: string; algorithmVersion: string; inputDigest: string; sourceLines: {base:z.infer<typeof routeSchema>[];compare:z.infer<typeof routeSchema>[]}; options: z.infer<typeof analysisOptionsSchema>; baseVersions: string[]; compareVersions: string[]; files: { filename: string; checksum: string; side: string }[]; segments: Segment[]; areas: Area[]; formula: { id: string; parameters: Formula } | null };
@@ -272,7 +282,7 @@ export async function updateSite(actor: Actor, datasetId: string, key: string, i
     if (!original) throw new PermissionOutError("ไม่พบไซต์", 404);
     const [edit] = await tx.execute<{ version: number;data:Site }>(sql`select version,data from public.pout_site_edits where dataset_id=${datasetId} and source_key=${key} and base_version_id=${dataset.active} for update`);
     if ((edit?.version ?? 0) !== expectedVersion) throw new PermissionOutError("ข้อมูลเปลี่ยนแล้ว กรุณาโหลดใหม่", 409);
-    if(opex!==undefined){z.string().regex(/^\d{1,12}(?:\.\d{1,2})?$/).nullable().parse(opex);await permit(tx,actor,"opex.read",null);}
+    if(opex!==undefined){z.string().regex(/^\d{1,12}(?:\.\d{1,2})?$/).nullable().parse(opex);await permit(tx,actor,"opex.read",dataset.owner,dataset.team);}
     const before=edit?.data??original.data;
     return change(tx, actor, archived ? "site.archived" : "site.updated", datasetId, { key, expectedVersion,baseVersion:dataset.active,before:{...before,properties:undefined},after:{...site,properties:undefined},opexChanged:opex!==undefined }, async () => {
       await tx.execute(sql`insert into public.pout_site_edits(dataset_id,source_key,base_version_id,data,version,archived,changed_by) values(${datasetId},${key},${dataset.active},${json({ ...site, properties: original.data.properties })},${expectedVersion + 1},${archived},${actor.userId}) on conflict(dataset_id,source_key,base_version_id) do update set data=excluded.data,version=excluded.version,archived=excluded.archived,changed_by=excluded.changed_by,changed_at=now()`);
