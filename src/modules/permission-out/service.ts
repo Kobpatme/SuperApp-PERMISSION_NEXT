@@ -40,7 +40,7 @@ async function change<T>(tx: DatabaseTransaction, actor: Actor, action: string, 
 }
 export type DatasetView = { id: string; name: string; kind: DatasetKind; activeVersion: string | null; version: number };
 export async function listDatasets(actor: Actor) {
-  return context(actor, async tx => [...await tx.execute<DatasetView>(sql`select id,name,kind,active_version_id as "activeVersion",version from public.pout_datasets where (kind='sites')=${actor.module==="site-facility"} order by name,id limit 500`)]);
+  return context(actor, async tx => [...await tx.execute<DatasetView>(sql`select id,name,kind,active_version_id as "activeVersion",version from public.pout_datasets d where (d.kind='sites')=${actor.module==="site-facility"} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id) order by name,id limit 500`)]);
 }
 export async function listAssignmentTeams(actor:Actor) {
   return context(actor,async tx=>[...await tx.execute<{id:string;name:string}>(sql`select t.id,t.name from public.teams t where t.is_active and (public.is_platform_admin() or exists(select 1 from public.user_teams u where u.team_id=t.id and u.user_id=${actor.userId}) or exists(select 1 from public.user_role_assignments a join public.role_permissions p on p.role_id=a.role_id and p.permission_code=${capability(actor,actor.module==='site-facility'?'dataset.manage':'project.manage')} join public.data_scope_grants g on g.assignment_id=a.id where a.user_id=${actor.userId} and a.valid_from<=now() and (a.valid_until is null or a.valid_until>now()) and g.scope_type='SELECTED_TEAMS' and g.selected_team_id=t.id and (g.permission_code is null or g.permission_code=p.permission_code))) order by t.name limit 500`)]);
@@ -68,12 +68,20 @@ export async function stageDataset(actor: Actor, input: { datasetId?: string; na
   if(actor.module && (actor.module==="site-facility") !== (input.kind==="sites"))throw new PermissionOutError("ประเภทชุดข้อมูลไม่ตรงกับโมดูล",403);
   actor=input.kind==="sites"?siteActor(actor):actor;
   const values = z.object({ datasetId: uuid.optional(), name: z.string().trim().min(1).max(200), kind: z.enum(["pea","ufm","road","building","sites"]),teamId:uuid.nullable().default(null) }).parse(input);
-  await context(actor, tx => permit(tx, actor, "dataset.manage", null));
+  await context(actor, async tx => {
+    if (values.datasetId) {
+      const [dataset] = await tx.execute<{ id: string }>(sql`select d.id from public.pout_datasets d where d.id=${values.datasetId} and d.kind=${values.kind} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id)`);
+      if (!dataset) throw new PermissionOutError("ไม่พบชุดข้อมูลหรือไม่มีสิทธิ์", 404);
+    } else await permit(tx, actor, "dataset.manage", null);
+  });
   if (values.kind === "sites") await context(actor, tx => permit(tx, actor, "opex.read", null));
   if(!values.datasetId&&values.teamId&&!(await listAssignmentTeams(actor)).some(t=>t.id===values.teamId))throw new PermissionOutError("ไม่มีสิทธิ์เลือกทีมนี้",403);
   const parsed = await parseUpload(file, values.kind);
   return context(actor, async tx => {
-    await permit(tx, actor, "dataset.manage", null);
+    if (values.datasetId) {
+      const [dataset] = await tx.execute<{ id: string; owner: string; team: string | null; kind: string }>(sql`select d.id,d.owner_id as owner,d.team_id as team,d.kind from public.pout_datasets d where d.id=${values.datasetId} and d.kind=${values.kind} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id)`);
+      if (!dataset) throw new PermissionOutError("ไม่พบชุดข้อมูลหรือไม่มีสิทธิ์", 404);
+    } else await permit(tx, actor, "dataset.manage", null);
     if (values.kind === "sites") await permit(tx, actor, "opex.read", null);
     let datasetId = values.datasetId ?? randomUUID();
     // Serializes import creation/checksum checks without exposing source rows.
@@ -104,13 +112,12 @@ export async function stageDataset(actor: Actor, input: { datasetId?: string; na
 }
 export async function listVersions(actor: Actor, datasetId: string) {
   uuid.parse(datasetId);
-  return context(actor, async tx => { await permit(tx, actor, "dataset.manage", null); return [...await tx.execute<{ id: string; state: string; filename: string; report: Record<string, unknown>; createdAt: string }>(sql`select id,state,filename,report,created_at::text as "createdAt" from public.pout_versions where dataset_id=${datasetId} and exists(select 1 from public.pout_datasets d where d.id=dataset_id and (d.kind='sites')=${actor.module==="site-facility"}) order by created_at desc,id limit 100`)]; });
+  return context(actor, async tx => [...await tx.execute<{ id: string; state: string; filename: string; report: Record<string, unknown>; createdAt: string }>(sql`select v.id,v.state,v.filename,v.report,v.created_at::text as "createdAt" from public.pout_versions v join public.pout_datasets d on d.id=v.dataset_id where v.dataset_id=${datasetId} and (d.kind='sites')=${actor.module==="site-facility"} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id) order by v.created_at desc,v.id limit 100`)]);
 }
 export async function downloadSourceFile(actor:Actor,versionId:string) {
   uuid.parse(versionId);
   return context(actor,async tx=>{
-    await permit(tx,actor,"dataset.manage",null);if(actor.module==="site-facility")await permit(tx,actor,"opex.read",null);
-    const [file]=await tx.execute<{filename:string;contents:Buffer}>(sql`select v.filename,f.contents from public.pout_source_files f join public.pout_versions v on v.id=f.version_id where v.id=${versionId} and exists(select 1 from public.pout_datasets d where d.id=v.dataset_id and (d.kind='sites')=${actor.module==="site-facility"})`);
+    const [file]=await tx.execute<{filename:string;contents:Buffer}>(sql`select v.filename,f.contents from public.pout_source_files f join public.pout_versions v on v.id=f.version_id join public.pout_datasets d on d.id=v.dataset_id where v.id=${versionId} and (d.kind='sites')=${actor.module==="site-facility"} and public.pout_access(${capability(actor,"dataset.manage")},d.owner_id,d.team_id)${actor.module==="site-facility"?sql` and public.pout_access(${capability(actor,"opex.read")},d.owner_id,d.team_id)`:sql``}`);
     if(!file)throw new PermissionOutError("ไม่พบไฟล์ต้นฉบับ",404);
     return change(tx,actor,"source.downloaded",versionId,{},async()=>file);
   });

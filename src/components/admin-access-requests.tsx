@@ -73,8 +73,11 @@ function DecideRow({ request, roles, teams }: { request: PendingRequest; roles: 
           {selectedRole && <ScopeOverrideFields role={selectedRole} values={overrides} onChange={(code, value) => setOverrides((current) => ({ ...current, [code]: value }))}/>} 
           {selectedRole && <section className="admin-effective-preview" aria-label="ผลลัพธ์สิทธิ์ที่จะได้รับ"><h4>ผลลัพธ์สิทธิ์ที่จะได้รับ</h4><p>ระบบจะบันทึกขอบเขตจริงจากตัวคำนวณสิทธิ์ ไม่ใช่เพียงค่าที่เลือกในฟอร์ม</p><ul>{selectedRole.capabilities.map((capability) => {
             const grants = preview.filter((grant) => grant.permissionCode === null || grant.permissionCode === capability.code);
-            const scope = overrides[capability.code] && overrides[capability.code] !== "DEFAULT" ? overrides[capability.code] : scopeType;
-            return <li key={capability.code}><strong>{capability.labelTh}</strong> · {dataScopeLabel(scope)}{scope === "TEAM" && teamId ? ` · ${teamName(teamId)}` : ""}{scope === "SELECTED_TEAMS" && teamIds.length ? ` · ${teamIds.map(teamName).join(", ")}` : ""} · {grants.length} รายการ</li>;
+            // Render the resolved grant rows, not the raw form state. This keeps
+            // the preview aligned with the same grant calculator used on submit.
+            const scope = grants[0]?.scopeType as DataScopeType | undefined;
+            const selectedTeamNames = grants.map((grant) => grant.selectedTeamId).filter((id): id is string => Boolean(id)).map(teamName);
+            return <li key={capability.code}><strong>{capability.labelTh}</strong> · {scope ? dataScopeLabel(scope) : "ไม่สามารถคำนวณได้"}{scope === "TEAM" && teamId ? ` · ${teamName(teamId)}` : ""}{scope === "SELECTED_TEAMS" && selectedTeamNames.length ? ` · ${selectedTeamNames.join(", ")}` : ""} · {grants.length} รายการ</li>;
           })}</ul></section>}
         </>}
         <label>หมายเหตุ<textarea className="ui-building-field" name="note" maxLength={300} rows={2} placeholder="บังคับเมื่อปฏิเสธ"/></label>

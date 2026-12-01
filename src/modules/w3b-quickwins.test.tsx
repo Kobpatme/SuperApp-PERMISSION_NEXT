@@ -41,6 +41,14 @@ describe("W3b presentation quick wins", () => {
       const source = readFileSync(`src/modules/${path}/workspace.tsx`, "utf8");
       expect(source).not.toMatch(/setError\([^;]*\.message/);
     }
+    expect(readFileSync("src/components/map-workspace/dataset-workspace.tsx", "utf8")).not.toMatch(/setError\([^;]*\.message/);
+  });
+  it("W3-fix2 dataset reads enforce object scope in one SQL predicate", () => {
+    const source = readFileSync("src/modules/permission-out/service.ts", "utf8");
+    expect(source).toContain("public.pout_access(${capability(actor,\"dataset.manage\")},d.owner_id,d.team_id)");
+    expect(source).toMatch(/listVersions[\s\S]*join public\.pout_datasets d[\s\S]*pout_access/);
+    expect(source).toMatch(/downloadSourceFile[\s\S]*join public\.pout_datasets d[\s\S]*pout_access/);
+    expect(source).toMatch(/if \(values\.datasetId\)[\s\S]*pout_access[\s\S]*if \(!dataset\) throw new PermissionOutError/);
   });
   it("F25 editor and review share Thai labels and display-only enum translation", () => {
     expect(designFieldLabels.projectName).toBe("ชื่อโครงการ");
