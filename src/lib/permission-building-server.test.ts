@@ -103,4 +103,12 @@ describe("listPermissionBuildings aggregate contract", () => {
     });
     expect(mocks.execute).toHaveBeenCalledTimes(1);
   });
+
+  it("propagates OWN as a typed denial before any database query", async () => {
+    await expect(listPermissionBuildings(query, {
+      ...access,
+      subject: { ...access.subject!, teamIds: ["team-1"], grants: [{ permission: "building.record.read", scope: "OWN" }] },
+    })).rejects.toMatchObject({ name: "BuildingScopeError", code: "BUILDING_OWN_SCOPE_UNSUPPORTED" });
+    expect(mocks.execute).not.toHaveBeenCalled();
+  });
 });

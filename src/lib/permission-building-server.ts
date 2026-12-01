@@ -71,9 +71,10 @@ export async function listPermissionBuildings(input: BuildingQuery, providedAcce
   const access = providedAccess ?? await getAccessContext("buildings");
   if (!access.allowed) return empty("unavailable");
   if (!process.env.DATABASE_URL) return empty("not_configured");
-  const scope = readScope(access);
-  if (!scope) return empty("ready");
   try {
+    // Scope errors are intentional typed denials; keep them outside the availability fallback.
+    const scope = readScope(access);
+    if (!scope) return empty("ready");
     const searchTokens = normalizeBuildingAlias(query.slice(0, 120)).split(/\s+/).filter(Boolean)
       .map((token) => token.replace(/[\\%_]/g, "\\$&"));
     const jsonKeys = { status: "status", group: "group", type: "type", installType: "install_type", surveyType: "survey_type", area: "area" } as const;
@@ -186,6 +187,7 @@ export async function listPermissionBuildings(input: BuildingQuery, providedAcce
     const nextCursor = last && (Boolean(input.before) || hasMore) ? encodeBuildingCursor({ nameTh: last.nameTh, id: last.id }) : null;
     return { items, state: "ready", total, aggregates, page: currentPage, pageSize: limit, previousCursor, nextCursor };
   } catch (error) {
+    if (error instanceof BuildingScopeError) throw error;
     console.error("Unable to load central building records", error);
     return empty("unavailable");
   }

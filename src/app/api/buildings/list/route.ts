@@ -1,6 +1,6 @@
 import { requireApiIdentity } from "@/lib/request-context";
 import { parseBuildingQuery } from "@/lib/building-query";
-import { listPermissionBuildings } from "@/lib/permission-building-server";
+import { BuildingScopeError, listPermissionBuildings } from "@/lib/permission-building-server";
 export function GET(request: Request) {
   return getBuildings(request);
 }
@@ -26,6 +26,12 @@ async function getBuildings(request: Request) {
       headers: { "Cache-Control": "private, no-store" },
     });
   } catch (error) {
+    if (error instanceof BuildingScopeError) {
+      return Response.json(
+        { code: error.code, message: "ไม่รองรับขอบเขต OWN สำหรับข้อมูลอาคาร" },
+        { status: error.status },
+      );
+    }
     const errorName = error instanceof Error ? error.name : "";
     const forbidden = errorName === "AuthorizationError"
       || (error instanceof Error && error.message === "BUILDING_FORBIDDEN");

@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: copy.pages.buildings };
 import { copy } from "@/lib/copy";
 import { AccessDenied } from "@/components/access-denied";
 import { getAccessContext } from "@/lib/access";
-import { listPermissionBuildings } from "@/lib/permission-building-server";
+import { BuildingScopeError, listPermissionBuildings } from "@/lib/permission-building-server";
 import { buildingQueryParams, parseBuildingQuery } from "@/lib/building-query";
 import { BuildingsProgressiveWorkspace } from "./buildings-progressive-workspace";
 import Link from "next/link";
@@ -27,7 +27,13 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
   const query = parseBuildingQuery(params);
   const mapFirst = scalar(params, "view") !== "list";
   const scopeCap = 10_000;
-  const data = await listPermissionBuildings(mapFirst ? { ...query, limit: 200, page: 1, after: "", before: "" } : { ...query, limit: Math.min(query.limit, 100) });
+  let data: Awaited<ReturnType<typeof listPermissionBuildings>>;
+  try {
+    data = await listPermissionBuildings(mapFirst ? { ...query, limit: 200, page: 1, after: "", before: "" } : { ...query, limit: Math.min(query.limit, 100) });
+  } catch (error) {
+    if (error instanceof BuildingScopeError) return <AccessDenied moduleName="ข้อมูลอาคาร" />;
+    throw error;
+  }
   const truncated = mapFirst && Boolean(data.nextCursor);
   if (data.state !== "ready") return <div className="permission-buildings-state" role="status">
     {data.state === "not_configured" ? copy.feedback.unavailable : "โหลดข้อมูลอาคารไม่สำเร็จ กรุณาลองอีกครั้ง"}

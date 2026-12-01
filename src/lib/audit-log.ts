@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { getDb, type DatabaseTransaction } from "@/db";
 import { auditLogs, pendingAuditLogs } from "@/db/schema";
-import { createAuditChainHash, createAuditHash, type AuditHashEvent } from "@/lib/audit-hash";
+import { createAuditChainHash, type AuditHashEvent } from "@/lib/audit-hash";
 
 export type AuditEvent = {
   actorId?: string;
@@ -20,6 +20,14 @@ export class AuditTransactionCapabilityError extends Error {
   constructor() {
     super("Audit chain writes require a transaction with execute support");
     this.name = "AuditTransactionCapabilityError";
+  }
+}
+
+export class AuditChainIntegrityError extends Error {
+  readonly code = "AUDIT_CHAIN_INVALID";
+  constructor() {
+    super("Audit chain state is invalid");
+    this.name = "AuditChainIntegrityError";
   }
 }
 
@@ -44,7 +52,8 @@ export async function writeAuditLog(event: AuditEvent) {
   if (typeof db.transaction === "function") {
     await (db.transaction as (callback: (tx: DatabaseTransaction) => Promise<void>) => Promise<void>)((tx) => insertAuditLogInTransaction(tx, values));
   } else {
-    await (db as unknown as { insert: typeof getDb extends () => infer T ? (table: unknown) => { values: (value: unknown) => Promise<void> } : never }).insert(auditLogs).values({ ...values, hash: createAuditHash(values) });
+    // Never write a chain-less row. Adapters without transactions are unsupported.
+    throw new AuditTransactionCapabilityError();
   }
 }
 
@@ -58,12 +67,22 @@ export async function insertAuditLogInTransaction(tx: DatabaseTransaction, event
   const [previous] = await tx.execute<{ sequence: number | null; hash: string | null }>(sql`
     select sequence, hash from public.audit_logs order by sequence desc nulls last, created_at desc, id desc limit 1
   `);
+  if (previous && (previous.sequence == null || !previous.hash || previous.sequence < 1)) {
+    throw new AuditChainIntegrityError();
+  }
   const sequence = Number(previous?.sequence ?? 0) + 1;
   const prevHash = previous?.hash ?? null;
   await tx.insert(auditLogs).values({ ...values, sequence, prevHash, hash: createAuditChainHash(values, sequence, prevHash) });
 }
 
 export async function writeAuditLogDurably(event: AuditEvent): Promise<"written" | "pending"> {
+  // Required audit never falls back to a queue; callers must handle the failure.
+  await writeAuditLog(event);
+  return "written";
+}
+
+/** Use only after an external side effect; this queue is not a chain substitute. */
+export async function writeExternalSideEffectAuditLogDurably(event: AuditEvent): Promise<"written" | "pending"> {
   try {
     await writeAuditLog(event);
     return "written";

@@ -4,11 +4,22 @@ const mocks = vi.hoisted(() => ({
   identity: vi.fn(),
   parseQuery: vi.fn(),
   listBuildings: vi.fn(),
+  BuildingScopeError: class BuildingScopeError extends Error {
+    readonly code = "BUILDING_OWN_SCOPE_UNSUPPORTED";
+    readonly status = 403;
+    constructor() {
+      super("Building records do not have a canonical person owner for OWN scope");
+      this.name = "BuildingScopeError";
+    }
+  },
 }));
 
 vi.mock("@/lib/request-context", () => ({ requireApiIdentity: mocks.identity }));
 vi.mock("@/lib/building-query", () => ({ parseBuildingQuery: mocks.parseQuery }));
-vi.mock("@/lib/permission-building-server", () => ({ listPermissionBuildings: mocks.listBuildings }));
+vi.mock("@/lib/permission-building-server", () => ({
+  listPermissionBuildings: mocks.listBuildings,
+  BuildingScopeError: mocks.BuildingScopeError,
+}));
 
 import { GET } from "./route";
 
@@ -27,6 +38,18 @@ describe("buildings list API errors", () => {
     mocks.identity.mockResolvedValue({ ok: true });
     mocks.parseQuery.mockReturnValue({ query: "", limit: 50 });
     mocks.listBuildings.mockResolvedValue(readyPage);
+  });
+
+  it("returns 403 for an OWN building scope instead of treating it as unavailable", async () => {
+    mocks.listBuildings.mockRejectedValue(new mocks.BuildingScopeError());
+
+    const response = await GET(request);
+
+    expect(response.status).toBe(403);
+    await expect(response.json()).resolves.toEqual({
+      code: "BUILDING_OWN_SCOPE_UNSUPPORTED",
+      message: "ไม่รองรับขอบเขต OWN สำหรับข้อมูลอาคาร",
+    });
   });
 
   it.each([
