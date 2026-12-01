@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { capabilityCatalog, defineModuleRegistry, visibleModules } from "@/lib/module-contract";
 import { modules } from "@/lib/module-registry";
 
-const fourth = { ...modules[0], id: "module-four", number: 4, href: "/module-four", order: 40,
+const fourth = { ...modules[0], id: "module-four", number: 9, href: "/module-four", order: 90,
   name: "Module 4 fixture", enabledByDefault: false, lifecycle: "disabled", dashboardProvider: undefined, searchProvider: undefined,
   entryPermissions: ["sample.record.read"], capabilities: [{ code: "sample.record.read", labelTh: "ดูตัวอย่าง", descriptionTh: "", allowedScopes: ["OWN"], risk: "normal" }] };
 describe("future module contract", () => {

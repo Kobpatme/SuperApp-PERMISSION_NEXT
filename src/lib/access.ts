@@ -30,6 +30,7 @@ export type AccessContext = {
   permissions: string[];
   subject?: AuthorizationSubject;
   allowed: boolean;
+  moduleEnabled?: boolean;
   passwordChangeRequired: boolean;
   isDevelopmentSession: boolean;
   isPlatformAdmin?: boolean;
@@ -149,7 +150,7 @@ export async function loadAuthorizationSubject(userId: string, requestId = crypt
 export const getIdentityAccessContext = cache(async function getIdentityAccessContext() {
   const user = await getCurrentUser();
   if (!user && (await headers()).has("next-action")) redirect(`/login?reason=${await getSessionFailureReason()}`);
-  if (!user) return { userId: "", email: "", displayName: "", permissions: [] as string[], subject: undefined, role: undefined, passwordChangeRequired: false, isDevelopmentSession: false, isPlatformAdmin: false };
+  if (!user) return { userId: "", email: "", displayName: "", permissions: [] as string[], subject: undefined, role: undefined, moduleEnabled: false, passwordChangeRequired: false, isDevelopmentSession: false, isPlatformAdmin: false };
   const authorization = await loadAuthorizationSubject(user.id);
   const email = user.email || "";
   const isPlatformAdmin = Boolean(authorization?.isPlatformAdmin);
@@ -162,11 +163,13 @@ export const getIdentityAccessContext = cache(async function getIdentityAccessCo
 export const getAccessContext = cache(async function getAccessContext(moduleId: ModuleId): Promise<AccessContext> {
   const identity = await getIdentityAccessContext();
   const manifest = getModule(moduleId);
-  if (!identity.userId || identity.passwordChangeRequired) return { ...identity, allowed: false };
+  if (!identity.userId || identity.passwordChangeRequired) return { ...identity, allowed: false, moduleEnabled: false };
+  const enabled = Boolean(manifest && await moduleEnabled(manifest, identity.isPlatformAdmin));
   return {
     ...identity,
+    moduleEnabled: enabled,
     // Module visibility requires the action grant; row queries still enforce its data scope.
-    allowed: Boolean(manifest && await moduleEnabled(manifest, identity.isPlatformAdmin) && (identity.isPlatformAdmin || identity.subject?.grants.some((grant) => manifest.entryPermissions.includes(grant.permission)))),
+    allowed: Boolean(manifest && enabled && (identity.isPlatformAdmin || identity.subject?.grants.some((grant) => manifest.entryPermissions.includes(grant.permission)))),
   };
 });
 
@@ -177,6 +180,7 @@ export async function getAllAccessContexts(): Promise<Record<ModuleId, AccessCon
   try { settings = await readModuleSettings(); } catch { /* Fail closed for every module. */ }
   return Object.fromEntries(modules.map(module => [module.id, {
     ...identity,
+    moduleEnabled: Boolean(settings && effectiveModuleEnabled(module, settings.rows.find(row => row.moduleId === module.id)?.enabled, identity.isPlatformAdmin)),
     allowed: Boolean(settings && identity.userId && !identity.passwordChangeRequired && effectiveModuleEnabled(module, settings.rows.find(row => row.moduleId === module.id)?.enabled, identity.isPlatformAdmin) && (identity.isPlatformAdmin || identity.subject?.grants.some(grant => module.entryPermissions.includes(grant.permission)))),
   }])) as Record<ModuleId, AccessContext>;
 }

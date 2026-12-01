@@ -9,6 +9,7 @@ import { NotificationCenter } from "@/components/notification-center";
 import { isAuthorized } from "@/lib/authorization";
 import { headers } from "next/headers";
 import { safeNextPath } from "@/lib/safe-next-path";
+import { ModuleUnavailable } from "@/components/access-denied";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,9 @@ export default async function PlatformLayout({ children }: Readonly<{ children: 
   }
   if (currentUser.mustChangePassword) redirect("/change-password");
   const access = await Promise.all(modules.map((module) => getAccessContext(module.id)));
+  const requestPath = (await headers()).get("x-pn-request-path") || "/";
+  const requestedModuleIndex = modules.findIndex((module) => requestPath === module.href || requestPath.startsWith(`${module.href}/`));
+  const unavailableModule = requestedModuleIndex >= 0 && !access[requestedModuleIndex].moduleEnabled ? modules[requestedModuleIndex] : undefined;
   const identity = access.find((item) => item.userId);
   const allowedModuleIds = modules.filter((_, index) => access[index].allowed).map((module) => module.id);
   const canAdmin = ["core.profile.read", "core.user.manage", "core.role.manage", "core.audit.read", "core.holiday.manage", "core.system_link.manage", "core.announcement.manage", "kpi.rule.manage", "core.module.manage"].some(permission => isAuthorized(identity?.subject, permission));
@@ -40,5 +44,5 @@ export default async function PlatformLayout({ children }: Readonly<{ children: 
   const inbox = await getNotificationInbox();
   const scopeNames = { OWN: "ตนเอง", TEAM: "ทีมของตน", SELECTED_TEAMS: "ทีมที่กำหนด", ALL: "ทุกทีม" };
   const scopeLabel = [...new Set(identity?.subject?.grants.map(grant => scopeNames[grant.scope]))].join(" · ");
-  return <AppShell displayName={identity?.displayName} allowedModuleIds={allowedModuleIds} canAdmin={canAdmin} workNavigation={workNavigation} notificationCenter={<NotificationCenter inbox={inbox}/>} scopeLabel={scopeLabel}>{children}</AppShell>;
+  return <AppShell displayName={identity?.displayName} allowedModuleIds={allowedModuleIds} canAdmin={canAdmin} workNavigation={workNavigation} notificationCenter={<NotificationCenter inbox={inbox}/>} scopeLabel={scopeLabel}>{unavailableModule ? <ModuleUnavailable moduleName={unavailableModule.name} /> : children}</AppShell>;
 }

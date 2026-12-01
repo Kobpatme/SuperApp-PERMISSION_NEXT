@@ -1,13 +1,14 @@
 import "server-only";
 import { cache } from "react";
-import { pgTable, text, boolean, integer, timestamp, uuid } from "drizzle-orm/pg-core";
 import { getDb } from "@/db";
 import { sql } from "drizzle-orm";
 import { getCurrentUser } from "@/lib/auth";
+import { coreModuleSettings as moduleSettings } from "@/db/schema";
+export { moduleSettings };
 import type { ModuleManifest } from "./module-contract";
 import { effectiveModuleEnabled } from "./module-lifecycle-contract";
 
-export const moduleSettings = pgTable("core_module_settings", { moduleId: text("module_id").primaryKey(), enabled: boolean("enabled").notNull(), version: integer("version").notNull().default(1), changedBy: uuid("changed_by"), updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull() });
+
 export const readModuleSettings = cache(async () => {
   if (!process.env.DATABASE_URL) return { available: false, rows: [] as typeof moduleSettings.$inferSelect[] };
   try {

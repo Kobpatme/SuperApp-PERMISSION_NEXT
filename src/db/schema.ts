@@ -6,6 +6,18 @@ const timestamps = {
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 };
 
+/** Module lifecycle overrides created by migration 0036. */
+export const coreModuleSettings = pgTable("core_module_settings", {
+  moduleId: text("module_id").primaryKey(),
+  enabled: boolean("enabled").notNull(),
+  version: integer("version").notNull().default(1),
+  changedBy: uuid("changed_by").references(() => profiles.id),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [
+  check("core_module_settings_module_id_check", sql`${t.moduleId} ~ '^[a-z][a-z0-9-]*$'`),
+  check("core_module_settings_version_check", sql`${t.version} > 0`),
+]);
+
 // Exclusion constraints, FORCE RLS, calendar projection and report view live in 0024.
 export const carBookingCars = pgTable("car_booking_cars", {
   id: uuid("id").defaultRandom().primaryKey(), legacyId: integer("legacy_id"),

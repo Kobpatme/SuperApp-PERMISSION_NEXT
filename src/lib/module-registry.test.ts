@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { capabilities, getModule, isModuleId, modules } from "@/lib/module-registry";
 
 describe("module registry", () => {
-  it("keeps identifiers and routes unique", () => {
+  it("keeps identifiers, routes, and display numbers unique", () => {
     expect(new Set(modules.map((module) => module.id)).size).toBe(modules.length);
     expect(new Set(modules.map((module) => module.href)).size).toBe(modules.length);
+    expect(new Set(modules.map((module) => module.number)).size).toBe(modules.length);
   });
 
   it("resolves only registered modules", () => {
@@ -40,6 +41,26 @@ describe("module registry", () => {
     expect(po.href).toBe("/po-tracking");
     expect(po.entryPermissions).toEqual(["po_tracking.po.read"]);
     expect(po.capabilities.map((capability) => capability.code)).toContain("po_tracking.price.read");
-    expect(capabilities.filter((capability) => capability.moduleId === "po-tracking")).toHaveLength(7);
+    expect(po.capabilities).toEqual(expect.arrayContaining([
+      expect.objectContaining({
+        code: "po_tracking.stock.import",
+        labelTh: "นำเข้า Stock จาก Excel",
+        risk: "administrative",
+        allowedScopes: ["ALL"],
+      }),
+      expect.objectContaining({
+        code: "po_tracking.stock.edit",
+        labelTh: "แก้ไขข้อมูล Stock",
+        risk: "sensitive",
+        allowedScopes: ["ALL"],
+      }),
+      expect.objectContaining({
+        code: "po_tracking.stock_photos.manage",
+        labelTh: "จัดการรูปภาพ Stock",
+        risk: "sensitive",
+        allowedScopes: ["ALL"],
+      }),
+    ]));
+    expect(capabilities.filter((capability) => capability.moduleId === "po-tracking")).toHaveLength(10);
   });
 });

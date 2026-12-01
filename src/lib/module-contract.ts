@@ -31,7 +31,7 @@ export type ModuleManifest = z.infer<typeof moduleManifestSchema>;
 /** Reject invalid contracts before any consumer can use them. */
 export function defineModuleRegistry(input: unknown): ModuleManifest[] {
   const manifests = z.array(moduleManifestSchema).parse(input);
-  for (const field of ["id", "href"] as const) {
+  for (const field of ["id", "href", "number"] as const) {
     if (new Set(manifests.map(module => module[field])).size !== manifests.length) throw new Error(`Duplicate module ${field}`);
   }
   const codes = manifests.flatMap(module => module.capabilities.map(capability => capability.code));
