@@ -119,7 +119,7 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
   const personalCompleted = personalItems.filter((item) => getWorkflowStatusKey(item) === "done")
     .sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))).slice(0, 5);
   const personalRecentActivity = [...personalItems].sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""))).slice(0, 5);
-  const processCount = filtered.filter((item) => getWorkflowStatusKey(item) === "refund_process").length;
+  const processCount = serverEnabled ? remotePage.data?.kpis.refundProcessCount ?? null : filtered.filter((item) => getWorkflowStatusKey(item) === "refund_process").length;
   const lastUpdated = useMemo(() => items.map((item) => parseDateValue(item.updatedAt)).filter((date): date is Date => Boolean(date)).sort((a, b) => b.getTime() - a.getTime())[0], [items]);
   const createUnavailableReason = preview ? "ข้อมูลตัวอย่างสร้างรายการจริงไม่ได้" : state === "not_configured" ? copy.feedback.unavailable : state === "unavailable" ? copy.feedback.unavailable : canPreview ? copy.feedback.readOnly : !canCreate ? "บัญชีนี้ไม่มีสิทธิ์สร้างรายการ" : "";
   const isAnalytics = view === "analytics";
@@ -188,7 +188,7 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
     {(["list", "done"] as WorkspaceView[]).includes(view) && <>
       <section className="legacy-kpis" aria-label="สรุปเงินประกัน">
         <div className="tone-blue"><span>รายการทั้งหมด</span><strong><AnimatedNumber value={filteredCount}/></strong><small>ตามตัวกรองปัจจุบัน</small></div>
-        <div className="tone-orange"><span>อยู่ระหว่างขอคืนเงิน</span><strong><AnimatedNumber value={processCount}/></strong><small>รายการที่กำลังดำเนินการ</small></div>
+        <div className="tone-orange"><span>อยู่ระหว่างขอคืนเงิน</span><strong>{processCount === null ? "—" : <AnimatedNumber value={processCount}/>}</strong><small>ฐานเดียวกับรายการตามตัวกรองปัจจุบัน</small></div>
         <div className="tone-green"><span>เสร็จสิ้นแล้ว</span><strong><AnimatedNumber value={kpis.completedCount}/></strong><small>รวม On Service</small></div>
         <div className="tone-violet"><span>ค่าใช้จ่ายสุทธิ</span><strong><AnimatedNumber value={kpis.nonRefundableCostAmount} format={money}/></strong><small>ค่าธรรมเนียมและค่าใช้จ่ายอื่น</small></div>
         <div className="tone-blue"><span>ประกันติดตั้ง</span><strong><AnimatedNumber value={kpis.installationDepositAmount} format={money}/></strong><small>Refundable</small></div>
@@ -213,7 +213,7 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
 
     {view === "on_service" && <section className="deposit-on-service" aria-label="ติดตามเงินประกันรื้อถอน On Service">
       <header><div><h2>ติดตามเงินประกันรื้อถอน On Service</h2><p>แยกรายการที่ยังมีเงินประกันรื้อถอนคงค้างและขั้นตอน Off Service</p></div><button type="button" onClick={() => setWorkspaceView("list")}>ดูรายการเงินประกันทั้งหมด</button></header>
-      <div className="deposit-on-service-metrics"><article><span>On Service</span><strong>{getRemovalDepositMetrics(items).onServiceCount.toLocaleString("th-TH")}</strong><small>รายการที่ยังอยู่ระหว่างให้บริการ</small></article><article><span>เงินรื้อถอนคงค้าง</span><strong>{money(getRemovalDepositMetrics(items).onServiceAmount)}</strong><small>ยอดของรายการ On Service</small></article><article><span>รอ Off Service</span><strong>{getRemovalDepositMetrics(items).offServicePendingCount.toLocaleString("th-TH")}</strong><small>{money(getRemovalDepositMetrics(items).offServicePendingAmount)} ที่ต้องติดตาม</small></article></div>
+      <div className="deposit-on-service-metrics"><article><span>On Service</span><strong>{serverEnabled && remotePage.data ? remotePage.data.kpis.onServiceCount.toLocaleString("th-TH") : remotePage.loading ? "—" : getRemovalDepositMetrics(items).onServiceCount.toLocaleString("th-TH")}</strong><small>รายการจากแหล่งเดียวกับตาราง{truncated ? " · บางส่วนไม่พร้อม" : ""}</small></article><article><span>เงินรื้อถอนคงค้าง</span><strong>{money(serverEnabled && remotePage.data ? remotePage.data.kpis.onServiceRemovalAmount : getRemovalDepositMetrics(items).onServiceAmount)}</strong><small>ยอดของรายการ On Service</small></article><article><span>รอ Off Service</span><strong>{serverEnabled && remotePage.data ? remotePage.data.kpis.offServicePendingCount.toLocaleString("th-TH") : getRemovalDepositMetrics(items).offServicePendingCount.toLocaleString("th-TH")}</strong><small>จากรายการที่โหลดได้</small></article></div>
       <div className="deposit-on-service-list"><div className="deposit-on-service-list-head"><strong>รายการที่ตรงกับตัวกรอง</strong><span>{filteredCount.toLocaleString("th-TH")} รายการ</span></div>
         {filtered.map((item) => { const status = getWorkflowStatusKey(item); const age = daysBetween(getLastActivityDate(item) || item.dateReq || item.createdAt, new Date(generatedAt)); return <article key={item.id}>
           <div><strong>{item.place || "ไม่ระบุอาคาร"}</strong><small>{item.customer || "ไม่ระบุลูกค้า"} · {workflowLabels[status]}</small></div>

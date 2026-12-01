@@ -35,19 +35,25 @@ function Sites({ canRead, canUpdate, canComment, canExport,canViewRoutes,showRep
   const initialParams = useSearchParams();
   const [facets,setFacets]=useState<Record<string,string[]>>({});
   useEffect(()=>{let active=true;readApi<Record<string,string[]>>("site-options").then(r=>{if(active)setFacets(r);}).catch(()=>{});return()=>{active=false;};},[]);
-  const [mapRows,setMapRows]=useState<MapSite[]>([]),[mapLimited,setMapLimited]=useState(false);
+  const [mapRows,setMapRows]=useState<MapSite[]>([]),[mapLimited,setMapLimited]=useState(false),[mapError,setMapError]=useState<ErrorInfo|null>(null);
   const [notices,setNotices]=useState<{id:string;key:string;body:string}[]>([]);
   useEffect(()=>{let active=true;const refresh=()=>readApi<typeof notices>("notifications").then(r=>{if(active)setNotices(r);}).catch(()=>{});void refresh();const timer=setInterval(()=>{if(document.visibilityState==="visible")void refresh();},60000);return()=>{active=false;clearInterval(timer);};},[]);
   const initialQuery={ q: initialParams.get("q") ?? "", page: "1" };
   const [query, setQuery] = useState<Record<string, string>>(initialQuery), [requestQuery, setRequestQuery] = useState<Record<string,string>>(initialQuery), [result, setResult] = useState<SiteResult | null>(null), [error, setError] = useState<ErrorInfo | null>(null), [busy, setBusy] = useState(true), [searching,setSearching]=useState(true), [selected, setSelected] = useState<SiteResult["rows"][number] | null>(null), [revision, setRevision] = useState(0), [retry,setRetry]=useState(0);
   useEffect(()=>{if(query===requestQuery)return;const timer=window.setTimeout(()=>setRequestQuery(query),275);return()=>window.clearTimeout(timer);},[query,requestQuery]);
-  useEffect(() => { if (!canRead) return; const controller=new AbortController();Promise.all([readApi<SiteResult>(`sites?${new URLSearchParams(requestQuery)}`,{signal:controller.signal}),readApi<SiteResult & {mapLimited:boolean}>(`sites/map?${new URLSearchParams(requestQuery)}`,{signal:controller.signal})]).then(([r,m]) => { setResult(r); setMapRows(m.rows.map(row=>({...row.data,datasetId:row.datasetId})));setMapLimited(m.mapLimited);setError(null); }).catch(cause => { if(!controller.signal.aborted)setError(siteErrorInfo(cause)); }).finally(() => { if(!controller.signal.aborted){setBusy(false);setSearching(false);} }); return () => controller.abort(); }, [requestQuery, revision, retry, canRead]);
+  useEffect(() => { if (!canRead) return; const controller=new AbortController();
+    const tableRequest=readApi<SiteResult>(`sites?${new URLSearchParams(requestQuery)}`,{signal:controller.signal});
+    const mapRequest=readApi<SiteResult & {mapLimited:boolean}>(`sites/map?${new URLSearchParams(requestQuery)}`,{signal:controller.signal});
+    tableRequest.then(r=>{if(!controller.signal.aborted){setResult(r);setError(null);}}).catch(cause=>{if(!controller.signal.aborted)setError(siteErrorInfo(cause));});
+    mapRequest.then(m=>{if(!controller.signal.aborted){setMapRows(m.rows.map(row=>({...row.data,datasetId:row.datasetId})));setMapLimited(m.mapLimited);setMapError(null);}}).catch(cause=>{if(!controller.signal.aborted)setMapError(siteErrorInfo(cause));});
+    Promise.allSettled([tableRequest,mapRequest]).finally(()=>{if(!controller.signal.aborted){setBusy(false);setSearching(false);}}); return () => controller.abort(); }, [requestQuery, revision, retry, canRead]);
   const [focused,setFocused]=useState<MapSite|null>(null),[routes,setRoutes]=useState<RouteLine[]>([]),[showRoutes,setShowRoutes]=useState(false),[routeError,setRouteError]=useState("");
   useEffect(()=>{if(!showRoutes||!canViewRoutes)return;let active=true;readWorkspaceApi<{items:RouteLine[]}>("/api/permission-out/","network").then(r=>{if(active){setRoutes(r.items);setRouteError("");}}).catch(()=>{if(active)setRouteError("โหลดเส้นทาง MOD 1 ไม่สำเร็จ กรุณาตรวจสิทธิ์หรือเปิดใช้งานโมดูล");});return()=>{active=false;};},[showRoutes,canViewRoutes]);
   const openSite=useCallback(async(site:MapSite)=>{setFocused(site);try{setSelected(await readApi<SiteResult["rows"][number]>(`sites/${site.datasetId}?${new URLSearchParams({key:site.key})}`));}catch(cause){setError(siteErrorInfo(cause));}},[]);
   if (!canRead) return <p>คุณไม่มีสิทธิ์ดูข้อมูลไซต์</p>;
   return <>
     <div className={styles.canvas}>
+        {mapError&&<ErrorState embedded error={mapError} digest={mapError.requestId} reset={()=>{setMapError(null);setRetry(value=>value+1);}}/>}
         <NetworkMap title="แผนที่ Site Facility" sites={mapRows} routes={showRoutes?routes:undefined} selectedSite={focused} onSiteSelect={openSite} toolbarTarget={toolbarTarget} filterOverlay={
           <details open className="ui-map-filter-card" aria-label="ตัวกรอง Site Facility">
             <summary><h2>ค้นหาและกรองไซต์</h2><span className="ui-map-filter-toggle">ย่อ / ขยาย</span></summary>

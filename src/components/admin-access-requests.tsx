@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import Link from "next/link";
 import { AdminActionForm } from "@/components/admin-action-form";
 import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
@@ -66,14 +67,17 @@ function DecideRow({ request, roles, teams }: { request: PendingRequest; roles: 
   </tr>;
 }
 
-export function AdminAccessRequests({ requests, history, roles, teams }: { requests: PendingRequest[]; history: HistoryRow[]; roles: RoleOption[]; teams: Option[] }) {
+export function AdminAccessRequests({ requests, history, roles, teams, total, page, pageSize }: { requests: PendingRequest[]; history: HistoryRow[]; roles: RoleOption[]; teams: Option[]; total: number; page: number; pageSize: number }) {
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
   return <Panel className="admin-access-requests" title="คำขอสิทธิ์" description="อนุมัติพร้อมมอบบทบาท ขอบเขตข้อมูล และขอบเขตเฉพาะสิทธิ์ในครั้งเดียว ระบบจะแจ้งผู้ขอและให้เข้าสู่ระบบใหม่">
+    <p className="admin-request-count" role="status">คำขอที่ยังรอดำเนินการทั้งหมด {total.toLocaleString("th-TH")} รายการ · หน้านี้ {page} / {pageCount}</p>
     {requests.length === 0
       ? <p className="admin-empty">ไม่มีคำขอที่รอดำเนินการ</p>
       : <div className="admin-table-wrap" role="region" aria-label="คำขอสิทธิ์ที่รอดำเนินการ"><table>
           <thead><tr><th>ผู้ขอ</th><th>โมดูล</th><th>เหตุผล</th><th>พิจารณา</th></tr></thead>
           <tbody>{requests.map((request) => <DecideRow key={request.id} request={request} roles={roles} teams={teams}/>)}</tbody>
         </table></div>}
+    {pageCount > 1 && <nav className="admin-request-pagination" aria-label="หน้าคำขอสิทธิ์"><Link aria-disabled={page <= 1} tabIndex={page <= 1 ? -1 : undefined} href={`/admin?section=access-requests&accessRequestPage=${page - 1}`}>← ก่อนหน้า</Link><span>หน้า {page} / {pageCount}</span><Link aria-disabled={page >= pageCount} tabIndex={page >= pageCount ? -1 : undefined} href={`/admin?section=access-requests&accessRequestPage=${page + 1}`}>ถัดไป →</Link></nav>}
     {history.length > 0 && <details className="admin-request-history"><summary>คำขอล่าสุดที่พิจารณาแล้ว ({history.length})</summary>
       <ul>{history.map((row) => <li key={row.id}><strong>{row.requesterName}</strong> · {row.moduleName} · {accessRequestStatusLabel(row.status)}
         {row.decidedAt && <small> · {new Date(row.decidedAt).toLocaleString("th-TH")}</small>}

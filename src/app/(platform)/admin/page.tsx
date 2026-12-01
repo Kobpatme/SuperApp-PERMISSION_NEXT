@@ -54,7 +54,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const canReadUsers = permissionsGranted.users || permissionsGranted.profiles;
   const needsAccessReferences = permissionsGranted.users || permissionsGranted.positions || permissionsGranted.roles || permissionsGranted.accessRequests;
   const now = new Date();
-  const [userRows, positionRows, roleRows, teamRows, rolePermissionRows, userScopeRows, sessionRows, auditRows, positionTeamRows, accessRequestRows] = await Promise.all([
+  const accessRequestPage = Math.max(1, Number(typeof params.accessRequestPage === "string" ? params.accessRequestPage : "1") || 1);
+  const accessRequestPageSize = 50;
+  const [userRows, positionRows, roleRows, teamRows, rolePermissionRows, userScopeRows, sessionRows, auditRows, positionTeamRows, accessRequestRows, pendingAccessRequestCount, accessRequestHistoryRows] = await Promise.all([
     canReadUsers ? getDb().select({ id: profiles.id, email: profiles.email, displayName: profiles.displayName, employeeCode: profiles.employeeCode,
       status: profiles.status, positionId: profiles.positionId, positionName: positions.name, teamId: userTeams.teamId }).from(profiles)
       .leftJoin(positions, eq(positions.id, profiles.positionId)).leftJoin(userTeams, and(eq(userTeams.userId, profiles.id), eq(userTeams.isPrimary, true))).orderBy(asc(profiles.displayName)) : Promise.resolve([]),
@@ -74,7 +76,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     permissionsGranted.accessRequests ? getDb().select({ id: accessRequests.id, status: accessRequests.status, moduleId: accessRequests.moduleId, reason: accessRequests.reason,
       decidedAt: accessRequests.decidedAt, decisionNote: accessRequests.decisionNote, createdAt: accessRequests.createdAt,
       requesterName: profiles.displayName, requesterEmail: profiles.email })
-      .from(accessRequests).innerJoin(profiles, eq(profiles.id, accessRequests.requesterId)).orderBy(desc(accessRequests.createdAt)).limit(50) : Promise.resolve([]),
+      .from(accessRequests).innerJoin(profiles, eq(profiles.id, accessRequests.requesterId)).where(eq(accessRequests.status, "pending")).orderBy(desc(accessRequests.createdAt)).limit(accessRequestPageSize).offset((accessRequestPage - 1) * accessRequestPageSize) : Promise.resolve([]),
+    permissionsGranted.accessRequests ? getDb().select({ value: count() }).from(accessRequests).where(eq(accessRequests.status, "pending")) : Promise.resolve([]),
+    permissionsGranted.accessRequests ? getDb().select({ id: accessRequests.id, status: accessRequests.status, moduleId: accessRequests.moduleId, decisionNote: accessRequests.decisionNote, decidedAt: accessRequests.decidedAt, requesterName: profiles.displayName }).from(accessRequests).innerJoin(profiles, eq(profiles.id, accessRequests.requesterId)).where(or(eq(accessRequests.status, "approved"), eq(accessRequests.status, "rejected"))).orderBy(desc(accessRequests.decidedAt)).limit(10) : Promise.resolve([]),
   ]);
   const moduleState = permissionsGranted.modules ? await readModuleSettings() : { available: false, rows: [] };
   const moduleName = (id: string) => modules.find((module) => module.id === id)?.name ?? id;
@@ -93,14 +97,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         return capability ? [{ code: capability.code, labelTh: capability.labelTh, allowedScopes: [...capability.allowedScopes] }] : [];
       }),
   }));
-  const pendingAccessRequests = accessRequestRows.filter((row) => row.status === "pending").map((row) => ({
+  const pendingAccessRequests = accessRequestRows.map((row) => ({
     id: row.id, requesterName: row.requesterName || row.requesterEmail || "ผู้ใช้", requesterEmail: row.requesterEmail || "",
     moduleName: moduleName(row.moduleId), reason: row.reason, createdAt: row.createdAt.toISOString(),
   }));
-  const accessRequestHistory = accessRequestRows.filter((row) => row.status !== "pending").slice(0, 10).map((row) => ({
-    id: row.id, requesterName: row.requesterName || "ผู้ใช้", moduleName: moduleName(row.moduleId), status: row.status,
-    note: row.decisionNote, decidedAt: row.decidedAt?.toISOString() ?? null,
-  }));
+  const accessRequestTotal = Number(pendingAccessRequestCount[0]?.value ?? 0);
+  const accessRequestHistory = accessRequestHistoryRows.map((row) => ({ id: row.id, requesterName: row.requesterName || "ผู้ใช้", moduleName: moduleName(row.moduleId), status: row.status, note: row.decisionNote, decidedAt: row.decidedAt?.toISOString() ?? null }));
   const sections = [
     { id:"overview", label:"ภาพรวม", allowed:true, description:"" },
     { id:"positions", label:"ตำแหน่ง", allowed:permissionsGranted.positions, description:"กำหนดตำแหน่ง บทบาท และขอบเขตข้อมูลเริ่มต้น" },
@@ -227,7 +229,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             </>
           )}
           {current.id === "access-requests" && permissionsGranted.accessRequests && (
-            <AdminAccessRequests requests={pendingAccessRequests} history={accessRequestHistory}
+            <AdminAccessRequests requests={pendingAccessRequests} history={accessRequestHistory} total={accessRequestTotal} page={accessRequestPage} pageSize={accessRequestPageSize}
               roles={roleCapabilityOptions} teams={teamRows.map((team) => ({ id: team.id, name: team.name }))} />
           )}
           {current.id === "roles" && <div className="admin-section-heading"><h2>บทบาทและรหัสสิทธิ์</h2><p>{current.description}</p></div>}

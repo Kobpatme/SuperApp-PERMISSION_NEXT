@@ -32,10 +32,10 @@ export function TrackingWorkspace({ initialSla = "" }: { initialSla?: string } =
       <SyncUtility {...model} refresh={model.refresh} />
       <Notice text={model.error} error />
       <MetricGrid label="สรุปจำนวนรายการตามตัวกรอง" metrics={[
-        { label: "รายการที่ตรงตัวกรอง", value: model.data?.counts.total ?? 0, tone: "neutral" },
-        { label: "เสร็จแล้ว", value: model.data?.counts.completed ?? 0, tone: "success" },
-        { label: "ใกล้ครบกำหนด", value: model.data?.counts.nearDue ?? 0, tone: "info" },
-        { label: "เกินกำหนด", value: model.data?.counts.overdue ?? 0, tone: "warning" },
+        { label: "รายการที่ตรงตัวกรอง", value: model.error ? "ไม่พร้อม" : model.loading || !model.data ? "—" : model.data.counts.total, tone: "neutral" },
+        { label: "เสร็จแล้ว", value: model.error ? "ไม่พร้อม" : model.loading || !model.data ? "—" : model.data.counts.completed, tone: "success" },
+        { label: "ใกล้ครบกำหนด", value: model.error ? "ไม่พร้อม" : model.loading || !model.data ? "—" : model.data.counts.nearDue, tone: "info" },
+        { label: "เกินกำหนด", value: model.error ? "ไม่พร้อม" : model.loading || !model.data ? "—" : model.data.counts.overdue, tone: "warning" },
       ]} />
       <section className={styles.ductFilterToolbar} aria-label="ค้นหาและกรองรายการติดตาม" role="search">
         <form className="ui-filter" onSubmit={event => { event.preventDefault(); setOffset(0); }}>

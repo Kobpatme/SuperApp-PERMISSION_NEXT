@@ -78,17 +78,23 @@ export function CarBookingWorkspace({userId,admin,canManageAccess}:{userId:strin
    const reservations=async(filter:string)=>{
     const rows:Reservation[]=[];let after:string|null=null;
     do{
-     const cursor=after?`&after=${encodeURIComponent(after)}`:"";
-     const response:Response=await sessionFetch(`/api/car-booking/bookings?${filter}&pageSize=1000${cursor}`,{cache:"no-store"});const result:PageResponse<Reservation>=await response.json();if(!response.ok)throw new Error(result.message || "โหลดการจองไม่สำเร็จ");
-     rows.push(...result.data);after=result.page?.nextCursor??null;
+      const cursor=after?`&after=${encodeURIComponent(after)}`:"";
+      const response:Response=await sessionFetch(`/api/car-booking/bookings?${filter}&pageSize=1000${cursor}`,{cache:"no-store"});const result:PageResponse<Reservation>=await response.json();if(!response.ok)throw new Error(result.message || "โหลดการจองไม่สำเร็จ");
+      rows.push(...result.data);after=result.page?.nextCursor??null;
     }while(after!==null);
     return rows;
    };
-   const [monthly,active,vehicles,events,settings]=await Promise.all([reservations(range()),reservations("view=active"),carRequest<Vehicle[]>("/api/car-booking/cars"),carRequest<CalendarEvent[]>(`/api/car-booking/calendar?${calendarRange()}`),carRequest<{floors:string[];version:number;acceptNewBookings:boolean}>("/api/car-booking/settings")]);
-   const seen=new Set(monthly.map(row=>row.id)),ownReservations=[...monthly];for(const row of active)if(!seen.has(row.id)){seen.add(row.id);ownReservations.push(row);}
+   const resources=await Promise.allSettled([reservations(range()),reservations("view=active"),carRequest<Vehicle[]>("/api/car-booking/cars"),carRequest<CalendarEvent[]>(`/api/car-booking/calendar?${calendarRange()}`),carRequest<{floors:string[];version:number;acceptNewBookings:boolean}>("/api/car-booking/settings")]);
    if(sequence!==refreshSequence.current.value)return;
-   setCars(vehicles);setBookings(ownReservations);setCalendar(events);setFloors(settings.floors);floorSnapshot.current={floors:settings.floors,version:settings.version};if(!floorDirty.current){setFloorVersion(settings.version);setFloorText(settings.floors.join("\n"));}setAcceptNewBookings(settings.acceptNewBookings);setAvailable(null);
-  }catch(e){if(sequence===refreshSequence.current.value){setError(e instanceof Error?e.message:"โหลดข้อมูลไม่สำเร็จ");setCars([]);setBookings([]);setCalendar([]);}}
+   const nextErrors:Record<string,string>={};
+   const read=(index:number,key:string)=>{const result=resources[index];if(result.status==="fulfilled")return result.value;nextErrors[key]=result.reason instanceof Error?result.reason.message:"โหลดส่วนนี้ไม่สำเร็จ";return undefined;};
+   const monthly=read(0,"bookings") as Reservation[]|undefined,active=read(1,"activeBookings") as Reservation[]|undefined,vehicles=read(2,"vehicles") as Vehicle[]|undefined,events=read(3,"calendar") as CalendarEvent[]|undefined,settings=read(4,"settings") as {floors:string[];version:number;acceptNewBookings:boolean}|undefined;
+   if(monthly&&active){const seen=new Set(monthly.map(row=>row.id)),ownReservations=[...monthly];for(const row of active)if(!seen.has(row.id)){seen.add(row.id);ownReservations.push(row);}setBookings(ownReservations);}
+   if(vehicles)setCars(vehicles);
+   if(events)setCalendar(events);
+   if(settings){setFloors(settings.floors);floorSnapshot.current={floors:settings.floors,version:settings.version};if(!floorDirty.current){setFloorVersion(settings.version);setFloorText(settings.floors.join("\n"));}setAcceptNewBookings(settings.acceptNewBookings);}
+   setError(Object.keys(nextErrors).length?"บางส่วนของข้อมูลรถไม่พร้อมใช้งาน":"");setAvailable(null);
+  }catch(e){if(sequence===refreshSequence.current.value)setError(e instanceof Error?e.message:"โหลดข้อมูลไม่สำเร็จ");}
   finally{if(sequence===refreshSequence.current.value)setLoading(false);}
  },[range,calendarRange]);
  useEffect(()=>{const sequence=refreshSequence.current;const timer=setTimeout(()=>void refresh(),0);return()=>{clearTimeout(timer);sequence.value++;};},[refresh]);
