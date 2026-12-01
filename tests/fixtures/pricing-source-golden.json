@@ -1,0 +1,1520 @@
+{
+  "sourceAppSha256": "0cc347eef6c4969503945592458abc7207a34252b8456fcefd85c1d9066a52d9",
+  "cases": [
+    {
+      "name": "L1-none",
+      "conditions": {
+        "type": "L1",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "none",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L1-per_floor",
+      "conditions": {
+        "type": "L1",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_floor",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L1-per_meter",
+      "conditions": {
+        "type": "L1",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_meter",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L1-per_time",
+      "conditions": {
+        "type": "L1",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_time",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L2-none",
+      "conditions": {
+        "type": "L2",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "none",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "horizontal_fee",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L2-per_floor",
+      "conditions": {
+        "type": "L2",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_floor",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "horizontal_fee",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "shaft_fee_per_floor",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L2-per_meter",
+      "conditions": {
+        "type": "L2",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_meter",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "horizontal_fee",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "shaft_fee_per_meter",
+          "rawAmount": "100",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L2-per_time",
+      "conditions": {
+        "type": "L2",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_time",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "horizontal_fee",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "shaft_fee_per_time",
+          "rawAmount": "14",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L3-none",
+      "conditions": {
+        "type": "L3",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "none",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L3-per_floor",
+      "conditions": {
+        "type": "L3",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_floor",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "shaft_fee_per_floor",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L3-per_meter",
+      "conditions": {
+        "type": "L3",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_meter",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "shaft_fee_per_meter",
+          "rawAmount": "100",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    },
+    {
+      "name": "L3-per_time",
+      "conditions": {
+        "type": "L3",
+        "installation_profile": {
+          "meters_per_floor": "4",
+          "cable_rate_per_meter": "0",
+          "equipment_cost": "0",
+          "odf_cost": "0",
+          "splice_cost": "0"
+        },
+        "permission_calculation": {
+          "fixed_capex_fields": [
+            "main_fee",
+            "coordination_fee",
+            "ot_fee_per_night",
+            "circuit_activation_fee"
+          ],
+          "refundable_fields": [
+            "damage_deposit",
+            "contract_deposit"
+          ],
+          "recurring_fields": [
+            "monthly_fee",
+            "annual_fee"
+          ],
+          "shaft_mode": "per_time",
+          "horizontal_mode": "fixed",
+          "horizontal_distance_basis": "indoor",
+          "fee_per_meter_basis": "indoor",
+          "annual_fee_per_meter_basis": "indoor",
+          "core_rent_mode": "by_contract"
+        },
+        "main_fee": "11",
+        "coordination_fee": "13",
+        "ot_fee_per_night": "2",
+        "circuit_activation_fee": "3",
+        "damage_deposit": "19",
+        "contract_deposit": "23",
+        "monthly_fee": "7",
+        "annual_fee": "17",
+        "horizontal_fee": "2",
+        "shaft_fee_per_floor": "3",
+        "shaft_fee_per_meter": "5",
+        "shaft_fee_per_time": "7",
+        "fee_per_meter": "2",
+        "annual_fee_per_meter": "3",
+        "core_rent_per_month_2yr": "5"
+      },
+      "input": {
+        "customer": "ลูกค้าจำลอง",
+        "customerFloor": "3",
+        "wmFloor": "B1",
+        "horizontal": "7",
+        "shaftTimes": 2,
+        "circuitCount": 3,
+        "otNights": 4,
+        "contractYears": 2,
+        "monthlyRevenue": "1000",
+        "annualRevenue": "12000",
+        "notes": ""
+      },
+      "expected": [
+        {
+          "key": "annual_fee",
+          "rawAmount": "17",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "annual_fee_per_meter",
+          "rawAmount": "81",
+          "payable": true,
+          "period": "annual",
+          "costType": "OPEX"
+        },
+        {
+          "key": "circuit_activation_fee",
+          "rawAmount": "9",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "contract_deposit",
+          "rawAmount": "23",
+          "payable": true,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "coordination_fee",
+          "rawAmount": "13",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "core_rent_per_month_2yr",
+          "rawAmount": "15",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "damage_deposit",
+          "rawAmount": "19",
+          "payable": false,
+          "period": "initial",
+          "costType": "DEPOSIT"
+        },
+        {
+          "key": "fee_per_meter",
+          "rawAmount": "54",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "main_fee",
+          "rawAmount": "11",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        },
+        {
+          "key": "monthly_fee",
+          "rawAmount": "7",
+          "payable": true,
+          "period": "monthly",
+          "costType": "OPEX"
+        },
+        {
+          "key": "ot_fee_per_night",
+          "rawAmount": "8",
+          "payable": true,
+          "period": "initial",
+          "costType": "CAPEX"
+        }
+      ]
+    }
+  ]
+}

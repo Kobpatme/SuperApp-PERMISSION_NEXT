@@ -15,7 +15,6 @@ vi.mock("@/components/module-nav", () => ({ ModuleNav: () => <nav>เมนู</
 vi.mock("@/components/workspace-search", () => ({ WorkspaceSearch: () => null }));
 vi.mock("@/components/workspace-theme-toggle", () => ({ WorkspaceThemeToggle: () => null }));
 vi.mock("@/components/account-control", () => ({ AccountControl: () => null }));
-vi.mock("@/modules/duct-rental/ui-shared", () => ({ DuctModuleNav: () => <nav>เมนูโมดูล</nav> }));
 vi.mock("@/components/ui/page-header", () => ({ PageHeader: ({ title }: { title: string }) => <header><h1>{title}</h1></header> }));
 
 describe("platform landmarks", () => {

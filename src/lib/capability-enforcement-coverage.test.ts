@@ -34,7 +34,10 @@ function enforcedCodes(source: string) {
 }
 
 describe("capability enforcement coverage", () => {
-  it("only enforces capability codes the admin catalog can grant", () => {
+  // Walking the whole src tree with a regex per file is I/O bound: on a loaded machine
+  // (several kanban workers at once) it exceeds the 5s default and fails as a timeout
+  // rather than a real coverage regression. Give this scan its own budget.
+  it("only enforces capability codes the admin catalog can grant", { timeout: 30_000 }, () => {
     const known = new Set(capabilities.map((capability) => capability.code));
     const used = new Map<string, string[]>();
     for (const file of walk("src")) {

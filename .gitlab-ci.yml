@@ -22,6 +22,7 @@ quality:
     - npm test
     - npm run test:documents
     - npm run test:deployment
+    - npm run test:kpi-worker
 
 po_database:
   stage: verify

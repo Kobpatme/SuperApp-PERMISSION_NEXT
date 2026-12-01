@@ -3,16 +3,18 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/app/(platform)/admin/actions", () => ({
-  createPositionAction: () => null, createRoleAction: () => null, createTeamAction: () => null, createUserAction: () => null,
-  deleteTeamAction: () => null, deleteRoleAction: () => null, resetPasswordAction: () => null, revokeUserSessionsAction: () => null,
-  unlockUserLockoutAction: () => null, updatePositionAction: () => null, updateRolePermissionsAction: () => null, updateTeamAction: () => null, updateUserAccessAction: () => null,
+  archivePositionAction: () => null, createPositionAction: () => null, createRoleAction: () => null, createTeamAction: () => null, createUserAction: () => null,
+  deleteTeamAction: () => null, deleteRoleAction: () => null, resetPasswordAction: () => null, restorePositionAction: () => null, restoreTeamAction: () => null, revokeUserSessionsAction: () => null,
+  setUserStatusAction: () => null, unlockUserLockoutAction: () => null, updatePositionAction: () => null, updateRolePermissionsAction: () => null, updateTeamAction: () => null, updateUserAccessAction: () => null,
 }));
 vi.mock("@/app/(platform)/admin/work-actions", () => ({ saveWorkAdminAction: () => null, previewWorkAdminAction: () => null, confirmWorkAdminAction: () => null }));
 vi.mock("@/app/(platform)/work/actions", () => ({ restoreWorkTaskAction: () => null }));
 import { AdminWorkspace } from "./admin-workspace";
+import { AdminPositionsTeams } from "./admin-positions-teams";
 import { AdminModuleSettings } from "./admin-module-settings";
 import { WorkAdminPanels } from "@/features/work/components/admin-panels";
 import type { WorkAdminData } from "@/lib/work-admin-read";
+import { capabilities as capabilityCatalog } from "@/lib/module-registry";
 
 const base = {
   users: [{ id: "u1", email: "admin@example.invalid", displayName: "ผู้ดูแล", employeeCode: "A-1", status: "active", positionId: "p1", positionName: "ผู้ดูแลระบบ", teamId: "t1" }],
@@ -104,6 +106,32 @@ describe("admin composed presentation", () => {
     expect(filtered).toContain("admin-filter-chip");
   });
 
+  it("renders position and team cards, confirms archive, and separates archived items", () => {
+    const shared = {
+      roles: base.roles,
+      positionTeams: base.positionTeams,
+      positions: [
+        { ...base.positions[0], isActive: true, userCount: 1 },
+        { id: "p2", code: "old", name: "ตําแหน่งเดิม", scopeType: "OWN", roleId: "r1", roleName: "ผู้ดูแล", isActive: false, userCount: 0 },
+      ],
+      teams: [
+        { ...base.teams[0], isActive: true, memberCount: 1 },
+        { id: "t2", code: "old-team", name: "ทีมเดิม", isActive: false, memberCount: 0 },
+      ],
+    };
+    const positionsHtml = renderToStaticMarkup(<AdminPositionsTeams section="positions" {...shared} />);
+    expect(positionsHtml).toContain('data-admin-surface="positions"');
+    expect(positionsHtml).toContain("ปิดใช้งานตําแหน่ง");
+    expect(positionsHtml).toContain("ปิดใช้งานแล้ว (1)");
+    expect(positionsHtml).toContain("เปิดใช้งานอีกครั้ง");
+    expect(positionsHtml.indexOf("ตําแหน่งเดิม")).toBeGreaterThan(positionsHtml.indexOf("ปิดใช้งานแล้ว (1)"));
+
+    const teamsHtml = renderToStaticMarkup(<AdminPositionsTeams section="teams" {...shared} />);
+    expect(teamsHtml).toContain('data-admin-surface="teams"');
+    expect(teamsHtml).toContain("ปิดใช้งานทีม");
+    expect(teamsHtml).toContain("ปิดใช้งานแล้ว (1)");
+  });
+
   it("shows how many roles see a module and links to role management", () => {
     const html = renderToStaticMarkup(<AdminModuleSettings available items={[{ id: "work", name: "งานและ KPI", description: "งาน", enabled: true, version: 1, ready: true, lifecycle: "active", entryPermissions: ["work.task.read"], visibleRoleCount: 2 }]} />);
     expect(html).toContain("บทบาทที่เห็น 2");
@@ -119,6 +147,24 @@ describe("admin composed presentation", () => {
     const withEntry = renderToStaticMarkup(<AdminWorkspace section="roles" {...base} rolePermissions={[{ roleId: "r1", code: "building.record.read", description: null }]} />);
     expect(withEntry).toContain("is-visible");
     expect(withEntry).toContain("ข้อมูลอาคาร");
+  });
+
+  it("shows Stock mutation capabilities separately in the existing role editor", () => {
+    const stockCapabilities = capabilityCatalog.filter((item) =>
+      ["po_tracking.stock.import", "po_tracking.stock.edit", "po_tracking.stock_photos.manage"].includes(item.code),
+    );
+    const html = renderToStaticMarkup(
+      <AdminWorkspace section="roles" {...base} capabilities={stockCapabilities} />,
+    );
+
+    expect(html).toContain("นำเข้า Stock จาก Excel");
+    expect(html).toContain("แก้ไขข้อมูล Stock");
+    expect(html).toContain("จัดการรูปภาพ Stock");
+    expect(html).toContain("po_tracking.stock.import");
+    expect(html).toContain("po_tracking.stock.edit");
+    expect(html).toContain("po_tracking.stock_photos.manage");
+    expect(html).toContain("administrative");
+    expect(html).toContain("sensitive");
   });
 
   it("composes every work-admin section with its real presentational branch", () => {

@@ -281,6 +281,21 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
       metadata: { ...(createsPlatformAdmin ? { privilegedOperation: "grant_platform_admin", affectedUserIds: [id], privilegedReason } : {}) } } }, async (tx) => {
       // The DB-level platform_admin assignment guard reads the acting identity.
       await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+      // Archive and every writer that can create an active holder serialize on the
+      // same position-scoped advisory lock. The status is then checked under that lock.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${positionId}, 0))`);
+      const [activePosition] = await tx.select({ id: positions.id }).from(positions)
+        .where(and(eq(positions.id, positionId), eq(positions.isActive, true))).limit(1);
+      if (!activePosition) throw new Error("POSITION_NOT_ACTIVE");
+      const referencedTeamIds = [...new Set([teamId, ...positionTeamIds].filter(Boolean))].sort();
+      for (const referencedTeamId of referencedTeamIds) {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${referencedTeamId}, 1))`);
+      }
+      if (referencedTeamIds.length) {
+        const activeTeams = await tx.select({ id: teams.id }).from(teams)
+          .where(and(inArray(teams.id, referencedTeamIds), eq(teams.isActive, true)));
+        if (activeTeams.length !== referencedTeamIds.length) throw new Error("TEAM_NOT_ACTIVE");
+      }
       await tx.insert(profiles).values({ id, email, displayName, employeeCode: employeeCode || null, positionId, status: "active" });
       await tx.insert(localCredentials).values({ userId: id, passwordHash, mustChangePassword: true });
       if (teamId) await tx.insert(userTeams).values({ userId: id, teamId, isPrimary: true });
@@ -291,6 +306,8 @@ export async function createUserAction(_state: AdminActionState, form: FormData)
     revalidatePath("/admin");
     return { ok: true, message: "เพิ่มผู้ใช้แล้ว ผู้ใช้ควรเปลี่ยนรหัสผ่านหลังเข้าสู่ระบบครั้งแรก" };
   } catch (error) {
+    if (error instanceof Error && error.message === "POSITION_NOT_ACTIVE") return { ok: false, message: "เพิ่มผู้ใช้ไม่ได้ เพราะตำแหน่งถูกปิดใช้งาน กรุณาเลือกตำแหน่งที่พร้อมใช้งาน" };
+    if (error instanceof Error && error.message === "TEAM_NOT_ACTIVE") return { ok: false, message: "เพิ่มผู้ใช้ไม่ได้ เพราะมีทีมหลักหรือทีมในขอบเขตถูกปิดใช้งาน กรุณาเลือกทีมที่พร้อมใช้งาน" };
     console.error("Unable to create local user", error);
     return { ok: false, message: "เพิ่มผู้ใช้ไม่สำเร็จ อีเมลหรือรหัสพนักงานอาจซ้ำ" };
   }
@@ -335,12 +352,24 @@ export async function createPositionAction(_state: AdminActionState, form: FormD
     const id = crypto.randomUUID();
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "position.create", entityType: "position", entityId: id,
       requestId: crypto.randomUUID(), after: { code, name, roleId, scopeType: scope.scopeType, selectedTeamIds: scope.selectedTeamIds } } }, async (tx) => {
+      const referencedTeamIds = [...new Set(scope.selectedTeamIds)].sort();
+      for (const referencedTeamId of referencedTeamIds) {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${referencedTeamId}, 1))`);
+      }
+      if (referencedTeamIds.length) {
+        const activeTeams = await tx.select({ id: teams.id }).from(teams)
+          .where(and(inArray(teams.id, referencedTeamIds), eq(teams.isActive, true)));
+        if (activeTeams.length !== referencedTeamIds.length) throw new Error("TEAM_NOT_ACTIVE");
+      }
       await tx.insert(positions).values({ id, code, name, roleId, scopeType: scope.scopeType });
       if (scope.selectedTeamIds.length) await tx.insert(positionSelectedTeams).values(scope.selectedTeamIds.map((teamId) => ({ positionId: id, teamId })));
     });
     revalidatePath("/admin");
     return { ok: true, message: "เพิ่มตำแหน่งแล้ว" };
-  } catch { return { ok: false, message: "เพิ่มตำแหน่งไม่สำเร็จ รหัสตำแหน่งอาจซ้ำ" }; }
+  } catch (error) {
+    if (error instanceof Error && error.message === "TEAM_NOT_ACTIVE") return { ok: false, message: "เพิ่มตำแหน่งไม่ได้ เพราะมีทีมในขอบเขตถูกปิดใช้งาน กรุณาเลือกทีมที่พร้อมใช้งาน" };
+    return { ok: false, message: "เพิ่มตำแหน่งไม่สำเร็จ รหัสตำแหน่งอาจซ้ำ" };
+  }
 }
 
 export async function updatePositionAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
@@ -432,7 +461,8 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
   }
   const beforeTeams = await getDb().select({ teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, positionId));
   const after = { ...before, name, roleId, scopeType: scope.scopeType, selectedTeamIds: scope.selectedTeamIds };
-  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "position.update", entityType: "position", entityId: positionId,
+  try {
+    await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "position.update", entityType: "position", entityId: positionId,
     requestId: crypto.randomUUID(), before: { ...before, beforeRoleCode, selectedTeamIds: beforeTeams.map((row) => row.teamId) }, after,
     metadata: { ...(affectedUserIds.length ? { affectedUserIds, sessionsRevoked: true, privilegedReason,
       privilegesRevoked: revokesPlatformAdmin && expiringAssignments.length > 0,
@@ -442,6 +472,19 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
     // The 0077 guard reads the acting identity; the re-created assignments below may
     // carry the platform_admin role.
     await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${positionId}, 0))`);
+    const [activePosition] = await tx.select({ id: positions.id }).from(positions)
+      .where(and(eq(positions.id, positionId), eq(positions.isActive, true))).limit(1);
+    if (!activePosition) throw new Error("POSITION_NOT_ACTIVE");
+    const referencedTeamIds = [...new Set(scope.selectedTeamIds)].sort();
+    for (const referencedTeamId of referencedTeamIds) {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${referencedTeamId}, 1))`);
+    }
+    if (referencedTeamIds.length) {
+      const activeTeams = await tx.select({ id: teams.id }).from(teams)
+        .where(and(inArray(teams.id, referencedTeamIds), eq(teams.isActive, true)));
+      if (activeTeams.length !== referencedTeamIds.length) throw new Error("TEAM_NOT_ACTIVE");
+    }
     await tx.update(positions).set({ name, roleId, scopeType: scope.scopeType, updatedAt: new Date() }).where(eq(positions.id, positionId));
     await tx.delete(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, positionId));
     if (scope.selectedTeamIds.length) await tx.insert(positionSelectedTeams).values(scope.selectedTeamIds.map((teamId) => ({ positionId, teamId })));
@@ -466,7 +509,12 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
       }
     }
     for (const userId of [...affectedUserIds].sort()) await revokeUserSessions(tx, userId, "admin_revoked");
-  });
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "POSITION_NOT_ACTIVE") return { ok: false, message: "บันทึกตำแหน่งไม่ได้ เพราะตำแหน่งถูกปิดใช้งาน กรุณาเปิดใช้งานก่อนแก้ไข" };
+    if (error instanceof Error && error.message === "TEAM_NOT_ACTIVE") return { ok: false, message: "บันทึกตำแหน่งไม่ได้ เพราะมีทีมในขอบเขตถูกปิดใช้งาน กรุณาเลือกทีมที่พร้อมใช้งาน" };
+    throw error;
+  }
   revalidatePath("/admin");
   const holderNote = !affectedUserIds.length ? " การมอบหมายเดิมยังคงเดิมจนกว่าจะทบทวนผู้ใช้"
     : revokesPlatformAdmin
@@ -477,6 +525,83 @@ export async function updatePositionAction(_state: AdminActionState, form: FormD
           : ` ผู้ถือตำแหน่ง ${holdersWithRoleChange.length} คนถูกเพิกถอนสิทธิ์ผู้ดูแลระบบสูงสุด การมอบหมายเดิมหมดอายุแล้ว และต้องเข้าสู่ระบบใหม่`
       : ` ผู้ถือตำแหน่ง ${affectedUserIds.length} คนได้รับสิทธิ์ผู้ดูแลระบบสูงสุด การมอบหมายถูกบันทึกเป็นบทบาทใหม่แล้ว และต้องเข้าสู่ระบบใหม่`;
   return { ok: true, message: `บันทึกตำแหน่ง ${name} แล้ว${holderNote}` };
+}
+
+export async function archivePositionAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin("core.position.manage");
+  if (!access) return denied;
+  const positionId = String(form.get("positionId") || "");
+  if (!/^[0-9a-f-]{36}$/i.test(positionId)) return { ok: false, message: "ไม่พบตําแหน่งที่ต้องการปิดใช้งาน" };
+  const [position] = await getDb().select().from(positions).where(eq(positions.id, positionId)).limit(1);
+  if (!position || !position.isActive) return { ok: false, message: "ตําแหน่งนี้ถูกปิดใช้งานหรือไม่มีอยู่แล้ว" };
+  try {
+    await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "position.deactivate", entityType: "position", entityId: positionId,
+      requestId: crypto.randomUUID(), before: position, after: { ...position, isActive: false } } }, async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${positionId}, 0))`);
+      const [activeUser] = await tx.select({ id: profiles.id }).from(profiles)
+        .where(and(eq(profiles.positionId, positionId), eq(profiles.status, "active"))).limit(1);
+      if (activeUser) throw new Error("POSITION_HAS_ACTIVE_USER");
+      await tx.update(positions).set({ isActive: false, updatedAt: new Date() })
+        .where(and(eq(positions.id, positionId), eq(positions.isActive, true)));
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "POSITION_HAS_ACTIVE_USER") {
+      return { ok: false, message: `ยังปิดใช้งานตําแหน่ง ${position.name} ไม่ได้ เพราะยังมีผู้ใช้ที่ใช้งานอยู่ในตําแหน่งนี้` };
+    }
+    throw error;
+  }
+  revalidatePath("/admin");
+  return { ok: true, message: `ปิดใช้งานตําแหน่ง ${position.name} แล้ว` };
+}
+
+export async function restorePositionAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin("core.position.manage");
+  if (!access) return denied;
+  const positionId = String(form.get("positionId") || "");
+  if (!/^[0-9a-f-]{36}$/i.test(positionId)) return { ok: false, message: "ไม่พบตําแหน่งที่ต้องการเปิดใช้งาน" };
+  const [position] = await getDb().select().from(positions).where(eq(positions.id, positionId)).limit(1);
+  if (!position || position.isActive) return { ok: false, message: "ตําแหน่งนี้เปิดใช้งานอยู่หรือไม่มีอยู่" };
+  const [role] = await getDb().select({ code: roles.code }).from(roles).where(eq(roles.id, position.roleId)).limit(1);
+  if (!role) return { ok: false, message: "ไม่พบชุดสิทธิ์ของตําแหน่ง" };
+  const actor = actorPrivileges(access);
+  const capabilityCodes = await roleCapabilityCodes(position.roleId);
+  const assignmentDenial = roleAssignmentDenial({ actor, roleCode: role.code, roleCapabilities: capabilityCodes });
+  if (assignmentDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "position.reactivate", entityType: "position", entityId: positionId,
+      reasonCode: assignmentDenial.code, reason: assignmentDenial.message, metadata: { roleId: position.roleId } });
+    return { ok: false, message: assignmentDenial.message };
+  }
+  const selectedTeams = position.scopeType === "SELECTED_TEAMS"
+    ? await getDb().select({ teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, positionId))
+    : [];
+  const scopes = uniformScopes(capabilityCodes, scopeOf(position.scopeType));
+  const scopeDenial = scopeContainmentDenial({ actor, capabilities: capabilityCodes, scopesByCapability: scopes,
+    selectedTeamIdsByCapability: selectedTeamsForCapabilities(capabilityCodes, scopes, selectedTeams.map((row) => row.teamId)),
+    teamIdsByCapability: actorTeamIdentitiesForCapabilities(actor, capabilityCodes, scopes), defaultScope: scopeOf(position.scopeType) });
+  if (scopeDenial) {
+    await recordRejectedAdminAction({ actorId: access.userId, action: "position.reactivate", entityType: "position", entityId: positionId,
+      reasonCode: scopeDenial.code, reason: scopeDenial.message, metadata: { roleId: position.roleId, scopeType: position.scopeType } });
+    return { ok: false, message: scopeDenial.message };
+  }
+  const reason = String(form.get("reason") || "");
+  if (role.code === PLATFORM_ADMIN_ROLE_CODE) {
+    const privilegedDenial = privilegedOperationDenial({ operation: "grant_platform_admin", actorUserId: access.userId,
+      actorIsPlatformAdmin: actor.isPlatformAdmin, targetUserId: positionId, targetEmail: position.code,
+      targetIsPlatformAdmin: false, confirmationTarget: "position_code", confirmEmail: String(form.get("confirmEmail") || ""), reason });
+    if (privilegedDenial) {
+      await recordRejectedAdminAction({ actorId: access.userId, action: "position.reactivate", entityType: "position", entityId: positionId,
+        reasonCode: privilegedDenial.code, reason: privilegedDenial.message,
+        metadata: { roleId: position.roleId, attemptedOperation: "grant_platform_admin" } });
+      return { ok: false, message: privilegedDenial.message };
+    }
+  }
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "position.reactivate", entityType: "position", entityId: positionId,
+    requestId: crypto.randomUUID(), before: position, after: { ...position, isActive: true },
+    metadata: role.code === PLATFORM_ADMIN_ROLE_CODE ? { privilegedOperation: "grant_platform_admin", privilegedReason: reason } : {} } }, async (tx) => {
+    await tx.update(positions).set({ isActive: true, updatedAt: new Date() }).where(eq(positions.id, positionId));
+  });
+  revalidatePath("/admin");
+  return { ok: true, message: `เปิดใช้งานตําแหน่ง ${position.name} อีกครั้งแล้ว` };
 }
 
 export async function createTeamAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
@@ -668,18 +793,43 @@ export async function deleteTeamAction(_state: AdminActionState, form: FormData)
   const [team] = await getDb().select({ id: teams.id, code: teams.code, name: teams.name, isActive: teams.isActive })
     .from(teams).where(eq(teams.id, teamId)).limit(1);
   if (!team || !team.isActive) return { ok: false, message: "ทีมนี้ถูกลบหรือไม่มีอยู่แล้ว" };
-  const [member, activeAssignment] = await Promise.all([
-    getDb().select({ userId: userTeams.userId }).from(userTeams).where(eq(userTeams.teamId, teamId)).limit(1),
-    getDb().select({ id: userRoleAssignments.id }).from(userRoleAssignments)
-      .where(and(eq(userRoleAssignments.teamId, teamId), isNull(userRoleAssignments.validUntil))).limit(1),
-  ]);
-  if (member.length || activeAssignment.length) return { ok: false, message: `ยังลบทีม ${team.name} ไม่ได้ กรุณาย้ายผู้ใช้ออกจากทีมก่อน` };
-  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "team.deactivate", entityType: "team", entityId: teamId,
-    requestId: crypto.randomUUID(), before: team, after: { ...team, isActive: false }, metadata: { deletionMode: "soft", historyPreserved: true } } }, async (tx) => {
-    await tx.update(teams).set({ isActive: false, updatedAt: new Date() }).where(eq(teams.id, teamId));
+  try {
+    await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "team.deactivate", entityType: "team", entityId: teamId,
+      requestId: crypto.randomUUID(), before: team, after: { ...team, isActive: false }, metadata: { deletionMode: "soft", historyPreserved: true } } }, async (tx) => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${teamId}, 1))`);
+      const [member] = await tx.select({ userId: userTeams.userId }).from(userTeams).where(eq(userTeams.teamId, teamId)).limit(1);
+      const [activeAssignment] = await tx.select({ id: userRoleAssignments.id }).from(userRoleAssignments)
+        .leftJoin(dataScopeGrants, eq(dataScopeGrants.assignmentId, userRoleAssignments.id))
+        .where(and(or(eq(userRoleAssignments.teamId, teamId), eq(dataScopeGrants.selectedTeamId, teamId)), activeAssignmentWindow(new Date()))).limit(1);
+      const [positionReference] = await tx.select({ positionId: positionSelectedTeams.positionId }).from(positionSelectedTeams)
+        .where(eq(positionSelectedTeams.teamId, teamId)).limit(1);
+      if (member || activeAssignment || positionReference) throw new Error("TEAM_HAS_ACTIVE_REFERENCES");
+      await tx.update(teams).set({ isActive: false, updatedAt: new Date() })
+        .where(and(eq(teams.id, teamId), eq(teams.isActive, true)));
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "TEAM_HAS_ACTIVE_REFERENCES") {
+      return { ok: false, message: `ยังลบทีม ${team.name} ไม่ได้ กรุณาย้ายผู้ใช้ออกจากทีมก่อน` };
+    }
+    throw error;
+  }
+  revalidatePath("/admin");
+  return { ok: true, message: `ปิดใช้งานทีม ${team.name} แล้ว โดยเก็บประวัติงานและ KPI เดิมไว้` };
+}
+
+export async function restoreTeamAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin("core.team.manage");
+  if (!access) return { ok: false, message: "ไม่มีสิทธิ์จัดการทีม" };
+  const teamId = String(form.get("teamId") || "");
+  if (!/^[0-9a-f-]{36}$/i.test(teamId)) return { ok: false, message: "ไม่พบทีมที่ต้องการเปิดใช้งาน" };
+  const [team] = await getDb().select().from(teams).where(eq(teams.id, teamId)).limit(1);
+  if (!team || team.isActive) return { ok: false, message: "ทีมนี้เปิดใช้งานอยู่หรือไม่มีอยู่" };
+  await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "team.reactivate", entityType: "team", entityId: teamId,
+    requestId: crypto.randomUUID(), before: team, after: { ...team, isActive: true } } }, async (tx) => {
+    await tx.update(teams).set({ isActive: true, updatedAt: new Date() }).where(eq(teams.id, teamId));
   });
   revalidatePath("/admin");
-  return { ok: true, message: `ลบทีม ${team.name} แล้ว โดยเก็บประวัติงานและ KPI เดิมไว้` };
+  return { ok: true, message: `เปิดใช้งานทีม ${team.name} อีกครั้งแล้ว` };
 }
 
 type ResolvedManualModuleRole = { id: string; code: string; name: string; capabilityCodes: string[] };
@@ -776,6 +926,14 @@ export async function grantManualAccess(_state: AdminActionState, form: FormData
     after: { assignmentId, userId, roleId: role.id, roleName: role.name, roleCode: role.code, scopeType: requestedScope.scopeType,
       selectedTeamIds: teamIds, capabilityCodes }, metadata: { sessionsRevoked: true, privilegedReason: reason } } }, async (tx) => {
     await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+    for (const teamId of [...new Set(teamIds)].sort()) {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${teamId}, 1))`);
+    }
+    if (teamIds.length) {
+      const activeTeams = await tx.select({ id: teams.id }).from(teams)
+        .where(and(inArray(teams.id, teamIds), eq(teams.isActive, true)));
+      if (activeTeams.length !== teamIds.length) throw new Error("TEAM_NOT_ACTIVE");
+    }
     await tx.insert(userRoleAssignments).values({ id: assignmentId, userId, roleId: role.id,
       teamId: requestedScope.scopeType === "TEAM" ? teamIds[0] : null, source: "manual", createdBy: access.userId });
     if (grantValues.length) await tx.insert(dataScopeGrants).values(grantValues.map((value) => ({ ...value, assignmentId })));
@@ -1042,6 +1200,19 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
       const now = new Date();
       // The DB-level platform_admin assignment guard reads the acting identity.
       await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${positionId}, 0))`);
+      const [activePosition] = await tx.select({ id: positions.id }).from(positions)
+        .where(and(eq(positions.id, positionId), eq(positions.isActive, true))).limit(1);
+      if (!activePosition) throw new Error("POSITION_NOT_ACTIVE");
+      const referencedTeamIds = [...new Set([normalizedTeamId, ...requestedScope.selectedTeamIds].filter((id): id is string => Boolean(id)))].sort();
+      for (const referencedTeamId of referencedTeamIds) {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${referencedTeamId}, 1))`);
+      }
+      if (referencedTeamIds.length) {
+        const activeTeams = await tx.select({ id: teams.id }).from(teams)
+          .where(and(inArray(teams.id, referencedTeamIds), eq(teams.isActive, true)));
+        if (activeTeams.length !== referencedTeamIds.length) throw new Error("TEAM_NOT_ACTIVE");
+      }
       if (removesAdminAccess) {
         await tx.execute(sql`select ${roles.id} from ${roles} where ${roles.code} = 'platform_admin' for update`);
         const otherAdmins = await tx.select({ id: profiles.id }).from(profiles)
@@ -1073,9 +1244,54 @@ export async function updateUserAccessAction(_state: AdminActionState, form: For
     return { ok: true, message: `บันทึกข้อมูลและสิทธิ์ของ ${displayName} แล้ว${preservedNote}` };
   } catch (error) {
     if (error instanceof Error && error.message === "LAST_PLATFORM_ADMIN") return { ok: false, message: "ไม่สามารถลดสิทธิ์ผู้ดูแลระบบคนสุดท้ายได้" };
+    if (error instanceof Error && error.message === "POSITION_NOT_ACTIVE") return { ok: false, message: "บันทึกไม่ได้ เพราะตำแหน่งถูกปิดใช้งาน กรุณาเลือกตำแหน่งที่พร้อมใช้งาน" };
+    if (error instanceof Error && error.message === "TEAM_NOT_ACTIVE") return { ok: false, message: "บันทึกไม่ได้ เพราะมีทีมหลักหรือทีมในขอบเขตถูกปิดใช้งาน กรุณาเลือกทีมที่พร้อมใช้งาน" };
     console.error("Unable to update user access", error);
     return { ok: false, message: "บันทึกไม่สำเร็จ อีเมลหรือรหัสพนักงานอาจซ้ำกับบัญชีอื่น" };
   }
+}
+
+export async function setUserStatusAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requireAdmin("core.user.manage");
+  if (!access) return denied;
+  const userId = String(form.get("userId") || "");
+  const status = String(form.get("status") || "");
+  if (!/^[0-9a-f-]{36}$/i.test(userId) || !["active", "inactive"].includes(status)) return { ok: false, message: "ข้อมูลบัญชีไม่ถูกต้อง" };
+  if (userId === access.userId && status === "inactive") return { ok: false, message: "ปิดใช้งานบัญชีของตนเองไม่ได้ กรุณาให้ผู้ดูแลระบบคนอื่นดําเนินการ" };
+  const [before] = await getDb().select().from(profiles).where(eq(profiles.id, userId)).limit(1);
+  if (!before) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  if (before.status === status) return { ok: false, message: status === "active" ? "บัญชีนี้เปิดใช้งานอยู่แล้ว" : "บัญชีนี้ปิดใช้งานอยู่แล้ว" };
+  if (status === "active" && !before.positionId) return { ok: false, message: "เปิดใช้งานบัญชีไม่ได้ เพราะไม่มีตําแหน่งที่กำหนดไว้" };
+  const actor = actorPrivileges(access);
+  const target = await loadAssignmentPrivileges(userId);
+  if (target.isPlatformAdmin) return { ok: false, message: "บัญชีผู้ดูแลระบบสูงสุดต้องเปลี่ยนสถานะผ่านหน้าจัดการสิทธิ์ เพื่อยืนยันเหตุผลและป้องกันผู้ดูแลระบบคนสุดท้าย" };
+  if (!actor.isPlatformAdmin) {
+    const missing = missingCapabilities(actor.capabilities, target.capabilities);
+    const scopeDenial = scopeContainmentDenial({ actor, capabilities: target.capabilities, scopesByCapability: target.scopesByCapability,
+      selectedTeamIdsByCapability: target.selectedTeamIdsByCapability, teamIdsByCapability: target.teamIdsByCapability, defaultScope: "OWN" });
+    if (missing.length || scopeDenial) return { ok: false, message: "เปลี่ยนสถานะบัญชีนี้ไม่ได้ เพราะบัญชีมีสิทธิ์หรือขอบเขตข้อมูลสูงกว่าที่คุณจัดการได้" };
+  }
+  const action = status === "active" ? "user.reactivate" : "user.deactivate";
+  try {
+    await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action, entityType: "profile", entityId: userId,
+      requestId: crypto.randomUUID(), before, after: { ...before, status }, metadata: { sessionsRevoked: status === "inactive" } } }, async (tx) => {
+      if (status === "active") {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${before.positionId}, 0))`);
+        const [activePosition] = await tx.select({ id: positions.id }).from(positions)
+          .where(and(eq(positions.id, before.positionId as string), eq(positions.isActive, true))).limit(1);
+        if (!activePosition) throw new Error("POSITION_NOT_ACTIVE");
+      }
+      await tx.update(profiles).set({ status, updatedAt: new Date() }).where(eq(profiles.id, userId));
+      if (status === "inactive") await revokeUserSessions(tx, userId, "admin_revoked");
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "POSITION_NOT_ACTIVE") {
+      return { ok: false, message: "เปิดใช้งานบัญชีไม่ได้ เพราะตําแหน่งถูกปิดใช้งานหรือไม่มีอยู่" };
+    }
+    throw error;
+  }
+  revalidatePath("/admin");
+  return { ok: true, message: status === "active" ? "เปิดใช้งานบัญชีอีกครั้งแล้ว" : "ปิดใช้งานบัญชีและยกเลิกทุกเซสชันแล้ว" };
 }
 
 export async function resetPasswordAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {

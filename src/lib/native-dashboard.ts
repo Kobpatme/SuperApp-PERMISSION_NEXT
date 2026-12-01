@@ -5,7 +5,9 @@ import type { DashboardItem, DashboardSource, DashboardSourceStatus } from "@/li
 import { bookingStatus } from "@/lib/car-booking-display";
 import { readCarOpenBookings, type CarBookingContext } from "@/lib/car-booking-service";
 import { getSmartWorkQueue, workflowLabels } from "@/lib/deposit-v2-domain";
-import { listDepositWorkItems, type DepositRecord } from "@/lib/deposit-v2-server";
+import { type DepositRecord } from "@/lib/deposit-v2-server";
+import { readDepositList } from "@/lib/deposit-list-server";
+import { depositListQuery } from "@/lib/deposit-list-query";
 import { readWorkQueue } from "@/lib/work-queue-server";
 import { listPermissionBuildings } from "@/lib/permission-building-server";
 import type { BuildingQuery } from "@/lib/building-query";
@@ -29,8 +31,10 @@ export async function loadNativeDashboardSource(moduleId: string, access: Access
     catch { return { source: { moduleId, status: "unavailable", itemCount: 0, message: "โหลดข้อมูลงานไม่สำเร็จ" }, items: [] }; }
   }
   if (moduleId === "guarantees") {
-    const result = await listDepositWorkItems(250);
-    const queue = getSmartWorkQueue(result.items).slice(0, 100);
+    if (!process.env.DATABASE_URL) return { source: { moduleId, status: "not_configured", itemCount: 0, message: "ยังไม่พร้อมโหลดข้อมูลเงินประกัน" }, items: [] };
+    try {
+    const result = await readDepositList(depositListQuery.parse({}), access);
+    const queue = getSmartWorkQueue(result.filtered).slice(0, 100);
     const items: DashboardItem[] = queue.map(({ item: rawItem, priority, workflowKey, reasons, dueDate }) => {
       const item = rawItem as DepositRecord;
       return {
@@ -40,23 +44,30 @@ export async function loadNativeDashboardSource(moduleId: string, access: Access
       dueAt: dueDate?.toISOString(), updatedAt: item.updatedAt, ownerId: item.ownerId, ownerName: item.owner || undefined,
       buildingName: item.place || undefined, nextAction: reasons[0] ?? "ตรวจสอบขั้นตอนเงินประกัน" };
     });
-    const status = result.state === "ready" ? "ready" : result.state;
-    return { source: { moduleId, status, itemCount: items.length, message: status === "ready" ? "ข้อมูลภายในพร้อมใช้งาน" : "โหลดข้อมูลเงินประกันไม่สำเร็จ" }, items };
+    return { source: { moduleId, status: "ready", itemCount: items.length, message: "จัดลำดับจากข้อมูลทั้งหมดในขอบเขตสิทธิ์" }, items };
+    } catch { return { source: { moduleId, status: "unavailable", itemCount: 0, message: "โหลดข้อมูลเงินประกันไม่สำเร็จ" }, items: [] }; }
   }
-  if (moduleId === "buildings") return loadBuildingsDashboard();
+  if (moduleId === "buildings") return loadBuildingsDashboard(access);
   if (moduleId === "car-booking") return loadCarBookingDashboard(access);
   return { source: { moduleId, status: "ready", itemCount: 0, message: "ไม่มีรายการที่ต้องดำเนินการ" }, items: [] };
 }
 
-async function loadBuildingsDashboard(): Promise<{ source: DashboardSource; items: DashboardItem[] }> {
+async function loadBuildingsDashboard(access: AccessContext): Promise<{ source: DashboardSource; items: DashboardItem[] }> {
   const query: BuildingQuery = {
-    query: "", buildingId: "", page: 1, limit: 20, after: "", before: "",
+    query: "", buildingId: "", page: 1, limit: 100, after: "", before: "",
     status: "", group: "", type: "", installType: "", surveyType: "", area: "",
   };
-  const result = await listPermissionBuildings(query);
-  const items: DashboardItem[] = result.items
-    .filter((item) => item.status !== "Permission Confirmed")
-    .slice(0, 20)
+  // Preserve the domain's date-dependent status; continue past confirmed pages.
+  const candidates: Awaited<ReturnType<typeof listPermissionBuildings>>["items"] = [];
+  let result: Awaited<ReturnType<typeof listPermissionBuildings>>;
+  do {
+    result = await listPermissionBuildings(query, access);
+    if (result.state !== "ready") return { source: { moduleId: "buildings", status: result.state, itemCount: 0, message: "โหลดข้อมูลอาคารไม่สำเร็จ" }, items: [] };
+    candidates.push(...result.items.filter(item => item.status !== "Permission Confirmed"));
+    query.after = result.nextCursor ?? "";
+    query.page++;
+  } while (candidates.length < 20 && query.after);
+  const items: DashboardItem[] = candidates.slice(0, 20)
     .map((item) => ({
       id: item.id,
       moduleId: "buildings",

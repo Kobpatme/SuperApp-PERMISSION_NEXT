@@ -22,18 +22,21 @@
 .po-results-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
 .po-results-head h2 { margin: 0; font-size: var(--text-h3); }
 .po-results-head p { margin: 0; color: var(--color-text-muted); font-size: var(--text-body); }
-.po-table { width: 100%; min-width: calc(var(--size-panel-min) * 4); table-layout: fixed; }
+.po-table { width: 100%; min-width: 1284px; table-layout: fixed; }
+.po-table-with-price { min-width: 1508px; }
 .po-table th { white-space: nowrap; }
 .po-table td { vertical-align: top; }
 .po-col-select { width: 48px; }
-.po-col-po { width: 10%; }
-.po-col-material-code { width: 12%; }
-.po-col-material-detail { width: 18%; }
-.po-col-unit { width: 5%; }
-.po-col-ordered, .po-col-received, .po-col-outstanding { width: 5%; }
-.po-col-eta, .po-col-status { width: 9%; }
-.po-col-project { width: 6%; }
-.po-col-amount { width: 8%; }
+.po-col-po { width: 132px; }
+.po-col-material-code { width: 150px; }
+.po-col-material-detail { width: 220px; }
+.po-col-unit { width: 64px; }
+.po-col-ordered, .po-col-received, .po-col-outstanding { width: 82px; }
+.po-col-eta { width: 130px; }
+.po-col-status { width: 118px; }
+.po-col-project { width: 112px; }
+.po-col-unit-price { width: 108px; }
+.po-col-amount { width: 116px; }
 .po-col-action { width: 64px; }
 .po-table .ui-status { white-space:nowrap; }
 .po-eta { white-space: nowrap; }

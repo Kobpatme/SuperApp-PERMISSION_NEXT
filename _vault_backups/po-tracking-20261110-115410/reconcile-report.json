@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "database": "permission_superapp_staging_20261104_1157",
+  "runId": "354a7673-67f3-4b1f-80cc-8bc40e67b532",
+  "status": "reconciled",
+  "sheet": "PO 26-10-26",
+  "fileChecksum": "d4f9057e4ecbdbeaf7eb80fe8921c9f35cd12a6d05b844cc11693ee50945b878",
+  "counts": {
+    "sourceRows": 237,
+    "parsedRows": 237,
+    "storedRows": 237,
+    "rawRows": 237,
+    "incompleteStored": 125,
+    "anomalyRecords": 208,
+    "activeReceipts": 0
+  },
+  "milestones": {
+    "completeQuantityRows": 112,
+    "incompleteQuantityRows": 125,
+    "duplicateGroups": 24,
+    "duplicateRows": 77,
+    "etaDatedRows": 5,
+    "etaTextRows": 58,
+    "distinctPurchaseOrders": 96
+  },
+  "units": [
+    {
+      "unit": "M",
+      "rows": 16,
+      "completeRows": 5,
+      "ordered": "1206000.0000",
+      "initialReceived": "692000.0000",
+      "outstanding": "514000.0000",
+      "amount": "15813300.00"
+    },
+    {
+      "unit": "PC",
+      "rows": 164,
+      "completeRows": 104,
+      "ordered": "1562.0000",
+      "initialReceived": "744.0000",
+      "outstanding": "818.0000",
+      "amount": "3829213.40"
+    },
+    {
+      "unit": "SET",
+      "rows": 42,
+      "completeRows": 3,
+      "ordered": "182.0000",
+      "initialReceived": "100.0000",
+      "outstanding": "82.0000",
+      "amount": "338800.00"
+    },
+    {
+      "unit": "EA",
+      "rows": 15,
+      "completeRows": 0,
+      "ordered": "0",
+      "initialReceived": "0",
+      "outstanding": "0",
+      "amount": "0"
+    }
+  ],
+  "problems": []
+}

@@ -1,0 +1,61 @@
+{
+  "profile": "hermes-qa",
+  "verdicts": [
+    {
+      "item": "A1",
+      "verdict": "CLOSED",
+      "evidence": "updatePositionAction expires holders' platform_admin assignments inside the same runMaterialChange transaction as the position role swap (src/app/(platform)/admin/actions.ts:386-403). Predicates verified: old role id (eq roleId, before.roleId :396), holder ids (inArray userId, affectedUserIds :397), active window (lte validFrom, or isNull/gt validUntil :397-398). Audit records per-user oldRoleCode->newRoleCode (holderRoleChanges :384) and expiredAssignmentIds (:385); privilegesRevoked is false when nothing live was expired (:383), so it never claims a revocation that did not happen. access_request-sourced assignments are reported as survivingAssignments, not revoked (actions.security.test.ts:322-336). Two assignments: only old-role rows expire, the other survives (:372-373). 500 holders: set-based single UPDATE with IN array (no per-holder loop), verified by inspection. Covered by actions.security.test.ts A1 block (:277-357), 125 targeted tests passed."
+    },
+    {
+      "item": "A2",
+      "verdict": "CLOSED",
+      "evidence": "updateUserAccessAction contains the target's CURRENT capabilities+scopes before expiring anything (src/app/(platform)/admin/actions.ts:730-749): currentMissing vs actor.capabilities and currentScopeDenial/scopeEscalations against targetPrivileges. platform_admin actor bypasses entirely (actor.isPlatformAdmin ? [] : ...), so a legitimate platform_admin can still edit anyone. A normal admin editing a peer with EQUAL rights is permitted (missingCapabilities empty, no scope escalation) — everyday team changes within one's own scope still work; only widening beyond what the actor holds is blocked, with the missing codes/scopes named. Rejected attempts record .rejected audit (:744-748). Covered by actions.security.test.ts A2 block (:397-444) and admin-privilege-guard.test.ts."
+    },
+    {
+      "item": "A3",
+      "verdict": "CLOSED",
+      "evidence": "Migration 0077 creates guard_reserved_role_code as BEFORE INSERT OR UPDATE on public.roles (supabase/migrations/0077_platform_admin_assignment_guard.sql:126-128). INSERT path blocks new.code='platform_admin' unless is_system (:98-103); UPDATE blocks taking or releasing the code (:106-115). The CHECK constraint roles_reserved_code_system_check is added NOT VALID (:133-135): PostgreSQL enforces NOT VALID checks on every new insert/update while skipping backfill of existing rows, so it enforces for new rows. Only is_system roles may hold the code. drizzle schema roles table (src/db/schema.ts:92-95) reflects the table; migration is authoritative for the DB guard."
+    },
+    {
+      "item": "A4",
+      "verdict": "CLOSED",
+      "evidence": "bootstrap-admin.mjs sets select set_config('app.bootstrap','1',true) transaction-local inside the bootstrap tx before writing assignments (:60-66), so bootstrap works even when the tables are owned by another role (the 0077 guard allows app.bootstrap regardless of table owner, migration :46-48). Health route warns once per process when the runtime login owns user_role_assignments/roles/data_scope_grants (src/app/api/health/route.ts:18-36, console.warn :30), never changing health status."
+    },
+    {
+      "item": "A5",
+      "verdict": "CLOSED",
+      "evidence": "Every production write site for user_role_assignments sets select set_config('app.user_id', ...) inside the same transaction before the write: access-request-actions.ts:109 before insert :158; actions.ts:236 before insert :240 (createUser), :389 before update :396 and insert :407 (updatePosition), :811 before update :825 and insert :828 (updateUserAccess). grep confirmed these are the only write sites (plus an excluded integration-test file). Test F9 statically asserts each user_role_assignments write is inside a transaction with set_config('app.user_id' preceding it (actions.security.test.ts:559-573); passed."
+    },
+    {
+      "item": "B1",
+      "verdict": "CLOSED",
+      "evidence": "resolveNasAccess denies any buildingQuery route (list AND upload) when building.area is blank: src/lib/nas-bridge-access.ts:214 returns missing_area for both building-documents.list (buildingQuery:true) and building-documents.upload (buildingQuery:true). loadNasBuilding resolves area from the canonical building condition row (src/lib/nas-bridge-building-server.ts:43-49). Proven by nas-bridge-access.test.ts: empty area and whitespace-only area denied for GET/HEAD list (:280-297) and POST upload (:307-328), even with ALL scope; area-present building still allowed (:341-347). Proxy authorizes from the canonical row (route.ts:149-157)."
+    },
+    {
+      "item": "B2",
+      "verdict": "CLOSED",
+      "evidence": "download.token route is tokenBound (nas-bridge-access.ts:53-61). route.ts resolves the building from the canonical DB row via loadNasBuilding (route.ts:149) and stamps buildingId on the bridge URL only from that resolved building (tokenBuildingId = building.id, :195; forwarded :51), never the caller-supplied value as-is (:37-38). The bridge re-checks the id against the token's binding. Without a resolved building the route returns unbound_download (nas-bridge-access.ts:202, tested :162-177)."
+    },
+    {
+      "item": "B3",
+      "verdict": "CLOSED",
+      "evidence": "route.ts writes audit from the upstream result (:215-217); when both writeAuditLog and queuePendingAuditLog reject, auditStatus='failed' (:55-72), buildNasResponseHeaders sets x-audit-status: failed (:306-312), and reportAuditFailure logs one structured nas.audit.persist_failed event (:100-102). Proven end-to-end by nas-bridge-access.test.ts: 200 response, x-audit-status=failed, both audit stores called, structured JSON event parsed and asserted (:480-525)."
+    },
+    {
+      "item": "B4",
+      "verdict": "CLOSED",
+      "evidence": "scripts/run-with-nas.cjs reads const useExternalBridge = process.env.PERMISSION_NAS_BRIDGE_EXTERNAL === '1' (:32) and skips launching the bundled bridge when set (:33-37), so an external bridge is supported. ENV wiring present; no code change needed."
+    },
+    {
+      "item": "A6",
+      "verdict": "CLOSED",
+      "evidence": "Documented rank-vs-team-set limitation in src/lib/admin-privilege-guard.ts (:140-164 scopeContainmentDenial note; :296-309 ADMIN_PRIVILEGE_GUARD_FOLLOW_UPS and test 'known limitation' block admin-privilege-guard.test.ts:201-210). Intentionally not closed in this hotfix; recorded as a known follow-up, not a defect."
+    }
+  ],
+  "recommendation": "PHASE 0 DONE",
+  "regressions": "What still works (normal 100-person internal company flows): create user (roleAssignmentDenial + scopeContainmentDenial gates), change team / edit access (updateUserAccessAction; allowed when the actor contains the target's current capabilities+scopes, i.e. same or smaller scope), revoke access (assignment expiry + session revoke), reset password (passwordResetDenial with privileged confirmation between admins), approve access request (decideAccessRequestAction with app.user_id GUC and approval guards), upload/download/list documents in the normal case (building with area + correct capability). What changes for users: an admin can no longer overwrite a peer's access with a smaller position while wiping capabilities/scopes they don't themselves hold (A2) — this is intended security behavior, not a regression; everyday team changes within one's own scope are unaffected. platform_admin grant/revoke still requires typed confirmation + reason (privilegedOperationDenial). No behavioral change to happy-path document access for area-bearing buildings."
+  ,
+  "remaining_blockers": [],
+  "new_defects": [],
+  "commands_output_tail": "Targeted security/NAS tests (actions.security.test.ts, admin-privilege-guard.test.ts, nas-bridge-access.test.ts): Test Files 3 passed (3), Tests 125 passed (125). Full unit gate: npx vitest run --exclude \"**/*.integration.test.ts\" --maxWorkers=2 -> Test Files 165 passed (165), Tests 6936 passed (6936), Duration 87.31s (car-booking page.test.tsx did not flake; no standalone timeout needed). npm run lint -> eslint . clean, exit 0. npx tsc --noEmit -> exit 0, no errors. npm run check:css -> 483 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404), exit 0."
+}

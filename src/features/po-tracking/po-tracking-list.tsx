@@ -87,7 +87,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
       </div>
       <BulkBar selectedCount={selectedRows.length} onClear={() => setSelection(new Set())} actions={canManage ? [{ id: "copy", label: "คัดลอกรหัส PO", run: async () => { await navigator.clipboard.writeText(selectedRows.map((row) => `${row.poNumber} ${row.materialCode}`).join("\n")); return { successful: selectedRows.length, failedKeys: [] }; } }] : []}/>
       <TableRegion label="ตารางรายการ PO">
-        <table className="ui-table po-table">
+        <table className={`ui-table po-table${data.priceVisible ? " po-table-with-price" : ""}`}>
           <caption className="po-sr-only">รายการใบสั่งซื้อ พร้อมจำนวนสั่ง รับแล้ว ยอดคงค้าง และสถานะติดตาม</caption>
           <colgroup>
             <col className="po-col-select" />
@@ -101,6 +101,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
             <col className="po-col-eta" />
             <col className="po-col-status" />
             <col className="po-col-project" />
+            {data.priceVisible && <col className="po-col-unit-price" />}
             {data.priceVisible && <col className="po-col-amount" />}
             <col className="po-col-action" />
           </colgroup>
@@ -116,11 +117,12 @@ export function PoTrackingList({ data, report, today, canManage }: {
               <th scope="col">ETA</th>
               <th scope="col">สถานะ</th>
               <th scope="col">Project code</th>
+              {data.priceVisible && <th scope="col" className="po-num">ราคาต่อหน่วย</th>}
               {data.priceVisible && <th scope="col" className="po-num">มูลค่า PO</th>}
               <th scope="col"><span className="po-sr-only">เปิดรายละเอียด</span></th>
             </tr></thead>
             <tbody>
-              {data.rows.length === 0 ? <tr><td colSpan={12 + Number(data.priceVisible)} className="po-table-empty"><EmptyState title="ไม่พบรายการ PO" description="ลองปรับคำค้นหาหรือตัวกรอง แล้วค้นหาอีกครั้ง" /></td></tr> : data.rows.map((line) => {
+              {data.rows.length === 0 ? <tr><td colSpan={data.priceVisible ? 14 : 12} className="po-table-empty"><EmptyState title="ไม่พบรายการ PO" description="ลองปรับคำค้นหาหรือตัวกรอง แล้วค้นหาอีกครั้ง" /></td></tr> : data.rows.map((line) => {
                 const overdue = Boolean(line.etaDate && line.etaDate < today && line.totals.outstanding && Number(line.totals.outstanding) > 0);
                 return <tr key={line.id}>
                   <td><input type="checkbox" aria-label={`เลือก PO ${line.poNumber} ${line.materialCode}`} checked={selection.has(line.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(line.id)) next.delete(line.id); else next.add(line.id); return next; })}/></td>
@@ -134,6 +136,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
                   <td className="po-eta">{line.etaDate ? <>{formatIsoDate(line.etaDate)}{overdue && <StatusBadge label="เลย ETA" tone="danger" />}</> : line.etaText || <span className="po-muted">—</span>}</td>
                   <td><StatusBadge label={poDeliveryLabels[line.totals.delivery]} tone={deliveryTone[line.totals.delivery]} />{line.status !== "open" && <small className="po-sub">{poStatusLabels[line.status]}</small>}</td>
                   <td>{line.orderCode || <span className="po-muted">—</span>}</td>
+                  {data.priceVisible && <td className="po-num">{formatAmount(line.unitPrice)}</td>}
                   {data.priceVisible && <td className="po-num">{formatAmount(line.poAmount)}</td>}
                   <td><Link className="po-link" href={`/po-tracking/${line.id}`} aria-label={`เปิดรายละเอียด ${line.poNumber} ${line.materialCode}`}>เปิด</Link></td>
                 </tr>;

@@ -56,13 +56,12 @@ describe("ModuleNav accordion", () => {
 describe("duct-rental sidebar section", () => {
   beforeEach(() => { activeSection.value = "/work"; });
 
-  it("lists exactly two children: เช่าท่อร้อยสาย and พาดสายสื่อสาร", () => {
+  it("lists the four consolidated duct destinations", () => {
     const html = renderToStaticMarkup(<ModuleNav allowedModuleIds={["duct-rental"]} workNavigation={[]} />);
     expect(html).toContain("เช่าท่อร้อยสาย");
     expect(html).toContain("พาดสายสื่อสาร");
-    expect(html).not.toContain("ต่อสัญญา");
-    expect(html).not.toContain("ยกเลิกการใช้ท่อ");
-    expect(html).not.toContain("ติดตามต่อสัญญาและยกเลิก");
+    expect(html).toContain("ติดตามงานต่อสัญญาและยกเลิก");
+    expect(html).toContain("ศูนย์ดาวน์โหลด");
   });
 
   it("activates the เช่าท่อร้อยสาย child for /duct-rental and sub-routes", () => {
@@ -82,11 +81,14 @@ describe("duct-rental sidebar section", () => {
     expect(html).toContain('aria-current="page" href="/duct-rental/communication-cable"');
   });
 
-  it("does not render renewal/cancellation/tracking as sidebar children", () => {
-    const html = renderToStaticMarkup(<ModuleNav allowedModuleIds={["duct-rental"]} workNavigation={[]} />);
-    expect(html).not.toContain("ต่อสัญญา");
-    expect(html).not.toContain("ยกเลิกการใช้ท่อ");
-    expect(html).not.toContain("ติดตามต่อสัญญาและยกเลิก");
+  it("activates the tracking and download children on their routes", () => {
+    activeSection.value = "/duct-rental/tracking";
+    let html = renderToStaticMarkup(<ModuleNav allowedModuleIds={["duct-rental"]} workNavigation={[]} />);
+    expect(html).toContain('aria-current="page" href="/duct-rental/tracking"');
+
+    activeSection.value = "/duct-rental/downloads";
+    html = renderToStaticMarkup(<ModuleNav allowedModuleIds={["duct-rental"]} workNavigation={[]} />);
+    expect(html).toContain('aria-current="page" href="/duct-rental/downloads"');
   });
 });
 

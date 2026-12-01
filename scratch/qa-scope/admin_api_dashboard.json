@@ -1,0 +1,7 @@
+{
+ "status": 401,
+ "method": "GET",
+ "path": "/api/dashboard",
+ "role": "admin",
+ "body": "{\"code\":\"AUTHENTICATION_REQUIRED\",\"error\":\"Authentication required\"}"
+}

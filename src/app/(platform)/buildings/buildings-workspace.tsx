@@ -246,9 +246,9 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
   function reset() { setQuery(""); setFilters(emptyFilters); setFocused(false); searchRef.current?.focus(); }
 
   return <section className="permission-workspace" data-ui-screen="buildings" data-view={view} aria-label="จัดการข้อมูลอาคาร">
-    <header className="permission-toolbar permission-overview-toolbar">
-      <PageHeader parent={{ label: "ภาพรวม", href: "/" }} breadcrumbMode="hidden" title="ข้อมูลอาคาร" description="ค้นหาอาคาร ตรวจสอบตำแหน่ง ค่าใช้จ่าย ใบเสนอราคา และเอกสารภายใน" />
-      <div className="permission-commandbar" aria-label="เครื่องมือข้อมูลอาคาร">
+    <div className="permission-toolbar permission-overview-toolbar">
+      <PageHeader parent={{ label: "ภาพรวม", href: "/" }} breadcrumbMode="hidden" title="ข้อมูลอาคาร" description="ค้นหาอาคาร ตรวจสอบตำแหน่ง ค่าใช้จ่าย ใบเสนอราคา และเอกสารภายใน" actions={
+        <div className="permission-commandbar" aria-label="เครื่องมือข้อมูลอาคาร">
         <div className="permission-search-actions ui-form-controls">
           <div className="permission-search">
             <span aria-hidden="true">⌕</span><input id={SEARCH_INPUT_ID} ref={searchRef} role="combobox" aria-expanded={searchOpen} aria-haspopup="listbox" aria-controls={searchOpen ? SEARCH_LISTBOX_ID : undefined} aria-activedescendant={activeSearchId} value={query} onChange={(event) => { setQuery(event.target.value.slice(0, 120)); setSuggestionIndex(-1); }} onFocus={() => setFocused(true)} onKeyDown={searchKeyDown}
@@ -260,8 +260,9 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
         <button type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
         <div className="permission-view-toggle" role="group" aria-label="สลับมุมมอง"><button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>รายการ</button><button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>แผนที่</button></div>
         {canCreate && <Link className="btn-primary permission-create-action" href="/buildings/new">เพิ่มอาคาร</Link>}
-      </div>
-    </header>
+        </div>
+      } />
+    </div>
     <details className="permission-overview-summary">
       <summary>
         <strong>สรุปอาคาร</strong>

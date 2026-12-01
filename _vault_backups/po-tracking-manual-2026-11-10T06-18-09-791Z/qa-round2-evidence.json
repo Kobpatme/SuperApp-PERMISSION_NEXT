@@ -1,0 +1,78 @@
+{
+  "round": 2,
+  "scope": "PO manual create/edit + identifier reconciliation, local staging only",
+  "reconciledBugs": [
+    {
+      "id": "identifier-decimal-normalization",
+      "before": "vendorCode '01128119' compared equal to '1128119' in reconcileSource",
+      "fix": "numeric normalization limited to orderedQty/initialReceivedQty/unitPrice/poAmount/stockQty/sourceOutstandingQty; identifiers compared as exact trimmed strings",
+      "tests": [
+        "scripts/po-tracking-import-unit.test.mjs: treats identifiers as exact strings and never strips leading zeros",
+        "scripts/po-tracking-import-unit.test.mjs: still reconciles numeric totals with different decimal scale"
+      ]
+    },
+    {
+      "id": "no-manual-po-workflow",
+      "before": "0063 required import_run_id/source_id/source_row_number and the guard trigger allowed insertion only for imported lines",
+      "fix": "0065 additive migration adds origin, nullable lineage for manual lines, manual master-data editing guard, unit/quantity receipt guards; service/actions/UI create and edit manual POs",
+      "tests": [
+        "src/modules/po-tracking/service.integration.test.ts: manual multi-line create + full lineage preservation",
+        "src/modules/po-tracking/service.integration.test.ts: manual receipt + over-receipt + unit lock",
+        "src/modules/po-tracking/service.integration.test.ts: manual master-data edit + optimistic version",
+        "src/modules/po-tracking/service.integration.test.ts: imported immutability through manual editor and SQL",
+        "src/modules/po-tracking/service.integration.test.ts: permission denial without manage+price grants"
+      ]
+    }
+  ],
+  "staging": {
+    "database": "permission_superapp_staging_20261104_1157",
+    "migrationApplied": "0065_po_tracking_manual.sql",
+    "poLines": 237,
+    "importedLines": 237,
+    "manualLines": 0,
+    "sourceImportRows": 237,
+    "poTrackingPermissions": 7,
+    "rowLevelPolicies": 6,
+    "triggerCount": 2
+  },
+  "reconciliation": {
+    "ok": true,
+    "sourceRows": 237,
+    "parsedRows": 237,
+    "storedRows": 237,
+    "rawRows": 237,
+    "lineageChecked": true,
+    "problems": 0,
+    "incompleteStored": 125,
+    "anomalyRecords": 208,
+    "activeReceipts": 0
+  },
+  "tests": {
+    "nodeImportAndLedger": "20 passed",
+    "vitestDomainFormsPresentation": "18 passed",
+    "integrationClone": "12 passed",
+    "typecheck": "passed",
+    "eslintChangedFolders": "passed",
+    "nextBuild": "passed (/po-tracking/new compiled)"
+  },
+  "ui": {
+    "loginPage": "HTTP 200",
+    "unauthenticatedPoTracking": "HTTP 307 to login",
+    "liveClickThrough": "blocked by login; no saved browser-vault login and no bypass attempted",
+    "serverRenderedEvidence": "ManualPoForm renders PO header, line-0 fields, add-line and create buttons; list create link only with manage+price grants"
+  },
+  "backup": {
+    "directory": "_vault_backups/po-tracking-manual-2026-11-10T06-18-09-791Z",
+    "file": "staging-before-0065.dump",
+    "uniqueNewBackup": true,
+    "pruning": "none"
+  },
+  "unresolvedRisk": {
+    "migrationGap": [
+      "0060_platform_admin_full_system_access.sql",
+      "0061_duct_policy_worker_membership_guard.sql",
+      "0062_duct_policy_worker_runtime_guard.sql"
+    ],
+    "note": "Security migrations deliberately not applied; 0065 was applied with an explicit --accept-known-gap for exactly these three files. The gap and its security risk remain open."
+  }
+}

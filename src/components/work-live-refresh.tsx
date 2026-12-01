@@ -3,12 +3,11 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { createLiveRefreshLoop, liveRefreshTiming } from "@/lib/live-refresh";
 import { workMutationEvent } from "@/lib/work-mutation-signal";
-import { RefreshButton } from "@/components/workspace-feedback";
 
 export function WorkLiveRefresh({ initialUpdatedAt }: { initialUpdatedAt: string }) {
   const router = useRouter(), pathname = usePathname();
   const [pending, startTransition] = useTransition();
-  const [updatedAt, setUpdatedAt] = useState(initialUpdatedAt);
+  const [, setUpdatedAt] = useState(initialUpdatedAt);
   const completion = useRef<{ resolve: () => void; reject: () => void } | null>(null);
   const transitionPending = useRef(false);
   const coordinator = useRef<ReturnType<typeof createLiveRefreshLoop> | null>(null);
@@ -54,7 +53,5 @@ export function WorkLiveRefresh({ initialUpdatedAt }: { initialUpdatedAt: string
       document.removeEventListener("close", closed, true); document.removeEventListener("visibilitychange", resume);
       window.removeEventListener("online", resume); window.removeEventListener(workMutationEvent, mutation); };
   }, [enabled, pathname, router]);
-  if (!enabled) return null;
-  const latestUpdatedAt = initialUpdatedAt > updatedAt ? initialUpdatedAt : updatedAt;
-  return <div className="work-live-refresh"><small>อัปเดตล่าสุด <time dateTime={latestUpdatedAt}>{new Date(latestUpdatedAt).toLocaleTimeString("th-TH", { timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit" })}</time></small><RefreshButton onRefresh={() => coordinator.current?.request()} refreshPending={pending} /></div>;
+  return null;
 }

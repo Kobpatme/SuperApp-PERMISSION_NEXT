@@ -1,0 +1,7 @@
+{
+ "status": 401,
+ "method": "GET",
+ "path": "/api/buildings/list",
+ "role": "admin",
+ "body": "{\"code\":\"AUTHENTICATION_REQUIRED\",\"error\":\"Authentication required\"}"
+}

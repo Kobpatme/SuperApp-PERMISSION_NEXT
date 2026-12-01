@@ -25,12 +25,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <>
       <MyTasksWorkspace
         key={JSON.stringify(data.filters)}
-        filters={<WorkFiltersForm filters={data.filters} model={data.model} appearance="workspace" />}
+        filters={<WorkFiltersForm filters={data.filters} model={data.model} appearance="workspace" compact />}
         model={data.model}
         subject={data.access.subject}
         userId={data.access.userId}
         canCreate={data.access.permissions.includes("work.task.create")}
-        savedViewsEnabled
         bulkCapabilities={{ copy: data.access.permissions.includes("work.task.update") }}
       />
       {Number(model.total ?? 0) === 0 && <p role="status">ยังไม่มีงานที่ตรงกับเงื่อนไข</p>}

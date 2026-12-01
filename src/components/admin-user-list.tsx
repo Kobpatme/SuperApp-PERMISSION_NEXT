@@ -10,12 +10,15 @@ import {
   type KeyboardEvent,
 } from "react";
 import {
+  createUserAction,
   grantManualAccess,
   revokeManualAccess,
   revokeUserSessionsAction,
+  setUserStatusAction,
   updateUserAccessAction,
   type AdminActionState,
 } from "@/app/(platform)/admin/actions";
+import { AdminActionForm } from "@/components/admin-action-form";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { diffFields, type AdminFieldDiff } from "@/lib/admin-form-diff";
@@ -1325,6 +1328,8 @@ export function AdminUserList(p: AdminUserListProps) {
     [status, setStatus] = useState("all"),
     [selected, setSelected] = useState<string | null>(p.selectedUserId ?? null),
     [open, setOpen] = useState(false);
+  const [createState, createUser, creating] = useActionState(createUserAction, initial),
+    [statusState, setUserStatus, changingStatus] = useActionState(setUserStatusAction, initial);
   const visible = useMemo(
       () => filterAdminUsers(p.users, p.teams, query, status),
       [p.users, p.teams, query, status],
@@ -1341,6 +1346,7 @@ export function AdminUserList(p: AdminUserListProps) {
             </span>
             <p>เลือกคน กำหนดงานที่รับผิดชอบ แล้วทบทวนสิทธิ์ก่อนบันทึก</p>
           </div>
+          {p.canManageUsers && <details className="admin-create-disclosure admin-user-create"><summary>เพิ่มผู้ใช้</summary><AdminActionForm action={createUser} resetOnSuccess={createState.ok} className="admin-form admin-create-row"><label>ชื่อที่แสดง<input name="displayName" required minLength={2} /></label><label>อีเมล<input name="email" type="email" required /></label><label>รหัสพนักงาน<input name="employeeCode" /></label><label>ตําแหน่ง<select name="positionId" required><option value="">เลือกตําแหน่ง</option>{p.positions.map((position) => <option key={position.id} value={position.id}>{position.name} · {position.roleName}</option>)}</select></label><label>ทีมหลัก<select name="teamId"><option value="">ไม่กําหนดทีม</option>{p.teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label><label>รหัสผ่านชั่วคราว<input name="password" type="password" minLength={12} autoComplete="new-password" required /></label><label>เหตุผล เมื่อเพิ่มผู้ดูแลระบบสูงสุด<input name="reason" maxLength={500} /></label><label>ยืนยันอีเมล เมื่อเพิ่มผู้ดูแลระบบสูงสุด<input name="confirmEmail" type="email" maxLength={254} /></label><Button type="submit" variant="primary" disabled={creating || !p.positions.length}>{creating ? "กําลังเพิ่ม…" : "เพิ่มผู้ใช้"}</Button><Result state={createState} /></AdminActionForm></details>}
         </header>
         <div className="admin-user-list-toolbar">
           <label>
@@ -1401,7 +1407,7 @@ export function AdminUserList(p: AdminUserListProps) {
                     </td>
                     <td>
                       {p.canManageUsers ? (
-                        <Button
+                        <div className="admin-user-row-actions"><Button
                           type="button"
                           variant="secondary"
                           onClick={() => {
@@ -1410,7 +1416,7 @@ export function AdminUserList(p: AdminUserListProps) {
                           }}
                         >
                           จัดการสิทธิ์ {u.displayName ?? u.email}
-                        </Button>
+                        </Button><AdminActionForm action={setUserStatus} confirmation={u.status === "active" ? { title: "ปิดใช้งานบัญชี", consequence: `บัญชี ${u.email} จะเข้าใช้งานไม่ได้และทุกเซสชันจะถูกยกเลิก`, label: "ปิดใช้งานบัญชี" } : undefined}><input type="hidden" name="userId" value={u.id} /><input type="hidden" name="status" value={u.status === "active" ? "inactive" : "active"} /><Button type="submit" variant={u.status === "active" ? "danger" : "secondary"} disabled={changingStatus}>{u.status === "active" ? "ปิดใช้งานบัญชี" : "เปิดใช้งานอีกครั้ง"}</Button></AdminActionForm></div>
                       ) : (
                         "ดูข้อมูลเท่านั้น"
                       )}
@@ -1435,6 +1441,7 @@ export function AdminUserList(p: AdminUserListProps) {
             </Button>
           </div>
         )}
+        <Result state={statusState} />
         <footer className="admin-user-list-footer">
           <span>
             แสดง {visible.length} จาก {p.users.length} บัญชี

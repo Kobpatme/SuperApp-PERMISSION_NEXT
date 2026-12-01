@@ -27,6 +27,7 @@ const mocks = vi.hoisted(() => ({
   audits: [] as Audit[],
   revokes: [] as { userId: string; reason: string }[],
   returning: [] as Row[],
+  events: [] as { kind: string; table?: string; sql?: string; params?: unknown[] }[],
   access: null as unknown,
 }));
 
@@ -77,6 +78,7 @@ class QueryBuilder implements PromiseLike<Row[]> {
 
   private settle(): Row[] {
     if (this.kind === "select") {
+      mocks.events.push({ kind: "select", table: this.table });
       const step = mocks.script[mocks.cursor];
       mocks.cursor += 1;
       if (!step) throw new Error(`unexpected select #${mocks.cursor}`);
@@ -84,6 +86,8 @@ class QueryBuilder implements PromiseLike<Row[]> {
       return step.rows;
     }
     mocks.writes.push({ kind: this.kind, table: this.table, values: this.valuesToWrite, where: this.whereClause ?? this.statement });
+    const query = this.kind === "execute" ? sqlQuery(this.statement) : undefined;
+    mocks.events.push({ kind: this.kind, table: this.table, sql: query?.sql, params: query?.params });
     return this.kind === "insert" ? mocks.returning : [];
   }
 
@@ -106,6 +110,7 @@ function install(script: SelectStep[]) {
   mocks.audits = [];
   mocks.revokes = [];
   mocks.returning = [];
+  mocks.events = [];
   mocks.db = {
     select: () => new QueryBuilder("select"),
     insert: (table: Table) => new QueryBuilder("insert", table),
@@ -144,7 +149,11 @@ function rejectedAudits(action: string) {
 }
 
 function sqlText(where: unknown) {
-  return new PgDialect().sqlToQuery(where as SQL).sql;
+  return sqlQuery(where).sql;
+}
+
+function sqlQuery(where: unknown) {
+  return new PgDialect().sqlToQuery(where as SQL);
 }
 
 const ACTOR_ID = "11111111-1111-4111-8111-111111111111";
@@ -265,6 +274,7 @@ describe("F2: platform_admin cannot be reached through a position or a new accou
       { table: "user_role_assignments", rows: [{ id: "assignment-old", userId: TARGET_ID, roleId: OTHER_ROLE_ID,
         source: "position", roleCode: "operations_manager" }] },
       { table: "position_selected_teams", rows: [] },
+      { table: "positions", rows: [{ id: POSITION_ID }] },
     ]);
     mocks.returning = [{ id: "assignment-new" }];
     const result = await updatePositionAction({ ok: false, message: "" }, form({
@@ -310,6 +320,7 @@ describe("A1: a position's platform_admin revocation actually expires the holder
     { table: "user_role_assignments", rows: [{ id: "assignment-root", userId: TARGET_ID, roleId: ROLE_ID,
       source: "position", roleCode: "platform_admin" }, ...extraAssignments] },
     { table: "position_selected_teams", rows: [] },
+    { table: "positions", rows: [{ id: POSITION_ID }] },
   ];
 
   it("expires every live assignment carrying the old role inside the same transaction", async () => {
@@ -460,6 +471,7 @@ describe("manual role assignments", () => {
       { table: "role_permissions", rows: [{ code: "work.task.read" }] },
       { table: "teams", rows: [{ id: TEAM_ID }] },
       { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test" }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
     ]);
     mocks.returning = [{ id: ASSIGNMENT_ID }];
     const result = await grantManualAccess({ ok: false, message: "" }, form({
@@ -522,6 +534,7 @@ describe("F3: changing position access preserves independent grants", () => {
         { id: "assignment-approved", source: "access_request", roleId: ROLE_ID },
         { id: "assignment-manual", source: "manual", roleId: OTHER_ROLE_ID },
       ] },
+      { table: "positions", rows: [{ id: POSITION_ID }] },
       { table: "position_selected_teams", rows: [] },
     ]);
     mocks.returning = [{ id: "assignment-new" }];
@@ -717,7 +730,8 @@ describe("A4: TEAM scope follows team identity", () => {
         capability: "work.task.read", grantPermission: null, scopeType: "TEAM", teamId: TEAM_ID }] },
       { table: "user_role_assignments", rows: [{ permissionCode: null, scopeType: "TEAM", selectedTeamId: null }] },
       { table: "user_role_assignments", rows: [] },
-      { table: "position_selected_teams", rows: [] },
+      { table: "positions", rows: [{ id: POSITION_ID }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
     ]);
     const result = await updateUserAccessAction({ ok: false, message: "" }, form({
       userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
@@ -802,6 +816,294 @@ describe("F5/F8: the reserved role code cannot be taken", () => {
   });
 });
 
+describe("B security: position archive and restore boundaries", () => {
+  it("restores an archived position and records the state transition", async () => {
+    const { restorePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")], isPlatformAdmin: true });
+    const archived = { id: POSITION_ID, code: "ops", name: "Ops", roleId: ROLE_ID, scopeType: "OWN", isActive: false };
+    install([
+      { table: "positions", rows: [archived] },
+      { table: "roles", rows: [{ code: "operations_manager" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+
+    const result = await restorePositionAction({ ok: false, message: "" }, form({ positionId: POSITION_ID }));
+
+    expect(result).toMatchObject({ ok: true, message: expect.stringContaining("เปิดใช้งานตําแหน่ง Ops") });
+    expect(mocks.writes.find((write) => write.kind === "update" && write.table === "positions")?.values)
+      .toMatchObject({ isActive: true, updatedAt: expect.any(Date) });
+    expect(mocks.audits.find((audit) => audit.action === "position.reactivate")).toMatchObject({
+      entityId: POSITION_ID,
+      before: archived,
+      after: { ...archived, isActive: true },
+    });
+  });
+
+  it("denies restoration when the actor cannot contain the position role", async () => {
+    const { restorePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, code: "ops", name: "Ops", roleId: ROLE_ID, scopeType: "OWN", isActive: false }] },
+      { table: "roles", rows: [{ code: "ops_manager" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+    ]);
+
+    const result = await restorePositionAction({ ok: false, message: "" }, form({ positionId: POSITION_ID }));
+
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ความสามารถ");
+    expect(rejectedAudits("position.reactivate")[0].metadata).toMatchObject({ reasonCode: "ROLE_NOT_CONTAINED" });
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "positions")).toBe(false);
+  });
+
+  it("rejects account reactivation when its assigned position is archived", async () => {
+    const { setUserStatusAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, positionId: POSITION_ID, status: "inactive" }] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "positions", rows: [] },
+    ]);
+
+    const result = await setUserStatusAction({ ok: false, message: "" }, form({ userId: TARGET_ID, status: "active" }));
+
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ตําแหน่งถูกปิดใช้งานหรือไม่มีอยู่");
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "profiles")).toBe(false);
+    const lock = mocks.events.findIndex((event) => event.kind === "execute" && event.sql?.includes("pg_advisory_xact_lock"));
+    const statusRead = mocks.events.findIndex((event, index) => index > lock && event.kind === "select" && event.table === "positions");
+    expect(lock).toBeGreaterThanOrEqual(0);
+    expect(statusRead).toBeGreaterThan(lock);
+  });
+
+  it("rechecks position status under the shared lock before a concurrent account creation writes", async () => {
+    const { createUserAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL"), grant("work.task.read", "OWN")] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "OWN", isActive: true }] },
+      { table: "roles", rows: [{ code: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      // Simulates archive winning the same advisory lock after the preflight read.
+      { table: "positions", rows: [] },
+    ]);
+
+    const result = await createUserAction({ ok: false, message: "" }, form({
+      displayName: "Concurrent User", email: "concurrent@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: "", password: VALID_PASSWORD,
+    }));
+
+    expect(result.ok).toBe(false);
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "profiles")).toBe(false);
+    const lock = mocks.events.findIndex((event) => event.kind === "execute" && event.sql?.includes("pg_advisory_xact_lock"));
+    const statusRead = mocks.events.findIndex((event, index) => index > lock && event.kind === "select" && event.table === "positions");
+    expect(lock).toBeGreaterThanOrEqual(0);
+    expect(statusRead).toBeGreaterThan(lock);
+  });
+
+  it("all active-holder writers use the archive position lock protocol", () => {
+    const source = readFileSync(join(process.cwd(), "src/app/(platform)/admin/actions.ts"), "utf8");
+    const actions = ["createUserAction", "updateUserAccessAction", "setUserStatusAction"];
+    for (const [index, action] of actions.entries()) {
+      const start = source.indexOf(`export async function ${action}`);
+      const end = index + 1 < actions.length
+        ? source.indexOf(`export async function ${actions[index + 1]}`, start)
+        : source.indexOf("export async function resetPasswordAction", start);
+      const body = source.slice(start, end > start ? end : undefined);
+      expect(body, `${action} takes the shared advisory lock`).toContain("pg_advisory_xact_lock(hashtextextended");
+      expect(body, `${action} rechecks active position under the lock`).toContain("eq(positions.isActive, true)");
+    }
+  });
+
+  it("refuses to archive a position while an active user still holds it", async () => {
+    const { archivePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")] });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, name: "Ops", isActive: true }] },
+      { table: "profiles", rows: [{ id: TARGET_ID }] },
+    ]);
+
+    const result = await archivePositionAction({ ok: false, message: "" }, form({ positionId: POSITION_ID }));
+
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ยังมีผู้ใช้ที่ใช้งานอยู่");
+    const lock = mocks.events.findIndex((event) => event.kind === "execute" && event.sql?.includes("pg_advisory_xact_lock"));
+    const holderRead = mocks.events.findIndex((event, index) => index > lock && event.kind === "select" && event.table === "profiles");
+    expect(lock).toBeGreaterThanOrEqual(0);
+    expect(holderRead).toBeGreaterThan(lock);
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "positions")).toBe(false);
+  });
+
+  it("archives a position when it has no active users", async () => {
+    const { archivePositionAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.position.manage", "ALL")] });
+    const active = { id: POSITION_ID, code: "ops", name: "Ops", roleId: ROLE_ID, scopeType: "OWN", isActive: true };
+    install([
+      { table: "positions", rows: [active] },
+      { table: "profiles", rows: [] },
+    ]);
+
+    const result = await archivePositionAction({ ok: false, message: "" }, form({ positionId: POSITION_ID }));
+
+    expect(result).toMatchObject({ ok: true, message: expect.stringContaining("ปิดใช้งานตําแหน่ง Ops") });
+    expect(mocks.writes.find((write) => write.kind === "update" && write.table === "positions")?.values)
+      .toMatchObject({ isActive: false, updatedAt: expect.any(Date) });
+    expect(mocks.audits.find((audit) => audit.action === "position.deactivate")).toMatchObject({
+      entityId: POSITION_ID,
+      before: active,
+      after: { ...active, isActive: false },
+    });
+  });
+});
+
+describe("B security: team archive concurrency", () => {
+  it("restores an archived team and records the state transition", async () => {
+    const { restoreTeamAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.team.manage", "ALL")] });
+    const archived = { id: TEAM_ID, code: "ops", name: "Ops", isActive: false };
+    install([{ table: "teams", rows: [archived] }]);
+
+    const result = await restoreTeamAction({ ok: false, message: "" }, form({ teamId: TEAM_ID }));
+
+    expect(result).toMatchObject({ ok: true, message: expect.stringContaining("เปิดใช้งานทีม Ops") });
+    expect(mocks.writes.find((write) => write.kind === "update" && write.table === "teams")?.values)
+      .toMatchObject({ isActive: true, updatedAt: expect.any(Date) });
+    expect(mocks.audits.find((audit) => audit.action === "team.reactivate")).toMatchObject({
+      entityId: TEAM_ID,
+      before: archived,
+      after: { ...archived, isActive: true },
+    });
+  });
+
+  it("locks before checking references and refuses archive when a concurrent member exists", async () => {
+    const { deleteTeamAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.team.manage", "ALL")] });
+    install([
+      { table: "teams", rows: [{ id: TEAM_ID, code: "ops", name: "Ops", isActive: true }] },
+      { table: "user_teams", rows: [{ userId: TARGET_ID }] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+
+    const result = await deleteTeamAction({ ok: false, message: "" }, form({ teamId: TEAM_ID }));
+
+    expect(result.ok).toBe(false);
+    const lock = mocks.events.findIndex((event) => event.kind === "execute" && event.sql?.includes("pg_advisory_xact_lock"));
+    const memberRead = mocks.events.findIndex((event, index) => index > lock && event.kind === "select" && event.table === "user_teams");
+    expect(lock).toBeGreaterThanOrEqual(0);
+    expect(memberRead).toBeGreaterThan(lock);
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "teams")).toBe(false);
+  });
+
+  it("soft archives only after locked membership and active-assignment checks", async () => {
+    const { deleteTeamAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.team.manage", "ALL")] });
+    install([
+      { table: "teams", rows: [{ id: TEAM_ID, code: "ops", name: "Ops", isActive: true }] },
+      { table: "user_teams", rows: [] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+
+    const result = await deleteTeamAction({ ok: false, message: "" }, form({ teamId: TEAM_ID }));
+
+    expect(result.ok).toBe(true);
+    const teamWrite = mocks.writes.find((write) => write.kind === "update" && write.table === "teams");
+    expect(teamWrite?.values).toMatchObject({ isActive: false });
+    expect(mocks.writes.some((write) => write.kind === "delete" && write.table === "teams")).toBe(false);
+    expect(mocks.audits.find((audit) => audit.action === "team.deactivate")?.metadata)
+      .toMatchObject({ deletionMode: "soft", historyPreserved: true });
+  });
+
+  it("refuses archive when an active assignment references the team through a selected-team grant", async () => {
+    const { deleteTeamAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.team.manage", "ALL")] });
+    install([
+      { table: "teams", rows: [{ id: TEAM_ID, code: "ops", name: "Ops", isActive: true }] },
+      { table: "user_teams", rows: [] },
+      { table: "user_role_assignments", rows: [{ id: "assignment-selected-team" }] },
+      { table: "position_selected_teams", rows: [] },
+    ]);
+
+    const result = await deleteTeamAction({ ok: false, message: "" }, form({ teamId: TEAM_ID }));
+
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ยังลบทีม Ops ไม่ได้");
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "teams")).toBe(false);
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "audit_logs")).toBe(false);
+  });
+
+  it("createUserAction locks the sorted unique union of primary and position-selected teams before rejecting an inactive team", async () => {
+    const { createUserAction } = await import("./actions");
+    const earlierTeamId = "00000000-0000-4000-8000-000000000001";
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "SELECTED_TEAMS", isActive: true }] },
+      { table: "roles", rows: [{ code: "viewer" }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "position_selected_teams", rows: [{ teamId: TEAM_ID }, { teamId: earlierTeamId }, { teamId: TEAM_ID }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+      { table: "positions", rows: [{ id: POSITION_ID }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+    ]);
+
+    const result = await createUserAction({ ok: false, message: "" }, form({
+      displayName: "Concurrent User", email: "concurrent-teams@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: TEAM_ID, password: VALID_PASSWORD,
+    }));
+
+    expect(result).toMatchObject({ ok: false, message: expect.stringContaining("ทีมหลักหรือทีมในขอบเขตถูกปิดใช้งาน") });
+    const teamLocks = mocks.events.filter((event) => event.kind === "execute" && event.sql?.includes("hashtextextended") && event.sql.includes(", 1)"));
+    expect(teamLocks.map((event) => event.params?.[0])).toEqual([earlierTeamId, TEAM_ID]);
+    const lastLock = mocks.events.lastIndexOf(teamLocks.at(-1)!);
+    expect(mocks.events.findIndex((event, index) => index > lastLock && event.kind === "select" && event.table === "teams")).toBeGreaterThan(lastLock);
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "profiles")).toBe(false);
+  });
+
+  it("updateUserAccessAction locks primary, selected-team, and capability-override references before rejecting an inactive team", async () => {
+    const { updateUserAccessAction } = await import("./actions");
+    const earlierTeamId = "00000000-0000-4000-8000-000000000001";
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "positions", rows: [{ id: POSITION_ID, roleId: ROLE_ID, scopeType: "SELECTED_TEAMS", roleCode: "viewer" }] },
+      { table: "position_selected_teams", rows: [{ teamId: TEAM_ID }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+      { table: "teams", rows: [{ id: TEAM_ID }, { id: earlierTeamId }] },
+      { table: "role_permissions", rows: [{ code: "work.task.read" }] },
+      { table: "profiles", rows: [{ email: "target@example.test", displayName: "Target", employeeCode: null, status: "active",
+        positionId: POSITION_ID, teamId: TEAM_ID, roleCode: "viewer", assignmentRoleId: ROLE_ID }] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "user_role_assignments", rows: [] },
+      { table: "positions", rows: [{ id: POSITION_ID }] },
+      { table: "teams", rows: [{ id: TEAM_ID }] },
+    ]);
+
+    const result = await updateUserAccessAction({ ok: false, message: "" }, form({
+      userId: TARGET_ID, displayName: "Target", email: "target@example.test", employeeCode: "", positionId: POSITION_ID,
+      teamId: TEAM_ID, status: "active", scopeType: "SELECTED_TEAMS", selectedTeamId: [TEAM_ID, earlierTeamId, TEAM_ID],
+      "capScope.work.task.read": "SELECTED_TEAMS",
+    }));
+
+    expect(result).toMatchObject({ ok: false, message: expect.stringContaining("ทีมหลักหรือทีมในขอบเขตถูกปิดใช้งาน") });
+    const teamLocks = mocks.events.filter((event) => event.kind === "execute" && event.sql?.includes("hashtextextended") && event.sql.includes(", 1)"));
+    expect(teamLocks.map((event) => event.params?.[0])).toEqual([earlierTeamId, TEAM_ID]);
+    const lastLock = mocks.events.lastIndexOf(teamLocks.at(-1)!);
+    expect(mocks.events.findIndex((event, index) => index > lastLock && event.kind === "select" && event.table === "teams")).toBeGreaterThan(lastLock);
+    expect(mocks.writes.some((write) => write.kind === "update" && write.table === "profiles")).toBe(false);
+  });
+
+  it("all in-file team membership and assignment writers use the archive lock protocol", () => {
+    const source = readFileSync(join(process.cwd(), "src/app/(platform)/admin/actions.ts"), "utf8");
+    for (const action of ["createUserAction", "grantManualAccess", "updateUserAccessAction"]) {
+      const start = source.indexOf(`export async function ${action}`);
+      const end = source.indexOf("\nexport async function ", start + 1);
+      const body = source.slice(start, end > start ? end : undefined);
+      expect(body, `${action} takes the team advisory lock`).toContain(", 1))");
+      expect(body, `${action} rechecks active teams after locking`).toContain("eq(teams.isActive, true)");
+    }
+  });
+});
+
 describe("F9: access-request approval guards", () => {
   function approverAccess(teamIds: string[] = []) {
     return actorAccess({ grants: [grant("core.access_request.approve", "ALL"), grant("work.task.read", "TEAM")], teamIds });
@@ -882,6 +1184,35 @@ describe("F9: access-request approval guards", () => {
     expect(result.ok).toBe(true);
     expect(mocks.writes.find((write) => write.kind === "insert" && write.table === "user_role_assignments")?.values)
       .toMatchObject({ teamId: TEAM_ID });
+  });
+
+  it("locks and rechecks the team before writing an approved assignment", async () => {
+    const { decideAccessRequestAction } = await import("./access-request-actions");
+    mocks.access = approverAccess([TEAM_ID]);
+    install([
+      { table: "access_requests", rows: [{ id: "request-concurrent", requesterId: TARGET_ID, moduleId: "work", status: "pending", reason: "need it" }] },
+      { table: "roles", rows: [{ id: ROLE_ID, code: "viewer", name: "Viewer" }] },
+      { table: "teams", rows: [] },
+    ]);
+
+    const result = await decideAccessRequestAction({ ok: false, message: "" }, form({
+      requestId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc", decision: "approve", roleId: ROLE_ID,
+      scopeType: "TEAM", teamId: TEAM_ID,
+    }));
+
+    expect(result).toMatchObject({ ok: false, message: "มีทีมที่เลือกไม่พร้อมใช้งาน" });
+    const lock = mocks.events.findIndex((event) => event.kind === "execute" && event.sql?.includes("pg_advisory_xact_lock"));
+    const statusRead = mocks.events.findIndex((event, index) => index > lock && event.kind === "select" && event.table === "teams");
+    expect(lock).toBeGreaterThanOrEqual(0);
+    expect(statusRead).toBeGreaterThan(lock);
+    expect(mocks.writes.some((write) => write.kind === "insert" && write.table === "user_role_assignments")).toBe(false);
+    expect(mocks.audits.some((audit) => audit.action === "access.request.approve")).toBe(false);
+  });
+
+  it("uses sorted unique team locks for multi-team approvals", () => {
+    const source = readFileSync(join(process.cwd(), "src/app/(platform)/admin/access-request-actions.ts"), "utf8");
+    expect(source).toContain("const lockedTeamIds = [...new Set(teamIdsToCheck)].sort()");
+    expect(source).toContain("pg_advisory_xact_lock(hashtextextended(${lockedTeamId}, 1))");
   });
 
   it("states the acting identity before writing an approved assignment", async () => {

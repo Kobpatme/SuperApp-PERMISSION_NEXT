@@ -10,6 +10,13 @@ function task(ownerId: string, status: string, weight: string, dueAt = "2026-10-
     jobCode: null, mainKpi: null, subKpi: null, note: null, version: 1 };
 }
 describe("personal work overview", () => {
+  it("uses full-scope counters beyond the visible task window only for the matching owner", () => {
+    const model = { tasks: [task("mine", "completed", "1")], generatedAt: now,
+      taskSummary: { ownerId: "mine", total: 620, queued: 200, blocked: 3, overdue: 203, completion: 50 } };
+    expect(personalWorkOverview(model, "mine")).toMatchObject({ total: 620, queued: 200, overdue: 203, completion: 50 });
+    expect(personalWorkOverview({ ...model, taskSummary: { ...model.taskSummary, ownerId: "other" } }, "mine"))
+      .toMatchObject({ total: 1, queued: 0, overdue: 0, completion: 100 });
+  });
   it("keeps counts and weighted progress personal when an administrator sees other owners", () => {
     const mine = [task("mine", "completed", "0.3"), task("mine", "queued", "0.1"), task("mine", "cancelled", "100")];
     const result = personalWorkOverview({ tasks: [...mine, task("other", "queued", "1000")], generatedAt: now }, "mine");

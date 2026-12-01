@@ -62,6 +62,18 @@ describe("BuildingsWorkspace rendered contract", () => {
     expect(render(true)).toContain("เพิ่มอาคาร");
   });
 
+  it("places the complete command bar in the page header action region", () => {
+    const html = render(true);
+    const pageHeader = html.match(/<header class="[^"]*page-heading[\s\S]*?<\/header>/)?.[0];
+    expect(pageHeader).toBeDefined();
+    expect(pageHeader).toContain("permission-commandbar");
+    expect(pageHeader).toContain('role="combobox"');
+    expect(pageHeader).toContain("permission-filter-toggle");
+    expect(pageHeader).toContain("permission-view-toggle");
+    expect(pageHeader).toContain('href="/buildings/new"');
+    expect(html.indexOf("permission-commandbar")).toBeLessThan(html.indexOf("permission-overview-summary"));
+  });
+
   it("renders server aggregate counts instead of counts from the loaded slice", () => {
     const html = renderToStaticMarkup(<BuildingsWorkspace
       buildings={[building]}
@@ -159,8 +171,10 @@ describe("BuildingsWorkspace rendered contract", () => {
   it("uses deterministic toolbar and row grids at desktop and mobile widths", () => {
     const presentation = readFileSync(new URL("./buildings-presentation.css", import.meta.url), "utf8");
     expect(presentation).not.toContain(".permission-filter-toggle { grid-column:1 / -1");
-    expect(presentation).toContain(".permission-commandbar { display:grid; grid-template-columns:minmax(240px,1fr) auto auto auto;");
+    expect(presentation).toMatch(/\.permission-overview-toolbar[^}]*\.page-heading-row[^}]*flex-wrap:nowrap/);
+    expect(presentation).toMatch(/\.permission-commandbar \{[^}]*grid-template-columns:minmax\(220px,1fr\) auto auto auto;[^}]*max-width:/);
     expect(presentation).toContain(".permission-overview-card { grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) auto;");
+    expect(presentation).toContain("@media(max-width:1100px)");
     expect(presentation).toContain("@media(max-width:640px)");
     expect(presentation).toContain(".permission-overview-card-actions { grid-column:1 / -1; grid-row:3; }");
   });

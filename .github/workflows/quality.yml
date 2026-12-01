@@ -19,7 +19,7 @@ jobs:
           POSTGRES_USER: ux_fixture
           POSTGRES_PASSWORD: ux_fixture_only
           POSTGRES_DB: postgres
-        ports: [5432:5432]
+        ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U ux_fixture -d postgres"
           --health-interval 10s --health-timeout 5s --health-retries 5
@@ -30,6 +30,7 @@ jobs:
       PARITY_TEST_DATABASE_URL: postgres://ux_fixture:ux_fixture_only@127.0.0.1:5432/permission_next_parity_test
       PO_TEST_DATABASE_URL: postgres://ux_fixture:ux_fixture_only@127.0.0.1:5432/permission_next_po_test
       PERMISSION_OUT_TEST_OPERATOR_URL: postgres://ux_fixture:ux_fixture_only@127.0.0.1:5432/postgres
+      KPI_TEST_OPERATOR_URL: postgres://ux_fixture:ux_fixture_only@127.0.0.1:5432/postgres
       TRUSTED_PROXY_COUNT: 0
     steps:
       - uses: actions/checkout@v4
@@ -47,6 +48,8 @@ jobs:
       - name: Check car booking acceptance grants (read-only)
         run: npm run check:car:grants -- --allow-missing-roles
       - run: npm run test:documents
+      - run: npm run test:kpi-worker
+      - run: npm run test:kpi-worker:db
       - run: npm run test:permission-out:db
       - name: Verify PO schema, receipts and reviewed Excel import on disposable databases
         run: |

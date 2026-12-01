@@ -1,5 +1,27 @@
 # Current implementation status
 
+## ปรับปรุงระบบตามผลตรวจ — รอบ 1 และรอบ 2 — 20/11/2569
+
+เจ้าของยืนยันว่าเครื่องนี้ไม่มี Docker จึงตรวจ production build/standalone และ PostgreSQL สังเคราะห์ด้วย binaries เดิมแทน ไม่ติดตั้ง infrastructure และไม่ใช้สถานะ container เป็นตัวหยุดงาน source; การทดสอบ container/Linux ยังไม่ได้ยืนยัน
+
+รอบ 1: แก้ Docker context ที่ขาด parser/type/fixtures, SQL tracking เช่าท่อให้เกินกำหนดทันทีตาม domain ที่อนุมัติ, Work/People ใช้ aggregate จากงานทั้งหมดใน scope และจัดคิวเร่งด่วนก่อน limit, เงินประกันอ่าน snapshot ครบก่อนจัดคิว, อาคารอ่าน keyset ต่อผ่านหน้าที่มีแต่ confirmed โดยรักษาสถานะตามอายุข้อมูล รายการ Work ยังจำกัด 500 แต่ตัวเลขสรุปไม่อิงจำนวนที่แสดง ไม่มีการเปลี่ยนสิทธิ์หรือจับคู่ข้อมูลจริง
+
+รอบ 2: ผูก activity/outbox ด้วย event UUID, เพิ่ม opt-in KPI worker รายเดือนเวลาไทยตามคำตอบเจ้าของ ใช้ immutable configured rules/decimal/เวอร์ชันจริง มี consumer receipts แยก, concurrent lock/dedupe/retry และ audit พร้อมคะแนนใน transaction เดียว ไม่แก้สถานะส่ง outbox ของ consumer อื่น เพิ่ม migration0073 สำหรับ NOLOGIN worker group และสิทธิ์เฉพาะ ไม่มี login/assignment หรือการเปิด worker ให้จริง; Core ยังคงอ่าน facts/snapshots อย่างเดียว เพิ่มตัวเลขคิวใน Admin ตาม `core.audit.read` และเชื่อมเหตุการณ์ native PO/Guarantee โดยไม่เปิด KPI eligibility หรือส่งอีเมลอัตโนมัติ ดู [ขอบเขตและวิธีรัน](operations/kpi-worker.md)
+
+หลักฐาน checkpoint: unit 6,775 ผ่าน/110 opt-in ข้าม; lint/typecheck/document ผ่าน; focused event/rollback 15 ผ่าน; PostgreSQL คลัสเตอร์ใหม่: Duct 26, Work scope/report/old urgent search 6, KPI worker 7 (รวม concurrent/month boundary/replay/rollback/denied privileges/retry), PO producer/rollback 1 และ Excel 9 ผ่าน PO legacy fixture cases อีก 13 ไม่ได้รันใน targeted synthetic invocation นี้ ไม่ใช่หลักฐาน real-data parity/UAT หรือ external CI production webpack build ในสำเนาแยกไม่มี env ผ่านหลังรอบ 2; standalone `/login` 200 และ `/api/health` 503 เมื่อไม่มี DB config ผ่าน
+
+Jev ใช้ health และ advisory risk; คำเตือนเรื่อง migration/สิทธิ์ไม่ใช่การอนุมัติลงระบบจริง การเปลี่ยนและตรวจ role เกิดเฉพาะฐานสังเคราะห์ ภาษี/การปัดเศษใบเสนอราคาสำหรับรอบ 3 จะใช้ค่าตั้งที่อนุมัติเท่านั้นตามคำตอบเจ้าของ ไม่ seed ค่าจริงเอง การย้อนกลับ runtime คือปิด worker และคืน source เฉพาะ diff นี้ คง audit/facts/queue/schema; ไม่มี production migration/deploy/commit/push
+
+## ปรับปรุงระบบตามผลตรวจ — ขั้น 1 Docker — 20/11/2569
+
+เริ่มจาก `94a95dc` บน branch `codex/system-improvements-round-1` ตามลำดับที่เจ้าของอนุมัติ แก้เฉพาะ Docker build context: เพิ่ม PO XLSX parser พร้อม type declaration และ synthetic fixtures ที่ source TypeScript tests import ใน builder/allowlist ไม่ลดการตรวจ TypeScript ไม่เปลี่ยน workflow สิทธิ์ ข้อมูล หรือฐานข้อมูล
+
+หลักฐานรอบนี้: `npm run test:deployment` ผ่าน 4 เคส; PO Excel domain ผ่าน 9 เคส; `npm test -- --maxWorkers=2` ผ่าน 6,759 เคส ข้าม 106; lint/typecheck/document test ผ่าน; `git diff --check` ผ่าน ชุดไฟล์ builder แยกใน `.data/docker-builder-check-20261120` ไม่มีไฟล์ env และใช้ installed dependencies ผ่าน junction: `npm run build -- --webpack` ผ่าน รวม TypeScript, prerender และ standalone tracing; พบ parser ใน compiled PO page จริง ก่อนเพิ่ม fixtures ชุดตรวจนี้ compile ได้แต่ TypeScript ล้มเหลวเพราะหา fixtures ไม่พบ
+
+**ขั้นนี้ยังไม่ผ่าน container acceptance:** `npm run test:docker` รันไม่ได้เพราะไม่พบ Docker CLI ส่วน default Turbopack ของชุดตรวจแยกปฏิเสธ junction ที่ชี้ออกนอก project root; webpack เป็นหลักฐาน build เพิ่มเติม ไม่ใช่ผลยืนยัน Docker/default Turbopack บน Linux ต่อมาเจ้าของยืนยันว่าเครื่องไม่มี Docker จึงใช้ standalone และฐาน PostgreSQL สังเคราะห์ตรวจงานตามลำดับต่อ ไม่ติดตั้ง infrastructure หรือเปลี่ยนข้อมูลภายนอก
+
+Jev health ผ่าน ใช้เฉพาะตรวจความพร้อม; การแก้ packaging ใช้หลักฐานจาก import, Docker context และ build โดยตรง ย้อนกลับได้ด้วยการคืน diff เฉพาะ `Dockerfile`/`.dockerignore` ของขั้นนี้ ไม่ต้อง rollback ฐานข้อมูล งานเดิมและไฟล์ untracked ของผู้ใช้คงอยู่
+
 ## Module loading feedback — 13/11/2569
 
 Shared page fallbacks now show a rotating ring over a translucent, theme-aware content veil with no visible loading text. Sidebar/brand links use Next.js `useLinkStatus`; search navigation uses a React transition, followed by the route fallback when streamed content is still pending. Feedback ends with the real pending state, leaves shell navigation available, and is suppressed during the dedicated login transition. The indicator retains an accessible Thai status label. Synthetic Next.js navigation checks held the RSC response before releasing a delayed destination and verified both pending-link and fallback indicators, cleanup, no visible text, and viewport bounds in Light/Dark at 1440/390 px. Typecheck, changed-component lint, CSS checks, 33 related unit tests and 10 login transition browser tests passed.

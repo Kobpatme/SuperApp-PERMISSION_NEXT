@@ -7,6 +7,7 @@ import { DepositEditor } from "@/components/deposit-editor";
 import { DepositTlWorkspace } from "@/components/deposit-tl-workspace";
 import DepositDetailPage from "@/app/(platform)/guarantees/[id]/page";
 import type { DepositItem } from "@/lib/deposit-v2-domain";
+vi.mock("@/lib/guarantee-building-link", () => ({ readGuaranteeBuildingLink: vi.fn(async () => null) }));
 
 vi.mock("next/link", () => ({ default: ({ href, children, ...props }: { href: string; children: ReactNode }) => <a href={href} {...props}>{children}</a> }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }), notFound: vi.fn() }));

@@ -81,17 +81,20 @@ describe("PO tracking presentation", () => {
     const body = html.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] ?? "";
 
     expect(html).toContain('<colgroup><col class="po-col-select"/><col class="po-col-po"/><col class="po-col-material-code"/><col class="po-col-material-detail"/>');
-    expect(html.match(/<col class=/g)).toHaveLength(13);
+    expect(html.match(/<col class=/g)).toHaveLength(14);
     expect(html).toContain('<th scope="col">รหัสวัสดุ</th><th scope="col">รายละเอียดวัสดุ</th>');
     expect(body.match(/<tr/g)).toHaveLength(materialRows.length);
     expect(body).toContain('<td class="po-material-code" title="UBAT-OUTDO12-40A">UBAT-OUTDO12-40A</td><td class="po-material-detail" title="Battery OUTDO 12V 40A">Battery OUTDO 12V 40A</td>');
-    expect(poTrackingCss).toMatch(/\.po-table\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*calc\(var\(--size-panel-min\)\s*\*\s*4\);[^}]*table-layout:\s*fixed;[^}]*\}/);
+    expect(html).toContain('<table class="ui-table po-table po-table-with-price">');
+    expect(poTrackingCss).toMatch(/\.po-table\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*1284px;[^}]*table-layout:\s*fixed;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-table-with-price\s*\{[^}]*min-width:\s*1508px;[^}]*\}/);
     expect(poTrackingCss).toMatch(/\.po-col-select\s*\{[^}]*width:\s*48px;[^}]*\}/);
-    expect(poTrackingCss).toMatch(/\.po-col-po\s*\{[^}]*width:\s*10%;[^}]*\}/);
-    expect(poTrackingCss).toMatch(/\.po-col-material-code\s*\{[^}]*width:\s*12%;[^}]*\}/);
-    expect(poTrackingCss).toMatch(/\.po-col-material-detail\s*\{[^}]*width:\s*18%;[^}]*\}/);
-    expect(poTrackingCss).toMatch(/\.po-col-ordered,\s*\.po-col-received,\s*\.po-col-outstanding\s*\{[^}]*width:\s*5%;[^}]*\}/);
-    expect(poTrackingCss).toMatch(/\.po-col-eta,\s*\.po-col-status\s*\{[^}]*width:\s*9%;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-po\s*\{[^}]*width:\s*132px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-material-code\s*\{[^}]*width:\s*150px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-material-detail\s*\{[^}]*width:\s*220px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-ordered,\s*\.po-col-received,\s*\.po-col-outstanding\s*\{[^}]*width:\s*82px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-unit-price\s*\{[^}]*width:\s*108px;[^}]*\}/);
+    expect(poTrackingCss).toMatch(/\.po-col-amount\s*\{[^}]*width:\s*116px;[^}]*\}/);
     expect(poTrackingCss).toMatch(/\.po-col-action\s*\{[^}]*width:\s*64px;[^}]*\}/);
     expect(poTrackingCss).toMatch(/\.po-table td:last-child \.po-link\s*\{[^}]*min-height:\s*var\(--size-control-touch\);[^}]*\}/);
     expect(poTrackingCss).not.toMatch(/\.po-table td:first-child\s*\{[^}]*min-width:\s*140px/);
@@ -104,13 +107,27 @@ describe("PO tracking presentation", () => {
     const withPrice = renderToStaticMarkup(<PoTrackingList data={{ rows: [], total: 0, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
 
     expect(withoutPrice).toContain('<td colSpan="12" class="po-table-empty">');
-    expect(withPrice).toContain('<td colSpan="13" class="po-table-empty">');
+    expect(withPrice).toContain('<td colSpan="14" class="po-table-empty">');
   });
 
-  it("shows amounts only when price is visible", () => {
-    const html = renderToStaticMarkup(<PoTrackingList data={{ rows, total: 2, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
-    expect(html).toContain('<th scope="col" class="po-num">มูลค่า PO</th>');
-    expect(html).toContain("1,000.00");
+  it("shows exact unit prices and amounts only when price is visible", () => {
+    const pricedRows = [
+      line({ id: "line-priced", poNumber: "PO-PRICED", materialCode: "MAT-PRICED", unitPrice: "35.9800", poAmount: "359.80" }),
+      line({ id: "line-zero", poNumber: "PO-ZERO", materialCode: "MAT-ZERO", unitPrice: "0.0000", poAmount: "0.00" }),
+      line({ id: "line-missing", poNumber: "PO-MISSING", materialCode: "MAT-MISSING", unitPrice: null, poAmount: null }),
+    ];
+    const authorized = renderToStaticMarkup(<PoTrackingList data={{ rows: pricedRows, total: 3, page: 1, pageSize: 50, priceVisible: true, query, orders: [] }} report={null} today="2026-11-10" />);
+    expect(authorized).toContain('<th scope="col" class="po-num">ราคาต่อหน่วย</th>');
+    expect(authorized).toContain('<th scope="col" class="po-num">มูลค่า PO</th>');
+    expect(authorized).toContain('<td class="po-num">35.98</td><td class="po-num">359.80</td>');
+    expect(authorized).toContain('<td class="po-num">0.00</td><td class="po-num">0.00</td>');
+    expect(authorized).toContain('<td class="po-num">—</td><td class="po-num">—</td>');
+
+    const unauthorized = renderToStaticMarkup(<PoTrackingList data={{ rows: pricedRows, total: 3, page: 1, pageSize: 50, priceVisible: false, query, orders: [] }} report={null} today="2026-11-10" />);
+    expect(unauthorized).not.toContain("ราคาต่อหน่วย");
+    expect(unauthorized).not.toContain('<th scope="col" class="po-num">มูลค่า PO</th>');
+    expect(unauthorized).not.toContain("35.98");
+    expect(unauthorized).not.toContain("359.80");
   });
 
   it("offers manual PO creation only when the manager has the price grant", () => {

@@ -1,4 +1,5 @@
 import type { ModuleCapability } from "@/lib/module-contract";
+import { stockMutationPermissions } from "@/modules/po-tracking/stock/permissions";
 
 const scopes = ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"] as const;
 function capability(code: string, labelTh: string, risk: ModuleCapability["risk"] = "normal", allowedScopes: ModuleCapability["allowedScopes"] = [...scopes]): ModuleCapability {
@@ -58,6 +59,9 @@ export const poTrackingCapabilities = [
   capability("po_tracking.price.read", "ดูราคาและมูลค่า PO", "sensitive", ["ALL"]),
   capability("po_tracking.report.read", "ดูแดชบอร์ดและรายงาน PO", "normal", ["ALL"]),
   capability("po_tracking.import.manage", "ตรวจสอบการนำเข้าและกระทบยอด PO", "administrative", ["ALL"]),
+  capability(stockMutationPermissions.importExcel, "นำเข้า Stock จาก Excel", "administrative", ["ALL"]),
+  capability(stockMutationPermissions.edit, "แก้ไขข้อมูล Stock", "sensitive", ["ALL"]),
+  capability(stockMutationPermissions.managePhotos, "จัดการรูปภาพ Stock", "sensitive", ["ALL"]),
 ];
 export const coreCapabilities = [
   capability("core.holiday.manage", "จัดการวันหยุด", "administrative", ["ALL"]), capability("core.system_link.manage", "จัดการลิงก์ระบบ", "administrative", ["ALL"]), capability("core.announcement.manage", "จัดการประกาศ", "administrative", ["ALL"]),

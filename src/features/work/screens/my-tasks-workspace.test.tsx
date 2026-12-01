@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot } from "react-dom/client";
+import type { ReactNode } from "react";
 import type { WorkReadModel, WorkTaskRecord } from "@/lib/work-read-model";
 import type { AuthorizationSubject } from "@/lib/authorization";
 import { MyTasksWorkspace } from "./my-tasks-workspace";
@@ -37,7 +38,7 @@ const model = (overrides: Partial<WorkReadModel> = {}): WorkReadModel => ({
   ...overrides,
 }) as unknown as WorkReadModel;
 
-type ExtraProps = { savedViewsEnabled?: boolean; bulkCapabilities?: { copy: boolean } };
+type ExtraProps = { filters?: ReactNode; bulkCapabilities?: { copy: boolean } };
 
 function renderWorkspace(overrides: Partial<WorkReadModel> = {}, extra: ExtraProps = {}) {
   const container = document.createElement("div");
@@ -91,21 +92,24 @@ describe("MyTasksWorkspace", () => {
     expect(container.textContent).toContain("ยังไม่มีงานในรายการนี้");
   });
 
-  it("renders saved views only when the parent opts in", () => {
-    expect(renderWorkspace().querySelector("details.saved-views")).toBeNull();
-    expect(renderWorkspace({}, { savedViewsEnabled: true }).querySelector("details.saved-views")).not.toBeNull();
+  it("places filters beside the summary chips before the list panel", () => {
+    const container = renderWorkspace({}, { filters: <form data-testid="mine-filters"><input name="q" /></form> });
+    const band = container.querySelector('[data-testid="mine-summary-band"]')!;
+    expect(band.querySelector('[aria-label="สรุปงานในผลลัพธ์ปัจจุบัน"]')).not.toBeNull();
+    expect(band.querySelector('[data-testid="mine-filters"]')).not.toBeNull();
+    expect(container.querySelector(".saved-views")).toBeNull();
+    expect(container.querySelector('[aria-label="พื้นที่รายการงานของฉัน"]')?.querySelector('[data-testid="mine-filters"]')).toBeNull();
   });
 
-  it("round-trips a saved view and resets to page 1", () => {
+  it("does not mount saved views or erase existing saved local data", () => {
     localStorage.setItem("permission-next:views:work-mine:live", JSON.stringify([{
       id: "v1", name: "ทดสอบ",
       settings: { q: "ด่วน", status: "in_progress", year: "", month: "", team: "", source: "", sort: "due" },
     }]));
-    const container = renderWorkspace({}, { savedViewsEnabled: true });
-    const details = container.querySelector("details.saved-views") as HTMLDetailsElement;
-    act(() => { details.open = true; details.dispatchEvent(new Event("toggle")); });
-    act(() => { container.querySelector<HTMLButtonElement>(".saved-view-link")!.click(); });
-    expect(replaced.some((url) => { const p = new URLSearchParams(url.split("?")[1]); return p.get("q") === "ด่วน" && p.get("status") === "in_progress" && p.get("sort") === "due" && p.get("page") === "1"; })).toBe(true);
+    const stored = localStorage.getItem("permission-next:views:work-mine:live");
+    const container = renderWorkspace();
+    expect(container.querySelector("details.saved-views")).toBeNull();
+    expect(localStorage.getItem("permission-next:views:work-mine:live")).toBe(stored);
   });
 
   it("hides bulk actions when the parent does not pass the capability flag", () => {

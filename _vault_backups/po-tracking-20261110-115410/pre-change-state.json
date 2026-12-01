@@ -1,0 +1,17 @@
+{
+  "database": "permission_superapp_staging_20261104_1157",
+  "tablesBefore": 63,
+  "migrationsBefore": "0059_core_runtime.sql",
+  "permissionsBefore": 97,
+  "backupFile": "staging-before-po-tracking.dump",
+  "sourceFile": "ข้อมูล/PO Pending Max.xlsx",
+  "sourceChecksum": "d4f9057e4ecbdbeaf7eb80fe8921c9f35cd12a6d05b844cc11693ee50945b878",
+  "planned": {
+    "sourceRows": 237,
+    "module": "po-tracking",
+    "migrations": [
+      "0063_po_tracking.sql",
+      "0064_po_tracking_import_grants.sql"
+    ]
+  }
+}

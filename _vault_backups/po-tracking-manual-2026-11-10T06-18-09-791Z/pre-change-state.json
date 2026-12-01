@@ -1,0 +1,10 @@
+{
+  "database": "permission_superapp_staging_20261104_1157",
+  "poLines": 237,
+  "sourceRows": 237,
+  "permissions": 7,
+  "originColumns": 0,
+  "backupFile": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\_vault_backups\\po-tracking-manual-2026-11-10T06-18-09-791Z\\staging-before-0065.dump",
+  "sourceChecksum": "d4f9057e4ecbdbeaf7eb80fe8921c9f35cd12a6d05b844cc11693ee50945b878",
+  "plannedMigration": "0065_po_tracking_manual.sql"
+}

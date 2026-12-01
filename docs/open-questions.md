@@ -17,7 +17,11 @@ These questions cannot be proven from the repositories. They do not block archit
 | OQ-011 | Which production-like PostgreSQL/Supabase environment may be used for migration, RLS, concurrency and rollback tests? | Phase 1 integration gate and Phase 9 release | Do not apply migrations externally; validate types and SQL contracts only. |
 | OQ-012 | What are the approved pricing tax rates, rounding points and exception rules? | Pricing production calculations | Keep the exact-decimal/versioned engine configurable; do not seed business rates. |
 
+เจ้าของยืนยัน 20/11/2569 สำหรับ OQ-012: ใบเสนอราคาใช้ค่าตั้งภาษีและการปัดเศษที่ผู้ดูแลอนุมัติเท่านั้น เมื่อยังไม่มีค่าตั้ง บันทึกร่างได้แต่ห้ามส่งอนุมัติ คำตอบนี้ไม่กำหนดอัตราภาษีหรือค่าปัดเศษจริงแทนเจ้าของงาน
+
 ## Work/KPI/Admin parity defaults — 2026-10-05
+
+เจ้าของยืนยัน 20/11/2569: การเผยแพร่คะแนนอัตโนมัติใช้ **เดือนปฏิทินตาม Asia/Bangkok** (`[ต้นเดือน 00:00, ต้นเดือนถัดไป 00:00)`) ยึดวันเกิดเหตุการณ์ ไม่ใช่วันที่ worker ทำงาน ใช้เฉพาะกฎ/น้ำหนักที่ตั้งไว้ ไม่สร้างค่าธุรกิจเริ่มต้น ไม่เฉลี่ยเป้าหมายรายปีเป็นรายเดือน และไม่ย้อนประมวลผลประวัติเดิมโดยอัตโนมัติ OQ-004 ส่วนผู้อนุมัติน้ำหนัก/adjustment/backfill ยังคงต้องยืนยันก่อนเปิดใช้จริง
 
 | Decision | Applied default | Remaining owner decision |
 |---|---|---|

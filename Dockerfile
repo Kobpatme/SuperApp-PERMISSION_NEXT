@@ -19,6 +19,9 @@ COPY next.config.ts next-env.d.ts tsconfig.json ./
 COPY src ./src
 COPY public ./public
 COPY scripts/write-build-info.mjs ./scripts/write-build-info.mjs
+COPY scripts/po-tracking-xlsx.mjs scripts/po-tracking-xlsx.d.mts ./scripts/
+# The source typecheck includes tests that import these synthetic fixtures.
+COPY tests/fixtures ./tests/fixtures
 RUN APP_COMMIT_SHA="$APP_COMMIT_SHA" APP_BRANCH="$APP_BRANCH" APP_BUILT_AT="$APP_BUILT_AT" npm run build
 
 FROM base AS tools
@@ -28,6 +31,8 @@ RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --no-audit --no-fund
 COPY scripts/migrate-postgres.mjs scripts/bootstrap-admin.mjs scripts/car-booking-runtime-grants.sql ./scripts/
 COPY scripts/deployment ./scripts/deployment
 COPY src/lib/database-ssl.mjs ./src/lib/database-ssl.mjs
+COPY scripts/kpi-worker.mjs ./scripts/kpi-worker.mjs
+COPY src/lib/kpi-engine.ts ./src/lib/kpi-engine.ts
 COPY supabase/migrations ./supabase/migrations
 USER node
 CMD ["node", "scripts/migrate-postgres.mjs"]

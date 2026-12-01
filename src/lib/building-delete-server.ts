@@ -1,6 +1,6 @@
 import "server-only";
 import { and, eq, inArray } from "drizzle-orm";
-import { attachments, buildingAliases, buildingConditionFees, buildingConditionVersions, buildingContacts, buildingSourceMappings, buildings, guaranteeCases, manualWorkEntries, priceEstimates, projects, tasks } from "@/db/schema";
+import { attachments, buildingAliases, buildingConditionFees, buildingConditionVersions, buildingContacts, buildingSourceMappings, buildings, guaranteeCases, guaranteeWorkItems, manualWorkEntries, priceEstimates, projects, tasks } from "@/db/schema";
 import type { AccessContext } from "./access";
 import { canDeleteBuilding } from "./building-delete-policy";
 import { runMaterialChange, type MaterialChange } from "./material-change";
@@ -24,6 +24,7 @@ export async function deleteBuildingRecord(access: AccessContext, id: string, in
       tx.select({ id: projects.id }).from(projects).where(eq(projects.buildingId, id)).limit(1),
       tx.select({ id: manualWorkEntries.id }).from(manualWorkEntries).where(eq(manualWorkEntries.buildingId, id)).limit(1),
       tx.select({ id: guaranteeCases.id }).from(guaranteeCases).where(eq(guaranteeCases.buildingId, id)).limit(1),
+      tx.select({ id: guaranteeWorkItems.id }).from(guaranteeWorkItems).where(eq(guaranteeWorkItems.buildingId, id)).limit(1),
       tx.select({ id: priceEstimates.id }).from(priceEstimates).where(eq(priceEstimates.buildingId, id)).limit(1),
       tx.select({ id: attachments.id }).from(attachments).where(and(eq(attachments.entityId, id), eq(attachments.entityType, "building"))).limit(1),
     ]);

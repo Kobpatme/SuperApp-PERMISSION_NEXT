@@ -1,0 +1,1311 @@
+{
+  "ok": true,
+  "mode": "imported",
+  "database": "permission_superapp_staging_20261104_1157",
+  "runId": "354a7673-67f3-4b1f-80cc-8bc40e67b532",
+  "sheet": "PO 26-10-26",
+  "fileChecksum": "d4f9057e4ecbdbeaf7eb80fe8921c9f35cd12a6d05b844cc11693ee50945b878",
+  "sourceRows": 237,
+  "importedRows": 237,
+  "milestones": {
+    "completeQuantityRows": 112,
+    "incompleteQuantityRows": 125,
+    "duplicateGroups": 24,
+    "duplicateRows": 77,
+    "etaDatedRows": 5,
+    "etaTextRows": 58,
+    "distinctPurchaseOrders": 96
+  },
+  "anomalies": {
+    "total": 208,
+    "byCode": {
+      "ETA_STATUS_TEXT": 58,
+      "INCOMPLETE_QUANTITY": 125,
+      "OUTSTANDING_WITHOUT_QUANTITY": 1,
+      "DUPLICATE_PO_MATERIAL": 24
+    },
+    "rows": [
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 3,
+        "sourceId": "PO 26-10-26!3",
+        "value": "พร้อมส่ง"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 4,
+        "sourceId": "PO 26-10-26!4",
+        "value": "พร้อมส่ง"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 59,
+        "sourceId": "PO 26-10-26!59",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 60,
+        "sourceId": "PO 26-10-26!60",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 61,
+        "sourceId": "PO 26-10-26!61",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 62,
+        "sourceId": "PO 26-10-26!62",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 63,
+        "sourceId": "PO 26-10-26!63",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 64,
+        "sourceId": "PO 26-10-26!64",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 65,
+        "sourceId": "PO 26-10-26!65",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 66,
+        "sourceId": "PO 26-10-26!66",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 67,
+        "sourceId": "PO 26-10-26!67",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 68,
+        "sourceId": "PO 26-10-26!68",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 69,
+        "sourceId": "PO 26-10-26!69",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 70,
+        "sourceId": "PO 26-10-26!70",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 71,
+        "sourceId": "PO 26-10-26!71",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 72,
+        "sourceId": "PO 26-10-26!72",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 73,
+        "sourceId": "PO 26-10-26!73",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 74,
+        "sourceId": "PO 26-10-26!74",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 75,
+        "sourceId": "PO 26-10-26!75",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 76,
+        "sourceId": "PO 26-10-26!76",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 77,
+        "sourceId": "PO 26-10-26!77",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 78,
+        "sourceId": "PO 26-10-26!78",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 79,
+        "sourceId": "PO 26-10-26!79",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 80,
+        "sourceId": "PO 26-10-26!80",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 81,
+        "sourceId": "PO 26-10-26!81",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 82,
+        "sourceId": "PO 26-10-26!82",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 83,
+        "sourceId": "PO 26-10-26!83",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 84,
+        "sourceId": "PO 26-10-26!84",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 85,
+        "sourceId": "PO 26-10-26!85",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 86,
+        "sourceId": "PO 26-10-26!86",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 87,
+        "sourceId": "PO 26-10-26!87",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 88,
+        "sourceId": "PO 26-10-26!88",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 89,
+        "sourceId": "PO 26-10-26!89",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 90,
+        "sourceId": "PO 26-10-26!90",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 91,
+        "sourceId": "PO 26-10-26!91",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 92,
+        "sourceId": "PO 26-10-26!92",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 93,
+        "sourceId": "PO 26-10-26!93",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 94,
+        "sourceId": "PO 26-10-26!94",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 95,
+        "sourceId": "PO 26-10-26!95",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 96,
+        "sourceId": "PO 26-10-26!96",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 97,
+        "sourceId": "PO 26-10-26!97",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 98,
+        "sourceId": "PO 26-10-26!98",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 99,
+        "sourceId": "PO 26-10-26!99",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 100,
+        "sourceId": "PO 26-10-26!100",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 101,
+        "sourceId": "PO 26-10-26!101",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 102,
+        "sourceId": "PO 26-10-26!102",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 103,
+        "sourceId": "PO 26-10-26!103",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 104,
+        "sourceId": "PO 26-10-26!104",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 105,
+        "sourceId": "PO 26-10-26!105",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 106,
+        "sourceId": "PO 26-10-26!106",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 107,
+        "sourceId": "PO 26-10-26!107",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 108,
+        "sourceId": "PO 26-10-26!108",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 109,
+        "sourceId": "PO 26-10-26!109",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 110,
+        "sourceId": "PO 26-10-26!110",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 111,
+        "sourceId": "PO 26-10-26!111",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 112,
+        "sourceId": "PO 26-10-26!112",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 113,
+        "sourceId": "PO 26-10-26!113",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "ETA_STATUS_TEXT",
+        "row": 114,
+        "sourceId": "PO 26-10-26!114",
+        "value": "ส่งแล้วรอทำรับ"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 115,
+        "sourceId": "PO 26-10-26!115"
+      },
+      {
+        "code": "OUTSTANDING_WITHOUT_QUANTITY",
+        "row": 115,
+        "sourceId": "PO 26-10-26!115",
+        "value": "0"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 116,
+        "sourceId": "PO 26-10-26!116"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 117,
+        "sourceId": "PO 26-10-26!117"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 118,
+        "sourceId": "PO 26-10-26!118"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 119,
+        "sourceId": "PO 26-10-26!119"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 120,
+        "sourceId": "PO 26-10-26!120"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 121,
+        "sourceId": "PO 26-10-26!121"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 122,
+        "sourceId": "PO 26-10-26!122"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 123,
+        "sourceId": "PO 26-10-26!123"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 124,
+        "sourceId": "PO 26-10-26!124"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 125,
+        "sourceId": "PO 26-10-26!125"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 126,
+        "sourceId": "PO 26-10-26!126"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 127,
+        "sourceId": "PO 26-10-26!127"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 128,
+        "sourceId": "PO 26-10-26!128"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 129,
+        "sourceId": "PO 26-10-26!129"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 130,
+        "sourceId": "PO 26-10-26!130"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 131,
+        "sourceId": "PO 26-10-26!131"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 132,
+        "sourceId": "PO 26-10-26!132"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 133,
+        "sourceId": "PO 26-10-26!133"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 134,
+        "sourceId": "PO 26-10-26!134"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 135,
+        "sourceId": "PO 26-10-26!135"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 136,
+        "sourceId": "PO 26-10-26!136"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 137,
+        "sourceId": "PO 26-10-26!137"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 138,
+        "sourceId": "PO 26-10-26!138"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 139,
+        "sourceId": "PO 26-10-26!139"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 140,
+        "sourceId": "PO 26-10-26!140"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 141,
+        "sourceId": "PO 26-10-26!141"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 142,
+        "sourceId": "PO 26-10-26!142"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 143,
+        "sourceId": "PO 26-10-26!143"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 144,
+        "sourceId": "PO 26-10-26!144"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 145,
+        "sourceId": "PO 26-10-26!145"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 146,
+        "sourceId": "PO 26-10-26!146"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 147,
+        "sourceId": "PO 26-10-26!147"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 148,
+        "sourceId": "PO 26-10-26!148"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 149,
+        "sourceId": "PO 26-10-26!149"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 150,
+        "sourceId": "PO 26-10-26!150"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 151,
+        "sourceId": "PO 26-10-26!151"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 152,
+        "sourceId": "PO 26-10-26!152"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 153,
+        "sourceId": "PO 26-10-26!153"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 154,
+        "sourceId": "PO 26-10-26!154"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 155,
+        "sourceId": "PO 26-10-26!155"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 156,
+        "sourceId": "PO 26-10-26!156"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 157,
+        "sourceId": "PO 26-10-26!157"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 158,
+        "sourceId": "PO 26-10-26!158"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 159,
+        "sourceId": "PO 26-10-26!159"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 160,
+        "sourceId": "PO 26-10-26!160"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 161,
+        "sourceId": "PO 26-10-26!161"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 162,
+        "sourceId": "PO 26-10-26!162"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 163,
+        "sourceId": "PO 26-10-26!163"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 164,
+        "sourceId": "PO 26-10-26!164"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 165,
+        "sourceId": "PO 26-10-26!165"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 166,
+        "sourceId": "PO 26-10-26!166"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 167,
+        "sourceId": "PO 26-10-26!167"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 168,
+        "sourceId": "PO 26-10-26!168"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 169,
+        "sourceId": "PO 26-10-26!169"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 170,
+        "sourceId": "PO 26-10-26!170"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 171,
+        "sourceId": "PO 26-10-26!171"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 172,
+        "sourceId": "PO 26-10-26!172"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 173,
+        "sourceId": "PO 26-10-26!173"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 174,
+        "sourceId": "PO 26-10-26!174"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 175,
+        "sourceId": "PO 26-10-26!175"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 176,
+        "sourceId": "PO 26-10-26!176"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 177,
+        "sourceId": "PO 26-10-26!177"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 178,
+        "sourceId": "PO 26-10-26!178"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 179,
+        "sourceId": "PO 26-10-26!179"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 180,
+        "sourceId": "PO 26-10-26!180"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 181,
+        "sourceId": "PO 26-10-26!181"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 182,
+        "sourceId": "PO 26-10-26!182"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 183,
+        "sourceId": "PO 26-10-26!183"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 184,
+        "sourceId": "PO 26-10-26!184"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 185,
+        "sourceId": "PO 26-10-26!185"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 186,
+        "sourceId": "PO 26-10-26!186"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 187,
+        "sourceId": "PO 26-10-26!187"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 188,
+        "sourceId": "PO 26-10-26!188"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 189,
+        "sourceId": "PO 26-10-26!189"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 190,
+        "sourceId": "PO 26-10-26!190"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 191,
+        "sourceId": "PO 26-10-26!191"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 192,
+        "sourceId": "PO 26-10-26!192"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 193,
+        "sourceId": "PO 26-10-26!193"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 194,
+        "sourceId": "PO 26-10-26!194"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 195,
+        "sourceId": "PO 26-10-26!195"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 196,
+        "sourceId": "PO 26-10-26!196"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 197,
+        "sourceId": "PO 26-10-26!197"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 198,
+        "sourceId": "PO 26-10-26!198"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 199,
+        "sourceId": "PO 26-10-26!199"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 200,
+        "sourceId": "PO 26-10-26!200"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 201,
+        "sourceId": "PO 26-10-26!201"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 202,
+        "sourceId": "PO 26-10-26!202"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 203,
+        "sourceId": "PO 26-10-26!203"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 204,
+        "sourceId": "PO 26-10-26!204"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 205,
+        "sourceId": "PO 26-10-26!205"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 206,
+        "sourceId": "PO 26-10-26!206"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 207,
+        "sourceId": "PO 26-10-26!207"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 208,
+        "sourceId": "PO 26-10-26!208"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 209,
+        "sourceId": "PO 26-10-26!209"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 210,
+        "sourceId": "PO 26-10-26!210"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 211,
+        "sourceId": "PO 26-10-26!211"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 212,
+        "sourceId": "PO 26-10-26!212"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 213,
+        "sourceId": "PO 26-10-26!213"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 214,
+        "sourceId": "PO 26-10-26!214"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 215,
+        "sourceId": "PO 26-10-26!215"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 216,
+        "sourceId": "PO 26-10-26!216"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 217,
+        "sourceId": "PO 26-10-26!217"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 218,
+        "sourceId": "PO 26-10-26!218"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 219,
+        "sourceId": "PO 26-10-26!219"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 220,
+        "sourceId": "PO 26-10-26!220"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 221,
+        "sourceId": "PO 26-10-26!221"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 222,
+        "sourceId": "PO 26-10-26!222"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 223,
+        "sourceId": "PO 26-10-26!223"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 224,
+        "sourceId": "PO 26-10-26!224"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 225,
+        "sourceId": "PO 26-10-26!225"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 226,
+        "sourceId": "PO 26-10-26!226"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 227,
+        "sourceId": "PO 26-10-26!227"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 228,
+        "sourceId": "PO 26-10-26!228"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 229,
+        "sourceId": "PO 26-10-26!229"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 230,
+        "sourceId": "PO 26-10-26!230"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 231,
+        "sourceId": "PO 26-10-26!231"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 232,
+        "sourceId": "PO 26-10-26!232"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 233,
+        "sourceId": "PO 26-10-26!233"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 234,
+        "sourceId": "PO 26-10-26!234"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 235,
+        "sourceId": "PO 26-10-26!235"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 236,
+        "sourceId": "PO 26-10-26!236"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 237,
+        "sourceId": "PO 26-10-26!237"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 238,
+        "sourceId": "PO 26-10-26!238"
+      },
+      {
+        "code": "INCOMPLETE_QUANTITY",
+        "row": 239,
+        "sourceId": "PO 26-10-26!239"
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500121|U02CFARSS-0012-BE0",
+        "rows": [
+          3,
+          4
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500177|U02CFARSS-0024-BE0",
+        "rows": [
+          5,
+          6
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500169|U03ENCL-0060-XXBK",
+        "rows": [
+          8,
+          239
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500172|U03ENCL-60144-XX0",
+        "rows": [
+          9,
+          10,
+          230
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260172|UHW-PAC180S12-CN",
+        "rows": [
+          43,
+          44,
+          45
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260172|UHW-S5735-S-PANS",
+        "rows": [
+          47,
+          48
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260172|USS-CC13NA300",
+        "rows": [
+          55,
+          56
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-16TB-HDD-SATA",
+        "rows": [
+          59,
+          60
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-3.84TB-SSD",
+        "rows": [
+          61,
+          62
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-32GB-DDR5",
+        "rows": [
+          63,
+          64,
+          65,
+          66
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-480GB-SSD",
+        "rows": [
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-64GB-DDR5",
+        "rows": [
+          74,
+          75,
+          76
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-7.68TB-SSD",
+        "rows": [
+          77,
+          78,
+          79
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-R5300-EA65",
+        "rows": [
+          82,
+          83,
+          84
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-R5300-PWR",
+        "rows": [
+          87,
+          88,
+          89,
+          90,
+          91,
+          92
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-R5300-RM-S",
+        "rows": [
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-SERVER-AC",
+        "rows": [
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "1156260006|UZTE-SFP28-25G",
+        "rows": [
+          109,
+          110,
+          111,
+          112,
+          113,
+          114
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500120|U02DWFAR-0002-XX0",
+        "rows": [
+          141,
+          142
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500122|U02DWFAR-0002-XX0",
+        "rows": [
+          143,
+          144
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500123|U02CFARSS-0012-BE0",
+        "rows": [
+          145,
+          146
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500161|U03ENCL-0012-001",
+        "rows": [
+          216,
+          217
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500162|U03ENCL-0060-XXBK",
+        "rows": [
+          218,
+          219
+        ]
+      },
+      {
+        "code": "DUPLICATE_PO_MATERIAL",
+        "group": "4032500165|U03ENCL-60144-XX0",
+        "rows": [
+          222,
+          223
+        ]
+      }
+    ]
+  },
+  "units": [
+    {
+      "unit": "M",
+      "rows": 16,
+      "completeRows": 5,
+      "ordered": "1206000.0000",
+      "initialReceived": "692000.0000",
+      "outstanding": "514000.0000",
+      "amount": "15813300.00"
+    },
+    {
+      "unit": "PC",
+      "rows": 164,
+      "completeRows": 104,
+      "ordered": "1562.0000",
+      "initialReceived": "744.0000",
+      "outstanding": "818.0000",
+      "amount": "3829213.40"
+    },
+    {
+      "unit": "SET",
+      "rows": 42,
+      "completeRows": 3,
+      "ordered": "182.0000",
+      "initialReceived": "100.0000",
+      "outstanding": "82.0000",
+      "amount": "338800.00"
+    },
+    {
+      "unit": "EA",
+      "rows": 15,
+      "completeRows": 0,
+      "ordered": "0",
+      "initialReceived": "0",
+      "outstanding": "0",
+      "amount": "0"
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "storedRows": 237,
+    "rawRows": 237,
+    "orphanRows": 0,
+    "linesWithoutRaw": 0,
+    "runStatus": "reconciled",
+    "unitProblems": [],
+    "units": [
+      {
+        "unit": "EA",
+        "rows": 15,
+        "ordered": "0",
+        "initialReceived": "0",
+        "outstanding": "0",
+        "amount": "0"
+      },
+      {
+        "unit": "M",
+        "rows": 16,
+        "ordered": "1206000.0000",
+        "initialReceived": "692000.0000",
+        "outstanding": "514000.0000",
+        "amount": "15813300.00"
+      },
+      {
+        "unit": "PC",
+        "rows": 164,
+        "ordered": "1562.0000",
+        "initialReceived": "744.0000",
+        "outstanding": "818.0000",
+        "amount": "3829213.40"
+      },
+      {
+        "unit": "SET",
+        "rows": 42,
+        "ordered": "182.0000",
+        "initialReceived": "100.0000",
+        "outstanding": "82.0000",
+        "amount": "338800.00"
+      }
+    ]
+  }
+}

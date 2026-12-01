@@ -5,7 +5,7 @@
 | DQ01 | `pdf-preview/page.tsx:134–144` ให้ assigned Sr.Manager เซ็น แต่ 20260707 RLS readonly และ request_files insert role deny | เจ้าของยืนยัน: ใช้สิทธิ์ลงนามแยกเฉพาะงานที่ได้รับมอบหมาย ผูกกับผู้รับ/เวอร์ชันเอกสาร ส่วนอื่นคงอ่านอย่างเดียว |
 | DQ02 | `useRenewalStore.ts:64,230` float sum เทียบ numeric(14,2) ของ SQL และ master decimal-only | เจ้าของยืนยัน: ใช้ decimal ตามความละเอียดฐานข้อมูล 2 ตำแหน่ง; numeric ของ PostgreSQL ปัดครึ่งออกจากศูนย์ จึงใช้ Decimal ROUND_HALF_UP |
 | DQ03 | `ntFormFiller.ts:83` จำนวนเส้นคงที่ 1 แต่ schema รับ cableCount | เจ้าของยืนยัน: ใช้จำนวนสายที่กรอกในคำขอ; ไม่กรอกใช้ fallback 1 ตามต้นทาง |
-| DQ04 | list missingDocs truthy แต่ completion helper trim; SLA ceil ถือ lateness <24h เป็น Near Due | golden ต้องเก็บทั้งสอง behavior; ไม่เปลี่ยนกฎโดยไม่มี decision |
+| DQ04 | list missingDocs truthy แต่ completion helper trim; SLA ต้นทาง ceil ถือ lateness <24h เป็น Near Due | เจ้าของอนุมัติผลตรวจ 20/11/2569 ให้ SQL tracking ตรงกับ domain/boundary tests ปัจจุบัน: เกินกำหนดทันทีเมื่อ due < now; ไม่เปลี่ยนจำนวนวัน SLA หรือ source goldens |
 | DQ05 | UI phase transition แคบกว่า store submitPhase/SQL role from-to sets; store ไม่มี optimistic version | พอร์ต UI graph เป็น canonical ตาม master server workflow: DESIGN ส่งตรงได้; ขั้นถัดไปต้องรับงาน; non-NT ข้ามตามต้นทาง; ไม่มี backward/admin correction ที่ source UI ให้ใช้ |
 | DQ06 | User/role/center visibility เดิมแมปกับ teams/scope อย่างไร | ให้แอดมินจัด role ผ่าน UI; ไม่มี auto grant/import ผู้ใช้จริง |
 | DQ07 | ย้ายข้อมูลเก่าทั้งหมดหรือเฉพาะ active? ระบบเดิมใช้คู่ขนานหรือไม่? | เจ้าของยืนยัน: ยังไม่ย้ายข้อมูลจริง ให้เตรียมเครื่องมือและ fixture; ไม่มี real export/import/sync |

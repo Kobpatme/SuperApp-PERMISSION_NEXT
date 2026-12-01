@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { auditLogs, accessRequests, authSessions, dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
 import { AdminWorkspace } from "@/components/admin-workspace";
+import { AdminPositionsTeams } from "@/components/admin-positions-teams";
 import { AuthorizationGrantLoadError, getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import { adminCapabilityCatalog } from "@/lib/admin-access-contract";
@@ -57,10 +58,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     canReadUsers ? getDb().select({ id: profiles.id, email: profiles.email, displayName: profiles.displayName, employeeCode: profiles.employeeCode,
       status: profiles.status, positionId: profiles.positionId, positionName: positions.name, teamId: userTeams.teamId }).from(profiles)
       .leftJoin(positions, eq(positions.id, profiles.positionId)).leftJoin(userTeams, and(eq(userTeams.userId, profiles.id), eq(userTeams.isPrimary, true))).orderBy(asc(profiles.displayName)) : Promise.resolve([]),
-    needsAccessReferences ? getDb().select({ id: positions.id, code: positions.code, name: positions.name, scopeType: positions.scopeType, roleId: positions.roleId, roleName: roles.name })
-      .from(positions).leftJoin(roles, eq(roles.id, positions.roleId)).where(eq(positions.isActive, true)).orderBy(asc(positions.name)) : Promise.resolve([]),
+    needsAccessReferences ? getDb().select({ id: positions.id, code: positions.code, name: positions.name, scopeType: positions.scopeType, roleId: positions.roleId, roleName: roles.name, isActive: positions.isActive })
+      .from(positions).leftJoin(roles, eq(roles.id, positions.roleId)).orderBy(asc(positions.name)) : Promise.resolve([]),
     needsAccessReferences ? getDb().select({ id: roles.id, code: roles.code, name: roles.name, description: roles.description, isSystem: roles.isSystem }).from(roles).orderBy(asc(roles.name)) : Promise.resolve([]),
-    (permissionsGranted.users || permissionsGranted.teams || permissionsGranted.positions) ? getDb().select({ id: teams.id, code: teams.code, name: teams.name }).from(teams).where(eq(teams.isActive, true)).orderBy(asc(teams.name)) : Promise.resolve([]),
+    (permissionsGranted.users || permissionsGranted.teams || permissionsGranted.positions) ? getDb().select({ id: teams.id, code: teams.code, name: teams.name, isActive: teams.isActive }).from(teams).orderBy(asc(teams.name)) : Promise.resolve([]),
     needsAccessReferences ? getDb().select({ roleId: rolePermissions.roleId, code: permissions.code, description: permissions.description })
       .from(rolePermissions).innerJoin(permissions, eq(permissions.code, rolePermissions.permissionCode)).orderBy(asc(permissions.code)) : Promise.resolve([]),
     canReadUsers ? getDb().select({ userId: userRoleAssignments.userId, permissionCode: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType, selectedTeamId: dataScopeGrants.selectedTeamId })
@@ -125,9 +126,9 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const adminModulesOnly = params.adminModulesOnly === "true";
   const workspaceProps = {
     users: userRows,
-    positions: positionRows,
+    positions: positionRows.filter((position) => position.isActive).map(({ isActive: _isActive, ...position }) => position),
     roles: roleRows,
-    teams: teamRows,
+    teams: teamRows.filter((team) => team.isActive).map(({ isActive: _isActive, ...team }) => team),
     rolePermissions: rolePermissionRows,
     userScopes: userScopeRows,
     sessions: sessionRows,
@@ -145,7 +146,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         {permissionsGranted.positions && <Link href="/admin/positions-teams?tab=positions" role="tab" aria-selected={positionsTeamsSection === "positions"}>ตำแหน่ง</Link>}
         {permissionsGranted.teams && <Link href="/admin/positions-teams?tab=teams" role="tab" aria-selected={positionsTeamsSection === "teams"}>ทีม</Link>}
       </nav>
-      <AdminWorkspace section={positionsTeamsSection} {...workspaceProps} />
+      <AdminPositionsTeams section={positionsTeamsSection}
+        positions={positionRows.map((position) => ({ ...position, userCount: userRows.filter((user) => user.positionId === position.id && user.status === "active").length }))}
+        roles={roleRows} teams={teamRows.map((team) => ({ ...team, memberCount: userRows.filter((user) => user.teamId === team.id && user.status === "active").length }))}
+        positionTeams={positionTeamRows} />
     </div>;
   }
   if (adminModulesOnly) {
