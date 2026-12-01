@@ -2,10 +2,21 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { approvePricingPolicy, saveQuotation, transitionQuotation } from "@/lib/quotation-server";
+import { parseFloorInput } from "@/lib/permission-quotation";
 import { quotationInputSchema } from "@/lib/permission-pricing";
-export type QuotationActionState = { ok: boolean; message: string; id?: string };
-function failed(error: unknown): QuotationActionState {
-  if (error instanceof z.ZodError) return { ok: false, message: "ข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง กรุณาตรวจช่องที่กรอก" };
+export type QuotationActionState = { ok: boolean; message: string; id?: string; fieldErrors?: Record<string, string> };
+function failed(error: unknown, input?: Record<string, string>): QuotationActionState {
+  if (error instanceof z.ZodError) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of error.issues) { const field = issue.path[0]; if (typeof field === "string" && !fieldErrors[field]) fieldErrors[field] = "ข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง"; }
+    return { ok: false, message: "ข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง กรุณาตรวจช่องที่กรอก", fieldErrors };
+  }
+  if (error instanceof Error && error.message === "ชั้นอาคารไม่ถูกต้อง" && input) {
+    const fieldErrors: Record<string, string> = {};
+    if (!parseFloorInput(input.wmFloor)) fieldErrors.wmFloor = error.message;
+    if (!parseFloorInput(input.customerFloor)) fieldErrors.customerFloor = error.message;
+    return { ok: false, message: error.message, fieldErrors };
+  }
   // Only authored Thai validation errors are shown; driver messages/SQL never reach clients.
   return { ok: false, message: error instanceof Error && /^[ก-๙]/.test(error.message) ? error.message : "ดำเนินการไม่สำเร็จ กรุณาลองใหม่" };
 }
@@ -17,7 +28,9 @@ export async function saveQuotationAction(_previous: QuotationActionState, form:
       policyId: String(form.get("policyId") || "") || undefined, input });
     revalidatePath(`/buildings/${String(form.get("buildingId"))}`);
     return { ok: true, message: "บันทึกเวอร์ชันใบเสนอราคาแล้ว", id };
-  } catch (error) { return failed(error); }
+  } catch (error) {
+    return failed(error, Object.fromEntries(Object.keys(quotationInputSchema.shape).map(key => [key, String(form.get(key) ?? "")] )));
+  }
 }
 export async function transitionQuotationAction(_previous: QuotationActionState, form: FormData): Promise<QuotationActionState> {
   try {
