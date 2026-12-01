@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useDepositPage } from "@/components/use-deposit-page";
 import { sessionFetch } from "@/lib/session-fetch";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import {
   getActionNotifications, getListPageKpiMetrics, getSidebarFinancialMetrics,
   daysBetween, getLastActivityDate, getMissingDocumentLabels, getRemovalDepositMetrics, getSmartWorkQueue, getWorkflowStatusKey, parseDateValue, parseMoney, selectPersonalDepositItems, sortCompletedLast,
@@ -46,14 +46,18 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
   requestedTeamId?: string;
 }) {
   const router = useRouter();
-  const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
-  const [ownerFilter, setOwnerFilter] = useState("");
-  const [areaFilter, setAreaFilter] = useState("");
-  const [view, setView] = useState<WorkspaceView>(installationTeamView ? "queue" : "dashboard");
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const searchKey = searchParams.toString();
+  const initialUrl = useMemo(() => new URLSearchParams(searchKey), [searchKey]);
+  const [query, setQuery] = useState(initialUrl.get("q") ?? "");
+  const [statusFilter, setStatusFilter] = useState(initialUrl.get("status") ?? "");
+  const [ownerFilter, setOwnerFilter] = useState(initialUrl.get("owner") ?? "");
+  const [areaFilter, setAreaFilter] = useState(initialUrl.get("area") ?? "");
+  const [view, setView] = useState<WorkspaceView>((["dashboard", "list", "on_service", "done", "queue", "analytics"].includes(initialUrl.get("view") ?? "") ? initialUrl.get("view") : (installationTeamView ? "queue" : "dashboard")) as WorkspaceView);
   const [returnView, setReturnView] = useState<WorkspaceView>(installationTeamView ? "queue" : "list");
-  const [page, setPage] = useState(1);
-  const [sortNo, setSortNo] = useState<"default" | "asc" | "desc">("default");
+  const [page, setPage] = useState(Math.max(1, Number(initialUrl.get("page") ?? "1") || 1));
+  const [sortNo, setSortNo] = useState<"default" | "asc" | "desc">(["default", "asc", "desc"].includes(initialUrl.get("sort") ?? "") ? initialUrl.get("sort") as "default" | "asc" | "desc" : "default");
   const [exportMonth, setExportMonth] = useState("");
   const [exportYear, setExportYear] = useState("");
   const [copyMessage, setCopyMessage] = useState("");
@@ -70,6 +74,30 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
     window.addEventListener("keydown", focusSearch);
     return () => window.removeEventListener("keydown", focusSearch);
   }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const params = new URLSearchParams(searchKey);
+      const nextView = params.get("view");
+      if (params.get("q") !== query) setQuery(params.get("q") ?? "");
+      if (params.get("status") !== statusFilter) setStatusFilter(params.get("status") ?? "");
+      if (params.get("owner") !== ownerFilter) setOwnerFilter(params.get("owner") ?? "");
+      if (params.get("area") !== areaFilter) setAreaFilter(params.get("area") ?? "");
+      if (nextView && nextView !== view) setView(nextView as WorkspaceView);
+      if (Number(params.get("page") ?? "1") !== page) setPage(Math.max(1, Number(params.get("page") ?? "1") || 1));
+      if (params.get("sort") !== sortNo) setSortNo((["default", "asc", "desc"].includes(params.get("sort") ?? "") ? params.get("sort") : "default") as "default" | "asc" | "desc");
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [areaFilter, ownerFilter, page, query, searchKey, sortNo, statusFilter, view]);
+  useEffect(() => {
+    const params = new URLSearchParams(searchKey);
+    for (const [key, value] of [["q", query], ["status", statusFilter], ["owner", ownerFilter], ["area", areaFilter], ["view", view], ["sort", sortNo], ["page", String(page)]] as const) {
+      if (value) params.set(key, value); else params.delete(key);
+    }
+    const next = params.toString();
+    if (next !== searchKey) router.replace(`${pathname}${next ? `?${next}` : ""}`, { scroll: false });
+  }, [areaFilter, ownerFilter, page, pathname, query, router, searchKey, sortNo, statusFilter, view]);
+
 
   const localOwners = useMemo(() => [...new Set(items.map((item) => item.owner?.trim()).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, "th")), [items]);
   const localAreas = useMemo(() => [...new Set(items.map((item) => item.area?.trim()).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, "th")), [items]);
@@ -98,6 +126,12 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
   const safePage = serverEnabled ? remotePage.data?.page ?? 1 : Math.min(page, pageCount);
   const pageItems = serverEnabled ? remotePage.data?.items ?? [] : filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
   const itemKey = (item: DepositItem) => String(item.id || item.id_firestore || item.cid || item.no || "");
+  const detailHref = (id: string | null | undefined) => {
+    const params = new URLSearchParams(searchKey);
+    params.delete("detail");
+    params.set("returnTo", `${pathname}${params.toString() ? `?${params}` : ""}`);
+    return `/guarantees/${id}${params.toString() ? `?${params}` : ""}`;
+  };
   const selectedItems = pageItems.filter((item) => selection.has(itemKey(item)));
   useEffect(() => {
     if (selectAllRef.current) selectAllRef.current.indeterminate = selectedItems.length > 0 && selectedItems.length < pageItems.length;
@@ -219,7 +253,7 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
       <section className="legacy-table-card"><header><strong>รายการทั้งหมด</strong></header><TableRegion label="รายการเงินประกัน เลื่อนแนวนอนได้" className="deposit-table-wrap"><table className="deposit-table legacy-deposit-table"><caption className="sr-only">รายการเงินประกันตามตัวกรองในขอบเขตสิทธิ์ของคุณ</caption><thead><tr><th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือกรายการเงินประกันทุกแถวในหน้านี้" checked={pageItems.length > 0 && selectedItems.length === pageItems.length} onChange={(event) => setSelection(event.target.checked ? new Set(pageItems.map(itemKey)) : new Set())}/></th><th scope="col">CID</th><th scope="col" aria-sort={sortNo === "asc" ? "ascending" : sortNo === "desc" ? "descending" : "none"}><button type="button" onClick={() => { setSortNo(sortNo === "asc" ? "desc" : "asc"); setPage(1); }}>NO. {sortNo === "asc" ? "↑" : sortNo === "desc" ? "↓" : "↕"}</button></th><th scope="col">สถานะ</th><th scope="col">อาคาร / ลูกค้า</th><th scope="col">เจ้าของงาน</th><th scope="col">PR NO.</th><th scope="col">วันที่ตั้งเบิก</th><th scope="col">ยอดรวม</th><th scope="col">เงินประกันติดตั้ง</th><th scope="col">พื้นที่</th><th scope="col">ขั้นตอน</th><th scope="col">การดำเนินการ</th></tr></thead><tbody>
         {pageItems.map((item) => <tr key={item.id || item.id_firestore} tabIndex={0} onClick={() => !preview && item.id && router.push(`/guarantees/${item.id}`)} onKeyDown={(event) => { if (event.target !== event.currentTarget) return; if (!preview && item.id && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); router.push(`/guarantees/${item.id}`); } }}>
           <td><input type="checkbox" aria-label={`เลือกรายการ ${item.cid || item.no || itemKey(item)}`} checked={selection.has(itemKey(item))} onClick={(event) => event.stopPropagation()} onChange={() => { const key = itemKey(item); setSelection((current) => { const next = new Set(current); if (next.has(key)) next.delete(key); else next.add(key); return next; }); }}/></td><td><button type="button" className="copy-cid" title="คัดลอก CID" onClick={(event) => { event.stopPropagation(); void copyCid(item.cid || ""); }}>{item.cid || "—"}</button></td><td>{item.no || "—"}</td><td><StatusBadge label={workflowLabels[getWorkflowStatusKey(item)] || item.status || ""} tone={depositStatusTone(getWorkflowStatusKey(item))} /></td>
-          <td><TruncatedText text={item.place || "ไม่ระบุอาคาร"} lines={2}/><TruncatedText text={item.customer || "—"} lines={1}/></td><td><span className="owner-badge"><TruncatedText text={item.owner || "—"} lines={1}/></span></td><td><TruncatedText text={item.pr || "—"} lines={1}/></td><td>{formatDate(item.dateReq)}</td><td className="deposit-money">{money(itemTotal(item))}</td><td className="deposit-money">{parseMoney(item.deposit) ? money(parseMoney(item.deposit)) : "—"}</td><td><span className="area-badge"><TruncatedText text={item.area || "—"} lines={1}/></span></td><td><TruncatedText text={workflowLabels[getWorkflowStatusKey(item)]} lines={1}/></td><td>{preview ? <button type="button" className="deposit-link">ดูรายละเอียด</button> : <Link href={`/guarantees/${item.id}`} onClick={(event) => event.stopPropagation()}>ดู / อัปเดต →</Link>}</td>
+          <td><TruncatedText text={item.place || "ไม่ระบุอาคาร"} lines={2}/><TruncatedText text={item.customer || "—"} lines={1}/></td><td><span className="owner-badge"><TruncatedText text={item.owner || "—"} lines={1}/></span></td><td><TruncatedText text={item.pr || "—"} lines={1}/></td><td>{formatDate(item.dateReq)}</td><td className="deposit-money">{money(itemTotal(item))}</td><td className="deposit-money">{parseMoney(item.deposit) ? money(parseMoney(item.deposit)) : "—"}</td><td><span className="area-badge"><TruncatedText text={item.area || "—"} lines={1}/></span></td><td><TruncatedText text={workflowLabels[getWorkflowStatusKey(item)]} lines={1}/></td><td>{preview ? <button type="button" className="deposit-link">ดูรายละเอียด</button> : <Link href={detailHref(item.id)} onClick={(event) => event.stopPropagation()}>ดู / อัปเดต →</Link>}</td>
         </tr>)}</tbody></table>{!pageItems.length && <div className="deposit-empty">ไม่พบรายการที่ตรงกับเงื่อนไข</div>}</TableRegion>
         {filteredCount > pageSize && <footer className="legacy-pagination"><span>แสดง {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filteredCount)} ในหน้านี้</span><div><button type="button" disabled={safePage <= 1} onClick={() => setPage((value) => value - 1)}>← ก่อนหน้า</button><strong>หน้า {safePage} / {pageCount}</strong><button type="button" disabled={safePage >= pageCount} onClick={() => setPage((value) => value + 1)}>ถัดไป →</button></div></footer>}
       </section>
@@ -235,7 +269,7 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
           <div><span>เงินประกันรื้อถอน</span><strong className="deposit-money">{money(parseMoney(item.demolish))}</strong></div>
           <div><span>ความเคลื่อนไหว</span><strong>{age === null ? "ไม่ระบุอายุ" : `${age} วัน`}</strong></div>
           <div><span>ขั้นตอนถัดไป</span><strong>{status === "off_service_pending" ? "ดำเนินการ Off Service" : "ติดตามกำหนด Off Service"}</strong></div>
-          <Link href={`/guarantees/${item.id}`}>เปิดรายการ →</Link>
+          <Link href={detailHref(item.id)}>เปิดรายการ →</Link>
         </article>; })}
         {!filteredCount && <p className="deposit-empty">ไม่พบรายการ On Service ตามคำค้นหาและตัวกรอง</p>}
       </div>
@@ -264,8 +298,8 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
           <b className="deposit-money">{money(entry.outstandingAmount)}</b>
         </Link>)}{!personalQueue.length && <p className="deposit-empty">ไม่มีรายการเร่งด่วนในรายการที่มอบหมายให้คุณ</p>}</section>
         <section className="deposit-personal-list"><h3>แจ้งเตือนที่ทำต่อได้</h3>{personalNotifications.slice(0, 6).map((notice) => <Link key={notice.id} href={`/guarantees/${notice.taskId}`}><strong>{notice.title}</strong><small>{notice.detail}</small></Link>)}{!personalNotifications.length && <p className="deposit-empty">ไม่มีการแจ้งเตือนที่ต้องดำเนินการ</p>}
-          <h3>งานเสร็จล่าสุด</h3>{personalCompleted.map((item) => <Link key={item.id} href={`/guarantees/${item.id}`}><strong>{item.place || "ไม่ระบุอาคาร"}</strong><small>เสร็จสิ้น · {formatDate(item.updatedAt)}</small></Link>)}{!personalCompleted.length && <p className="deposit-empty">ยังไม่มีรายการที่เสร็จสิ้น</p>}
-          <h3>ความเคลื่อนไหวล่าสุด</h3>{personalRecentActivity.map((item) => <Link key={`activity-${item.id}`} href={`/guarantees/${item.id}`}><strong>{item.place || "ไม่ระบุอาคาร"}</strong><small>{workflowLabels[getWorkflowStatusKey(item)]} · อัปเดต {formatDate(item.updatedAt)}</small></Link>)}{!personalRecentActivity.length && <p className="deposit-empty">ยังไม่มีความเคลื่อนไหว</p>}
+          <h3>งานเสร็จล่าสุด</h3>{personalCompleted.map((item) => <Link key={item.id} href={detailHref(item.id)}><strong>{item.place || "ไม่ระบุอาคาร"}</strong><small>เสร็จสิ้น · {formatDate(item.updatedAt)}</small></Link>)}{!personalCompleted.length && <p className="deposit-empty">ยังไม่มีรายการที่เสร็จสิ้น</p>}
+          <h3>ความเคลื่อนไหวล่าสุด</h3>{personalRecentActivity.map((item) => <Link key={`activity-${item.id}`} href={detailHref(item.id)}><strong>{item.place || "ไม่ระบุอาคาร"}</strong><small>{workflowLabels[getWorkflowStatusKey(item)]} · อัปเดต {formatDate(item.updatedAt)}</small></Link>)}{!personalRecentActivity.length && <p className="deposit-empty">ยังไม่มีความเคลื่อนไหว</p>}
         </section>
       </div>
     </section>}

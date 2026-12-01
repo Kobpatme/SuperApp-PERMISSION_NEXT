@@ -110,7 +110,7 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: 
 </details>}
 </div></details>} title="แผนที่เส้นทาง PEA / UFM" routes={result?undefined:network} segments={result?.snapshot.segments} areas={result?.snapshot.areas} selectedRoute={selectedRoute} onRouteSelect={setSelectedRoute} onDetailClose={()=>setSelectedRoute(null)} loadReferences={loadReferences} detail={selectedRoute&&<><div className={styles.actions}><h2>รายละเอียดเส้นทาง</h2><Button onClick={()=>setSelectedRoute(null)}>ปิดรายละเอียดเส้นทาง</Button></div><strong>{selectedRoute.name}</strong><dl><div><dt>ไฟล์ต้นทาง</dt><dd>{selectedRoute.sourceFile||"ชุดข้อมูลกลาง"}</dd></div><div><dt>จังหวัด</dt><dd>{selectedRoute.provinces?.join(" | ")||selectedRoute.province||"ไม่ระบุ"}</dd></div><div><dt>ผลเปรียบเทียบ</dt><dd>{selectedSegment?.status?label[selectedSegment.status]:"เส้นทางจากชุดข้อมูลเผยแพร่"}</dd></div><div><dt>ขนาดสาย / จำนวนเสา</dt><dd>{selectedRoute.diameter??"ไม่ระบุ"} มม. / {selectedRoute.poles??"คำนวณตามระยะ"}</dd></div><div><dt>พิกัดต้น / ปลาย</dt><dd>{selectedRoute.coords.map((p,i)=>i===0||i===selectedRoute.coords.length-1?`${p[1]}, ${p[0]}`:null).filter(Boolean).join(" → ")}</dd></div></dl><details><summary>ข้อมูลประกอบเส้นทาง</summary><dl>{Object.entries(selectedRoute.metadata).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></details></>}/>
         {!result&&<p>แผนที่ชุดข้อมูลเผยแพร่ · {network.length.toLocaleString("th-TH")} เส้นทาง{networkLimited?" (สูงสุด 5,000 รายการ)":""}</p>}
-        {result&&<section className={styles.panel} aria-busy={busy}><h2>{result.title}</h2>
+        {result&&<section className={styles.panel}><p><Link href={params.get("returnTo")?.startsWith("/permission-out") ? params.get("returnTo")! : "/permission-out/projects"}>← กลับรายการโครงการ</Link></p><h2>{result.title}</h2>
                 {canExport && <div className={styles.actions}>{["csv","kml","kmz"].map(format => <a key={format} href={`${api}projects/${result.id}/export?${filter}&format=${format}`}>ส่งออก {format.toUpperCase()}</a>)}</div>}
       {canExport && <div className={styles.actions}><a href={`${api}projects/${result.id}/export?${filter}&format=source-csv`}>CSV จับคู่ RD03/Maxi ต้นฉบับ</a><a href={`${api}projects/${result.id}/export?${filter}&format=source-csv&trim=1`}>CSV จับคู่และตัดส่วนเกิน Maxi</a></div>}
       {canRun && <Button disabled={busy} onClick={()=>setConfirmArchive(true)}>เก็บโครงการเข้าประวัติ</Button>}
@@ -127,7 +127,11 @@ function SegmentTable({ segments,onSelect }: { segments: Segment[];onSelect:(rou
   return <><div className={styles.table} tabIndex={0} role="region" aria-label="ผลวิเคราะห์เส้นทาง"><table className="ui-table"><caption>ผลวิเคราะห์ตามตัวกรอง</caption><thead><tr>{["ชื่อเส้นทาง","ผลเปรียบเทียบ","การทับซ้อน","จังหวัด","ระยะ (ม.)","ขนาดสาย (มม.)","จำนวนเสาต้นทาง"].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{segments.slice((current - 1) * 50, current * 50).map((s, index) => <tr key={`${s.key}:${index}`}><th scope="row"><Button variant="ghost" onClick={()=>onSelect(s)}>{s.name}</Button><details><summary>พิกัดและต้นทาง</summary><p>{s.sourceFile || "ไม่ระบุไฟล์"}</p><p>ต้น: {s.coords[0]?.[1]}, {s.coords[0]?.[0]}<br/>ปลาย: {s.coords.at(-1)?.[1]}, {s.coords.at(-1)?.[0]}</p></details></th><td>{label[s.status]}</td><td>{({ none: "ไม่ทับซ้อน", full: "ทับทั้งหมด", partial: "ทับบางส่วน" })[s.overlapType]}</td><td>{s.province || "—"}</td><td>{s.length.toFixed(2)}</td><td>{s.diameter ?? "ไม่ระบุ"}</td><td>{s.poles ?? "คำนวณจากระยะ"}</td></tr>)}</tbody></table>{!segments.length && <p>ไม่พบเส้นทางตามตัวกรอง</p>}</div><div className={styles.actions}><Button disabled={current === 1} onClick={() => setPage(current - 1)}>ก่อนหน้า</Button><span>หน้า {current} / {count}</span><Button disabled={current === count} onClick={() => setPage(current + 1)}>ถัดไป</Button></div></>;
 }
 function Projects() {
-  const [q, setQ] = useState(""), [debouncedQ, setDebouncedQ] = useState(""), [page, setPage] = useState(1), [rows, setRows] = useState<{ id: string; title: string; createdAt: string; total: number }[]>([]);
+  const searchParams = useSearchParams();
+  const pathname = "/permission-out/projects";
+  const initialQ = searchParams.get("q") ?? "";
+  const initialPage = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
+  const [q, setQ] = useState(initialQ), [debouncedQ, setDebouncedQ] = useState(initialQ), [page, setPage] = useState(initialPage), [rows, setRows] = useState<{ id: string; title: string; createdAt: string; total: number }[]>([]);
   const [error, setError] = useState<ErrorInfo | null>(null), [searching, setSearching] = useState(true), [retry, setRetry] = useState(0);
   useEffect(() => {
     if (q === debouncedQ) return;
@@ -142,7 +146,15 @@ function Projects() {
       .finally(() => { if (!controller.signal.aborted) setSearching(false); });
     return () => controller.abort();
   }, [debouncedQ, page, retry]);
-  return <section className={styles.panel}><Field label="ค้นหาโครงการ"><input value={q} onChange={e => { setQ(e.target.value); setPage(1); setSearching(true); }} /></Field>{searching && <p role="status">กำลังค้นหา…</p>}{error && <ErrorState embedded error={error} digest={error.requestId} reset={() => { setSearching(true); setRetry(value => value + 1); }} />}<ul className={styles.list}>{rows.map(r => <li key={r.id}><Link href={`/permission-out?project=${r.id}`}>{r.title}</Link><span>{new Date(r.createdAt).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</span></li>)}</ul>{!rows.length && !error && !searching && <p>ยังไม่มีโครงการที่ตรงกับคำค้นหา</p>}<div className={styles.actions}><Button disabled={page === 1} onClick={() => setPage(page - 1)}>ก่อนหน้า</Button><span>หน้า {page}</span><Button disabled={rows.length < 50} onClick={() => setPage(page + 1)}>ถัดไป</Button></div></section>;
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (q) params.set("q", q); else params.delete("q");
+    if (page > 1) params.set("page", String(page)); else params.delete("page");
+    const next = params.toString();
+    if (next !== searchParams.toString()) window.history.replaceState(null, "", `${pathname}${next ? `?${next}` : ""}`);
+  }, [page, pathname, q, searchParams]);
+  const detailHref = (id: string) => `/permission-out?project=${encodeURIComponent(id)}&returnTo=${encodeURIComponent(`${pathname}?q=${encodeURIComponent(q)}&page=${page}`)}`;
+  return <section className={styles.panel}><Field label="ค้นหาโครงการ"><input value={q} onChange={e => { setQ(e.target.value); setPage(1); setSearching(true); }} /></Field>{searching && <p role="status">กำลังค้นหา…</p>}{error && <ErrorState embedded error={error} digest={error.requestId} reset={() => { setSearching(true); setRetry(value => value + 1); }} />}<ul className={styles.list}>{rows.map(r => <li key={r.id}><Link href={detailHref(r.id)}>{r.title}</Link><span>{new Date(r.createdAt).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</span></li>)}</ul>{!rows.length && !error && !searching && <p>ยังไม่มีโครงการที่ตรงกับคำค้นหา</p>}<div className={styles.actions}><Button disabled={page === 1} onClick={() => setPage(page - 1)}>ก่อนหน้า</Button><span>หน้า {page}</span><Button disabled={rows.length < 50} onClick={() => setPage(page + 1)}>ถัดไป</Button></div></section>;
 }
 function FormulaSettings() {
   const [error, setError] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false), [formulas, setFormulas] = useState<{ id: string; parameters: Formula }[]>([]), [pendingFormula, setPendingFormula] = useState<Record<string, string> | null>(null);

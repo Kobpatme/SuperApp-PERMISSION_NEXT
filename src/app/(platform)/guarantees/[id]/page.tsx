@@ -14,8 +14,9 @@ import { canWorkAsAssignedTl, getDepositWorkEvents, getDepositWorkItem, listTlAs
 import { TruncatedText } from "@/components/ui/truncated-text";
 import "../deposit.css";
 
-export default async function DepositDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const [{ id }, access] = await Promise.all([params, getAccessContext("guarantees")]);
+export default async function DepositDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ id }, query, access] = await Promise.all([params, searchParams ?? Promise.resolve({} as Record<string, string | string[] | undefined>), getAccessContext("guarantees")]);
+  const returnTo = typeof query.returnTo === "string" && query.returnTo.startsWith("/guarantees") ? query.returnTo : "/guarantees";
   if (!access.allowed) return <AccessDenied moduleName="เงินประกันอาคาร" />;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const item = await getDepositWorkItem(id);
@@ -30,7 +31,7 @@ export default async function DepositDetailPage({ params }: { params: Promise<{ 
     const stage = stageMap[currentKey] ?? 0;
     const total = parseMoney(item.deposit) + parseMoney(item.demolish) + parseMoney(item.fee) + parseMoney(item.other);
     const evidence = [["หลักฐานการจ่าย", item.pdf_payment], ["แบบ Drawing", item.pdf_layout], ["เอกสารเพิ่มเติม", item.pdf_additional], ["หลักฐานงานทีมติดตั้ง", item.pdf_tl_work], ["เอกสารทีมติดตั้งเพิ่มเติม", item.pdf_tl_extra], ["หลักฐานปิดงาน", item.pdf_user_final], ["หลักฐาน Off Service", item.pdf_demo_off]];
-    return <div className="deposit-detail deposit-module-page legacy-detail"><div className="deposit-detail-head"><div><p className="eyebrow">เงินประกันอาคาร / รายละเอียดรายการ</p><h1><TruncatedText text={item.place || "ไม่ระบุอาคาร"} lines={2}/></h1><TruncatedText className="sub" text={`#${item.id_firestore || item.id} · ${item.project || "—"} · ${item.area || "—"}`} lines={2}/></div><div className="legacy-detail-actions"><span className={`deposit-status status-${currentKey}`}><TruncatedText text={workflowLabels[currentKey]} lines={1}/></span><Link href="/guarantees">← กลับรายการ</Link></div></div>
+    return <div className="deposit-detail deposit-module-page legacy-detail"><div className="deposit-detail-head"><div><Link href={returnTo}>← กลับรายการเงินประกัน</Link><p className="eyebrow">เงินประกันอาคาร / รายละเอียดรายการ</p><h1><TruncatedText text={item.place || "ไม่ระบุอาคาร"} lines={2}/></h1><TruncatedText className="sub" text={`#${item.id_firestore || item.id} · ${item.project || "—"} · ${item.area || "—"}`} lines={2}/></div><div className="legacy-detail-actions"><span className={`deposit-status status-${currentKey}`}><TruncatedText text={workflowLabels[currentKey]} lines={1}/></span><Link href="/guarantees">← กลับรายการ</Link></div></div>
       <section className="legacy-progress" aria-label="ขั้นตอนการดำเนินงาน" role="region" tabIndex={0}>{steps.map(([key, label], index) => <div key={key} className={index < stage ? "done" : index === stage ? "current" : ""}><span>{index < stage ? "✓" : index + 1}</span><small>{label}</small></div>)}</section>
       <div className="deposit-detail-grid"><div className="deposit-side"><section className="deposit-panel"><h2>ข้อมูลหลัก</h2><dl className="deposit-readonly legacy-readonly">
         <div><dt>ลูกค้า</dt><dd><TruncatedText text={item.customer || "—"} lines={2}/></dd></div><div><dt>เจ้าของงาน</dt><dd><TruncatedText text={item.owner || "—"} lines={2}/></dd></div><div><dt>พื้นที่</dt><dd><TruncatedText text={item.area || "—"} lines={1}/></dd></div><div><dt>Project Code</dt><dd><TruncatedText text={item.project || "—"} lines={2}/></dd></div>

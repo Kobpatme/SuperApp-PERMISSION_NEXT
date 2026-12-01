@@ -6,11 +6,11 @@ import type { WorkReadModel } from "@/lib/work-read-model";
 import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { WorkEmpty, WorkMetricStrip, WorkScreenShell, WorkUnavailable } from "@/features/work/components/work-screen-shell";
-import { WorkTaskTable } from "@/features/work/components/task-table";
+import { WorkTaskDetail, WorkTaskTable } from "@/features/work/components/task-table";
 import { copy } from "@/lib/copy";
 import { WorkspaceIcon } from "@/components/workspace-icon";
 
-export function OrgOverviewScreen({ model, subject, userId }: { model: WorkReadModel; subject?: AuthorizationSubject; userId: string }) {
+export function OrgOverviewScreen({ model, subject, userId, detailId }: { model: WorkReadModel; subject?: AuthorizationSubject; userId: string; detailId?: string }) {
   if (model.source.status !== "ready") {
     return (
       <WorkScreenShell
@@ -49,6 +49,7 @@ export function OrgOverviewScreen({ model, subject, userId }: { model: WorkReadM
   }
 
   const teams = Array.from(teamMap.values()).sort((a, b) => b.tasks.length - a.tasks.length);
+  const selectedTask = detailId ? allTasks.find((task) => task.id === detailId) : undefined;
 
   // Org-wide overdue tasks (top 10)
   const orgOverdue = allTasks
@@ -61,6 +62,8 @@ export function OrgOverviewScreen({ model, subject, userId }: { model: WorkReadM
       description="ภาพรวมภาระงาน ทีม และตัวชี้วัดขององค์กร — จุดเริ่มต้นสำหรับผู้จัดการ"
       appearance="workspace"
     >
+      {detailId ? (selectedTask ? <section className="work-panel work-premium-card" aria-label="รายละเอียดงาน"><div className="work-section-head"><div><h2>รายละเอียดงาน</h2><p>เปิดจากรายการงานในภาพรวมองค์กร</p></div><ButtonLink variant="ghost" href="/work">กลับภาพรวม</ButtonLink></div><WorkTaskDetail task={selectedTask} subject={subject} /></section> : <WorkEmpty title="ไม่พบงานรายการนี้" detail="งานอาจไม่อยู่ในขอบเขตสิทธิ์หรือถูกลบแล้ว" action={<ButtonLink variant="ghost" href="/work">กลับภาพรวม</ButtonLink>} />) : null}
+      {!detailId && <>
       <WorkMetricStrip
         metrics={[
           { label: "งานทั้งหมด", value: totalTasks, detail: "ในขอบเขตองค์กร" },
@@ -162,6 +165,7 @@ export function OrgOverviewScreen({ model, subject, userId }: { model: WorkReadM
       {orgOverdue.length === 0 && teams.length === 0 && (
         <WorkEmpty title="ยังไม่มีงานในองค์กร" detail="เมื่อมีงานที่อยู่ในขอบเขตองค์กร ภาพรวมและตัวชี้วัดจะแสดงที่นี่" />
       )}
+      </>}
     </WorkScreenShell>
   );
 }

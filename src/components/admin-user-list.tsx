@@ -1324,10 +1324,18 @@ function Drawer({
   );
 }
 export function AdminUserList(p: AdminUserListProps) {
+  const pathname = typeof window === "undefined" ? "/admin/users" : window.location.pathname;
+  const searchKey = typeof window === "undefined" ? "" : window.location.search.slice(1);
   const [query, setQuery] = useState(""),
     [status, setStatus] = useState("all"),
     [selected, setSelected] = useState<string | null>(p.selectedUserId ?? null),
-    [open, setOpen] = useState(false);
+    [open, setOpen] = useState(Boolean(p.selectedUserId));
+  const closeUser = () => {
+    setOpen(false);
+    const params = new URLSearchParams(searchKey);
+    params.delete("userId");
+    window.history.replaceState(null, "", `${pathname}${params.size ? `?${params}` : ""}`);
+  };
   const [createState, createUser, creating] = useActionState(createUserAction, initial),
     [statusState, setUserStatus, changingStatus] = useActionState(setUserStatusAction, initial);
   const visible = useMemo(
@@ -1412,6 +1420,9 @@ export function AdminUserList(p: AdminUserListProps) {
                           variant="secondary"
                           onClick={() => {
                             setSelected(u.id);
+                            const params = new URLSearchParams(searchKey);
+                            params.set("userId", u.id);
+                            window.history.pushState(null, "", `${pathname}?${params}`);
                             setOpen(true);
                           }}
                         >
@@ -1450,7 +1461,7 @@ export function AdminUserList(p: AdminUserListProps) {
         </footer>
       </section>
       {user && (
-        <Drawer key={user.id} user={user} p={p} open={open} setOpen={setOpen} />
+        <Drawer key={user.id} user={user} p={p} open={open} setOpen={(next) => { if (!next) closeUser(); else setOpen(true); }} />
       )}
     </div>
   );

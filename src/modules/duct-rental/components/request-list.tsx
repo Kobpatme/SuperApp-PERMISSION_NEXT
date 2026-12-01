@@ -20,9 +20,17 @@ import styles from "../ui-shared/ui-shared.module.css";
 const emptyFilters = { query: "", phase: "", serviceCenter: "", requestType: "", workflow: "", documents: "" };
 const workflowLabels: Record<string, string> = { PENDING: "รอรับงาน", ACCEPTED: "กำลังดำเนินการ", ACTIVE: "ใช้งานอยู่", CANCELLED: "ยกเลิกแล้ว" };
 export function RequestListWorkspace({ permissions, userId }: { permissions: string[]; userId: string }) {
-  const [filters, setFilters] = useState(emptyFilters), [query, setQuery] = useState(""), [offset, setOffset] = useState(0), [advancedOpen, setAdvancedOpen] = useState(false);
+  const initialUrl = typeof window === "undefined" ? new URLSearchParams() : new URLSearchParams(window.location.search);
+  const [filters, setFilters] = useState({ query: initialUrl.get("q") ?? "", phase: initialUrl.get("phase") ?? "", serviceCenter: initialUrl.get("serviceCenter") ?? "", requestType: initialUrl.get("requestType") ?? "", workflow: initialUrl.get("workflow") ?? "", documents: initialUrl.get("documents") ?? "" }), [query, setQuery] = useState(initialUrl.get("q") ?? ""), [offset, setOffset] = useState(Math.max(0, Number(initialUrl.get("offset") ?? "0") || 0)), [advancedOpen, setAdvancedOpen] = useState(false);
   const model = useResource<RequestList>(`requests?${new URLSearchParams({ ...filters, offset: String(offset), limit: "50" })}`);
-  const [detail, setDetail] = useState<string | null>(null);
+  const [detail, setDetail] = useState<string | null>(initialUrl.get("detail"));
+  const openDetail = (id: string) => { const params = new URLSearchParams(window.location.search); params.set("detail", id); window.history.pushState(null, "", `${window.location.pathname}?${params}`); setDetail(id); };
+  const closeDetail = () => { const params = new URLSearchParams(window.location.search); params.delete("detail"); window.history.replaceState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}`); setDetail(null); };
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    for (const [key, value] of Object.entries({ q: filters.query, phase: filters.phase, serviceCenter: filters.serviceCenter, requestType: filters.requestType, workflow: filters.workflow, documents: filters.documents, offset: String(offset) })) { if (value) params.set(key, value); else params.delete(key); }
+    window.history.replaceState(null, "", `${window.location.pathname}${params.size ? `?${params}` : ""}`);
+  }, [filters, offset]);
   const [selection, setSelection] = useState<Set<string>>(new Set());
   const selectAllRef = useRef<HTMLInputElement>(null);
   const filter = (name: keyof typeof filters, value: string) => {
@@ -84,7 +92,7 @@ export function RequestListWorkspace({ permissions, userId }: { permissions: str
             <thead><tr><th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือกคำขอทุกแถวในหน้านี้" checked={rows.length > 0 && selectedRows.length === rows.length} onChange={(event) => setSelection(event.target.checked ? new Set(rows.map((row) => row.id)) : new Set())}/></th><th scope="col">คำขอ / โครงการ</th><th scope="col">เส้นทาง / เจ้าของท่อ</th><th scope="col">ศูนย์บริการ</th><th scope="col">ขั้นตอน / สถานะ</th><th scope="col">เอกสาร</th><th scope="col">อัปเดต</th><th scope="col">ดำเนินการ</th></tr></thead>
             <tbody>{rows.map(row => <tr key={row.id}>
               <td><input type="checkbox" aria-label={`เลือกคำขอ ${row.code}`} checked={selection.has(row.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(row.id)) next.delete(row.id); else next.add(row.id); return next; })}/></td>
-              <td><button className={styles.recordLink} type="button" onClick={() => setDetail(row.id)} aria-label={`ดูรายละเอียด ${row.code}`}>{row.code}</button><div>{row.projectName || "ร่างคำขอ"}</div></td>
+              <td><button className={styles.recordLink} type="button" onClick={() => openDetail(row.id)} aria-label={`ดูรายละเอียด ${row.code}`}>{row.code}</button><div>{row.projectName || "ร่างคำขอ"}</div></td>
               <td>{row.routeName || "—"}<div className={styles.muted}>{row.ownerDuct || "—"} · {row.province || "—"}</div></td>
               <td>{row.serviceCenter || "—"}</td>
               <td>{phaseLabels[row.phase]}<div><RequestStatusBadge label={workflowLabels[workflowStatus({ currentPhase: row.phase, cancelledAt: row.cancelledAt ?? undefined, phaseStatuses: row.phaseStatuses })] ?? "กำลังดำเนินการ"} tone="neutral" /></div></td>
@@ -110,7 +118,7 @@ export function RequestListWorkspace({ permissions, userId }: { permissions: str
       >
         <RefreshBar {...model} busy={model.loading} refresh={() => model.refresh()} />
         {panel}
-        {detail && <Modal title="รายละเอียดคำขอเช่าท่อ" close={() => setDetail(null)}><RequestWorkspace id={detail} userId={userId} compact /></Modal>}
+        {detail && <Modal title="รายละเอียดคำขอเช่าท่อ" close={closeDetail}><RequestWorkspace id={detail} userId={userId} compact /></Modal>}
       </RequestShell>
     </div>
   );

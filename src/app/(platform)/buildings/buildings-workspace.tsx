@@ -101,6 +101,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
   const [selection, setSelection] = useState<Set<string>>(new Set());
   const [bulkResult, setBulkResult] = useState<BulkOperationResult | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const dismiss = () => setSelectedId(null);
   const selected = buildings.find((item) => item.id === selectedId) ?? null;
   const deferredQuery = useDeferredValue(query);
@@ -309,14 +310,14 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
       <div className="permission-overview-list-scroll">
         {visible.length ? <div className="permission-overview-grid">{visible.map((item) => <article className="permission-overview-card" key={item.id}>
           <input type="checkbox" aria-label={`เลือกอาคาร ${item.code || item.nameTh}`} checked={selection.has(item.id)} onChange={() => setSelection((current) => { const next = new Set(current); if (next.has(item.id)) next.delete(item.id); else next.add(item.id); return next; })}/>
-          <button type="button" className="permission-overview-card-main" onClick={() => openBuilding(item)}><span className={`permission-status-dot ${statusClass(item.status)}`} /><span><strong><TruncatedText text={item.nameTh} lines={2}/></strong><small>{[item.code, item.nameEn, item.area].filter(Boolean).join(" · ")}</small></span></button>
+          <button type="button" className="permission-overview-card-main" onClick={(event) => { returnFocusRef.current = event.currentTarget; openBuilding(item); }}><span className={`permission-status-dot ${statusClass(item.status)}`} /><span><strong><TruncatedText text={item.nameTh} lines={2}/></strong><small>{[item.code, item.nameEn, item.area].filter(Boolean).join(" · ")}</small></span></button>
           <div className="permission-overview-card-meta"><StatusBadge label={statusLabel(item.status)} tone={statusTone(item.status)} /><span>{item.boq?.fees.length ? `${item.boq.fees.length} รายการค่าใช้จ่าย` : "ยังไม่มีค่าใช้จ่าย"}</span></div>
           <div className="permission-overview-card-actions"><Link href={`/buildings/${item.id}`}>เปิดข้อมูล</Link>{item.canUpdateLocation && <Link href={`/buildings/${item.id}/edit`}>แก้ไข</Link>}</div>
         </article>)}</div> : <div className="permission-overview-empty" role="status"><strong>ไม่พบอาคารที่ตรงกับเงื่อนไข</strong><span>ลองเปลี่ยนคำค้นหาหรือล้างตัวกรอง</span><button type="button" onClick={reset}>ล้างการค้นหาและตัวกรอง</button></div>}
       </div>
     </section>}
 
-    <Dialog open={Boolean(selected)} title={selected ? `รายละเอียด ${selected.nameTh}` : "รายละเอียดอาคาร"} className="permission-drawer" onOpenChange={open => { if (!open) dismiss(); }}>
+    <Dialog open={Boolean(selected)} title={selected ? `รายละเอียด ${selected.nameTh}` : "รายละเอียดอาคาร"} className="permission-drawer" returnFocusRef={returnFocusRef} onOpenChange={open => { if (!open) dismiss(); }}>
        {selected && <><div className="permission-drawer-head"><div><small>รายละเอียดอาคาร</small><h2><TruncatedText text={selected.nameTh} lines={2}/></h2><TruncatedText className="permission-drawer-name-en" text={selected.nameEn || "ไม่มีชื่อภาษาอังกฤษ"} lines={2}/><div className="permission-list-tags">{[selected.group, selected.surveyType, selected.type, selected.installType].filter(Boolean).map((tag) => <em key={tag}><TruncatedText text={tag as string} lines={1}/></em>)}</div><Link className="secondary-action" href={`/buildings/${selected.id}`}>{copy.pages.buildings_id}</Link>{selected.canUpdateLocation && <Link className="secondary-action" href={`/buildings/${selected.id}/edit`}>{copy.buildingEditor.editTitle}</Link>}</div><button type="button" onClick={dismiss} aria-label="ปิดรายละเอียด">×</button></div>
          <div className="permission-drawer-summary"><div><span>สถานะ Permission</span><StatusBadge label={selected.status || "—"} tone={statusTone(selected.status)} /></div><div><span>พื้นที่ / จังหวัด</span><TruncatedText text={[selected.area, selected.province].filter(Boolean).join(" · ") || "—"} lines={2}/></div><div><span>ข้อมูลล่าสุด</span><TruncatedText text={selected.updateDate || "ไม่ระบุวันที่"} lines={1}/></div></div>
         {(!selected.wmPoint || selected.feeReviewRequired || invalidDuration || invalidHorizontal) && <div className="permission-drawer-alert" role="status"><strong>ข้อมูลที่ควรตรวจสอบ</strong>{!selected.wmPoint && <span>ยังไม่มีข้อมูลจุดเชื่อมต่อ WM</span>}{invalidDuration && <span>ระยะดำเนินการไม่ใช่จำนวนวัน</span>}{invalidHorizontal && <span>ระยะสายแนวนอนไม่ใช่จำนวนเมตร</span>}{selected.feeReviewRequired && <span>{copy.feedback.feeReview}</span>}</div>}
