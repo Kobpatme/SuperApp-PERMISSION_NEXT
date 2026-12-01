@@ -6,6 +6,7 @@ vi.mock("@/db", () => ({ getDb: () => ({ transaction: async (fn: (tx: unknown) =
   const tx = {
     update: (table: unknown) => ({ set: (value: unknown) => ({ where: () => ({ returning: async () => { pending.push({ table, value }); return [{ id: "id" }]; } }) }) }),
     insert: (table: unknown) => ({ values: async (value: unknown) => { if (table === auditLogs && state.failAudit) throw new Error("audit failed"); pending.push({ table, value }); } }),
+    execute: async () => [],
   };
   const result = await fn(tx); state.committed.push(...pending); return result;
 } }) }));

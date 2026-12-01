@@ -7,6 +7,7 @@ vi.mock("@/db", () => ({ getDb: () => ({ transaction: async (run: (tx: unknown) 
   delete: () => ({ where: async (condition: unknown) => { calls.sequence.push("cleanup"); calls.conditions("delete", condition); } }),
   update: () => ({ set: (values: unknown) => ({ where: (condition: unknown) => ({ returning: async () => { calls.sequence.push("revoke"); calls.values(authSessions, values); calls.conditions("update", condition); return Array.from({ length: calls.count }, () => ({ id: "fixture" })); } }) }) }),
   insert: (table: unknown) => ({ values: async (values: unknown) => { calls.sequence.push(table === auditLogs ? "audit" : "insert"); calls.values(table, values); } }),
+  execute: async () => [],
 }) }) }));
 import { persistSession } from "@/lib/auth-session-service";
 beforeEach(() => { vi.clearAllMocks(); calls.sequence = []; calls.count = 1; });

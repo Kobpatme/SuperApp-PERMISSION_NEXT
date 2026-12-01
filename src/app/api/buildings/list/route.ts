@@ -31,7 +31,7 @@ async function getBuildings(request: Request) {
       || (error instanceof Error && error.message === "BUILDING_FORBIDDEN");
     const grantsUnavailable = errorName === "AuthorizationGrantLoadError";
     const body = forbidden
-      ? { code: "BUILDING_FORBIDDEN", message: "คุณไม่มีสิทธิ์เข้าถึงข้อมูลอาคาร" }
+      ? { code: "BUILDING_FORBIDDEN", message: "ไม่มีสิทธิ์เข้าถึงโมดูลอาคาร" }
       : grantsUnavailable
         ? { code: "AUTHORIZATION_GRANTS_UNAVAILABLE", message: "โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง" }
         : { code: "BUILDINGS_UNAVAILABLE", message: "โหลดรายการอาคารไม่สำเร็จ กรุณาลองใหม่" };

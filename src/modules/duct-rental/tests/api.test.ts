@@ -35,6 +35,12 @@ describe("duct API uses only verified Core identity", () => {
     expect(response.status).toBe(400); expect(await response.json()).toMatchObject({ code: "PAYLOAD" });
     expect(mocks.create).not.toHaveBeenCalled();
   });
+  it("returns an explicit unavailable response for the unimplemented datasets feature", async () => {
+    const response = await handleDuctRentalRequest(new Request("http://localhost/api/duct-rental/datasets"), ["datasets"]);
+    expect(response.status).toBe(404);
+    await expect(response.json()).resolves.toEqual({ code: "DUCT_DATASETS_UNAVAILABLE", message: "ฟีเจอร์ชุดข้อมูลยังไม่เปิดให้ใช้งาน" });
+  });
+
   it("returns Thai error message for unknown operations with typed handler lookup", async () => {
     const id = randomUUID();
     const response = await handleDuctRentalRequest(post("{}"), ["requests", id, "unknown_action"]);

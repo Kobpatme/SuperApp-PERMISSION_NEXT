@@ -40,7 +40,7 @@ describe("buildings list API errors", () => {
     expect(response.status).toBe(403);
     await expect(response.json()).resolves.toEqual({
       code: "BUILDING_FORBIDDEN",
-      message: "คุณไม่มีสิทธิ์เข้าถึงข้อมูลอาคาร",
+      message: "ไม่มีสิทธิ์เข้าถึงโมดูลอาคาร",
     });
   });
 

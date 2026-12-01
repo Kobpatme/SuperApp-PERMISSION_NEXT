@@ -15,6 +15,14 @@ export type AuditEvent = {
   metadata?: Record<string, unknown>;
 };
 
+export class AuditTransactionCapabilityError extends Error {
+  readonly code = "AUDIT_TRANSACTION_REQUIRED";
+  constructor() {
+    super("Audit chain writes require a transaction with execute support");
+    this.name = "AuditTransactionCapabilityError";
+  }
+}
+
 function normalizeAuditEvent(event: AuditEvent): AuditHashEvent {
   const isDevelopmentActor = event.actorId === "development-session";
   return {
@@ -43,11 +51,8 @@ export async function writeAuditLog(event: AuditEvent) {
 /** Insert one audit row while holding the chain lock; callers must use the same transaction as the mutation. */
 export async function insertAuditLogInTransaction(tx: DatabaseTransaction, event: AuditEvent | AuditHashEvent) {
   const values = "requestId" in event && event.requestId ? event as AuditHashEvent : normalizeAuditEvent(event as AuditEvent);
-  // Lightweight transaction doubles used by unit tests do not expose execute; production
-  // transactions always do, and therefore always take the serialized chain path below.
   if (typeof (tx as unknown as { execute?: unknown }).execute !== "function") {
-    await tx.insert(auditLogs).values({ ...values, sequence: 1, prevHash: null, hash: createAuditChainHash(values, 1, null) });
-    return;
+    throw new AuditTransactionCapabilityError();
   }
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('permission-next:audit-chain', 0))`);
   const [previous] = await tx.execute<{ sequence: number | null; hash: string | null }>(sql`

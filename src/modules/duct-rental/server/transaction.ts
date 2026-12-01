@@ -19,7 +19,7 @@ export async function transaction<T>(context: DuctContext, run: (tx: DatabaseTra
       if (!role || role.unsafe) throw new DuctError("UNSAFE_RUNTIME_ROLE", "การเชื่อมต่อโมดูลยังไม่ได้กำหนดสิทธิ์ฐานข้อมูลที่จำกัด", 503);
       await tx.execute(sql`select set_config('app.user_id',${context.actorId},true)`);
       const [access] = await tx.execute<{ allowed: boolean }>(sql`select public.duct_rental_has_entry() as allowed`);
-      if (!access?.allowed) throw new DuctError("FORBIDDEN", "คุณไม่มีสิทธิ์ใช้งานโมดูลนี้", 403);
+      if (!access?.allowed) throw new DuctError("DUCT_IDENTITY_MISSING", "ยังไม่เปิดใช้งานสำหรับคุณ กรุณาติดต่อผู้ดูแลระบบ", 403);
       return run(tx);
     });
   } catch (error) {

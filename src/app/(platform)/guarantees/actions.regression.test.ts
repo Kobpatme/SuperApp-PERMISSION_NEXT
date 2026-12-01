@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { auditLogs, guaranteeWorkEvents, guaranteeWorkItems } from "@/db/schema";
+import { activityEvents, outboxMessages, auditLogs, guaranteeWorkEvents, guaranteeWorkItems } from "@/db/schema";
+vi.mock("server-only", () => ({}));
 
-const state = vi.hoisted(() => ({ committed: [] as { table: unknown; value: unknown }[], failAudit: false, item: null as null | Record<string, unknown>, stale: false }));
+const state = vi.hoisted(() => ({ committed: [] as { table: unknown; value: unknown }[], failAudit: false, failEvent: false, item: null as null | Record<string, unknown>, stale: false }));
 vi.mock("@/db", () => ({ getDb: () => ({ transaction: async (fn: (tx: unknown) => Promise<unknown>) => {
   const pending: { table: unknown; value: unknown }[] = [];
   const tx = { update: (table: unknown) => ({ set: (value: unknown) => ({ where: () => ({ returning: async () => {
@@ -9,9 +10,10 @@ vi.mock("@/db", () => ({ getDb: () => ({ transaction: async (fn: (tx: unknown) =
     pending.push({ table, value }); return [{ id: "12345678-1234-1234-1234-123456789abc" }];
   } }) }) }), insert: (table: unknown) => ({ values: (value: unknown) => {
     if (table === auditLogs && state.failAudit) throw new Error("audit failed");
+    if (table === activityEvents && state.failEvent) throw new Error("activity failed");
     pending.push({ table, value });
     return { returning: async () => [{ id: (value as { id: string }).id }], then: (resolve: () => void) => resolve() };
-  } }) };
+  } }), execute: async () => [] };
   const result = await fn(tx);
   state.committed.push(...pending);
   return result;
@@ -30,7 +32,7 @@ function form(demoReturn = "No") {
 }
 
 describe("guarantee creation", () => {
-  beforeEach(() => { state.committed = []; state.failAudit = false; state.item = null; state.stale = false; vi.stubEnv("DATABASE_URL", "fixture"); });
+  beforeEach(() => { state.committed = []; state.failAudit = false; state.failEvent = false; state.item = null; state.stale = false; vi.stubEnv("DATABASE_URL", "fixture"); });
   it("rejects creation with a returned removal deposit", async () => {
     const result = await saveDepositWorkItem({ ok: false, message: "" }, form("Yes"));
     expect(result.ok).toBe(false);
@@ -39,13 +41,20 @@ describe("guarantee creation", () => {
   it("writes the item, original event and central audit together", async () => {
     const result = await saveDepositWorkItem({ ok: false, message: "" }, form());
     expect(result.ok).toBe(true);
-    expect(state.committed.map((entry) => entry.table)).toEqual([guaranteeWorkItems, guaranteeWorkEvents, auditLogs]);
+    expect(state.committed.map((entry) => entry.table)).toEqual([guaranteeWorkItems, guaranteeWorkEvents, auditLogs, activityEvents, outboxMessages]);
     expect(state.committed[2].value).toMatchObject({ actorId: "actor", moduleId: "guarantees", entityId: result.id });
+    expect(state.committed[3].value).toMatchObject({ ownerId: "actor", teamId: "team", kpiEligible: false, eventType: "guarantee.work_item.created.v1" });
+    expect(state.committed[4].value).toMatchObject({ payload: { activityEventId: (state.committed[3].value as { id: string }).id } });
   });
   it("rolls back item and event if central audit fails", async () => {
     state.failAudit = true;
     const result = await saveDepositWorkItem({ ok: false, message: "" }, form());
     expect(result.ok).toBe(false);
+    expect(state.committed).toHaveLength(0);
+  });
+  it("rolls back the business change and audit when the central event fails", async () => {
+    state.failEvent = true;
+    expect((await saveDepositWorkItem({ ok: false, message: "" }, form())).ok).toBe(false);
     expect(state.committed).toHaveLength(0);
   });
   it("requires off-service evidence before completing a removal refund", async () => {

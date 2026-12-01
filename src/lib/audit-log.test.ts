@@ -4,7 +4,7 @@ import { auditLogs, pendingAuditLogs } from "@/db/schema";
 const mocks = vi.hoisted(() => ({ insert: vi.fn(), values: vi.fn(), onConflictDoNothing: vi.fn() }));
 vi.mock("@/db", () => ({ getDb: () => ({ insert: mocks.insert }) }));
 
-import { queuePendingAuditLog, writeAuditLog, writeAuditLogDurably } from "@/lib/audit-log";
+import { queuePendingAuditLog, writeAuditLog, writeAuditLogDurably, insertAuditLogInTransaction, AuditTransactionCapabilityError } from "@/lib/audit-log";
 
 const event = { moduleId: "core", action: "auth.login.failure", entityType: "authentication", requestId: "request-1", metadata: { reason: "invalid_credentials" } };
 
@@ -22,6 +22,13 @@ beforeEach(() => {
 });
 
 describe("durable audit fallback", () => {
+  it("fails closed when a transaction cannot execute the chain lock", async () => {
+    const tx = { insert: mocks.insert } as never;
+    await expect(insertAuditLogInTransaction(tx, event)).rejects.toMatchObject({ name: "AuditTransactionCapabilityError", code: "AUDIT_TRANSACTION_REQUIRED" });
+    expect(mocks.insert).not.toHaveBeenCalled();
+    expect(AuditTransactionCapabilityError).toBeDefined();
+  });
+
   it("queues the same event when the primary audit insert fails", async () => {
     mocks.values.mockImplementationOnce(() => Promise.reject(new Error("primary unavailable"))).mockResolvedValueOnce(undefined);
     await expect(writeAuditLogDurably(event)).resolves.toBe("pending");

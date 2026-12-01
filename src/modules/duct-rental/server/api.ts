@@ -124,6 +124,9 @@ const noStoreHandler = { "Cache-Control": "no-store", "X-Content-Type-Options": 
 export async function handleDuctRentalRequest(request: Request, path: string[]) {
   const requestId = crypto.randomUUID();
   try {
+    if (path[0] === "datasets") {
+      throw new DuctError("DUCT_DATASETS_UNAVAILABLE", "ฟีเจอร์ชุดข้อมูลยังไม่เปิดให้ใช้งาน", 404);
+    }
     const access = await getAccessContext("duct-rental");
     if (!access.userId) return authenticationRequiredResponse({ code: "AUTHENTICATION_REQUIRED", message: "กรุณาเข้าสู่ระบบ" });
     if (!access.allowed || access.passwordChangeRequired) throw new DuctError("FORBIDDEN", "คุณไม่มีสิทธิ์ใช้งานโมดูลเช่าท่อร้อยสาย", 403);

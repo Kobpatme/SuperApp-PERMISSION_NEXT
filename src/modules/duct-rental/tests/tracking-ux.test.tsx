@@ -10,6 +10,7 @@ vi.mock("next/navigation", () => ({
 
 const accessState = vi.hoisted(() => ({ allowed: true, permissions: ["duct_rental.module.view", "duct_rental.cancellation.create", "duct_rental.renewal.create"] as string[] }));
 vi.mock("@/lib/access", () => ({ getAccessContext: vi.fn(async () => accessState) }));
+vi.mock("@/modules/duct-rental/server/identity", () => ({ hasDuctRentalIdentity: vi.fn(async () => true) }));
 
 const trackingRows = [
   { id: "t-1", kind: "Renew", routeId: "YEAR-2026", reference: "C-001", title: "ต่อสัญญาปี 2569 (2026)", status: "contracted", owner: "Completed", start: "2026-10-01T00:00:00.000Z", due: "2026-10-08T00:00:00.000Z", completed: null, sla: "Completed" },

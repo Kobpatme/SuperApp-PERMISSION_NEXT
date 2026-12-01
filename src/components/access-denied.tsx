@@ -16,6 +16,18 @@ export function ModuleUnavailable({ moduleName }: { moduleName: string }) {
   </section>;
 }
 
+export function DuctIdentityUnavailable({ moduleName }: { moduleName: string }) {
+  return <section className="access-denied core-utility-state ui-panel" role="status">
+    <span className="access-denied-mark" aria-hidden="true">i</span>
+    <div>
+      <p className="eyebrow">สถานะการเปิดใช้งาน</p>
+      <h1>{moduleName}</h1>
+      <p><strong>ยังไม่เปิดใช้งานสำหรับคุณ</strong> ไม่พบ identity ในระบบของโมดูลนี้</p>
+      <p className="support-contact">กรุณาติดต่อผู้ดูแลระบบเพื่อเปิดใช้งาน</p>
+      <Link className="primary" href="/">กลับหน้าภาพรวม</Link>
+    </div>
+  </section>;
+}
 export function AccessDenied({ moduleName }: { moduleName: string }) {
   return <section className="access-denied core-utility-state ui-panel" role="alert">
     <span className="access-denied-mark" aria-hidden="true">!</span>
