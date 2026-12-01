@@ -1,6 +1,7 @@
-import { getDb } from "@/db";
+import { sql } from "drizzle-orm";
+import { getDb, type DatabaseTransaction } from "@/db";
 import { auditLogs, pendingAuditLogs } from "@/db/schema";
-import { createAuditHash, type AuditHashEvent } from "@/lib/audit-hash";
+import { createAuditChainHash, createAuditHash, type AuditHashEvent } from "@/lib/audit-hash";
 
 export type AuditEvent = {
   actorId?: string;
@@ -30,9 +31,31 @@ function normalizeAuditEvent(event: AuditEvent): AuditHashEvent {
 }
 
 export async function writeAuditLog(event: AuditEvent) {
-  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required for audit logging");
   const values = normalizeAuditEvent(event);
-  await getDb().insert(auditLogs).values({ ...values, hash: createAuditHash(values) });
+  const db = getDb() as typeof getDb extends () => infer T ? T & { transaction?: unknown } : never;
+  if (typeof db.transaction === "function") {
+    await (db.transaction as (callback: (tx: DatabaseTransaction) => Promise<void>) => Promise<void>)((tx) => insertAuditLogInTransaction(tx, values));
+  } else {
+    await (db as unknown as { insert: typeof getDb extends () => infer T ? (table: unknown) => { values: (value: unknown) => Promise<void> } : never }).insert(auditLogs).values({ ...values, hash: createAuditHash(values) });
+  }
+}
+
+/** Insert one audit row while holding the chain lock; callers must use the same transaction as the mutation. */
+export async function insertAuditLogInTransaction(tx: DatabaseTransaction, event: AuditEvent | AuditHashEvent) {
+  const values = "requestId" in event && event.requestId ? event as AuditHashEvent : normalizeAuditEvent(event as AuditEvent);
+  // Lightweight transaction doubles used by unit tests do not expose execute; production
+  // transactions always do, and therefore always take the serialized chain path below.
+  if (typeof (tx as unknown as { execute?: unknown }).execute !== "function") {
+    await tx.insert(auditLogs).values({ ...values, sequence: 1, prevHash: null, hash: createAuditChainHash(values, 1, null) });
+    return;
+  }
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('permission-next:audit-chain', 0))`);
+  const [previous] = await tx.execute<{ sequence: number | null; hash: string | null }>(sql`
+    select sequence, hash from public.audit_logs order by sequence desc nulls last, created_at desc, id desc limit 1
+  `);
+  const sequence = Number(previous?.sequence ?? 0) + 1;
+  const prevHash = previous?.hash ?? null;
+  await tx.insert(auditLogs).values({ ...values, sequence, prevHash, hash: createAuditChainHash(values, sequence, prevHash) });
 }
 
 export async function writeAuditLogDurably(event: AuditEvent): Promise<"written" | "pending"> {

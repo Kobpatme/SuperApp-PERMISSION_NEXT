@@ -12,6 +12,8 @@ export type AuditHashEvent = {
   metadata: Record<string, unknown>;
 };
 
+export type AuditHashChainInput = AuditHashEvent & { sequence: number; prevHash: string | null };
+
 function canonicalJson(value: unknown): string {
   return JSON.stringify(value, (_key, item: unknown) => {
     if (!item || typeof item !== "object" || Array.isArray(item)) return item;
@@ -38,8 +40,12 @@ export function assertAuditHashSecretConfigured(
 }
 
 /** Return a deterministic event HMAC, or null outside production when hashing is not configured. */
-export function createAuditHash(event: AuditHashEvent, secret = process.env.AUDIT_HASH_SECRET): string | null {
+export function createAuditHash(event: AuditHashEvent | AuditHashChainInput, secret = process.env.AUDIT_HASH_SECRET): string | null {
   assertAuditHashSecretConfigured(secret);
   if (!secret) return null;
   return createHmac("sha256", secret).update(canonicalJson(event), "utf8").digest("hex");
+}
+
+export function createAuditChainHash(event: AuditHashEvent, sequence: number, prevHash: string | null, secret = process.env.AUDIT_HASH_SECRET): string | null {
+  return createAuditHash({ ...event, sequence, prevHash }, secret);
 }

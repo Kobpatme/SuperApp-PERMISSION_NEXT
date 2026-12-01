@@ -3,13 +3,14 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db";
-import { accessRequests, auditLogs, dataScopeGrants, rolePermissions, roles, teams, userRoleAssignments } from "@/db/schema";
+import { accessRequests, dataScopeGrants, rolePermissions, roles, teams, userRoleAssignments } from "@/db/schema";
 import { getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import type { DataScopeType } from "@/lib/authorization";
 import { getModule } from "@/lib/module-registry";
 import { revokeUserSessions } from "@/lib/auth-session-service";
 import { runMaterialChange } from "@/lib/material-change";
+import { writeAuditLogDurably } from "@/lib/audit-log";
 import { createNotification } from "@/lib/notifications";
 import { accessDecisionNotification, dataScopeLabel, validateAccessDecision, validateAccessReason } from "@/lib/access-request-domain";
 import { parseAssignmentScope, parseCapabilityScopeOverrides } from "@/lib/admin-access-contract";
@@ -73,7 +74,7 @@ async function auditRejectedDecision(actorId: string, requestId: string, error: 
   if (!raw.startsWith("GUARD|")) return;
   const [, code, message] = raw.split("|");
   try {
-    await getDb().insert(auditLogs).values({ actorId, moduleId: "core", action: "access.request.decision.rejected", entityType: "access_request",
+    await writeAuditLogDurably({ actorId, moduleId: "core", action: "access.request.decision.rejected", entityType: "access_request",
       entityId: requestId, requestId: crypto.randomUUID(), metadata: { rejected: true, reasonCode: code, reason: message } });
   } catch (auditError) {
     console.error("Unable to audit rejected access-request decision", auditError);
@@ -136,9 +137,14 @@ export async function decideAccessRequestAction(_state: AdminActionState, form: 
       const teamIdsToCheck = requestedScope.scopeType === "SELECTED_TEAMS"
         ? requestedScope.selectedTeamIds
         : requestedScope.scopeType === "TEAM" ? [teamId] : [];
-      if (teamIdsToCheck.length) {
-        const activeTeams = await tx.select({ id: teams.id }).from(teams).where(and(inArray(teams.id, [...teamIdsToCheck]), eq(teams.isActive, true)));
-        if (activeTeams.length !== teamIdsToCheck.length) throw new Error("TEAM_INVALID");
+      const lockedTeamIds = [...new Set(teamIdsToCheck)].sort();
+      for (const lockedTeamId of lockedTeamIds) {
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${lockedTeamId}, 1))`);
+      }
+      if (lockedTeamIds.length) {
+        const activeTeams = await tx.select({ id: teams.id }).from(teams)
+          .where(and(inArray(teams.id, lockedTeamIds), eq(teams.isActive, true)));
+        if (activeTeams.length !== lockedTeamIds.length) throw new Error("TEAM_INVALID");
       }
       const capabilityCodes = (await tx.select({ code: rolePermissions.permissionCode }).from(rolePermissions).where(eq(rolePermissions.roleId, role.id)))
         .map((row) => row.code);

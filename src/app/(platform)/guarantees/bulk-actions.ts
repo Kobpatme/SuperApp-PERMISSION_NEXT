@@ -3,10 +3,9 @@
 import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb, type DatabaseTransaction } from "@/db";
-import { auditLogs, guaranteeWorkEvents, guaranteeWorkItems } from "@/db/schema";
+import { guaranteeWorkEvents, guaranteeWorkItems } from "@/db/schema";
 import { getAccessContext } from "@/lib/access";
-import { createAuditHash, type AuditHashEvent } from "@/lib/audit-hash";
-import { writeAuditLogDurably } from "@/lib/audit-log";
+import { writeAuditLogDurably, insertAuditLogInTransaction } from "@/lib/audit-log";
 import { addSkippedDuplicateSummary, BULK_OPERATION_LIMIT, normalizeBulkInputs, runPerRowBulk, type BulkOperationInput, type BulkOperationResult } from "@/lib/bulk-operations";
 import { canBulkTransitionDepositRow } from "@/lib/deposit-bulk-operations";
 import { depositRowToRecord } from "@/lib/deposit-v2-server";
@@ -15,10 +14,6 @@ import { validateDepositTransition } from "@/lib/deposit-v2-workflow";
 const TARGET_STATUS = "fin" as const;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-function auditValues(event: Omit<AuditHashEvent, "requestId"> & { requestId?: string }) {
-  const values: AuditHashEvent = { ...event, requestId: event.requestId ?? crypto.randomUUID() };
-  return { ...values, hash: createAuditHash(values) };
-}
 
 async function auditFailure(actorId: string, id: string, key: string, reason: string) {
   await writeAuditLogDurably({ actorId, moduleId: "guarantees", action: "guarantee.status.bulk_transition.failed", entityType: "guarantee_work_item", entityId: id,
@@ -33,8 +28,8 @@ async function transitionRow(tx: DatabaseTransaction, actorId: string, row: type
     .where(and(eq(guaranteeWorkItems.id, row.id), eq(guaranteeWorkItems.version, row.version))).returning({ id: guaranteeWorkItems.id });
   if (!updated.length) throw new Error("ข้อมูลมีการเปลี่ยนแปลง กรุณาโหลดใหม่");
   await tx.insert(guaranteeWorkEvents).values({ itemId: row.id, actorId, action: "bulk_transition", fromStatus: row.status, toStatus: TARGET_STATUS, occurredAt: now });
-  await tx.insert(auditLogs).values(auditValues({ actorId, moduleId: "guarantees", action: "guarantee.status.bulk_transition", entityType: "guarantee_work_item", entityId: row.id,
-    before: { status: row.status, version: row.version }, after: { status: TARGET_STATUS, version: row.version + 1 }, metadata: { outcome: "succeeded" } }));
+  await insertAuditLogInTransaction(tx, { actorId, moduleId: "guarantees", action: "guarantee.status.bulk_transition", entityType: "guarantee_work_item", entityId: row.id,
+    requestId: crypto.randomUUID(), before: { status: row.status, version: row.version }, after: { status: TARGET_STATUS, version: row.version + 1 }, metadata: { outcome: "succeeded" } });
 }
 
 export async function sendGuaranteesToFinance(inputs: BulkOperationInput[]): Promise<BulkOperationResult> {

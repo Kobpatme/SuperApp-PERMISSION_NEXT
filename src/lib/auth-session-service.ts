@@ -1,8 +1,9 @@
 import { and, eq, gt, isNull, lt, lte, or } from "drizzle-orm";
 import { getDb, type DatabaseTransaction } from "@/db";
-import { auditLogs, authSessions, profiles } from "@/db/schema";
+import { authSessions, profiles } from "@/db/schema";
 import { getServerEnv } from "@/lib/env";
 import { getIdleDurationMs } from "@/lib/session-duration";
+import { insertAuditLogInTransaction } from "@/lib/audit-log";
 
 export type SessionRevocationReason = "superseded" | "admin_revoked" | "password_changed";
 export async function lockSessionUser(tx: DatabaseTransaction, userId: string) {
@@ -31,7 +32,7 @@ export async function persistSession(userId: string, tokenHash: string, expiresA
     if (single) {
       const revoked = await tx.update(authSessions).set({ revokedAt: now, revokedReason: "superseded" })
         .where(and(eq(authSessions.userId, userId), isNull(authSessions.revokedAt), gt(authSessions.expiresAt, now), gt(authSessions.lastSeenAt, idleBefore))).returning({ id: authSessions.id });
-      if (revoked.length) await tx.insert(auditLogs).values({ actorId: userId, moduleId: "core", action: "auth.session.superseded",
+      if (revoked.length) await insertAuditLogInTransaction(tx, { actorId: userId, moduleId: "core", action: "auth.session.superseded",
         entityType: "authentication", entityId: userId, requestId: crypto.randomUUID(), metadata: { count: revoked.length } });
     }
     await tx.insert(authSessions).values({ userId, tokenHash, expiresAt, ipAddress: metadata?.ipAddress?.slice(0, 80), userAgent: metadata?.userAgent?.slice(0, 500) });

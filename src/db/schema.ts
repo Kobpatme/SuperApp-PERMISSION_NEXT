@@ -56,6 +56,13 @@ export const localCredentials = pgTable("local_credentials", {
   mustChangePassword: boolean("must_change_password").notNull().default(false), ...timestamps,
 }, (t) => [check("local_credentials_failed_attempts_check", sql`${t.failedAttempts} >= 0`)]);
 
+export const passwordHistory = pgTable("password_history", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id").notNull().references(() => profiles.id, { onDelete: "cascade" }),
+  passwordHash: text("password_hash").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [index("password_history_user_idx").on(t.userId, t.createdAt)]);
+
 export const authSessions = pgTable("auth_sessions", {
   id: uuid("id").defaultRandom().primaryKey(), userId: uuid("user_id").notNull().references(() => profiles.id, { onDelete: "cascade" }),
   tokenHash: text("token_hash").notNull(), expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
@@ -210,8 +217,8 @@ export const auditLogs = pgTable("audit_logs", {
   id: uuid("id").defaultRandom().primaryKey(), actorId: uuid("actor_id"), moduleId: text("module_id").notNull(), action: text("action").notNull(),
   entityType: text("entity_type").notNull(), entityId: text("entity_id"), requestId: text("request_id").notNull(),
   before: jsonb("before").$type<Record<string, unknown> | null>(), after: jsonb("after").$type<Record<string, unknown> | null>(),
-  metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-}, (t) => [index("audit_logs_entity_idx").on(t.entityType, t.entityId, t.createdAt)]);
+  metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}), sequence: integer("sequence"), prevHash: text("prev_hash"), hash: text("hash"), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (t) => [index("audit_logs_entity_idx").on(t.entityType, t.entityId, t.createdAt), uniqueIndex("audit_logs_sequence_idx").on(t.sequence)]);
 
 export const pendingAuditLogs = pgTable("pending_audit_logs", {
   id: uuid("id").defaultRandom().primaryKey(), actorId: uuid("actor_id"), moduleId: text("module_id").notNull(), action: text("action").notNull(),
@@ -220,7 +227,8 @@ export const pendingAuditLogs = pgTable("pending_audit_logs", {
   metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}), lastError: text("last_error").notNull(),
   attemptCount: integer("attempt_count").notNull().default(0), availableAt: timestamp("available_at", { withTimezone: true }).defaultNow().notNull(),
   resolvedAt: timestamp("resolved_at", { withTimezone: true }), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-}, (t) => [index("pending_audit_logs_pending_idx").on(t.resolvedAt, t.availableAt), index("pending_audit_logs_request_idx").on(t.requestId)]);
+}, (t) => [index("pending_audit_logs_pending_idx").on(t.resolvedAt, t.availableAt), index("pending_audit_logs_request_idx").on(t.requestId),
+  uniqueIndex("pending_audit_logs_open_request_idx").on(t.requestId).where(sql`${t.resolvedAt} is null`)]);
 
 export const activityEvents = pgTable("activity_events", {
   id: uuid("id").defaultRandom().primaryKey(), eventType: text("event_type").notNull(), eventVersion: integer("event_version").notNull(), actorId: uuid("actor_id"), ownerId: uuid("owner_id"),
@@ -327,6 +335,16 @@ export const kpiCalculationRuns = pgTable("kpi_calculation_runs", {
   eventCount: integer("event_count").notNull().default(0), factCount: integer("fact_count").notNull().default(0), errorCount: integer("error_count").notNull().default(0), traceId: text("trace_id").notNull(), status: text("status").notNull().default("running"), errors: jsonb("errors").$type<Record<string, unknown>[]>().notNull().default([]),
 }, (t) => [uniqueIndex("kpi_calculation_runs_trace_idx").on(t.traceId), check("kpi_calculation_runs_status_check", sql`${t.status} in ('running', 'completed', 'failed')`)]);
 
+export const kpiEventJobs = pgTable("kpi_event_jobs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  outboxMessageId: uuid("outbox_message_id").notNull().references(() => outboxMessages.id, { onDelete: "restrict" }),
+  activityEventId: uuid("activity_event_id").notNull().references(() => activityEvents.id, { onDelete: "restrict" }),
+  status: text("status").notNull().default("pending"), attemptCount: integer("attempt_count").notNull().default(0),
+  availableAt: timestamp("available_at", { withTimezone: true }).defaultNow().notNull(), lastError: text("last_error"),
+  completedAt: timestamp("completed_at", { withTimezone: true }), ...timestamps,
+}, t => [uniqueIndex("kpi_event_jobs_outbox_idx").on(t.outboxMessageId), uniqueIndex("kpi_event_jobs_event_idx").on(t.activityEventId),
+  index("kpi_event_jobs_pending_idx").on(t.status, t.availableAt), check("kpi_event_jobs_status_check", sql`${t.status} in ('pending','failed','completed')`), check("kpi_event_jobs_attempt_count_check", sql`${t.attemptCount} >= 0`)]);
+
 export const kpiScoreSnapshots = pgTable("kpi_score_snapshots", {
   id: uuid("id").defaultRandom().primaryKey(), ownerId: uuid("owner_id").notNull().references(() => profiles.id, { onDelete: "restrict" }), teamId: uuid("team_id").references(() => teams.id, { onDelete: "set null" }),
   metricId: uuid("metric_id").notNull().references(() => kpiMetrics.id, { onDelete: "restrict" }), periodStart: timestamp("period_start", { withTimezone: true }).notNull(), periodEnd: timestamp("period_end", { withTimezone: true }).notNull(),
@@ -368,6 +386,7 @@ export const guaranteeTransitions = pgTable("guarantee_transitions", {
  * while identity, scope, status and concurrency control remain relational. */
 export const guaranteeWorkItems = pgTable("guarantee_work_items", {
   id: uuid("id").defaultRandom().primaryKey(),
+  buildingId: uuid("building_id").references(() => buildings.id, { onDelete: "restrict" }),
   ownerId: uuid("owner_id").notNull().references(() => profiles.id, { onDelete: "restrict" }),
   teamId: uuid("team_id").references(() => teams.id, { onDelete: "set null" }),
   tlAssigneeId: uuid("tl_assignee_id").references(() => profiles.id, { onDelete: "set null" }),
@@ -380,6 +399,7 @@ export const guaranteeWorkItems = pgTable("guarantee_work_items", {
 }, (t) => [index("guarantee_work_items_queue_idx").on(t.teamId, t.status, t.updatedAt),
   index("guarantee_work_items_tl_idx").on(t.tlAssigneeId, t.status, t.updatedAt),
   index("guarantee_work_items_place_idx").on(t.place),
+  index("guarantee_work_items_building_idx").on(t.buildingId, t.updatedAt),
   check("guarantee_work_items_status_check", sql`${t.status} in ('new','fin','att','tl','On Process','ret','clo','done','Cancel')`),
   check("guarantee_work_items_version_check", sql`${t.version} > 0`)]);
 
@@ -394,16 +414,23 @@ export const guaranteeWorkEvents = pgTable("guarantee_work_events", {
   occurredAt: timestamp("occurred_at", { withTimezone: true }).defaultNow().notNull(),
 }, (t) => [index("guarantee_work_events_item_idx").on(t.itemId, t.occurredAt)]);
 
+export const pricingPolicies = pgTable("pricing_policies", {
+  id: uuid("id").defaultRandom().primaryKey(), config: jsonb("config").$type<Record<string, unknown>>().notNull(),
+  approvedBy: uuid("approved_by").notNull().references(() => profiles.id, { onDelete: "restrict" }),
+  approvedAt: timestamp("approved_at", { withTimezone: true }).defaultNow().notNull(),
+});
 export const priceEstimates = pgTable("price_estimates", {
   id: uuid("id").defaultRandom().primaryKey(), estimateNumber: text("estimate_number").notNull(), buildingId: uuid("building_id").notNull().references(() => buildings.id, { onDelete: "restrict" }),
   ownerId: uuid("owner_id").notNull().references(() => profiles.id, { onDelete: "restrict" }), teamId: uuid("team_id").references(() => teams.id, { onDelete: "set null" }),
+  submittedBy: uuid("submitted_by").references(() => profiles.id, { onDelete: "restrict" }),
   status: text("status").notNull().default("draft"), currentVersion: integer("current_version").notNull().default(1), ...timestamps,
 }, (t) => [uniqueIndex("price_estimates_number_idx").on(t.estimateNumber), index("price_estimates_queue_idx").on(t.teamId, t.status, t.updatedAt), check("price_estimates_status_check", sql`${t.status} in ('draft','submitted','revision_requested','approved','cancelled')`), check("price_estimates_version_check", sql`${t.currentVersion} > 0`)]);
 
 export const priceEstimateVersions = pgTable("price_estimate_versions", {
   id: uuid("id").defaultRandom().primaryKey(), estimateId: uuid("estimate_id").notNull().references(() => priceEstimates.id, { onDelete: "restrict" }), version: integer("version").notNull(),
   conditionVersionId: uuid("condition_version_id").notNull().references(() => buildingConditionVersions.id, { onDelete: "restrict" }), conditionSnapshot: jsonb("condition_snapshot").$type<Record<string, unknown>>().notNull(),
-  subtotal: numeric("subtotal", { precision: 18, scale: 2 }).notNull(), tax: numeric("tax", { precision: 18, scale: 2 }).notNull(), total: numeric("total", { precision: 18, scale: 2 }).notNull(),
+  policyId: uuid("policy_id").references(() => pricingPolicies.id, { onDelete: "restrict" }),
+  subtotal: numeric("subtotal", { precision: 18, scale: 2 }), tax: numeric("tax", { precision: 18, scale: 2 }), total: numeric("total", { precision: 18, scale: 2 }),
   status: text("status").notNull().default("draft"), notes: text("notes"), createdBy: uuid("created_by").notNull().references(() => profiles.id, { onDelete: "restrict" }), createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 }, (t) => [uniqueIndex("price_estimate_versions_idx").on(t.estimateId, t.version), check("price_estimate_versions_amount_check", sql`${t.subtotal} >= 0 and ${t.tax} >= 0 and ${t.total} = ${t.subtotal} + ${t.tax}`), check("price_estimate_versions_status_check", sql`${t.status} in ('draft','submitted','revision_requested','approved','superseded')`)]);
 

@@ -43,3 +43,12 @@ it("warns when the runtime login owns the admin tables, without putting it in th
   expect(JSON.stringify(body)).not.toContain("owns the admin tables");
   warn.mockRestore();
 });
+it.each(["APP_ORIGIN", "AUDIT_HASH_SECRET"])("does not report production ready when %s is missing", async (missing) => {
+  vi.resetModules();
+  vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("DATABASE_URL", "postgres://fixture.invalid/fixture"); vi.stubEnv("GUARANTEE_STORAGE_DIR", "/srv/guarantees");
+  vi.stubEnv("APP_ORIGIN", "https://app.example"); vi.stubEnv("AUDIT_HASH_SECRET", "s".repeat(32)); vi.stubEnv(missing, undefined);
+  const { GET: freshGet } = await import("./route");
+  const response = await freshGet(), body = await response.json();
+  expect(response.status).toBe(503); expect(body.status).toBe("degraded"); expect(body.checks.productionReady).toBe(false);
+  expect(body.checks).not.toHaveProperty("AUDIT_HASH_SECRET");
+});

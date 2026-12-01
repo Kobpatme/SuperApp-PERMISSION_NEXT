@@ -3,20 +3,15 @@
 import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb, type DatabaseTransaction } from "@/db";
-import { auditLogs, buildings } from "@/db/schema";
+import { buildings } from "@/db/schema";
 import { getAccessContext } from "@/lib/access";
-import { createAuditHash, type AuditHashEvent } from "@/lib/audit-hash";
-import { writeAuditLogDurably } from "@/lib/audit-log";
+import { writeAuditLogDurably, insertAuditLogInTransaction } from "@/lib/audit-log";
 import { addSkippedDuplicateSummary, BULK_OPERATION_LIMIT, normalizeBulkInputs, runPerRowBulk, type BulkOperationInput, type BulkOperationResult } from "@/lib/bulk-operations";
 import { canBulkTransitionBuildingRow } from "@/lib/deposit-bulk-operations";
 
 const TARGET_STATUS = "Check Permission";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-function auditValues(event: Omit<AuditHashEvent, "requestId"> & { requestId?: string }) {
-  const values: AuditHashEvent = { ...event, requestId: event.requestId ?? crypto.randomUUID() };
-  return { ...values, hash: createAuditHash(values) };
-}
 
 async function auditFailure(actorId: string, id: string, key: string, reason: string) {
   await writeAuditLogDurably({ actorId, moduleId: "buildings", action: "building.status.bulk_transition.failed", entityType: "building", entityId: id,
@@ -32,8 +27,8 @@ async function transitionRow(tx: DatabaseTransaction, actorId: string, row: type
       .where(and(eq(buildings.id, row.id), eq(buildings.version, row.version))).returning({ id: buildings.id });
     if (!updated.length) throw new Error("ข้อมูลมีการเปลี่ยนแปลง กรุณาโหลดใหม่");
   }
-  await tx.insert(auditLogs).values(auditValues({ actorId, moduleId: "buildings", action: "building.status.bulk_transition", entityType: "building", entityId: row.id,
-    before, after, metadata: { outcome: "succeeded", targetStatus: TARGET_STATUS, noChange: row.status === TARGET_STATUS } }));
+  await insertAuditLogInTransaction(tx, { actorId, moduleId: "buildings", action: "building.status.bulk_transition", entityType: "building", entityId: row.id,
+    requestId: crypto.randomUUID(), before, after, metadata: { outcome: "succeeded", targetStatus: TARGET_STATUS, noChange: row.status === TARGET_STATUS } });
 }
 
 export async function markBuildingsForPermissionCheck(inputs: BulkOperationInput[]): Promise<BulkOperationResult> {

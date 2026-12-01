@@ -1,5 +1,6 @@
-import { activityEvents, auditLogs, outboxMessages } from "@/db/schema";
+import { activityEvents, outboxMessages } from "@/db/schema";
 import { getDb, type DatabaseTransaction } from "@/db";
+import { insertAuditLogInTransaction } from "@/lib/audit-log";
 
 type JsonObject = Record<string, unknown>;
 
@@ -47,7 +48,7 @@ export type MaterialChange = {
 export async function runMaterialChange<T>(change: MaterialChange, mutate: (tx: DatabaseTransaction) => Promise<T>, transaction?: DatabaseTransaction) {
   const execute = async (tx: DatabaseTransaction) => {
     const result = await mutate(tx);
-    await tx.insert(auditLogs).values({
+    await insertAuditLogInTransaction(tx, {
       ...change.audit,
       actorId: change.audit.actorId ?? null,
       entityId: change.audit.entityId ?? null,
@@ -55,9 +56,11 @@ export async function runMaterialChange<T>(change: MaterialChange, mutate: (tx: 
       after: change.audit.after ?? null,
       metadata: change.audit.metadata ?? {},
     });
+    const activityEventId = change.activity ? crypto.randomUUID() : undefined;
     if (change.activity) {
       await tx.insert(activityEvents).values({
         ...change.activity,
+        id: activityEventId,
         actorId: change.activity.actorId ?? null,
         ownerId: change.activity.ownerId ?? null,
         teamId: change.activity.teamId ?? null,
@@ -67,7 +70,8 @@ export async function runMaterialChange<T>(change: MaterialChange, mutate: (tx: 
         kpiEligible: change.activity.kpiEligible ?? false,
       });
     }
-    if (change.outbox) await tx.insert(outboxMessages).values(change.outbox);
+    if (change.outbox) await tx.insert(outboxMessages).values({ ...change.outbox,
+      payload: { ...change.outbox.payload, ...(activityEventId ? { activityEventId } : {}) } });
     return result;
   };
   return transaction ? execute(transaction) : getDb().transaction(execute);
