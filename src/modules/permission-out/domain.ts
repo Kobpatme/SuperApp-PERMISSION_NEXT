@@ -10,7 +10,7 @@ export const routeSchema = z.object({
   key: z.string().min(1).max(500), name: z.string().max(300), coords: z.array(coordinateSchema).min(2).max(10000),
   diameter: decimal.nullable().default(null), poles: z.number().int().min(0).max(10000000).nullable().default(null),
   province: z.string().max(100).default(""), cableStatus: z.string().max(100).default(""), sourceFile: z.string().max(255).default(""),
-  metadata: z.record(z.string().max(4000)).default({}),
+  metadata: z.record(z.string(), z.string().max(4000)).default({}),
   provinces: z.array(z.string()).default([]), category: z.enum(["network","ready-access","customer"]).default("network"),
 });
 export type RouteLine = z.infer<typeof routeSchema>;
@@ -27,7 +27,7 @@ export const siteSchema = z.object({
   province: z.string().max(100).default(""), grade: z.string().max(100).default(""), type: z.string().max(100).default(""), owner: z.string().max(200).default(""),
   siteType:z.string().max(200).default(""),district:z.string().max(200).default(""),nodeEquipment:z.string().max(500).default(""),customers:z.coerce.number().int().min(0).max(10000000).default(0),remark:z.string().max(2000).default(""),
   latitude: z.number().finite().min(-90).max(90).nullable(), longitude: z.number().finite().min(-180).max(180).nullable(),
-  properties: z.record(z.string().max(4000)).default({}),
+  properties: z.record(z.string(), z.string().max(4000)).default({}),
 });
 export type Site = z.infer<typeof siteSchema>;
 

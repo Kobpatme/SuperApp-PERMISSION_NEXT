@@ -4,10 +4,10 @@ import Decimal from "decimal.js";
 export class CarBookingError extends Error {
   constructor(readonly code: string, message: string, readonly status = 400) { super(message); }
 }
-const decimal = z.union([z.string().trim().regex(/^\d+(\.\d+)?$/, "เลขไมล์ต้องเป็นตัวเลขเท่านั้น"), z.number().finite().nonnegative()], {errorMap:(_issue,context)=>({message:context.data == null || context.data === ""?"กรุณากรอกข้อมูลให้ครบถ้วน":"เลขไมล์ต้องเป็นตัวเลขเท่านั้น"})})
+const decimal = z.union([z.string().trim().regex(/^\d+(\.\d+)?$/, "เลขไมล์ต้องเป็นตัวเลขเท่านั้น"), z.number().finite().nonnegative()], { error: issue => ({ message: issue.input == null || issue.input === "" ? "กรุณากรอกข้อมูลให้ครบถ้วน" : "เลขไมล์ต้องเป็นตัวเลขเท่านั้น" }) })
   .transform(value => new Decimal(value).toFixed()).refine(value => value.length <= 40, "ตัวเลขยาวเกินกำหนด");
 const positive = decimal.refine(value => new Decimal(value).gt(0), "จำนวนลิตรและจำนวนเงินต้องมากกว่า 0");
-const time = z.string({required_error:"กรุณากรอกวันและเวลาให้ครบ",invalid_type_error:"กรุณากรอกวันและเวลาให้ครบ"}).datetime({ offset: true, message: "กรุณากรอกวันและเวลาให้ครบ" }).transform(value => new Date(value));
+const time = z.string({ error: "กรุณากรอกวันและเวลาให้ครบ" }).datetime({ offset: true, message: "กรุณากรอกวันและเวลาให้ครบ" }).transform(value => new Date(value));
 export const intervalSchema = z.object({ startTime: time, endTime: time }).strict().refine(value => value.endTime > value.startTime, "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น");
 export const bookingInputSchema = z.object({ carId: z.string().uuid("กรุณาเลือกทะเบียนรถ"), destination: z.string().trim().min(1, "กรุณากรอกสถานที่ที่จะไป").max(2000), intervals: z.array(intervalSchema).min(1).max(50) }).strict();
 export const returnInputSchema = z.object({ actualReturnTime: time, parkingFloor: z.string().trim().min(1,"กรุณากรอกข้อมูลให้ครบถ้วน").max(80), mileage: decimal, refueled: z.boolean(), fuelMileage: decimal.nullish(), fuelLiters: positive.nullish(), fuelAmount: positive.nullish() }).strict()

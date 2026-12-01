@@ -75,7 +75,7 @@ async function createBatchAction(form:FormData,kind:"personal"|"assigned"):Promi
   const input=Object.fromEntries(form);
   if(kind==="personal") input.assigneeId=access.userId;
   try {const result=await createWorkBatch(input,kind,{actor:access.subject,requestId:crypto.randomUUID()});revalidatePath("/work","layout");revalidatePath("/");return {ok:true,message:`บันทึกเรียบร้อยแล้ว ${result.count} งาน`,id:result.id};}
-    catch(error){if (error instanceof z.ZodError) { const fieldErrors: Record<string, string[]> = {}; for (const [key, value] of Object.entries(error.flatten().fieldErrors)) { if (value && value.length > 0) fieldErrors[key] = value; } return { ...invalid, fieldErrors, message: "กรุณาตรวจสอบข้อมูลและระบุเหตุผลให้ครบ" }; } return {...invalid,message:humanWorkError(error)};}
+    catch(error){if (error instanceof z.ZodError) { const fieldErrors: Record<string, string[]> = {}; for (const [key, value] of Object.entries(error.flatten().fieldErrors)) { if (Array.isArray(value) && value.every(item => typeof item === "string") && value.length > 0) fieldErrors[key] = value; } return { ...invalid, fieldErrors, message: "กรุณาตรวจสอบข้อมูลและระบุเหตุผลให้ครบ" }; } return {...invalid,message:humanWorkError(error)};}
 }
 export async function createPersonalTaskAction(_previous:WorkActionState,form:FormData){return createBatchAction(form,"personal");}
 export async function assignWorkTasksAction(_previous:WorkActionState,form:FormData){return createBatchAction(form,"assigned");}

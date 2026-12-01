@@ -92,7 +92,7 @@ export function createGetHandlers(context: DuctContext, request: Request, url: U
 }
 
 export function createJsonHandlers(context: DuctContext, raw: unknown, key: string, id: string | undefined, version: () => number): Record<JsonOperation, () => Promise<Response | unknown>> {
-  const object = z.record(z.unknown()).parse(raw) as { design: unknown; teamId?: string | null; draft?: unknown; reference?: unknown; data?: unknown };
+  const object = z.record(z.string(), z.unknown()).parse(raw) as { design: unknown; teamId?: string | null; draft?: unknown; reference?: unknown; data?: unknown };
   return {
     "POST signatures/preview": async () => binary(await previewSignature(id!, raw, context), false),
     "POST requests/$collection": () => createRequest(object.design, object.teamId ?? null, key, context, z.boolean().parse(object.draft ?? false)),
@@ -160,7 +160,7 @@ export async function handleDuctRentalRequest(request: Request, path: string[]) 
     let raw: unknown;
     try { raw = JSON.parse(new TextDecoder().decode(await limitedBody(request, 65536))); }
     catch (error) { if (error instanceof DuctError) throw error; throw new DuctError("PAYLOAD", "ข้อมูลคำขอไม่ถูกต้อง"); }
-    const object = z.record(z.unknown()).parse(raw);
+    const object = z.record(z.string(), z.unknown()).parse(raw);
     const version = () => z.number().int().positive().parse(object.version);
     const handlers = createJsonHandlers(context, object, key, id, version);
     const data = await dispatch(handlers, resolveDuctRentalOperation("POST", path));

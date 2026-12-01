@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getDiameterForCable } from "../domain/cables";
 export { getDiameterForCable, getFiberTypeOptions } from "../domain/cables";
-// Ported from METRIX f87220b schemas/ductRentalSchema.ts. Zod 4 -> target Zod 3.
+// Ported from METRIX f87220bf schemas/ductRentalSchema.ts.
 
 export const OWNER_DUCT_OPTIONS = [
   "NT",
@@ -66,7 +66,7 @@ const optionalPositiveInteger = z.preprocess(
   z.coerce.number().finite().int("กรุณากรอกเป็นจำนวนเต็ม").min(1, "กรุณากรอกจำนวนที่มากกว่า 0").optional()
 );
 
-export const DuctRentalSchema = z.object({
+const ductRentalFields = z.object({
   requestType: z.enum(["NEW", "EXTENSION", "CANCELLATION"]).default("NEW"),
   projectName: z.string().min(1, "กรุณากรอกชื่อโครงการ"),
   routeName: z.string().min(1, "กรุณากรอกชื่อเส้นทาง / ถนน"),
@@ -77,9 +77,7 @@ export const DuctRentalSchema = z.object({
   serviceCenter: z.enum(SERVICE_CENTER_OPTIONS),
   supportInfo: z.string().optional(),
 
-  cableType: z.enum(CABLE_TYPE_OPTIONS, {
-    errorMap: () => ({ message: "กรุณาเลือกชนิดสาย" }),
-  }),
+  cableType: z.enum([...CABLE_TYPE_OPTIONS], { error: "กรุณาเลือกชนิดสาย" }),
   fiberType: z.string().min(1, "กรุณาเลือก Fiber Type"),
   cableCount: optionalPositiveInteger,
   diameter: z.coerce.number().finite().min(0.1, "กรุณากรอกไดมิตเตอร์"),
@@ -103,7 +101,9 @@ export const DuctRentalSchema = z.object({
 
   memoUrl: z.string().optional(),
   ductDrawingUrl: z.string().optional(),
-}).superRefine((data, ctx) => {
+});
+
+export const DuctRentalSchema = ductRentalFields.superRefine((data, ctx) => {
   const expectedDiameter = getDiameterForCable(data.cableType, data.fiberType);
 
   if (!expectedDiameter) {
@@ -127,7 +127,7 @@ export const DuctRentalSchema = z.object({
 export type DuctRentalFormData = z.infer<typeof DuctRentalSchema>;
 const omitEmptyDraftFields = (raw: unknown) => raw && typeof raw === "object" && !Array.isArray(raw)
   ? Object.fromEntries(Object.entries(raw).filter(([, value]) => value !== "")) : raw;
-export const DuctRentalDraftSchema = z.preprocess(omitEmptyDraftFields, DuctRentalSchema.innerType().partial());
+export const DuctRentalDraftSchema = z.preprocess(omitEmptyDraftFields, ductRentalFields.partial());
 
 export const InstallDetailSchema = z.object({
   actualStartCoords: z.string().min(1, "กรุณากรอกพิกัดจริงต้นทาง"),
