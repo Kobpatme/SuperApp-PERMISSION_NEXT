@@ -43,9 +43,19 @@ function coordinate(value: unknown, minimum: number, maximum: number): number | 
   return Number.isFinite(number) && number >= minimum && number <= maximum ? number : null;
 }
 
-function readScope(access: AccessContext): SQL | undefined {
+export class BuildingScopeError extends Error {
+  readonly code = "BUILDING_OWN_SCOPE_UNSUPPORTED";
+  readonly status = 403;
+  constructor() {
+    super("Building records do not have a canonical person owner for OWN scope");
+    this.name = "BuildingScopeError";
+  }
+}
+
+export function readScope(access: AccessContext): SQL | undefined {
   const grants = access.subject?.grants.filter((grant) => grant.permission === "building.record.read") ?? [];
   if (grants.some((grant) => grant.scope === "ALL")) return eq(buildings.id, buildings.id);
+  if (grants.some((grant) => grant.scope === "OWN")) throw new BuildingScopeError();
   const teams = new Set<string>();
   if (grants.some((grant) => grant.scope === "TEAM")) access.subject?.teamIds.forEach((id) => teams.add(id));
   grants.filter((grant) => grant.scope === "SELECTED_TEAMS" && grant.selectedTeamId).forEach((grant) => teams.add(grant.selectedTeamId!));

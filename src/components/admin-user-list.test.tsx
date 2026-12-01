@@ -19,6 +19,7 @@ vi.mock("@/app/(platform)/admin/actions", () => ({
   resetPasswordAction: () => null,
   revokeManualAccess: actionMocks.revokeManualAccess,
   revokeUserSessionsAction: () => null,
+  setUserStatusAction: () => null,
   unlockUserLockoutAction: () => null,
   updateUserAccessAction: () => null,
 }));
@@ -53,7 +54,7 @@ const base: AdminUserListProps = {
   capabilities: [
     { moduleId: "core", moduleName: "ระบบกลาง", code: "core.user.manage", labelTh: "จัดการผู้ใช้", descriptionTh: "จัดการบัญชีผู้ใช้", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "administrative" },
     { moduleId: "guarantees", moduleName: "เงินประกัน", code: "guarantee.case.read", labelTh: "ดูเงินประกัน", descriptionTh: "ดูรายการเงินประกัน", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
-    { moduleId: "buildings", moduleName: "ข้อมูลอาคาร", code: "building.record.read", labelTh: "ดูข้อมูลอาคาร", descriptionTh: "ดูรายการอาคาร", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
+    { moduleId: "buildings", moduleName: "ข้อมูลอาคาร", code: "building.record.read", labelTh: "ดูข้อมูลอาคาร", descriptionTh: "ดูรายการอาคาร", allowedScopes: ["TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
     { moduleId: "work", moduleName: "งานและ KPI", code: "work.task.read", labelTh: "ดูงาน", descriptionTh: "ดูรายการงาน", allowedScopes: ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"], risk: "normal" },
   ],
   selectedUserId: "u2",
@@ -77,6 +78,9 @@ describe("user-centric admin", () => {
     expect(html).toContain("สถานะบัญชี");
     expect(html).toContain('value="inactive"');
     expect(html).toContain("จัดการสิทธิ์");
+    expect(html).toContain("เพิ่มผู้ใช้");
+    expect(html).toContain("ปิดใช้งานบัญชี");
+    expect(html).toContain("เปิดใช้งานอีกครั้ง");
     expect(html).toContain('href="/admin"');
   });
 

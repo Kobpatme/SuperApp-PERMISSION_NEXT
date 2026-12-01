@@ -23,7 +23,7 @@ vi.mock("@/db", () => ({
 }));
 vi.mock("@/lib/authorization", () => ({ isAuthorized: () => true }));
 
-import { listPermissionBuildings } from "./permission-building-server";
+import { BuildingScopeError, listPermissionBuildings, readScope } from "./permission-building-server";
 import type { AccessContext } from "./access";
 import type { BuildingQuery } from "./building-query";
 
@@ -54,6 +54,27 @@ describe("building filter index migration", () => {
       expect(migration).toContain(`(conditions ->> '${key}')`);
     }
     expect(migration).not.toMatch(/\b(insert|update|delete|alter table|drop)\b/);
+  });
+});
+
+describe("building read scope matrix", () => {
+  const scopedAccess = (scope: "OWN" | "TEAM" | "SELECTED_TEAMS" | "ALL"): AccessContext => ({
+    ...access,
+    subject: { ...access.subject!, teamIds: ["team-1"], grants: [{ permission: "building.record.read", scope, selectedTeamId: scope === "SELECTED_TEAMS" ? "team-2" : undefined }] },
+  });
+
+  it.each(["TEAM", "SELECTED_TEAMS", "ALL"] as const)("builds a predicate for %s", (scope) => {
+    expect(readScope(scopedAccess(scope))).toBeDefined();
+  });
+
+  it("rejects OWN because buildings have no canonical person owner", () => {
+    try {
+      readScope(scopedAccess("OWN"));
+      throw new Error("expected scope rejection");
+    } catch (error) {
+      expect(error).toBeInstanceOf(BuildingScopeError);
+      expect((error as BuildingScopeError).code).toBe("BUILDING_OWN_SCOPE_UNSUPPORTED");
+    }
   });
 });
 
