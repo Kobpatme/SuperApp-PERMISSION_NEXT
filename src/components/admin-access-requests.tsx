@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Panel } from "@/components/ui/panel";
 import { decideAccessRequestAction } from "@/app/(platform)/admin/access-request-actions";
 import { accessRequestStatusLabel, dataScopeLabel } from "@/lib/access-request-domain";
+import { buildGrantValues, type GrantOverride } from "@/lib/assignment-grant-plan";
+import type { DataScopeType } from "@/lib/authorization";
 
 type Option = { id: string; name: string };
 type CapabilityOption = { code: string; labelTh: string; allowedScopes: string[] };
@@ -16,7 +18,7 @@ type HistoryRow = { id: string; requesterName: string; moduleName: string; statu
 const initial = { ok: false, message: "" };
 const scopeOptions = ["OWN", "TEAM", "SELECTED_TEAMS", "ALL"] as const;
 
-function ScopeOverrideFields({ role }: { role: RoleOption }) {
+function ScopeOverrideFields({ role, values, onChange }: { role: RoleOption; values: Record<string, string>; onChange: (code: string, value: string) => void }) {
   if (role.capabilities.length === 0) return null;
   return <details className="admin-capability-scopes">
     <summary>ขอบเขตเฉพาะสิทธิ์ ({role.capabilities.length} สิทธิ์)</summary>
@@ -24,7 +26,7 @@ function ScopeOverrideFields({ role }: { role: RoleOption }) {
     <div className="admin-capability-scope-list">
       {role.capabilities.map((capability) => <label key={capability.code}>
         <span>{capability.labelTh}</span>
-        <select className="ui-building-field" name={`capScope.${capability.code}`} defaultValue="DEFAULT">
+        <select className="ui-building-field" name={`capScope.${capability.code}`} value={values[capability.code] ?? "DEFAULT"} onChange={(event) => onChange(capability.code, event.target.value)}>
           <option value="DEFAULT">ตามค่าเริ่มต้น</option>
           {capability.allowedScopes.map((scope) => <option key={scope} value={scope}>{dataScopeLabel(scope)}</option>)}
         </select>
@@ -38,7 +40,18 @@ function DecideRow({ request, roles, teams }: { request: PendingRequest; roles: 
   const [decision, setDecision] = useState("approve");
   const [roleId, setRoleId] = useState("");
   const [scopeType, setScopeType] = useState("OWN");
+  const [teamId, setTeamId] = useState("");
+  const [teamIds, setTeamIds] = useState<string[]>([]);
+  const [overrides, setOverrides] = useState<Record<string, string>>({});
   const selectedRole = roles.find((role) => role.id === roleId);
+  const preview = selectedRole ? buildGrantValues({
+    capabilityCodes: selectedRole.capabilities.map((capability) => capability.code),
+    defaultScope: { scopeType: scopeType as DataScopeType, selectedTeamIds: scopeType === "SELECTED_TEAMS" ? teamIds : [] },
+    overrides: Object.entries(overrides).filter(([, scope]) => scope !== "DEFAULT").map(([permissionCode, scopeType]) => ({ permissionCode, scopeType: scopeType as DataScopeType } satisfies GrantOverride)),
+    teamIdsByCapability: Object.fromEntries(selectedRole.capabilities.filter((capability) => (overrides[capability.code] ?? scopeType) === "TEAM").map((capability) => [capability.code, teamId ? [teamId] : []])),
+    containment: { isPlatformAdmin: true },
+  }) : [];
+  const teamName = (id: string) => teams.find((team) => team.id === id)?.name ?? id;
   return <tr>
     <td><strong>{request.requesterName}</strong><small>{request.requesterEmail}</small></td>
     <td>{request.moduleName}<small>{new Date(request.createdAt).toLocaleString("th-TH")}</small></td>
@@ -52,12 +65,17 @@ function DecideRow({ request, roles, teams }: { request: PendingRequest; roles: 
           <label>ขอบเขตข้อมูล<select className="ui-building-field" name="scopeType" value={scopeType} onChange={(event) => setScopeType(event.target.value)}>
             {scopeOptions.map((scope) => <option key={scope} value={scope}>{dataScopeLabel(scope)}</option>)}
           </select></label>
-          {scopeType === "TEAM" && <label>ทีม<select className="ui-building-field" name="teamId" defaultValue=""><option value="">เลือกทีม</option>{teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>}
+          {scopeType === "TEAM" && <label>ทีม<select className="ui-building-field" name="teamId" value={teamId} onChange={(event) => setTeamId(event.target.value)}><option value="">เลือกทีม</option>{teams.map((team) => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>}
           {scopeType === "SELECTED_TEAMS" && <fieldset className="admin-team-picker">
             <legend>ทีมที่ให้เข้าถึง</legend>
-            {teams.map((team) => <label key={team.id}><input type="checkbox" name="teamIds" value={team.id}/>{team.name}</label>)}
+            {teams.map((team) => <label key={team.id}><input type="checkbox" name="teamIds" value={team.id} checked={teamIds.includes(team.id)} onChange={(event) => setTeamIds((current) => event.target.checked ? [...current, team.id] : current.filter((id) => id !== team.id))}/>{team.name}</label>)}
           </fieldset>}
-          {selectedRole && <ScopeOverrideFields role={selectedRole}/>}
+          {selectedRole && <ScopeOverrideFields role={selectedRole} values={overrides} onChange={(code, value) => setOverrides((current) => ({ ...current, [code]: value }))}/>} 
+          {selectedRole && <section className="admin-effective-preview" aria-label="ผลลัพธ์สิทธิ์ที่จะได้รับ"><h4>ผลลัพธ์สิทธิ์ที่จะได้รับ</h4><p>ระบบจะบันทึกขอบเขตจริงจากตัวคำนวณสิทธิ์ ไม่ใช่เพียงค่าที่เลือกในฟอร์ม</p><ul>{selectedRole.capabilities.map((capability) => {
+            const grants = preview.filter((grant) => grant.permissionCode === null || grant.permissionCode === capability.code);
+            const scope = overrides[capability.code] && overrides[capability.code] !== "DEFAULT" ? overrides[capability.code] : scopeType;
+            return <li key={capability.code}><strong>{capability.labelTh}</strong> · {dataScopeLabel(scope)}{scope === "TEAM" && teamId ? ` · ${teamName(teamId)}` : ""}{scope === "SELECTED_TEAMS" && teamIds.length ? ` · ${teamIds.map(teamName).join(", ")}` : ""} · {grants.length} รายการ</li>;
+          })}</ul></section>}
         </>}
         <label>หมายเหตุ<textarea className="ui-building-field" name="note" maxLength={300} rows={2} placeholder="บังคับเมื่อปฏิเสธ"/></label>
         <Button type="submit" variant="primary" disabled={pending}>{pending ? "กำลังบันทึก…" : "บันทึกการตัดสินใจ"}</Button>

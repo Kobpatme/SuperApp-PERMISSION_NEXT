@@ -8,6 +8,7 @@ import postcss from "postcss";
 import { describe, expect, it, vi } from "vitest";
 
 const actionMocks = vi.hoisted(() => ({
+  updateUserAccessAction: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: false, message: "บันทึกผู้ใช้ไม่สำเร็จ" })),
   grantManualAccess: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "บันทึกแล้ว" })),
   revokeManualAccess: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "บันทึกแล้ว" })),
 }));
@@ -21,7 +22,7 @@ vi.mock("@/app/(platform)/admin/actions", () => ({
   revokeUserSessionsAction: () => null,
   setUserStatusAction: () => null,
   unlockUserLockoutAction: () => null,
-  updateUserAccessAction: () => null,
+  updateUserAccessAction: actionMocks.updateUserAccessAction,
 }));
 vi.mock("@/lib/admin-access-contract", () => ({ effectiveCapabilityGroups: () => ({}) }));
 
@@ -145,6 +146,37 @@ describe("user-centric admin", () => {
     expect(review?.textContent).toContain("ถอดสิทธิ์เฉพาะบุคคล");
     expect(actionMocks.grantManualAccess).not.toHaveBeenCalled();
     expect(actionMocks.revokeManualAccess).not.toHaveBeenCalled();
+    act(() => root.unmount());
+    host.remove();
+  });
+
+  it("keeps the drawer open and focuses the active review error when save fails", async () => {
+    actionMocks.updateUserAccessAction.mockClear();
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<AdminUserList {...base} />));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    await act(async () => edit?.click());
+    const drawer = host.querySelector<HTMLDialogElement>("dialog.ui-dialog.admin-user-drawer[open]")!;
+    const name = drawer.querySelector<HTMLInputElement>('input[name="displayName"]')!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(name, "พนักงานแก้ไข");
+    await act(async () => {
+      name.dispatchEvent(new Event("input", { bubbles: true }));
+      name.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await act(async () => [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก")?.click());
+    const review = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"))!;
+    await act(async () => {
+      review.querySelector<HTMLInputElement>('.admin-review-check input[type="checkbox"]')?.click();
+    });
+    await act(async () => review.querySelector<HTMLButtonElement>("button.ui-button-primary")?.click());
+    expect(actionMocks.updateUserAccessAction).toHaveBeenCalledOnce();
+    const activeReview = [...host.querySelectorAll<HTMLDialogElement>("dialog[open]")].find((dialog) => dialog.textContent?.includes("ทบทวนการเปลี่ยนแปลง"));
+    expect(activeReview?.textContent).toContain("บันทึกผู้ใช้ไม่สำเร็จ");
+    expect(activeReview?.contains(document.activeElement)).toBe(true);
+    expect(host.querySelector("dialog.ui-dialog.admin-user-drawer[open]")).not.toBeNull();
+    expect(drawer.querySelector<HTMLInputElement>('input[name="displayName"]')?.value).toBe("พนักงานแก้ไข");
     act(() => root.unmount());
     host.remove();
   });

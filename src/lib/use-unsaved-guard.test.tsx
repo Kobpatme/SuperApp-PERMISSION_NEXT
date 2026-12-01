@@ -50,6 +50,18 @@ describe("useUnsavedGuard", () => {
     }
   });
 
+  it("keeps one confirmation decision across rerenders", async () => {
+    const view = await renderGuard(true);
+    await act(async () => view.guard.requestLeave("cancel"));
+    expect(view.guard.leaveIntent).toBe("cancel");
+    await view.rerender(true);
+    expect(view.guard.leaveIntent).toBe("cancel");
+    await act(async () => view.guard.confirmLeave());
+    expect(view.onConfirm).toHaveBeenCalledOnce();
+    await view.rerender(true);
+    expect(view.guard.mayLeave()).toBe(true);
+  });
+
   it("allows navigation while clean", async () => {
     const view = await renderGuard(false);
     expect(view.guard.isDirty).toBe(false);

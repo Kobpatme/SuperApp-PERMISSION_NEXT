@@ -270,6 +270,7 @@ function Review({
   scope,
   teamId,
   selected,
+  error,
 }: {
   open: boolean;
   user: AdminUser;
@@ -282,10 +283,15 @@ function Review({
   scope: string;
   teamId: string;
   selected: string[];
+  error?: string;
 }) {
   const [checked, setChecked] = useState(false),
     [reason, setReason] = useState(""),
     [email, setEmail] = useState("");
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
   const job = changes.filter(
       (i) =>
         ["positionId", "scopeType", "selectedTeamId"].includes(i.key) ||
@@ -313,6 +319,7 @@ function Review({
       className="admin-review-dialog"
     >
       <div className="admin-review-body">
+        {error && <p ref={errorRef} className="admin-error" role="alert" tabIndex={-1}>{error}</p>}
         <div
           className="admin-review-table"
           role="region"
@@ -659,6 +666,8 @@ function Drawer({
     ],
     profileDirty = changes.length > 0,
     dirty = profileDirty || moduleChanges.length > 0;
+  const actionError = [state, manualGrantState, manualRevokeState]
+    .find((result) => result.message && !result.ok)?.message;
   function reset() {
     setName(user.displayName ?? "");
     setEmail(user.email);
@@ -801,8 +810,6 @@ function Drawer({
       <Dialog
         open={open}
         onOpenChange={(next) => {
-          if (!next && dirty && !window.confirm("ข้อมูลยังไม่บันทึก ต้องการละทิ้งหรือไม่"))
-            return;
           if (!next) reset();
           setOpen(next);
         }}
@@ -1268,6 +1275,7 @@ function Drawer({
         scope={scope}
         teamId={teamId}
         selected={selected}
+        error={actionError}
       />
       <Dialog
         open={revokeOpen}
