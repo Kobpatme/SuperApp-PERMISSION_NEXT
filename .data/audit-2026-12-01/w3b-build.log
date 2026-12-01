@@ -1,0 +1,205 @@
+
+> permission-next-super-app@0.1.0 prebuild
+> node scripts/write-build-info.mjs
+
+Public build metadata generated
+
+> permission-next-super-app@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 165ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 22.3s
+  Running TypeScript ...
+  Finished TypeScript in 35.0s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/25) ...
+  Generating static pages using 7 workers (6/25) 
+  Generating static pages using 7 workers (12/25) 
+  Generating static pages using 7 workers (18/25) 
+✓ Generating static pages using 7 workers (25/25) in 2.2s
+Turbopack build encountered 3 warnings:
+./src/lib/guarantee-storage.ts:135:10
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m133 |[0m   }
+  [90m134 |[0m
+[33m[1m>[0m [90m135 |[0m   [36mreturn[0m readFile(result.target);
+  [90m    |[0m          [33m[1m^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m136 |[0m }
+  [90m137 |[0m
+  [90m138 |[0m [36mexport[0m [36masync[0m [36mfunction[0m removeGuaranteeEvidence(storageKey: string) {
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFile(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  App Route:
+    ./src/lib/guarantee-storage.ts
+    ./src/app/api/guarantees/[id]/documents/[kind]/route.ts
+
+
+./src/lib/guarantee-storage.ts:51:26
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m49 |[0m   }
+  [90m50 |[0m
+[33m[1m>[0m [90m51 |[0m   [36mconst[0m realRoot = [36mawait[0m realpath(result.root);
+  [90m   |[0m                          [33m[1m^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m52 |[0m   [36mlet[0m realTarget: string;
+  [90m53 |[0m   [36mtry[0m {
+  [90m54 |[0m     realTarget = [36mawait[0m realpath(target);
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.realpath(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  App Route:
+    ./src/lib/guarantee-storage.ts
+    ./src/app/api/guarantees/[id]/documents/[kind]/route.ts
+
+
+./src/lib/guarantee-storage.ts:54:24
+Warning: Dynamic filesystem access causes tracing of the whole project
+  [90m52 |[0m   [36mlet[0m realTarget: string;
+  [90m53 |[0m   [36mtry[0m {
+[33m[1m>[0m [90m54 |[0m     realTarget = [36mawait[0m realpath(target);
+  [90m   |[0m                        [33m[1m^^^^^^^^^^^^^^^^[0m
+  [90m55 |[0m   } [36mcatch[0m (error) {
+  [90m56 |[0m     [36mif[0m ((error [36mas[0m [33mNodeJS[0m.[33mErrnoException[0m).code !== [32m"ENOENT"[0m) [36mthrow[0m error;
+  [90m57 |[0m     [36mconst[0m realParent = [36mawait[0m realpath(dirname(target));
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.realpath(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  App Route:
+    ./src/lib/guarantee-storage.ts
+    ./src/app/api/guarantees/[id]/documents/[kind]/route.ts
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /admin
+├ ƒ /admin/car-booking
+├ ƒ /admin/modules
+├ ƒ /admin/positions-teams
+├ ƒ /admin/users
+├ ƒ /api/admin/car-booking
+├ ƒ /api/buildings
+├ ƒ /api/buildings/[id]
+├ ƒ /api/buildings/[id]/location
+├ ƒ /api/buildings/list
+├ ƒ /api/buildings/location-services
+├ ƒ /api/buildings/quotations/[id]/export
+├ ƒ /api/car-booking/bookings
+├ ƒ /api/car-booking/bookings/[id]/cancel
+├ ƒ /api/car-booking/bookings/[id]/gps
+├ ƒ /api/car-booking/bookings/[id]/logs
+├ ƒ /api/car-booking/bookings/[id]/return
+├ ƒ /api/car-booking/calendar
+├ ƒ /api/car-booking/cars
+├ ƒ /api/car-booking/cars/[id]
+├ ƒ /api/car-booking/dashboard
+├ ƒ /api/car-booking/osp-sync
+├ ƒ /api/car-booking/reports
+├ ƒ /api/car-booking/settings
+├ ƒ /api/dashboard
+├ ƒ /api/duct-rental/[...path]
+├ ƒ /api/guarantees/export
+├ ƒ /api/guarantees/[id]/documents/[kind]
+├ ƒ /api/guarantees/list
+├ ƒ /api/health
+├ ƒ /api/integrations/sharepoint/readiness
+├ ƒ /api/internal/car-booking/osp
+├ ƒ /api/nas/[...path]
+├ ƒ /api/permission-out/[...path]
+├ ƒ /api/po-tracking/stock/detail
+├ ƒ /api/site-facility/[...path]
+├ ƒ /api/work/export
+├ ƒ /api/workspace/search
+├ ○ /apple-icon.png
+├ ƒ /buildings
+├ ƒ /buildings/[id]
+├ ƒ /buildings/[id]/edit
+├ ƒ /buildings/[id]/quotations/new
+├ ƒ /buildings/[id]/quotations/[quoteId]
+├ ƒ /buildings/map
+├ ƒ /buildings/new
+├ ƒ /buildings/quotation-settings
+├ ƒ /car-booking
+├ ƒ /change-password
+├ ƒ /duct-rental
+├ ƒ /duct-rental/cancellation
+├ ƒ /duct-rental/cancellation/[id]
+├ ƒ /duct-rental/cancellation/new
+├ ƒ /duct-rental/communication-cable
+├ ƒ /duct-rental/downloads
+├ ƒ /duct-rental/[id]
+├ ƒ /duct-rental/[id]/edit
+├ ƒ /duct-rental/[id]/[view]
+├ ƒ /duct-rental/new
+├ ƒ /duct-rental/renewal
+├ ƒ /duct-rental/renewal/[id]
+├ ƒ /duct-rental/settings
+├ ƒ /duct-rental/tasks
+├ ƒ /duct-rental/tracking
+├ ƒ /guarantees
+├ ƒ /guarantees/[id]
+├ ƒ /guarantees/new
+├ ○ /icon.png
+├ ƒ /legacy/guarantee
+├ ƒ /legacy/guarantee/[asset]
+├ ƒ /legacy/maxiwa
+├ ƒ /legacy/maxiwa/api/[...path]
+├ ƒ /legacy/maxiwa/assets/[...path]
+├ ƒ /legacy/permission-next
+├ ƒ /login
+├ ○ /manifest.webmanifest
+├ ○ /_not-found
+├ ƒ /notifications
+├ ƒ /permission-out/[[...view]]
+├ ƒ /po-tracking
+├ ƒ /po-tracking/[id]
+├ ƒ /po-tracking/new
+├ ƒ /po-tracking/stock
+├ ƒ /po-tracking/stock/[material]
+├ ○ /robots.txt
+├ ƒ /site-facility/[[...view]]
+├ ƒ /work
+├ ƒ /work/assign
+├ ƒ /work/kpi
+├ ƒ /work/mine
+├ ƒ /work/new
+├ ƒ /work/people
+├ ƒ /work/reports
+├ ƒ /work/team
+└ ƒ /work/tracker
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

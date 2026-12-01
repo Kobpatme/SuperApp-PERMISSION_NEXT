@@ -1,0 +1,11 @@
+
+> permission-next-super-app@0.1.0 check:contrast
+> node scripts/check-contrast.mjs
+
+light: #6B7280 / #FFFFFF = 4.8345:1 (minimum 3:1)
+light: #6B7280 / #F1F5F9 = 4.4130:1 (minimum 3:1)
+light: #6B7280 / #F8FAFC = 4.6207:1 (minimum 3:1)
+dark: #94A3B8 / #1E293B = 5.7053:1 (minimum 3:1)
+dark: #94A3B8 / #334155 = 4.0384:1 (minimum 3:1)
+dark: #94A3B8 / #0F172A = 6.9627:1 (minimum 3:1)
+66 contrast pairs checked; 0 failures

@@ -1,0 +1,69 @@
+
+> permission-next-super-app@0.1.0 verify
+> npm run lint && npm run typecheck && npm test -- --exclude "**/*.integration.test.ts" && npm run check:css && npm run check:imports && node --test scripts/check-import-closure.test.mjs
+
+
+> permission-next-super-app@0.1.0 lint
+> eslint .
+
+
+D:\WebApp\SuperApp PERMISSION_NEXT\src\components\admin-user-list.tsx
+  782:7  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  784:7  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  787:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+
+✖ 3 problems (0 errors, 3 warnings)
+  0 errors and 3 warnings potentially fixable with the `--fix` option.
+
+
+> permission-next-super-app@0.1.0 pretypecheck
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 typecheck
+> tsc --noEmit
+
+
+> permission-next-super-app@0.1.0 pretest
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 test
+> vitest run --exclude **/*.integration.test.ts
+
+
+ RUN  v5.0.0 D:/WebApp/SuperApp PERMISSION_NEXT
+
+
+ Test Files  240 passed (240)
+      Tests  7560 passed | 1 skipped (7561)
+   Start at  22:05:19
+   Duration  111.80s (import 44%, environment 26%, transform 15%, tests 14%, worker 1%)
+
+    Isolate  240 workers spawned · ~1.35s startup each (spawn + environment, per file)
+             at least ~44.98s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> permission-next-super-app@0.1.0 check:css
+> node scripts/check-css-quality.mjs
+
+548 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)
+
+> permission-next-super-app@0.1.0 check:imports
+> node scripts/check-import-closure.mjs
+
+import closure OK: 742 files checked
+✔ healthy committed imports exit zero (2585.7773ms)
+✔ an imported file left untracked is reported with importer and target (2570.97ms)
+✔ an imported file deleted before the check is reported (2093.8927ms)
+✔ alias and relative specifiers resolve while bare packages are ignored (2552.1573ms)
+✔ generated JSON and Next dev type imports are ignored (2127.6745ms)
+✔ --json emits the same violations as the text report (2948.1675ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15075.8591

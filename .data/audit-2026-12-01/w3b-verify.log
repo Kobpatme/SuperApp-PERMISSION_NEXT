@@ -1,0 +1,165 @@
+
+> permission-next-super-app@0.1.0 verify
+> npm run lint && npm run typecheck && npm test -- --exclude "**/*.integration.test.ts" && npm run check:css && npm run check:imports && node --test scripts/check-import-closure.test.mjs
+
+
+> permission-next-super-app@0.1.0 lint
+> eslint .
+
+
+D:\WebApp\SuperApp PERMISSION_NEXT\src\components\admin-user-list.tsx
+  782:7  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  784:7  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+  787:5  warning  Unused eslint-disable directive (no problems were reported from 'react-hooks/set-state-in-effect')
+
+D:\WebApp\SuperApp PERMISSION_NEXT\src\modules\w3b-quickwins.test.tsx
+  13:77  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+✖ 4 problems (0 errors, 4 warnings)
+  0 errors and 3 warnings potentially fixable with the `--fix` option.
+
+
+> permission-next-super-app@0.1.0 pretypecheck
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 typecheck
+> tsc --noEmit
+
+
+> permission-next-super-app@0.1.0 pretest
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 test
+> vitest run --exclude **/*.integration.test.ts
+
+
+ RUN  v5.0.0 D:/WebApp/SuperApp PERMISSION_NEXT
+
+ ❯ src/components/deposit-unified.test.tsx (12 tests | 1 failed) 669ms
+   ❯ Guarantees unified presentation contracts (12)
+     × opts ordinary editor and transition controls in without styling hidden or file inputs 72ms
+ ❯ src/modules/duct-rental/tests/duct-shell-contract.test.tsx (44 tests | 1 failed) 467ms
+   ❯ duct shell contract: attachment stack (one full-width column per picker) (2)
+     × request form renders both attachment pickers in the rail stack (no empty third column) 64ms
+ ❯ src/components/work-create-form.fields.test.tsx (5 tests | 5 failed) 95ms
+   ❯ work creation field opt-in (5)
+     × renders page or dialog controls, inDialog=false 53ms
+     × renders page or dialog controls, inDialog=true 8ms
+     × propagates opt-in to conditional KPI fields for ประสานงานอาคาร 12ms
+     × propagates opt-in to conditional KPI fields for open job sap 10ms
+     × propagates opt-in to conditional KPI fields for open job owf 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/deposit-unified.test.tsx > Guarantees unified presentation contracts > opts ordinary editor and transition controls in without styling hidden or file inputs
+AssertionError: place: expected '<input class="ui-building-field ui-fi…' to contain 'class="ui-building-field"'
+
+Expected: "class="ui-building-field""
+Received: "<input class="ui-building-field ui-field-control" id="deposit-place" type="text" required="" name="place" value="TEST อาคาร"/>"
+
+ ❯ src/components/deposit-unified.test.tsx:24:29
+     22|     for (const name of ["place", "area", "tl_team", "deposit", "other_…
+     23|       const control = html.match(new RegExp(`<(?:input|select|textarea…
+     24|       expect(control, name).toContain('class="ui-building-field"');
+       |                             ^
+     25|     }
+     26|     for (const control of html.match(/<input\b[^>]*type="(?:hidden|fil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/work-create-form.fields.test.tsx > work creation field opt-in > renders page or dialog controls, inDialog=false
+ FAIL  src/components/work-create-form.fields.test.tsx > work creation field opt-in > renders page or dialog controls, inDialog=true
+AssertionError: work-team: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/work-create-form.fields.test.tsx:23:73
+     21|     expect(html.includes("work-create-page-form")).toBe(!inDialog);
+     22|     for (const id of ["work-team", "work-main-kpi", "work-sub-kpi", "w…
+     23|       expect(field(html, id).includes('class="ui-building-field"'), id…
+       |                                                                         ^
+     24|     }
+     25|     expect(html).not.toMatch(/<input[^>]*type="hidden"[^>]*class="ui-b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/work-create-form.fields.test.tsx > work creation field opt-in > propagates opt-in to conditional KPI fields for ประสานงานอาคาร
+AssertionError: expected '<input id="work-building" maxLength="…' to contain 'class="ui-building-field"'
+
+Expected: "class="ui-building-field""
+Received: "<input id="work-building" maxLength="180" class="ui-building-field ui-field-control" name="building"/>"
+
+ ❯ src/components/work-create-form.fields.test.tsx:30:51
+     28|     const html = renderToStaticMarkup(<TaskKpiFields rules={[{ id: "r"…
+     29|     const ids = sub === "ประสานงานอาคาร" ? ["work-building", "work-cli…
+     30|     for (const id of ids) expect(field(html, id)).toContain('class="ui…
+       |                                                   ^
+     31|   });
+     32| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/work-create-form.fields.test.tsx > work creation field opt-in > propagates opt-in to conditional KPI fields for open job sap
+AssertionError: expected '<input id="work-ssr-number" maxLength…' to contain 'class="ui-building-field"'
+
+Expected: "class="ui-building-field""
+Received: "<input id="work-ssr-number" maxLength="180" class="ui-building-field ui-field-control" name="ssrNumber"/>"
+
+ ❯ src/components/work-create-form.fields.test.tsx:30:51
+     28|     const html = renderToStaticMarkup(<TaskKpiFields rules={[{ id: "r"…
+     29|     const ids = sub === "ประสานงานอาคาร" ? ["work-building", "work-cli…
+     30|     for (const id of ids) expect(field(html, id)).toContain('class="ui…
+       |                                                   ^
+     31|   });
+     32| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/work-create-form.fields.test.tsx > work creation field opt-in > propagates opt-in to conditional KPI fields for open job owf
+AssertionError: expected '<input id="work-osp-number" maxLength…' to contain 'class="ui-building-field"'
+
+Expected: "class="ui-building-field""
+Received: "<input id="work-osp-number" maxLength="180" class="ui-building-field ui-field-control" name="ospNumber"/>"
+
+ ❯ src/components/work-create-form.fields.test.tsx:30:51
+     28|     const html = renderToStaticMarkup(<TaskKpiFields rules={[{ id: "r"…
+     29|     const ids = sub === "ประสานงานอาคาร" ? ["work-building", "work-cli…
+     30|     for (const id of ids) expect(field(html, id)).toContain('class="ui…
+       |                                                   ^
+     31|   });
+     32| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/modules/duct-rental/tests/duct-shell-contract.test.tsx > duct shell contract: attachment stack (one full-width column per picker) > request form renders both attachment pickers in the rail stack (no empty third column)
+AssertionError: expected '<div class="_workspace_4ec8df _ductSu…' to contain 'Memo (ถ้ามี)'
+
+Expected: "Memo (ถ้ามี)"
+Received: "<div class="_workspace_4ec8df _ductSurface_4ec8df _ductForm_4ec8df" data-ui-screen="duct-rental-request-new"><header class="page-heading ui-page-header border-b border-[var(--color-border)] pb-2" data-ui="page-header"><div class="page-heading-row flex flex-wrap items-start gap-2 justify-between"><div class="page-heading-content min-w-0 flex-1"><nav aria-label="เส้นทางนำทาง" class="page-heading-breadcrumb flex items-center gap-1 text-xs text-[var(--color-text-muted)]"><a class="underline-offset-4 hover:text-[var(--color-brand)] hover:underline" href="/duct-rental">เช่าท่อร้อยสาย</a><span aria-hidden="true"> / </span><span aria-current="page" class="font-semibold text-[var(--color-text)]">สร้างคำขอเช่าท่อร้อยสาย</span></nav><h1 class="my-0 text-xl font-extrabold leading-tight tracking-tight text-[var(--color-text)] sm:text-2xl"><span class="truncated-text-wrap"><span class="truncated-text text-clamp-2 text-safe" tabindex="-1">สร้างคำขอเช่าท่อร้อยสาย</span></span></h1><span class="truncated-text-wrap"><span class="truncated-text text-clamp-2 text-safe text-sm leading-6 text-[var(--color-text-muted)]" tabindex="-1">บันทึกร่างได้ และกรอกข้อมูลให้ครบก่อนส่งให้ทีมเขียนแบบ</span></span></div></div></header><div class="_formStatus_4ec8df" aria-live="polite"><span class="ui-status ui-status-success _requestStatusBadge_4ec8df _statusSuccess_4ec8df"><span aria-hidden="true" class="_statusIcon_4ec8df">✓</span><span>พร้อมดำเนินการ</span></span><span class="ui-status ui-status-info"><span aria-hidden="true">◐</span><span><span>พร้อมแก้ไข</span></span></span></div><div class="_requestTabs_4ec8df"><div class="_requestTabList_4ec8df" role="radiogroup" aria-label="ส่วนของคำขอ"><button type="button" role="radio" id="request-tab-design" aria-checked="true" tabindex="0" class="_requestTab_4ec8df _requestTabActive_4ec8df">ข้อมูลออกแบบ</button><button type="button" role="radio" id="request-tab-documents" aria-checked="false" tabindex="-1" class="_requestTab_4ec8df">เอกสาร</button><button type="button" role="radio" id="request-tab-review" aria-checked="false" tabindex="-1" class="_requestTab_4ec8df">ตรวจทาน</button><button type="button" role="radio" id="request-tab-nt-form" aria-checked="false" tabindex="-1" class="_requestTab_4ec8df">NT Form</button><button type="button" role="radio" id="request-tab-signing" aria-checked="false" tabindex="-1" class="_requestTab_4ec8df">ลงนาม</button><button type="button" role="radio" id="request-tab-complete" aria-checked="false" aria-disabled="true" tabindex="-1" disabled="" class="_requestTab_4ec8df">เสร็จสิ้น</button></div></div><form noValidate=""><fieldset class="_formFieldset_4ec8df"><section class="_requestFormShell_4ec8df"><div class="_requestFormMain_4ec8df"><div class="_requestFormContent_4ec8df"><details class="_panel_4ec8df" open=""><summary>ข้อมูลโครงการและประเภทคำขอ</summary><div class="_grid_4ec8df"><div class="_field_2ba74a "><label for="_R_32ao_-control">ประเภทคำขอ *</label><select name="requestType" aria-invalid="false" id="_R_32ao_-control"><option value="">เลือกประเภทคำขอ</option><option value="NEW" selected="">ขอเช่าท่อใหม่</option><option value="EXTENSION">ต่อสัญญา</option><option value="CANCELLATION">ขอยกเลิกใช้งาน</option></select></div><div class="_field_2ba74a "><label for="_R_52ao_-control">ชื่อโครงการ *</label><input type="text" step="any" aria-invalid="false" id="_R_52ao_-control" name="projectName" value=""/></div><div class="_field_2ba74a "><label for="_R_72ao_-control">ชื่อเส้นทาง / ถนน *</label><input type="text" step="any" aria-invalid="false" id="_R_72ao_-control" name="routeName" value=""/></div><div class="_field_2ba74a "><label for="_R_92ao_-control">เจ้าของท่อ *</label><select name="ownerDuct" aria-invalid="false" id="_R_92ao_-control"><option value="">เลือกเจ้าของท่อ</option><option value="NT" selected="">NT</option><option value="TRUE">TRUE</option><option value="AWN">AWN</option><option value="SIC">SIC</option><option value="กทม.">กทม.</option><option value="กรมทางหลวงท้องถิ่น">กรมทางหลวงท้องถิ่น</option><option value="กรมทางหลวงชนบท">กรมทางหลวงชนบท</option><option value="กรมทางหลวง">กรมทางหลวง</option><option value="3BB">3BB</option><option value="SYMC">SYMC</option><option value="ITEL">ITEL</option><option value="JASTEL">JASTEL</option></select></div><div class="_field_2ba74a "><label for="_R_b2ao_-control">เลขที่บันทึกข้อความ</label><input type="text" step="any" aria-invalid="false" id="_R_b2ao_-control" name="memoNumber" value=""/></div><div class="_field_2ba74a _full_2ba74a"><label for="_R_d2ao_-control">รายละเอียดเส้นทาง *</label><textarea name="routeDetail" id="_R_d2ao_-control" aria-invalid="false"></textarea></div><div class="_field_2ba74a "><label for="_R_f2ao_-control">ประเภทของงาน *</label><select name="jobType" aria-invalid="false" id="_R_f2ao_-control"><option value="">เลือกประเภทของงาน</option><option value="Network" selected="">งานโครงข่าย</option><option value="Access">งานเชื่อมต่อ</option><option value="Regulatory">งานกำกับดูแล</option></select></div><div class="_field_2ba74a "><label for="_R_h2ao_-control">ศูนย์บริการ *</label><select name="serviceCenter" aria-invalid="false" id="_R_h2ao_-control"><option value="" selected="">เลือกศูนย์บริการ</option><option value="BKK 1">BKK 1</option><option value="BKK 2">BKK 2</option><option value="BKK 3">BKK 3</option><option value="BKK 4">BKK 4</option><option value="RYG">RYG</option><option value="HYI">HYI</option><option value="PLK">PLK</option><option value="PKT">PKT</option><option value="CBI">CBI</option><option value="UDN">UDN</option><option value="KKN">KKN</option><option value="CMI">CMI</option><option value="RBI">RBI</option><option value="AYA">AYA</option><option value="NMA">NMA</option><option value="UBN">UBN</option><option value="SNI">SNI</option></select></div><div class="_field_2ba74a "><label for="_R_j2ao_-control">ข้อมูลรองรับ</label><input type="text" step="any" aria-invalid="false" id="_R_j2ao_-control" name="supportInfo" value=""/></div></div></details><details class="_panel_4ec8df" open=""><summary>รายละเอียดสายและพิกัด</summary><div class="_grid_4ec8df"><div class="_field_2ba74a "><label for="_R_34ao_-control">ชนิดสาย *</label><select name="cableType" aria-invalid="false" id="_R_34ao_-control"><option value="" selected="">เลือกชนิดสาย</option><option value="Drop OFC">Drop OFC</option><option value="ADSS">ADSS</option><option value="ARSS">ARSS</option></select></div><div class="_field_2ba74a "><label for="_R_54ao_-control">ชนิดเส้นใยนำแสง *</label><select name="fiberType" aria-invalid="false" id="_R_54ao_-control"><option value="" selected="">เลือกชนิดเส้นใยนำแสง</option></select></div><div class="_field_2ba74a "><label for="_R_74ao_-control">จำนวนสาย (เส้น)</label><input type="number" step="1" aria-invalid="false" id="_R_74ao_-control" name="cableCount" value=""/></div><div class="_field_2ba74a "><label for="_R_94ao_-control">เส้นผ่านศูนย์กลาง (มม.) *</label><input type="number" step="any" readOnly="" aria-invalid="false" id="_R_94ao_-control" name="diameter" value=""/></div><div class="_field_2ba74a "><label for="_R_b4ao_-control">ระยะทาง (เมตร) *</label><input type="number" step="any" aria-invalid="false" id="_R_b4ao_-control" name="distance" value=""/></div><div class="_field_2ba74a "><label for="_R_d4ao_-control">พิกัดต้นทาง *</label><input type="text" step="any" aria-invalid="false" id="_R_d4ao_-control" name="startCoords" value=""/></div><div class="_field_2ba74a "><label for="_R_f4ao_-control">พิกัดปลายทาง *</label><input type="text" step="any" aria-invalid="false" id="_R_f4ao_-control" name="endCoords" value=""/></div><div class="_field_2ba74a "><label for="_R_h4ao_-control">ตำบล</label><input type="text" step="any" aria-invalid="false" id="_R_h4ao_-control" name="subDistrict" value=""/></div><div class="_field_2ba74a "><label for="_R_j4ao_-control">อำเภอ / เขต *</label><input type="text" step="any" aria-invalid="false" id="_R_j4ao_-control" name="district" value=""/></div><div class="_field_2ba74a "><label for="_R_l4ao_-control">จังหวัด *</label><input type="text" step="any" aria-invalid="false" id="_R_l4ao_-control" name="province" value=""/></div><div class="_field_2ba74a "><label for="_R_n4ao_-control">รหัสไปรษณีย์</label><input type="text" step="any" aria-invalid="false" id="_R_n4ao_-control" name="postalCode" value=""/></div><div class="_field_2ba74a "><label for="_R_p4ao_-control">พื้นที่ / สัญญา UIH</label><input type="text" step="any" aria-invalid="false" id="_R_p4ao_-control" name="uihArea" value=""/></div><div class="_field_2ba74a "><label for="_R_r4ao_-control">เลขที่คำขอใช้บริการท่อ</label><input type="text" step="any" aria-invalid="false" id="_R_r4ao_-control" name="permissionRequestNumber" value=""/></div></div></details><details class="_panel_4ec8df"><summary>ผู้ประสานงานออกแบบ</summary><div class="_grid_4ec8df"><div class="_field_2ba74a "><label for="_R_36ao_-control">ชื่อ-สกุลผู้ประสานงานออกแบบ</label><input type="text" step="any" aria-invalid="false" id="_R_36ao_-control" name="designContactName" value="Test"/></div><div class="_field_2ba74a "><label for="_R_56ao_-control">โทรศัพท์ผู้ประสานงานออกแบบ</label><input type="text" step="any" aria-invalid="false" id="_R_56ao_-control" name="designContactPhone" value=""/></div><div class="_field_2ba74a "><label for="_R_76ao_-control">อีเมลผู้ประสานงานออกแบบ</label><input type="text" step="any" aria-invalid="false" id="_R_76ao_-control" name="designContactEmail" value="test@example.com"/></div></div></details><details class="_panel_4ec8df"><summary>ผู้ประสานหน้างาน</summary><div class="_grid_4ec8df"><div class="_field_2ba74a "><label for="_R_38ao_-control">ชื่อ-สกุลผู้ประสานหน้างาน</label><input type="text" step="any" aria-invalid="false" id="_R_38ao_-control" name="installContactName" value=""/></div><div class="_field_2ba74a "><label for="_R_58ao_-control">โทรศัพท์ผู้ประสานหน้างาน</label><input type="text" step="any" aria-invalid="false" id="_R_58ao_-control" name="installContactPhone" value=""/></div><div class="_field_2ba74a "><label for="_R_78ao_-control">อีเมลผู้ประสานหน้างาน</label><input type="text" step="any" aria-invalid="false" id="_R_78ao_-control" name="installContactEmail" value=""/></div></div></details></div></div><aside class="_coordinatorPanel_4ec8df" aria-label="ผู้ประสานงานอัตโนมัติ"><div class="_coordinatorStack_4ec8df"><section class="ui-panel" aria-labelledby="ui-panel-_R_co_"><header class="ui-panel-header"><div><h2 id="ui-panel-_R_co_">ทีมเจ้าของคำขอ</h2></div></header><div class="ui-panel-body"><label class="ui-field"><span class="ui-field-label">ทีมเจ้าของคำขอ</span><select class="ui-building-field ui-field-control"><option value="" selected="">ไม่ระบุทีม</option></select></label></div></section><section class="ui-panel" aria-labelledby="ui-panel-_R_ko_"><header class="ui-panel-header"><div><h2 id="ui-panel-_R_ko_">เลือกผู้ประสานหน้างาน</h2></div></header><div class="ui-panel-body"><label class="ui-field"><span class="ui-field-label">ผู้ประสานงานตามศูนย์บริการ</span><select class="ui-building-field ui-field-control"><option value="" selected="">กรอกข้อมูลผู้ประสานงานเอง</option></select></label><section class="ui-empty" role="status"><h2>ไม่พบผู้ประสานงาน</h2><p>สามารถกรอกชื่อและข้อมูลติดต่อเองได้</p></section></div></section><section class="ui-panel" aria-labelledby="ui-panel-_R_so_"><header class="ui-panel-header"><div><h2 id="ui-panel-_R_so_">เอกสารจากทีมออกแบบ</h2></div></header><div class="ui-panel-body"><div class="_attachmentStack_4ec8df"><div class="_workspace_2ba74a"><div class="_drop_2ba74a"><button type="button" class="ui-button ui-button-secondary">บันทึกข้อความ (ถ้ามี) · ไม่เกิน 25 MB</button><input id="_R_dso_" type="file" accept=".pdf" class="_pickerInput_2ba74a" tabindex="-1" aria-label="บันทึกข้อความ (ถ้ามี)"/></div></div><div class="_workspace_2ba74a"><div class="_drop_2ba74a"><button type="button" class="ui-button ui-button-secondary">แบบท่อจากทีมออกแบบ (ถ้ามี) · ไม่เกิน 25 MB</button><input id="_R_lso_" type="file" accept=".pdf" class="_pickerInput_2ba74a" tabindex="-1" aria-label="แบบท่อจากทีมออกแบบ (ถ้ามี)"/></div></div></div></div></section></div></aside></section></fieldset><div class="_formToolbar_4ec8df _sticky_4ec8df"><span class="_muted_4ec8df">กรอกแล้ว 2/14 ช่องที่จำเป็น · พร้อมดำเนินการ</span><div class="_actions_4ec8df"><a class="ui-button ui-button-ghost" href="/duct-rental">กลับ</a><button type="button" class="ui-button ui-button-secondary">บันทึกร่าง</button><button type="submit" class="ui-button ui-button-primary" disabled="">ส่งให้ทีมเขียนแบบ</button></div></div></form><dialog class="ui-dialog ui-dialog-confirm" data-dialog-size="compact" aria-labelledby="_R_a_" aria-modal="true" aria-describedby="_R_aH1_"><header class="ui-dialog-header"><div class="ui-dialog-title-group"><h2 id="_R_a_">ทิ้งข้อมูลที่ยังไม่ได้บันทึกหรือไม่</h2><p id="_R_aH1_">ข้อมูลและไฟล์ที่ยังไม่บันทึกจะไม่ถูกเก็บ</p></div><button type="button" class="ui-button ui-button-ghost" data-dialog-close="true" style="flex-shrink:0">ปิดหน้าต่าง</button></header><div class="ui-dialog-body"><div class="ui-dialog-actions"><button type="button" class="ui-button ui-button-ghost">ยกเลิก</button><button type="button" class="ui-button ui-button-danger">ทิ้งข้อมูล</button></div></div></dialog></div>"
+
+ ❯ src/modules/duct-rental/tests/duct-shell-contract.test.tsx:338:20
+    336|     expect(markup).toContain("สร้างคำขอเช่าท่อร้อยสาย");
+    337|     expect(markup).toContain("เอกสารจากทีมออกแบบ");
+    338|     expect(markup).toContain("Memo (ถ้ามี)");
+       |                    ^
+    339|     expect(markup).toContain("แบบท่อจากทีมออกแบบ (ถ้ามี)");
+    340|     // canonical trigger: label + 25 MB limit, hidden native input, .p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+
+ Test Files  3 failed | 237 passed (240)
+      Tests  7 failed | 7553 passed | 1 skipped (7561)
+   Start at  21:56:26
+   Duration  89.88s (import 48%, environment 20%, transform 15%, tests 15%, worker 1%)
+
+     Import  623 modules were evaluated 1429 times · 225.17s total, 48% of tracked time
+             ~6.51s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

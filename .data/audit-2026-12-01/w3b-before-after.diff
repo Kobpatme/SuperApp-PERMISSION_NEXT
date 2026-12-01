@@ -1,0 +1,531 @@
+diff --git a/DESIGN_SYSTEM.md b/DESIGN_SYSTEM.md
+index 2f6f582..5e1f6fd 100644
+--- a/DESIGN_SYSTEM.md
++++ b/DESIGN_SYSTEM.md
+@@ -1,6 +1,9 @@
+-# Permission Next Design System
++# Historical Permission Next Design System — superseded
++
++> HISTORICAL / ไม่ใช่ข้อกำหนดปัจจุบัน ข้อมูลขนาด sidebar, tokens และผลตรวจด้านล่างเป็น snapshot เก่า ไม่ใช่หลักฐานของ release ปัจจุบัน
++> ใช้ [Enterprise workspace design system](docs/product/design-system.md) เป็น specification ปัจจุบันเพียงจุดเดียว เจ้าของ: UX/UI (`hermes-ux-ui`); `src/styles/tokens.css` และ `src/components/ui` คือ implementation owners เก็บเนื้อหาเดิมไว้เพื่ออ้างอิงประวัติเท่านั้น
+ 
+ ## Overview
+ Design system for the Permission Next application, built with semantic design tokens and modular UI primitives.
+ 
+ ## Architecture
+diff --git a/docs/product/design-system.md b/docs/product/design-system.md
+index a336945..4089a55 100644
+--- a/docs/product/design-system.md
++++ b/docs/product/design-system.md
+@@ -1,7 +1,9 @@
+ # Enterprise workspace design system
+ 
++Owner: UX/UI (`hermes-ux-ui`). This is the single current product design specification. Root `DESIGN_SYSTEM.md` and `DESIGN-SYSTEM.md` are historical references only; their geometry and test claims are not current release evidence. Implementation owners: `src/styles/tokens.css`, `src/components/ui`, and `src/styles/ui.css`.
++
+ Status: Current foundation; domain selector migration remains incremental. UX polish applied across Work module (Phase B–E of PERMISSION-UX-001).
+ 
+ ## Tokens and foundations
+ 
+ `src/styles/tokens.css` owns light/dark colors, semantic status, spacing, type, radii and elevation. Retired compatibility aliases must not be reintroduced. Fonts are bundled through `src/app/fonts.ts` and `src/app/fonts/` with their OFL licenses: Manrope, Nunito, Noto Sans Thai and Source Code Pro.
+diff --git a/scripts/check-contrast.mjs b/scripts/check-contrast.mjs
+index 0265d9b..55aa501 100644
+--- a/scripts/check-contrast.mjs
++++ b/scripts/check-contrast.mjs
+@@ -1,8 +1,13 @@
+ import fs from 'node:fs';
+ const source = fs.readFileSync('src/styles/tokens.css', 'utf8');
+-const values = block => Object.fromEntries([...block.matchAll(/(--[\w-]+)\s*:\s*(#[\da-f]{3,8})\s*;/gi)].map(m => [m[1], m[2]]));
++const values = block => Object.fromEntries([...block.matchAll(/(--[\w-]+)\s*:\s*(#[\da-f]{3,8}|var\(--[\w-]+\))\s*;/gi)].map(m => [m[1], m[2]]));
++const resolve = (tokens, name, depth = 0) => {
++  if (depth > 8) throw new Error(`Circular token ${name}`);
++  const value = tokens[name], alias = value?.match(/^var\((--[\w-]+)\)$/);
++  return alias ? resolve(tokens, alias[1], depth + 1) : value;
++};
+ const light = values(source.slice(source.indexOf(':root'), source.indexOf('html[data-theme="dark"]')));
+ const dark = { ...light, ...values(source.slice(source.indexOf('html[data-theme="dark"]'))) };
+ const luminance = hex => {
+   let raw = hex.slice(1); if (raw.length === 3) raw = [...raw].map(x => x + x).join('');
+   const channels = [0,2,4].map(i => parseInt(raw.slice(i,i+2),16)/255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+@@ -17,16 +22,17 @@ for (const kind of ['brand','success','warning','danger','info']) {
+ for (const bg of ['brand','brand-hover','brand-strong']) pairs.push(['color-on-brand',`color-${bg}`,4.5]);
+ pairs.push(['color-on-brand-deep','color-brand-deep',4.5],['color-focus-ring','color-surface',3],['color-border-strong','color-surface',3]);
+ pairs.push(['color-brand-mark','color-brand-soft',4.5]);
+ /* Field boundary pairs: --field-border must clear 3:1 against the actual
+    field surface in both themes. */
+-pairs.push(['field-border','color-surface',3]);
++for (const bg of ['surface', 'surface-subtle', 'bg']) pairs.push(['field-border',`color-${bg}`,3]);
+ for(const bg of ['bg','surface-subtle']) pairs.push(['color-focus-ring',`color-${bg}`,3],['color-border-strong',`color-${bg}`,3]);
+ let failures = 0;
+ for (const [theme, tokens] of Object.entries({ light, dark })) for (const [fg,bg,min] of pairs) {
+-  const a = tokens[`--${fg}`], b = tokens[`--${bg}`];
++  const a = resolve(tokens, `--${fg}`), b = resolve(tokens, `--${bg}`);
+   if (!a || !b) throw new Error(`Missing pair token ${fg}/${bg}`);
+   const l = [luminance(a),luminance(b)].sort((a,b)=>b-a); const ratio = (l[0]+.05)/(l[1]+.05);
+   if (ratio < min) { console.error(`${theme}: ${fg}/${bg} ${ratio.toFixed(2)} < ${min}`); failures++; }
++  if (fg === 'field-border') console.log(`${theme}: ${a} / ${b} = ${ratio.toFixed(4)}:1 (minimum ${min}:1)`);
+ }
+ console.log(`${pairs.length*2} contrast pairs checked; ${failures} failures`);
+ process.exitCode = failures ? 1 : 0;
+diff --git a/src/components/auth/auth-shell.tsx b/src/components/auth/auth-shell.tsx
+index 1b54b0b..adf0a17 100644
+--- a/src/components/auth/auth-shell.tsx
++++ b/src/components/auth/auth-shell.tsx
+@@ -21,9 +21,9 @@ export function AuthShell({ title, description, children, notice, contactText, i
+     <div className="auth-panel"><div className="auth-panel-inner">
+       <div className="auth-mobile-brand"><AuthBrand imageSrc={imageSrc} large={teamBrand}/>{teamBrand && <p className="auth-team-mobile-title"><TeamName/></p>}</div>
+       {notice && <p className="auth-notice" role="status">{notice}</p>}
+       <div className="auth-panel-heading"><h1 id="auth-title">{title}</h1>{description && <p className="auth-description">{description}</p>}</div>
+       {children}
+-      <p className="auth-help">{copy.auth.help}<br/><strong>{copy.auth.contact}</strong>{contactText && <> · {contactText}</>}</p>
++      <p className="auth-help">{copy.auth.help}<br/>{contactText ? <><strong>{copy.auth.contact}</strong> · {contactText}</> : "ขอให้หัวหน้าทีมหรือผู้ประสานงานของทีมส่งคำขอตั้งรหัสผ่านใหม่ให้ผู้ดูแลระบบ โดยแจ้งชื่อและอีเมลที่ใช้ทำงาน ไม่ต้องส่งรหัสผ่าน"}</p>
+     </div></div>
+   </section></main>;
+ }
+diff --git a/src/components/ui/form.tsx b/src/components/ui/form.tsx
+index bc713d6..e620f45 100644
+--- a/src/components/ui/form.tsx
++++ b/src/components/ui/form.tsx
+@@ -19,10 +19,12 @@ export function FormField({ label, hint, error, required, controlId, describedBy
+   const hintId = hint && controlId ? `${controlId}-hint` : undefined;
+   const errorId = error && controlId ? `${controlId}-error` : undefined;
+   const describedByIds = [...new Set([describedBy, hintId, errorId].flatMap(value => value?.split(/\s+/).filter(Boolean) ?? []))];
+   const childWithDescription = isValidElement<Record<string, unknown>>(children) && typeof children.type === "string"
+     ? cloneElement(children, {
++        ...(!String(children.props.className ?? "").split(/\s+/).some(name => name === "ui-building-field" || name === "ui-field-control") && ["input", "select", "textarea"].includes(children.type) && !["checkbox", "radio", "hidden", "file", "button", "submit", "reset", "image", "range", "color"].includes(String(children.props.type ?? "text"))
++          ? { className: [children.props.className, "ui-field-control"].filter(Boolean).join(" ") } : {}),
+         ...(["input", "select", "textarea"].includes(children.type) ? { "aria-invalid": children.props["aria-invalid"] ?? (error ? true : undefined) } : {}),
+         "aria-describedby": [...new Set([
+           ...describedByIds,
+           ...(typeof children.props["aria-describedby"] === "string" ? children.props["aria-describedby"].split(/\s+/).filter(Boolean) : []),
+         ])].join(" ") || undefined,
+diff --git a/src/lib/workspace-error-copy.ts b/src/lib/workspace-error-copy.ts
+new file mode 100644
+index 0000000..e8aff5e
+--- /dev/null
++++ b/src/lib/workspace-error-copy.ts
+@@ -0,0 +1,19 @@
++import type { ErrorInfo } from "@/components/ui/error-state";
++
++/** Display-only error mapping: never expose upstream messages or internal details. */
++export function workspaceErrorCopy(error: unknown): string {
++  const info = error && typeof error === "object" && "info" in error
++    ? (error as { info: ErrorInfo }).info : (error ?? {}) as ErrorInfo;
++  const code = typeof info.code === "string" ? info.code : "";
++  let message: string;
++  if (info.status === 401 || code === "UNAUTHENTICATED") message = "เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง แล้วกลับมาทำรายการเดิม";
++  else if (code === "AUTHORIZATION_GRANTS_UNAVAILABLE") message = "โหลดสิทธิ์ไม่สำเร็จ กรุณาลองอีกครั้ง หากยังไม่ได้ให้แจ้งผู้ดูแลระบบ";
++  else if (info.status === 403 || code === "FORBIDDEN") message = "บัญชีนี้ยังไม่มีสิทธิ์ทำรายการนี้ กรุณาขอสิทธิ์จากผู้ดูแลระบบผ่านหัวหน้าทีม";
++  else if (info.status === 409 || /CONFLICT|VERSION/.test(code)) message = "ข้อมูลมีการเปลี่ยนแปลง กรุณาเก็บข้อความที่ยังไม่ได้บันทึก แล้วโหลดข้อมูลล่าสุดก่อนลองใหม่";
++  else if (info.status === 400 || info.status === 422) message = "ข้อมูลไม่ครบหรือรูปแบบไม่ถูกต้อง กรุณาตรวจช่องที่กรอกก่อนลองอีกครั้ง";
++  else if (info.status === 404) message = "ไม่พบรายการนี้ กรุณากลับไปค้นหาจากรายการล่าสุด";
++  else message = "เชื่อมต่อข้อมูลไม่สำเร็จ กรุณาตรวจการเชื่อมต่อแล้วลองอีกครั้ง หากยังไม่ได้ให้แจ้งผู้ดูแลระบบผ่านหัวหน้าทีม";
++  // Only the opaque reference is displayed, never SQL/stack/upstream error text.
++  return typeof info.requestId === "string" && /^[\w-]{1,100}$/.test(info.requestId)
++    ? `${message} · รหัสอ้างอิง ${info.requestId}` : message;
++}
+diff --git a/src/modules/duct-rental/components/design-editor.tsx b/src/modules/duct-rental/components/design-editor.tsx
+index 04e5568..953c144 100644
+--- a/src/modules/duct-rental/components/design-editor.tsx
++++ b/src/modules/duct-rental/components/design-editor.tsx
+@@ -1,22 +1,33 @@
+ "use client";
+ import { CABLE_TYPE_OPTIONS, OWNER_DUCT_OPTIONS, REQUEST_TYPE_OPTIONS, JOB_TYPE_OPTIONS, SERVICE_CENTER_OPTIONS, getDiameterForCable, getFiberTypeOptions } from "../schemas/design";
+ import { Field } from "./common";
+ import styles from "../ui-request/ui-request.module.css";
+ export type DesignValues = Record<string, string | number>;
++const jobLabels: Record<string, string> = { Network: "งานโครงข่าย", Access: "งานเชื่อมต่อ", Regulatory: "งานกำกับดูแล" };
++export function designValueLabel(name: string, value: string | number | undefined) {
++  if (value == null || value === "") return "—";
++  if (name === "requestType") return REQUEST_TYPE_OPTIONS.find(item => item.value === value)?.label ?? "ประเภทคำขอจากข้อมูลเดิม";
++  if (name === "jobType") return jobLabels[String(value)] ?? "ประเภทงานจากข้อมูลเดิม";
++  return String(value);
++}
++export function designFieldError(name: string, message?: string) {
++  return !message ? undefined : /[ก-๙]/.test(message) ? message : `กรุณาตรวจ${designFieldLabels[name] ?? "ข้อมูลช่องนี้"}`;
++}
+ export const designSections: { title: string; fields: { name: string; label: string; options?: readonly string[]; area?: boolean; number?: boolean; optional?: boolean }[] }[] = [
+- { title: "ข้อมูลโครงการและประเภทคำขอ", fields: [{ name: "requestType", label: "ประเภทคำขอ", options: REQUEST_TYPE_OPTIONS.map(item => item.value) }, { name: "projectName", label: "ชื่อโครงการ" }, { name: "routeName", label: "ชื่อเส้นทาง / ถนน" }, { name: "ownerDuct", label: "เจ้าของท่อ", options: OWNER_DUCT_OPTIONS }, { name: "memoNumber", label: "เลขที่ Memo", optional: true }, { name: "routeDetail", label: "รายละเอียดเส้นทาง", area: true }, { name: "jobType", label: "ประเภทของงาน", options: JOB_TYPE_OPTIONS }, { name: "serviceCenter", label: "ศูนย์บริการ", options: SERVICE_CENTER_OPTIONS }, { name: "supportInfo", label: "รองรับ / Support", optional: true }] },
+- { title: "รายละเอียดสายและพิกัด", fields: [{ name: "cableType", label: "ชนิดสาย", options: CABLE_TYPE_OPTIONS }, { name: "fiberType", label: "Fiber Type", options: [] }, { name: "cableCount", label: "จำนวนสาย (เส้น)", number: true, optional: true }, { name: "diameter", label: "ไดมิตเตอร์ (mm)", number: true }, { name: "distance", label: "ระยะทาง (m)", number: true }, { name: "startCoords", label: "พิกัดต้นทาง" }, { name: "endCoords", label: "พิกัดปลายทาง" }, { name: "subDistrict", label: "ตำบล", optional: true }, { name: "district", label: "อำเภอ / เขต" }, { name: "province", label: "จังหวัด" }, { name: "postalCode", label: "รหัสไปรษณีย์", optional: true }, { name: "uihArea", label: "UIH Area / Contract", optional: true }, { name: "permissionRequestNumber", label: "เลขที่คำขอใช้บริการท่อ", optional: true }] },
++ { title: "ข้อมูลโครงการและประเภทคำขอ", fields: [{ name: "requestType", label: "ประเภทคำขอ", options: REQUEST_TYPE_OPTIONS.map(item => item.value) }, { name: "projectName", label: "ชื่อโครงการ" }, { name: "routeName", label: "ชื่อเส้นทาง / ถนน" }, { name: "ownerDuct", label: "เจ้าของท่อ", options: OWNER_DUCT_OPTIONS }, { name: "memoNumber", label: "เลขที่บันทึกข้อความ", optional: true }, { name: "routeDetail", label: "รายละเอียดเส้นทาง", area: true }, { name: "jobType", label: "ประเภทของงาน", options: JOB_TYPE_OPTIONS }, { name: "serviceCenter", label: "ศูนย์บริการ", options: SERVICE_CENTER_OPTIONS }, { name: "supportInfo", label: "ข้อมูลรองรับ", optional: true }] },
++ { title: "รายละเอียดสายและพิกัด", fields: [{ name: "cableType", label: "ชนิดสาย", options: CABLE_TYPE_OPTIONS }, { name: "fiberType", label: "ชนิดเส้นใยนำแสง", options: [] }, { name: "cableCount", label: "จำนวนสาย (เส้น)", number: true, optional: true }, { name: "diameter", label: "เส้นผ่านศูนย์กลาง (มม.)", number: true }, { name: "distance", label: "ระยะทาง (เมตร)", number: true }, { name: "startCoords", label: "พิกัดต้นทาง" }, { name: "endCoords", label: "พิกัดปลายทาง" }, { name: "subDistrict", label: "ตำบล", optional: true }, { name: "district", label: "อำเภอ / เขต" }, { name: "province", label: "จังหวัด" }, { name: "postalCode", label: "รหัสไปรษณีย์", optional: true }, { name: "uihArea", label: "พื้นที่ / สัญญา UIH", optional: true }, { name: "permissionRequestNumber", label: "เลขที่คำขอใช้บริการท่อ", optional: true }] },
+  { title: "ผู้ประสานงานออกแบบ", fields: [{ name: "designContactName", label: "ชื่อ-สกุลผู้ประสานงานออกแบบ", optional: true }, { name: "designContactPhone", label: "โทรศัพท์ผู้ประสานงานออกแบบ", optional: true }, { name: "designContactEmail", label: "อีเมลผู้ประสานงานออกแบบ", optional: true }] },
+  { title: "ผู้ประสานหน้างาน", fields: [{ name: "installContactName", label: "ชื่อ-สกุลผู้ประสานหน้างาน", optional: true }, { name: "installContactPhone", label: "โทรศัพท์ผู้ประสานหน้างาน", optional: true }, { name: "installContactEmail", label: "อีเมลผู้ประสานหน้างาน", optional: true }] },
+ ];
++export const designFieldLabels: Record<string, string> = Object.fromEntries(designSections.flatMap(section => section.fields.map(field => [field.name, field.label])));
+ export function DesignEditor({ values, change, errors = {}, readonly = false }: { values: DesignValues; change: (values: DesignValues) => void; errors?: Record<string, string>; readonly?: boolean }) {
+-  if (readonly) return <>{designSections.map(section => <section key={section.title}><h3>{section.title}</h3><dl className={styles.details}>{section.fields.map(field => <div key={field.name}><dt>{field.label}</dt><dd>{String(values[field.name] ?? "—") || "—"}</dd></div>)}</dl></section>)}</>;
++  if (readonly) return <>{designSections.map(section => <section key={section.title}><h3>{section.title}</h3><dl className={styles.details}>{section.fields.map(field => <div key={field.name}><dt>{field.label}</dt><dd>{designValueLabel(field.name, values[field.name])}</dd></div>)}</dl></section>)}</>;
+   const set = (name: string, value: string) => {
+     if (name === "cableType") change({ ...values, cableType: value, fiberType: "", diameter: "" });
+     else if (name === "fiberType") change({ ...values, fiberType: value, diameter: getDiameterForCable(String(values.cableType), value) ?? "" });
+     else change({ ...values, [name]: value });
+   };
+-  return <>{designSections.map((section, index) => <details key={section.title} className={styles.panel} open={index < 2}><summary>{section.title}</summary><div className={styles.grid}>{section.fields.map(field => <Field key={field.name} label={`${field.label}${field.optional ? "" : " *"}`} full={field.area} error={errors[field.name]}>
+-    {field.area ? <textarea name={field.name} value={values[field.name] ?? ""} readOnly={readonly} onChange={event => set(field.name, event.target.value)} /> : field.options ? <select name={field.name} value={values[field.name] ?? ""} disabled={readonly} aria-invalid={!!errors[field.name]} onChange={event => set(field.name, event.target.value)}><option value="">เลือก{field.label}</option>{(field.name === "fiberType" ? getFiberTypeOptions(String(values.cableType ?? "")).map(item => item.fiberType) : field.options).map(value => <option key={value} value={value}>{field.name === "requestType" ? REQUEST_TYPE_OPTIONS.find(item => item.value === value)?.label : value}</option>)}</select> : <input name={field.name} type={field.number ? "number" : "text"} step={field.name === "cableCount" ? "1" : "any"} onBlur={event => { if (field.name === "distance" && event.target.value !== "" && Number.isFinite(Number(event.target.value))) set(field.name, Number(event.target.value).toFixed(2)); }} value={values[field.name] ?? ""} readOnly={readonly || field.name === "diameter"} aria-invalid={!!errors[field.name]} onChange={event => set(field.name, event.target.value)} />}
++  return <>{designSections.map((section, index) => <details key={section.title} className={styles.panel} open={index < 2}><summary>{section.title}</summary><div className={styles.grid}>{section.fields.map(field => <Field key={field.name} label={`${field.label}${field.optional ? "" : " *"}`} full={field.area} error={designFieldError(field.name, errors[field.name])}>
++    {field.area ? <textarea name={field.name} value={values[field.name] ?? ""} readOnly={readonly} onChange={event => set(field.name, event.target.value)} /> : field.options ? <select name={field.name} value={values[field.name] ?? ""} disabled={readonly} aria-invalid={!!errors[field.name]} onChange={event => set(field.name, event.target.value)}><option value="">เลือก{field.label}</option>{(field.name === "fiberType" ? getFiberTypeOptions(String(values.cableType ?? "")).map(item => item.fiberType) : field.options).map(value => <option key={value} value={value}>{designValueLabel(field.name, value)}</option>)}</select> : <input name={field.name} type={field.number ? "number" : "text"} step={field.name === "cableCount" ? "1" : "any"} onBlur={event => { if (field.name === "distance" && event.target.value !== "" && Number.isFinite(Number(event.target.value))) set(field.name, Number(event.target.value).toFixed(2)); }} value={values[field.name] ?? ""} readOnly={readonly || field.name === "diameter"} aria-invalid={!!errors[field.name]} onChange={event => set(field.name, event.target.value)} />}
+   </Field>)}</div></details>)}</>;
+ }
+diff --git a/src/modules/duct-rental/components/request-form.tsx b/src/modules/duct-rental/components/request-form.tsx
+index 28e6df3..56fe0ae 100644
+--- a/src/modules/duct-rental/components/request-form.tsx
++++ b/src/modules/duct-rental/components/request-form.tsx
+@@ -11,11 +11,11 @@ import { PageHeader } from "@/components/ui/page-header";
+ import { PageSkeleton } from "@/components/ui/page-skeleton";
+ import { Panel } from "@/components/ui/panel";
+ import { StatusBadge } from "@/components/ui/status-badge";
+ import { TableRegion } from "@/components/ui/table-region";
+ import { DuctRentalSchema } from "../schemas/design";
+-import { DesignEditor, type DesignValues } from "./design-editor";
++import { DesignEditor, designFieldLabels, designValueLabel, type DesignValues } from "./design-editor";
+ import { AttachmentPicker } from "./attachment-picker";
+ import { ApiError, apiPost, errorText, type RequestDetail } from "./api-client";
+ import { Modal, Notice } from "./common";
+ import { useResource } from "./use-resource";
+ import { RequestFormShell, RequestStatusBadge, RequestTabs, type RequestTab } from "../ui-request";
+@@ -83,14 +83,14 @@ export function RequestForm({ request, user, permissions, pause, sync }: { reque
+       setError(errorText(reason)); announce(`บันทึกไม่สำเร็จ: ${errorText(reason)}`, "assertive"); if (reason instanceof ApiError) setErrors(Object.fromEntries(reason.fields.map(field => [field.path.replace(/^design\./, ""), field.message])));
+     } finally { setBusy(false); }
+   };
+   const leave = (event: MouseEvent<HTMLAnchorElement>) => { if (busy || dirty) { event.preventDefault(); if (!busy) setLeaveTo(event.currentTarget.href); } };
+   const sectionTabs: RequestTab[] = [
+-    { id: "design", label: "Design" }, { id: "documents", label: "Documents" }, { id: "review", label: "Review" },
+-    { id: "nt-form", label: "NT Form" }, { id: "signing", label: "Signing" }, { id: "complete", label: "Complete", disabled: !request || request.phase !== "COMPLETE" },
++    { id: "design", label: "ข้อมูลออกแบบ" }, { id: "documents", label: "เอกสาร" }, { id: "review", label: "ตรวจทาน" },
++    { id: "nt-form", label: "NT Form" }, { id: "signing", label: "ลงนาม" }, { id: "complete", label: "เสร็จสิ้น", disabled: !request || request.phase !== "COMPLETE" },
+   ];
+-  const documents = caps.includes("duct_rental.document.upload") && !readonly ? <Panel title="เอกสารจากทีมออกแบบ"><div className={styles.attachmentStack}><AttachmentPicker label="Memo (ถ้ามี)" file={memo} change={file => { setMemo(file); setDirty(true); pause?.(true); }} /><AttachmentPicker label="แบบท่อจากทีมออกแบบ (ถ้ามี)" file={drawing} change={file => { setDrawing(file); setDirty(true); pause?.(true); }} /></div></Panel> : <EmptyState title="ไม่มีเอกสารที่ต้องแนบ" description="คุณสามารถดำเนินการต่อได้โดยไม่แนบเอกสาร" />;
++  const documents = caps.includes("duct_rental.document.upload") && !readonly ? <Panel title="เอกสารจากทีมออกแบบ"><div className={styles.attachmentStack}><AttachmentPicker label="บันทึกข้อความ (ถ้ามี)" file={memo} change={file => { setMemo(file); setDirty(true); pause?.(true); }} /><AttachmentPicker label="แบบท่อจากทีมออกแบบ (ถ้ามี)" file={drawing} change={file => { setDrawing(file); setDirty(true); pause?.(true); }} /></div></Panel> : <EmptyState title="ไม่มีเอกสารที่ต้องแนบ" description="คุณสามารถดำเนินการต่อได้โดยไม่แนบเอกสาร" />;
+   return <div className={`${styles.workspace} ${styles.ductSurface} ${styles.ductForm}`} data-ui-screen={request ? "duct-rental-request-edit" : "duct-rental-request-new"}>
+     <PageHeader title={request ? `แก้ไขคำขอ ${request.code}` : "สร้างคำขอเช่าท่อร้อยสาย"} parent={{ label: "เช่าท่อร้อยสาย", href: "/duct-rental" }} description="บันทึกร่างได้ และกรอกข้อมูลให้ครบก่อนส่งให้ทีมเขียนแบบ" />
+     {sync && <DuctSyncUtility {...sync} paused={busy || dirty} />}
+     <div className={styles.formStatus} aria-live="polite"><RequestStatusBadge label={readonly ? "อ่านอย่างเดียว" : dirty ? "ยังไม่ได้บันทึก" : "พร้อมดำเนินการ"} tone={error ? "danger" : dirty ? "warning" : "success"} description={message || undefined} /><StatusBadge label={sync?.online === false ? "ออฟไลน์" : "พร้อมแก้ไข"} tone={sync?.online === false ? "warning" : "info"} /></div>
+     <Notice text={error} error /><Notice text={message} />{readonly && <Notice text="คำขอนี้สิ้นสุดแล้ว ข้อมูลออกแบบแสดงแบบอ่านอย่างเดียว" />}
+@@ -98,14 +98,14 @@ export function RequestForm({ request, user, permissions, pause, sync }: { reque
+     <form noValidate onSubmit={event => { event.preventDefault(); setConfirm(true); }}>
+       <fieldset disabled={busy} className={styles.formFieldset}>
+         <RequestFormShell form={<div className={styles.requestFormContent}>
+           {section === "design" && <DesignEditor values={values} change={change} errors={errors} readonly={!canSave && !canSubmit} />}
+           {section === "documents" && documents}
+-          {section === "review" && <Panel title="Review"><TableRegion label="ตารางตรวจสอบข้อมูลคำขอ เลื่อนแนวนอนได้" className={styles.reviewTableWrap}><table className={styles.reviewTable}><caption className={styles.visuallyHidden}>ข้อมูลที่กรอกในแบบคำขอ</caption><thead><tr><th scope="col">รายการ</th><th scope="col">ข้อมูล</th></tr></thead><tbody>{required.map(name => <tr key={name}><th scope="row">{name}</th><td>{String(values[name] ?? "—") || "—"}</td></tr>)}</tbody></table></TableRegion></Panel>}
+-          {section === "nt-form" && <Panel title="NT Form"><p className={styles.muted}>ตรวจสอบข้อมูล Design และเอกสารให้ครบก่อนดำเนินการ</p></Panel>}
+-          {section === "signing" && <Panel title="Signing"><p className={styles.muted}>ยังไม่สามารถลงนามได้ในขั้นตอนออกแบบ</p></Panel>}
+-          {section === "complete" && <Panel title="Complete"><p>คำขอนี้เสร็จสมบูรณ์แล้ว</p></Panel>}
++          {section === "review" && <Panel title="ตรวจทาน"><TableRegion label="ตารางตรวจสอบข้อมูลคำขอ เลื่อนแนวนอนได้" className={styles.reviewTableWrap}><table className={styles.reviewTable}><caption className={styles.visuallyHidden}>ข้อมูลที่กรอกในแบบคำขอ</caption><thead><tr><th scope="col">รายการ</th><th scope="col">ข้อมูล</th></tr></thead><tbody>{required.map(name => <tr key={name}><th scope="row">{designFieldLabels[name]}</th><td>{designValueLabel(name, values[name])}</td></tr>)}</tbody></table></TableRegion></Panel>}
++          {section === "nt-form" && <Panel title="NT Form"><p className={styles.muted}>ตรวจสอบข้อมูลออกแบบและเอกสารให้ครบก่อนดำเนินการ</p></Panel>}
++          {section === "signing" && <Panel title="ลงนาม"><p className={styles.muted}>ยังไม่สามารถลงนามได้ในขั้นตอนออกแบบ</p></Panel>}
++          {section === "complete" && <Panel title="เสร็จสิ้น"><p>คำขอนี้เสร็จสมบูรณ์แล้ว</p></Panel>}
+         </div>} coordinatorPanel={<div className={styles.coordinatorStack}>
+           {!request && <Panel title="ทีมเจ้าของคำขอ"><FormField label="ทีมเจ้าของคำขอ"><select className="ui-building-field" value={teamId} disabled={busy || !canSave} onChange={event => setTeamId(event.target.value)}><option value="">ไม่ระบุทีม</option>{options.data?.teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}</select></FormField></Panel>}
+           {!readonly && <Panel title="เลือกผู้ประสานหน้างาน"><FormField label="ผู้ประสานงานตามศูนย์บริการ"><select className="ui-building-field" value={coordinatorId} disabled={!canSave && !canSubmit} onChange={event => { const person = options.data?.coordinators.find(item => item.id === event.target.value); setCoordinatorId(event.target.value); if (person) change({ ...values, installContactName: person.display_name, installContactEmail: person.email, installContactPhone: person.phone }); }}><option value="">กรอกข้อมูลผู้ประสานงานเอง</option>{options.data?.coordinators.map(person => <option key={person.id} value={person.id}>{person.display_name}</option>)}</select></FormField>{!options.data?.coordinators.length && <EmptyState title="ไม่พบผู้ประสานงาน" description="สามารถกรอกชื่อและข้อมูลติดต่อเองได้" />}<Notice text={options.error} error /></Panel>}
+           {documents}
+         </div>} />
+diff --git a/src/modules/duct-rental/schemas/design.ts b/src/modules/duct-rental/schemas/design.ts
+index 2e376b0..7610072 100644
+--- a/src/modules/duct-rental/schemas/design.ts
++++ b/src/modules/duct-rental/schemas/design.ts
+@@ -76,11 +76,11 @@ const ductRentalFields = z.object({
+   jobType: z.enum(JOB_TYPE_OPTIONS),
+   serviceCenter: z.enum(SERVICE_CENTER_OPTIONS),
+   supportInfo: z.string().optional(),
+ 
+   cableType: z.enum([...CABLE_TYPE_OPTIONS], { error: "กรุณาเลือกชนิดสาย" }),
+-  fiberType: z.string().min(1, "กรุณาเลือก Fiber Type"),
++  fiberType: z.string().min(1, "กรุณาเลือกชนิดเส้นใยนำแสง"),
+   cableCount: optionalPositiveInteger,
+   diameter: z.coerce.number().finite().min(0.1, "กรุณากรอกไดมิตเตอร์"),
+   distance: z.coerce.number().finite().min(0.01, "กรุณากรอกระยะทาง"),
+ 
+   startCoords: z.string().min(1, "กรุณากรอกพิกัดต้นทาง"),
+diff --git a/src/modules/duct-rental/tests/duct-shell-contract.test.tsx b/src/modules/duct-rental/tests/duct-shell-contract.test.tsx
+index 8d6f8d4..ad3e635 100644
+--- a/src/modules/duct-rental/tests/duct-shell-contract.test.tsx
++++ b/src/modules/duct-rental/tests/duct-shell-contract.test.tsx
+@@ -333,19 +333,19 @@ describe("duct shell contract: attachment stack (one full-width column per picke
+         permissions={[...accessState.permissions, "duct_rental.document.upload"]}
+       />
+     );
+     expect(markup).toContain("สร้างคำขอเช่าท่อร้อยสาย");
+     expect(markup).toContain("เอกสารจากทีมออกแบบ");
+-    expect(markup).toContain("Memo (ถ้ามี)");
++    expect(markup).toContain("บันทึกข้อความ (ถ้ามี)");
+     expect(markup).toContain("แบบท่อจากทีมออกแบบ (ถ้ามี)");
+     // canonical trigger: label + 25 MB limit, hidden native input, .pdf accept preserved
+-    expect(markup).toContain("Memo (ถ้ามี) · ไม่เกิน 25 MB");
++    expect(markup).toContain("บันทึกข้อความ (ถ้ามี) · ไม่เกิน 25 MB");
+     expect(markup).toContain("แบบท่อจากทีมออกแบบ (ถ้ามี) · ไม่เกิน 25 MB");
+     expect(markup).toContain('type="file"');
+     expect(markup).toContain('accept=".pdf"');
+     expect(markup).toContain("tabindex=\"-1\"");
+-    expect(markup).toContain("aria-label=\"Memo (ถ้ามี)\"");
++    expect(markup).toContain("aria-label=\"บันทึกข้อความ (ถ้ามี)\"");
+   });
+ 
+   it("request-form.tsx attaches pickers via the dedicated stack class, not the shared 3-col .grid", () => {
+     const fs = require("fs");
+     const path = require("path");
+diff --git a/src/modules/permission-out/workspace.tsx b/src/modules/permission-out/workspace.tsx
+index 1c6eb19..ba26ca8 100644
+--- a/src/modules/permission-out/workspace.tsx
++++ b/src/modules/permission-out/workspace.tsx
+@@ -10,10 +10,11 @@ import { NetworkMap } from "@/components/map-workspace/network-map";
+ import { DatasetWorkspace } from "@/components/map-workspace/dataset-workspace";
+ import { styles, Field, ErrorMessage, Button } from "@/components/map-workspace/ui";
+ import { ConfirmDialog } from "@/components/ui/dialog";
+ import { ErrorState, type ErrorInfo } from "@/components/ui/error-state";
+ import { copy } from "@/lib/copy";
++import { workspaceErrorCopy } from "@/lib/workspace-error-copy";
+ 
+ 
+ import provinceNames from "./province-names.json";
+ const selection=(event:ChangeEvent<HTMLSelectElement>)=>Array.from(event.target.selectedOptions).map(o=>o.value).join("|");
+ 
+@@ -65,35 +66,35 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun:
+   const [cableStatus,setCableStatus]=useState(""),[category,setCategory]=useState(""),[area,setArea]=useState("");
+   const id = params.get("project"), key = useRef<string | null>(null),lastMode=useRef("");
+   const [teams,setTeams]=useState<{id:string;name:string}[]>([]);
+   useEffect(()=>{let active=true;readApi<typeof teams>("teams").then(rows=>{if(active)setTeams(rows);}).catch(()=>{});return()=>{active=false;};},[]);
+   const filter = new URLSearchParams({ q, status, province, overlap, cableStatus, category, area });
+-  useEffect(() => { let active = true; readApi<DatasetView[]>("datasets").then(d => { if (active) setDatasets(d.filter(x => x.activeVersion && x.kind !== "sites")); }).catch(e => { if (active) setError(e.message); }); return () => { active = false; }; }, []);
+-  useEffect(() => { let active = true; if (!id) return; readApi<ResultProject>(`projects/${id}?${new URLSearchParams({ q, status, province, overlap, cableStatus, category, area })}`).then(d => { if (active) { setResult(d); setError(""); } }).catch(e => { if (active) setError(e.message); }).finally(() => { if (active) setBusy(false); }); return () => { active = false; }; }, [id, q, status, province, overlap, cableStatus, category, area]);
++  useEffect(() => { let active = true; readApi<DatasetView[]>("datasets").then(d => { if (active) setDatasets(d.filter(x => x.activeVersion && x.kind !== "sites")); }).catch(e => { if (active) setError(workspaceErrorCopy(e)); }); return () => { active = false; }; }, []);
++  useEffect(() => { let active = true; if (!id) return; readApi<ResultProject>(`projects/${id}?${new URLSearchParams({ q, status, province, overlap, cableStatus, category, area })}`).then(d => { if (active) { setResult(d); setError(""); } }).catch(e => { if (active) setError(workspaceErrorCopy(e)); }).finally(() => { if (active) setBusy(false); }); return () => { active = false; }; }, [id, q, status, province, overlap, cableStatus, category, area]);
+   async function submit(event: FormEvent<HTMLFormElement>) {
+     event.preventDefault(); const form = new FormData(event.currentTarget); setBusy(true); setError("");
+     const reuse=(event.nativeEvent as SubmitEvent).submitter?.getAttribute("name")==="reuse"?result:null;
+     const mode=reuse?.id??"";if(lastMode.current!==mode){key.current=null;lastMode.current=mode;}
+     key.current ??= crypto.randomUUID();
+     form.set("input", JSON.stringify({ title: String(form.get("title")||"").trim()||(reuse?`${reuse.title} (สำเนา)`.slice(0,200):""),sourceProjectId:reuse?.id??null, teamId: form.get("teamId") || null, baseVersions: form.getAll("baseVersions"), compareVersions: form.getAll("compareVersions"), options: { threshold: Number(form.get("threshold")), interval: Number(form.get("interval")), dedupe: form.has("dedupe") }, idempotencyKey: key.current }));
+     try { const saved = await readApi<{ id: string }>("analysis", { method: "POST", body: form }); key.current = null; router.push(`/permission-out?project=${saved.id}`); }
+-    catch (e) { setError((e as Error).message); } finally { setBusy(false); }
++    catch (e) { setError(workspaceErrorCopy(e)); } finally { setBusy(false); }
+   }
+ 
+   async function archiveProject() {
+     if (!result || busy) return;
+     setBusy(true); setError("");
+     try {
+       await post(`projects/${result.id}/archive`, { expectedVersion: result.version });
+       setConfirmArchive(false);
+       router.push("/permission-out/projects");
+-    } catch (e) { setError((e as Error).message); }
++    } catch (e) { setError(workspaceErrorCopy(e)); }
+     finally { setBusy(false); }
+   }
+ 
+   const [network,setNetwork]=useState<RouteLine[]>([]),[networkLimited,setNetworkLimited]=useState(false),[selectedRoute,setSelectedRoute]=useState<RouteLine|null>(null);
+-  useEffect(()=>{let active=true;readApi<{items:RouteLine[];limited:boolean}>("network").then(r=>{if(active){setNetwork(r.items);setNetworkLimited(r.limited);}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[]);
++  useEffect(()=>{let active=true;readApi<{items:RouteLine[];limited:boolean}>("network").then(r=>{if(active){setNetwork(r.items);setNetworkLimited(r.limited);}}).catch(e=>{if(active)setError(workspaceErrorCopy(e));});return()=>{active=false;};},[]);
+   const loadReferences=useCallback(()=>readApi<{items:{key:string;name:string;coords?:[number,number][];geometry?:{type:"Polygon";coordinates:[number,number][][]}}[];limited:boolean}>("references"),[]);
+   const selectedSegment=selectedRoute as Segment|null;
+   return <>
+     <div className={styles.canvas}>
+       <ErrorMessage error={error}/>
+@@ -144,20 +145,20 @@ function Projects() {
+   return <section className={styles.panel}><Field label="ค้นหาโครงการ"><input value={q} onChange={e => { setQ(e.target.value); setPage(1); setSearching(true); }} /></Field>{searching && <p role="status">กำลังค้นหา…</p>}{error && <ErrorState embedded error={error} digest={error.requestId} reset={() => { setSearching(true); setRetry(value => value + 1); }} />}<ul className={styles.list}>{rows.map(r => <li key={r.id}><Link href={`/permission-out?project=${r.id}`}>{r.title}</Link><span>{new Date(r.createdAt).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</span></li>)}</ul>{!rows.length && !error && !searching && <p>ยังไม่มีโครงการที่ตรงกับคำค้นหา</p>}<div className={styles.actions}><Button disabled={page === 1} onClick={() => setPage(page - 1)}>ก่อนหน้า</Button><span>หน้า {page}</span><Button disabled={rows.length < 50} onClick={() => setPage(page + 1)}>ถัดไป</Button></div></section>;
+ }
+ function FormulaSettings() {
+   const [error, setError] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false), [formulas, setFormulas] = useState<{ id: string; parameters: Formula }[]>([]), [pendingFormula, setPendingFormula] = useState<Record<string, string> | null>(null);
+   const load = useCallback(() => readApi<{ id: string; parameters: Formula }[]>("formulas"), []);
+-  useEffect(() => { load().then(setFormulas).catch(e => setError(e.message)); }, [load]);
++  useEffect(() => { load().then(setFormulas).catch(e => setError(workspaceErrorCopy(e))); }, [load]);
+   function submit(e: FormEvent<HTMLFormElement>) {
+     e.preventDefault();
+     const form = new FormData(e.currentTarget);
+     setPendingFormula({ name: String(form.get("name")), polesPerKm: String(form.get("polesPerKm")), rate: String(form.get("rate")), surchargePercent: String(form.get("surchargePercent")), effectiveFrom: new Date(String(form.get("effectiveFrom"))).toISOString(), rounding: "summary_half_up_2" });
+   }
+   async function saveFormula() {
+     if (!pendingFormula || busy) return;
+     setBusy(true); setError("");
+     try { await post("formulas", pendingFormula); setMessage("บันทึกสูตรเวอร์ชันใหม่แล้ว"); setFormulas(await load()); setPendingFormula(null); }
+-    catch (err) { setError((err as Error).message); }
++    catch (err) { setError(workspaceErrorCopy(err)); }
+     finally { setBusy(false); }
+   }
+   return <section className={styles.panel}><p>ยังไม่มีอัตราเริ่มต้น กรุณากรอกเฉพาะอัตราที่เจ้าของงานรับรองแล้ว จำนวนเสาต้นทางมีลำดับก่อนการคำนวณจากระยะ รวมต้นทุนก่อนปัดยอดสรุปสองตำแหน่ง</p><form onSubmit={submit}><div className={styles.columns}><Field label="ชื่อสูตร"><input name="name" required maxLength={100} /></Field>{[["polesPerKm","จำนวนเสาต่อกิโลเมตร"],["rate","อัตราบาท / มม. / เสา"],["surchargePercent","ค่าเพิ่ม (%)"]].map(([name, title]) => <Field label={title} key={name}><input name={name} required inputMode="decimal" pattern="[0-9]+([.][0-9]{1,8})?" /></Field>)}<Field label="เริ่มใช้ (เวลาไทย)"><input name="effectiveFrom" type="datetime-local" required /></Field></div><Button type="submit" disabled={busy}>บันทึกสูตรเวอร์ชันใหม่</Button></form><ErrorMessage error={error} /><p role="status">{message}</p><ul className={styles.list}>{formulas.map(f => <li key={f.id}>{f.parameters.name} · {f.parameters.rate} บาท · เริ่ม {new Date(f.parameters.effectiveFrom).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</li>)}</ul><ConfirmDialog open={pendingFormula !== null} title="ยืนยันบันทึกสูตรเวอร์ชันใหม่หรือไม่" consequence="โครงการใหม่จะใช้สูตรนี้ตั้งแต่วันเริ่มใช้ ส่วนผลวิเคราะห์เดิมยังคงใช้สูตรเวอร์ชันเดิม" confirmLabel="บันทึกสูตรใหม่" intent="primary" pending={busy} onCancel={()=>setPendingFormula(null)} onConfirm={()=>void saveFormula()}/></section>;
+ }
+diff --git a/src/modules/site-facility/workspace.tsx b/src/modules/site-facility/workspace.tsx
+index 84d7a65..4522811 100644
+--- a/src/modules/site-facility/workspace.tsx
++++ b/src/modules/site-facility/workspace.tsx
+@@ -5,10 +5,11 @@ import {PageHeader} from "@/components/ui/page-header";
+ import {DatasetWorkspace} from "@/components/map-workspace/dataset-workspace";
+ import {NetworkMap,type MapSite} from "@/components/map-workspace/network-map";
+ import {styles,Field,ErrorMessage,Button,readWorkspaceApi} from "@/components/map-workspace/ui";
+ import {ConfirmDialog} from "@/components/ui/dialog";
+ import {ErrorState,type ErrorInfo} from "@/components/ui/error-state";
++import { workspaceErrorCopy } from "@/lib/workspace-error-copy";
+ import {copy} from "@/lib/copy";
+ import {useUnsavedGuard} from "@/lib/use-unsaved-guard";
+ import type {Site,RouteLine} from "@/modules/permission-out/domain";
+ const api="/api/site-facility/";
+ type ApiFailureBody={code?:unknown;requestId?:unknown};
+@@ -78,25 +79,25 @@ function SiteDetail({ row, canUpdate, canComment, canOpex, onClose, onSaved }: {
+   const dialog = useRef<HTMLDialogElement>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false), [comments, setComments] = useState<{ id: string; body: string; actor: string }[]>([]), [confirmArchive, setConfirmArchive] = useState(false), [dirty, setDirty] = useState(false), guard = useUnsavedGuard({ dirty, busy, onConfirm: () => { setDirty(false); onClose(); } });
+   const requestClose = () => { if (guard.mayLeave()) onClose(); else guard.requestLeave("cancel"); };
+   const load = useCallback(() => readApi<{ id: string; body: string; actor: string }[]>(`comments/${row.datasetId}?${new URLSearchParams({ key: row.key })}`), [row]);
+   useEffect(() => {
+     const element=dialog.current,opener=document.activeElement instanceof HTMLElement?document.activeElement:null;
+-    let active=true;element?.showModal();load().then(rows=>{if(active)setComments(rows);}).catch(e=>{if(active)setError(e.message);});
++    let active=true;element?.showModal();load().then(rows=>{if(active)setComments(rows);}).catch(e=>{if(active)setError(workspaceErrorCopy(e));});
+     return()=>{active=false;if(opener?.isConnected)opener.focus();};
+   }, [load]);
+   async function save(e: FormEvent<HTMLFormElement>) {
+     e.preventDefault(); const form = new FormData(e.currentTarget); setBusy(true); setError("");
+-    try { await post(`sites/${row.datasetId}`, { key: row.key, expectedVersion: row.editVersion, baseVersion:row.baseVersion,...(canOpex?{opex:form.get("opex")||null}:{}), site: { ...row.data, ...Object.fromEntries(form), latitude: form.get("latitude") ? Number(form.get("latitude")) : null, longitude: form.get("longitude") ? Number(form.get("longitude")) : null } }); setDirty(false); onSaved(); } catch (err) { setError((err as Error).message); } finally { setBusy(false); }
++    try { await post(`sites/${row.datasetId}`, { key: row.key, expectedVersion: row.editVersion, baseVersion:row.baseVersion,...(canOpex?{opex:form.get("opex")||null}:{}), site: { ...row.data, ...Object.fromEntries(form), latitude: form.get("latitude") ? Number(form.get("latitude")) : null, longitude: form.get("longitude") ? Number(form.get("longitude")) : null } }); setDirty(false); onSaved(); } catch (err) { setError(workspaceErrorCopy(err)); } finally { setBusy(false); }
+   }
+-  async function comment(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const form = e.currentTarget, data = new FormData(form); setBusy(true); try { await post(`comments/${row.datasetId}`, { key: row.key, body: data.get("body") }); setComments(await load()); form.reset(); } catch (err) { setError((err as Error).message); } finally { setBusy(false); } }
++  async function comment(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const form = e.currentTarget, data = new FormData(form); setBusy(true); try { await post(`comments/${row.datasetId}`, { key: row.key, body: data.get("body") }); setComments(await load()); form.reset(); } catch (err) { setError(workspaceErrorCopy(err)); } finally { setBusy(false); } }
+   async function archiveSite() {
+     if (busy) return;
+     setBusy(true); setError("");
+     try {
+       await post(`sites/${row.datasetId}`, { key: row.key, site: row.data, expectedVersion: row.editVersion, baseVersion: row.baseVersion, archived: true });
+       setConfirmArchive(false);
+       onSaved();
+-    } catch (e) { setError((e as Error).message); }
++    } catch (e) { setError(workspaceErrorCopy(e)); }
+     finally { setBusy(false); }
+   }
+   return <><dialog ref={dialog} className={styles.dialog} data-dialog-size="wide" onCancel={(event)=>{event.preventDefault();requestClose();}} onClose={()=>{}} aria-labelledby="site-title"><div className={styles.actions}><h2 id="site-title">{row.data.code||row.key} — {row.data.name}</h2><Button onClick={requestClose} aria-label="ปิดรายละเอียดไซต์">ปิด</Button></div><ErrorMessage error={error} /><form onSubmit={save} onChange={()=>canUpdate&&setDirty(true)}><div className={styles.columns}>{[["code","Site Code"],["name","ชื่อไซต์"],["regional","ภาค"],["area","พื้นที่"],["province","จังหวัด"],["grade","เกรด"],["type",copy.glossary.typeOfDigit],["siteType",copy.glossary.siteType],["district","อำเภอ / เขต"],["nodeEquipment","อุปกรณ์โครงข่าย"],["customers","จำนวนลูกค้า"],["remark","หมายเหตุ"],["owner","เจ้าของ"],["latitude","ละติจูด"],["longitude","ลองจิจูด"]].map(([name, title]) => <Field key={name} label={title}><input name={name} defaultValue={String(row.data[name as keyof Site] ?? "")} readOnly={!canUpdate} /></Field>)}{canOpex&&<Field label="OPEX รายปี (บาท)"><input name="opex" defaultValue={row.opex??""} readOnly={!canUpdate} inputMode="decimal" pattern="[0-9]+([.][0-9]{1,2})?"/></Field>}</div>{Object.keys(row.data.properties).length > 0 && <details><summary>ข้อมูลประกอบจากไฟล์</summary><dl>{Object.entries(row.data.properties).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v || "—"}</dd></div>)}</dl></details>}{canUpdate && <Button type="submit" disabled={busy}>บันทึกการแก้ไข</Button>}</form>{canUpdate&&<Button disabled={busy} onClick={()=>setConfirmArchive(true)}>เก็บไซต์เข้าประวัติ</Button>}<h3>ความคิดเห็น</h3><ul className={styles.list}>{comments.map(c => <li key={c.id}><p>{c.body}</p><small>{c.actor}</small></li>)}</ul>{canComment && <form onSubmit={comment}><Field label="ความคิดเห็นใหม่"><textarea name="body" required maxLength={2000} /></Field><Button type="submit" disabled={busy}>เพิ่มความคิดเห็น</Button></form>}</dialog><ConfirmDialog open={confirmArchive} title="เก็บไซต์เข้าประวัติหรือไม่" consequence="ไซต์นี้จะออกจากรายการของเวอร์ชันปัจจุบัน แต่ข้อมูลต้นฉบับและความคิดเห็นทั้งหมดจะยังคงอยู่" confirmLabel="เก็บเข้าประวัติ" pending={busy} onCancel={()=>setConfirmArchive(false)} onConfirm={()=>void archiveSite()}/><ConfirmDialog open={guard.leaveIntent!==null} title="ทิ้งการแก้ไขไซต์หรือไม่" consequence="ข้อมูลที่แก้ไขไว้ยังไม่ได้บันทึก หากออกตอนนี้จะต้องกรอกใหม่" confirmLabel="ทิ้งการแก้ไขและปิด" pending={busy} onCancel={guard.cancelLeave} onConfirm={guard.confirmLeave}/></>;
+ }
+diff --git a/src/modules/w3b-quickwins.test.tsx b/src/modules/w3b-quickwins.test.tsx
+new file mode 100644
+index 0000000..ce1b7d6
+--- /dev/null
++++ b/src/modules/w3b-quickwins.test.tsx
+@@ -0,0 +1,72 @@
++// @vitest-environment happy-dom
++import { readFileSync } from "node:fs";
++import { act } from "react";
++import { createRoot } from "react-dom/client";
++import { renderToStaticMarkup } from "react-dom/server";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { workspaceErrorCopy } from "@/lib/workspace-error-copy";
++import { FormField } from "@/components/ui/form";
++import { DesignEditor, designFieldLabels, designValueLabel } from "@/modules/duct-rental/components/design-editor";
++import { RequestForm } from "@/modules/duct-rental/components/request-form";
++import { AuthShell } from "@/components/auth/auth-shell";
++vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
++vi.mock("next/image", () => ({ default: (props: Record<string, unknown>) => <span data-test-image={props.src} /> }));
++vi.mock("@/components/auth/logo-motion", () => ({ LogoMotion: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
++vi.mock("@/modules/duct-rental/components/use-resource", () => ({ useResource: () => ({ data: { teams: [], coordinators: [] }, error: "", loading: false }) }));
++const roots: ReturnType<typeof createRoot>[] = [];
++afterEach(() => { act(() => roots.splice(0).forEach(root => root.unmount())); document.body.innerHTML = ""; });
++(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
++
++describe("W3b presentation quick wins", () => {
++  it("F01 gives a safe next step without inventing a contact address", () => {
++    const html = renderToStaticMarkup(<AuthShell title="เข้าสู่ระบบ"><span>ฟอร์ม</span></AuthShell>);
++    expect(html).toContain("หัวหน้าทีมหรือผู้ประสานงาน");
++    expect(html).toContain("ไม่ต้องส่งรหัสผ่าน");
++    expect(renderToStaticMarkup(<AuthShell title="เข้าสู่ระบบ" contactText="ศูนย์ช่วยเหลือภายใน"><span /></AuthShell>)).toContain("ศูนย์ช่วยเหลือภายใน");
++  });
++  it("F02 shared FormField applies field skin without replacing domain classes or toggle skin", () => {
++    expect(renderToStaticMarkup(<FormField label="ชื่อ"><input className="domain" /></FormField>)).toContain('class="domain ui-field-control"');
++    expect(renderToStaticMarkup(<FormField label="เลือก"><input type="checkbox" /></FormField>)).not.toContain("ui-field-control");
++  });
++  it.each([
++    [401, "เข้าสู่ระบบอีกครั้ง"], [403, "ขอสิทธิ์"], [409, "โหลดข้อมูลล่าสุด"], [422, "ตรวจช่องที่กรอก"], [503, "ตรวจการเชื่อมต่อ"],
++  ])("F22 maps status %s into actionable Thai without upstream details", (status, expected) => {
++    const text = workspaceErrorCopy({ info: { status, requestId: "ref-test-1" }, message: "SELECT secret FROM internal" });
++    expect(text).toContain(expected); expect(text).toContain("ref-test-1"); expect(text).not.toContain("SELECT");
++  });
++  it("F22 never leaks arbitrary network messages or unsafe reference strings", () => {
++    expect(workspaceErrorCopy(new Error("Failed to fetch SECRET"))).not.toContain("SECRET");
++    expect(workspaceErrorCopy({ requestId: "SELECT * FROM internal" })).not.toContain("SELECT");
++    for (const path of ["site-facility", "permission-out"]) {
++      const source = readFileSync(`src/modules/${path}/workspace.tsx`, "utf8");
++      expect(source).not.toMatch(/setError\([^;]*\.message/);
++    }
++  });
++  it("F25 editor and review share Thai labels and display-only enum translation", () => {
++    expect(designFieldLabels.projectName).toBe("ชื่อโครงการ");
++    expect(designFieldLabels.ownerDuct).toBe("เจ้าของท่อ");
++    expect(designValueLabel("jobType", "Network")).toBe("งานโครงข่าย");
++    const html = renderToStaticMarkup(<DesignEditor values={{ jobType: "Network" }} errors={{ ownerDuct: "Invalid option: NT" }} change={() => {}} />);
++    expect(html).toContain('value="Network"'); expect(html).toContain("งานโครงข่าย");
++    expect(html).not.toContain("Invalid option");
++  });
++  it("F25 create form opens review with Thai field names, never field keys", () => {
++    const host = document.createElement("div"); document.body.append(host); const root = createRoot(host); roots.push(root);
++    act(() => root.render(<RequestForm user={{ id: "TEST", displayName: "ผู้ทดสอบ", email: "test@example.invalid" }} permissions={["duct_rental.request.create"]} />));
++    const review = [...host.querySelectorAll("button")].find(button => button.textContent === "ตรวจทาน");
++    expect(review).toBeDefined(); act(() => review!.click());
++    expect(host.textContent).toContain("ชื่อโครงการ"); expect(host.textContent).toContain("เจ้าของท่อ");
++    expect(host.textContent).not.toContain("projectName"); expect(host.textContent).not.toContain("ownerDuct");
++    expect(host.textContent).not.toContain("Network");
++  });
++  it("F17 full material code is always visible without hover (shared CSS contract)", () => {
++    const css = readFileSync("src/styles/ui.css", "utf8");
++    expect(css).toMatch(/\.po-table td\.po-material-code\s*\{[^}]*white-space:normal;[^}]*overflow:visible;[^}]*overflow-wrap:anywhere;/);
++  });
++  it("F30 root legacy specification points to one current owner without removing history", () => {
++    const old = readFileSync("DESIGN_SYSTEM.md", "utf8");
++    expect(old).toContain("HISTORICAL"); expect(old).toContain("docs/product/design-system.md");
++    expect(old).toContain("260px/80px");
++    expect(readFileSync("docs/product/design-system.md", "utf8")).toContain("Owner: UX/UI (`hermes-ux-ui`)");
++  });
++});
+diff --git a/src/styles/tokens.css b/src/styles/tokens.css
+index 7bb49c3..b478118 100644
+--- a/src/styles/tokens.css
++++ b/src/styles/tokens.css
+@@ -4,11 +4,11 @@
+   /* Light mode — Clean Light Corporate */
+   --color-bg: #F8FAFC;
+   --color-surface: #FFFFFF;
+   --color-surface-subtle: #F1F5F9;
+   --color-border: #CBD5E1;
+-  --field-border: #5B7A96;
++  --field-border: var(--color-border-strong);
+   --color-border-strong: #6B7280;
+   --color-text: #0F172A;
+   --color-text-muted: #475569;
+   --color-text-subtle: #374151;
+   /* Immutable product brand; semantic brand colors may adapt for accessible dark surfaces. */
+@@ -88,11 +88,11 @@ html[data-theme="dark"] {
+   /* Dark mode — Premium Dark Enterprise */
+   --color-bg: #0F172A;
+   --color-surface: #1E293B;
+   --color-surface-subtle: #334155;
+   --color-border: #334155;
+-  --field-border: #5B7A96;
++  --field-border: var(--color-border-strong);
+   --color-border-strong: #94A3B8;
+   --color-text: #F8FAFC;
+   --color-text-muted: #CBD5E1;
+   --color-text-subtle: #CBD5E1;
+   --color-brand: #60A5FA;
+diff --git a/src/styles/ui.css b/src/styles/ui.css
+index 04a6136..0b965f0 100644
+--- a/src/styles/ui.css
++++ b/src/styles/ui.css
+@@ -248,10 +248,13 @@
+ @media(max-width:900px) { .ui-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+ @media(max-width:640px) { .ui-panel-header { display:grid; gap:var(--space-2); } .ui-panel-actions { justify-content:flex-start; } .ui-metric-grid { grid-template-columns:1fr; } }
+ .ui-table-scroll { overflow:auto; max-width:100%; }
+ .ui-table { width:100%; border-collapse:collapse; text-align:left; }
+ .ui-table th,.ui-table td { padding:var(--space-2) var(--space-3); border-bottom:1px solid var(--color-border); vertical-align:top; }
++/* Material identifiers must remain readable/copyable without hover or a pointer.
++   Shared table owner deliberately overrides the legacy one-line PO cell skin. */
++.po-table td.po-material-code { white-space:normal; overflow:visible; overflow-wrap:anywhere; text-overflow:clip; }
+ .ui-table td > .truncated-text-wrap { min-width:0; }
+ .ui-table th { height:var(--size-control-touch); background:var(--color-surface-subtle); color:var(--color-text-muted); position:sticky; top:0; }
+ .ui-table th button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
+ .ui-table th button:focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:var(--focus-ring-offset); }
+ .ui-table tbody tr:hover { background:var(--color-surface-subtle); }
+@@ -356,11 +359,11 @@
+ 
+ /* Explicit opt-in. Repeated class specificity defeats existing form and module
+    control rules without affecting non-adopters or requiring !important. */
+ .ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field {
+   box-sizing:border-box; width:100%; min-width:0; min-height:44px;
+-  padding:var(--space-2) var(--space-3); border:1px solid var(--color-border);
++  padding:var(--space-2) var(--space-3); border:1px solid var(--field-border);
+   border-radius:var(--radius-md); background:var(--color-surface);
+   color:var(--color-text); box-shadow:var(--shadow-inset); font:inherit; font-weight:400;
+ }
+ /* Listboxes retain their native row count; only single-line controls are fixed-height. */
+ input.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field, select.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field:not([multiple]):not([size]) { height:var(--size-control-touch); min-height:var(--size-control-touch); }

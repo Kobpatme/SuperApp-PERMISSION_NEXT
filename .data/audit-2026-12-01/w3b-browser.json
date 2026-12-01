@@ -1,0 +1,143 @@
+{
+  "kind": "isolated actual React components; TEST fixtures; no authenticated/DB acceptance",
+  "records": [
+    {
+      "theme": "light",
+      "width": 375,
+      "field": {
+        "border": "rgb(107, 114, 128)",
+        "background": "rgb(255, 255, 255)"
+      },
+      "material": {
+        "text": "TEST-MATERIAL-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-END",
+        "width": 150,
+        "scrollWidth": 150,
+        "height": 173,
+        "scrollHeight": 173,
+        "whiteSpace": "normal",
+        "overflow": "visible",
+        "wrap": "anywhere"
+      },
+      "overflow": {
+        "viewport": 375,
+        "document": 375
+      },
+      "reviewKeyboard": true
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "field": {
+        "border": "rgb(107, 114, 128)",
+        "background": "rgb(255, 255, 255)"
+      },
+      "material": {
+        "text": "TEST-MATERIAL-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-END",
+        "width": 150,
+        "scrollWidth": 150,
+        "height": 173,
+        "scrollHeight": 173,
+        "whiteSpace": "normal",
+        "overflow": "visible",
+        "wrap": "anywhere"
+      },
+      "overflow": {
+        "viewport": 768,
+        "document": 768
+      },
+      "reviewKeyboard": true
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "field": {
+        "border": "rgb(107, 114, 128)",
+        "background": "rgb(255, 255, 255)"
+      },
+      "material": {
+        "text": "TEST-MATERIAL-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-END",
+        "width": 168,
+        "scrollWidth": 168,
+        "height": 173,
+        "scrollHeight": 173,
+        "whiteSpace": "normal",
+        "overflow": "visible",
+        "wrap": "anywhere"
+      },
+      "overflow": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "reviewKeyboard": true
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "field": {
+        "border": "rgb(148, 163, 184)",
+        "background": "rgb(30, 41, 59)"
+      },
+      "material": {
+        "text": "TEST-MATERIAL-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-END",
+        "width": 150,
+        "scrollWidth": 150,
+        "height": 173,
+        "scrollHeight": 173,
+        "whiteSpace": "normal",
+        "overflow": "visible",
+        "wrap": "anywhere"
+      },
+      "overflow": {
+        "viewport": 375,
+        "document": 375
+      },
+      "reviewKeyboard": true
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "field": {
+        "border": "rgb(148, 163, 184)",
+        "background": "rgb(30, 41, 59)"
+      },
+      "material": {
+        "text": "TEST-MATERIAL-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-END",
+        "width": 150,
+        "scrollWidth": 150,
+        "height": 173,
+        "scrollHeight": 173,
+        "whiteSpace": "normal",
+        "overflow": "visible",
+        "wrap": "anywhere"
+      },
+      "overflow": {
+        "viewport": 768,
+        "document": 768
+      },
+      "reviewKeyboard": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "field": {
+        "border": "rgb(148, 163, 184)",
+        "background": "rgb(30, 41, 59)"
+      },
+      "material": {
+        "text": "TEST-MATERIAL-ABCDEFGHIJKLMNOPQRSTUVWXYZ-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-END",
+        "width": 168,
+        "scrollWidth": 168,
+        "height": 173,
+        "scrollHeight": 173,
+        "whiteSpace": "normal",
+        "overflow": "visible",
+        "wrap": "anywhere"
+      },
+      "overflow": {
+        "viewport": 1440,
+        "document": 1440
+      },
+      "reviewKeyboard": true
+    }
+  ]
+}
