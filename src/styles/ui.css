@@ -250,6 +250,9 @@
 .ui-table-scroll { overflow:auto; max-width:100%; }
 .ui-table { width:100%; border-collapse:collapse; text-align:left; }
 .ui-table th,.ui-table td { padding:var(--space-2) var(--space-3); border-bottom:1px solid var(--color-border); vertical-align:top; }
+/* Material identifiers must remain readable/copyable without hover or a pointer.
+   Shared table owner deliberately overrides the legacy one-line PO cell skin. */
+.po-table td.po-material-code { white-space:normal; overflow:visible; overflow-wrap:anywhere; text-overflow:clip; }
 .ui-table td > .truncated-text-wrap { min-width:0; }
 .ui-table th { height:var(--size-control-touch); background:var(--color-surface-subtle); color:var(--color-text-muted); position:sticky; top:0; }
 .ui-table th button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
@@ -358,7 +361,7 @@
    control rules without affecting non-adopters or requiring !important. */
 .ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field {
   box-sizing:border-box; width:100%; min-width:0; min-height:44px;
-  padding:var(--space-2) var(--space-3); border:1px solid var(--color-border);
+  padding:var(--space-2) var(--space-3); border:1px solid var(--field-border);
   border-radius:var(--radius-md); background:var(--color-surface);
   color:var(--color-text); box-shadow:var(--shadow-inset); font:inherit; font-weight:400;
 }

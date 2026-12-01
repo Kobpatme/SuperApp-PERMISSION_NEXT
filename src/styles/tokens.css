@@ -6,7 +6,7 @@
   --color-surface: #FFFFFF;
   --color-surface-subtle: #F1F5F9;
   --color-border: #CBD5E1;
-  --field-border: #5B7A96;
+  --field-border: var(--color-border-strong);
   --color-border-strong: #6B7280;
   --color-text: #0F172A;
   --color-text-muted: #475569;
@@ -90,7 +90,7 @@ html[data-theme="dark"] {
   --color-surface: #1E293B;
   --color-surface-subtle: #334155;
   --color-border: #334155;
-  --field-border: #5B7A96;
+  --field-border: var(--color-border-strong);
   --color-border-strong: #94A3B8;
   --color-text: #F8FAFC;
   --color-text-muted: #CBD5E1;

@@ -1,4 +1,7 @@
-# Permission Next Design System
+# Historical Permission Next Design System — superseded
+
+> HISTORICAL / ไม่ใช่ข้อกำหนดปัจจุบัน ข้อมูลขนาด sidebar, tokens และผลตรวจด้านล่างเป็น snapshot เก่า ไม่ใช่หลักฐานของ release ปัจจุบัน
+> ใช้ [Enterprise workspace design system](docs/product/design-system.md) เป็น specification ปัจจุบันเพียงจุดเดียว เจ้าของ: UX/UI (`hermes-ux-ui`); `src/styles/tokens.css` และ `src/components/ui` คือ implementation owners เก็บเนื้อหาเดิมไว้เพื่ออ้างอิงประวัติเท่านั้น
 
 ## Overview
 Design system for the Permission Next application, built with semantic design tokens and modular UI primitives.

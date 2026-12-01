@@ -12,6 +12,7 @@ import { styles, Field, ErrorMessage, Button } from "@/components/map-workspace/
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { ErrorState, type ErrorInfo } from "@/components/ui/error-state";
 import { copy } from "@/lib/copy";
+import { workspaceErrorCopy } from "@/lib/workspace-error-copy";
 
 
 import provinceNames from "./province-names.json";
@@ -67,8 +68,8 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: 
   const [teams,setTeams]=useState<{id:string;name:string}[]>([]);
   useEffect(()=>{let active=true;readApi<typeof teams>("teams").then(rows=>{if(active)setTeams(rows);}).catch(()=>{});return()=>{active=false;};},[]);
   const filter = new URLSearchParams({ q, status, province, overlap, cableStatus, category, area });
-  useEffect(() => { let active = true; readApi<DatasetView[]>("datasets").then(d => { if (active) setDatasets(d.filter(x => x.activeVersion && x.kind !== "sites")); }).catch(e => { if (active) setError(e.message); }); return () => { active = false; }; }, []);
-  useEffect(() => { let active = true; if (!id) return; readApi<ResultProject>(`projects/${id}?${new URLSearchParams({ q, status, province, overlap, cableStatus, category, area })}`).then(d => { if (active) { setResult(d); setError(""); } }).catch(e => { if (active) setError(e.message); }).finally(() => { if (active) setBusy(false); }); return () => { active = false; }; }, [id, q, status, province, overlap, cableStatus, category, area]);
+  useEffect(() => { let active = true; readApi<DatasetView[]>("datasets").then(d => { if (active) setDatasets(d.filter(x => x.activeVersion && x.kind !== "sites")); }).catch(e => { if (active) setError(workspaceErrorCopy(e)); }); return () => { active = false; }; }, []);
+  useEffect(() => { let active = true; if (!id) return; readApi<ResultProject>(`projects/${id}?${new URLSearchParams({ q, status, province, overlap, cableStatus, category, area })}`).then(d => { if (active) { setResult(d); setError(""); } }).catch(e => { if (active) setError(workspaceErrorCopy(e)); }).finally(() => { if (active) setBusy(false); }); return () => { active = false; }; }, [id, q, status, province, overlap, cableStatus, category, area]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); const form = new FormData(event.currentTarget); setBusy(true); setError("");
     const reuse=(event.nativeEvent as SubmitEvent).submitter?.getAttribute("name")==="reuse"?result:null;
@@ -76,7 +77,7 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: 
     key.current ??= crypto.randomUUID();
     form.set("input", JSON.stringify({ title: String(form.get("title")||"").trim()||(reuse?`${reuse.title} (สำเนา)`.slice(0,200):""),sourceProjectId:reuse?.id??null, teamId: form.get("teamId") || null, baseVersions: form.getAll("baseVersions"), compareVersions: form.getAll("compareVersions"), options: { threshold: Number(form.get("threshold")), interval: Number(form.get("interval")), dedupe: form.has("dedupe") }, idempotencyKey: key.current }));
     try { const saved = await readApi<{ id: string }>("analysis", { method: "POST", body: form }); key.current = null; router.push(`/permission-out?project=${saved.id}`); }
-    catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+    catch (e) { setError(workspaceErrorCopy(e)); } finally { setBusy(false); }
   }
 
   async function archiveProject() {
@@ -86,12 +87,12 @@ function Analysis({ canRun, canExport, canOpenCable, toolbarTarget }: { canRun: 
       await post(`projects/${result.id}/archive`, { expectedVersion: result.version });
       setConfirmArchive(false);
       router.push("/permission-out/projects");
-    } catch (e) { setError((e as Error).message); }
+    } catch (e) { setError(workspaceErrorCopy(e)); }
     finally { setBusy(false); }
   }
 
   const [network,setNetwork]=useState<RouteLine[]>([]),[networkLimited,setNetworkLimited]=useState(false),[selectedRoute,setSelectedRoute]=useState<RouteLine|null>(null);
-  useEffect(()=>{let active=true;readApi<{items:RouteLine[];limited:boolean}>("network").then(r=>{if(active){setNetwork(r.items);setNetworkLimited(r.limited);}}).catch(e=>{if(active)setError(e.message);});return()=>{active=false;};},[]);
+  useEffect(()=>{let active=true;readApi<{items:RouteLine[];limited:boolean}>("network").then(r=>{if(active){setNetwork(r.items);setNetworkLimited(r.limited);}}).catch(e=>{if(active)setError(workspaceErrorCopy(e));});return()=>{active=false;};},[]);
   const loadReferences=useCallback(()=>readApi<{items:{key:string;name:string;coords?:[number,number][];geometry?:{type:"Polygon";coordinates:[number,number][][]}}[];limited:boolean}>("references"),[]);
   const selectedSegment=selectedRoute as Segment|null;
   return <>
@@ -146,7 +147,7 @@ function Projects() {
 function FormulaSettings() {
   const [error, setError] = useState(""), [message, setMessage] = useState(""), [busy, setBusy] = useState(false), [formulas, setFormulas] = useState<{ id: string; parameters: Formula }[]>([]), [pendingFormula, setPendingFormula] = useState<Record<string, string> | null>(null);
   const load = useCallback(() => readApi<{ id: string; parameters: Formula }[]>("formulas"), []);
-  useEffect(() => { load().then(setFormulas).catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { load().then(setFormulas).catch(e => setError(workspaceErrorCopy(e))); }, [load]);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -156,7 +157,7 @@ function FormulaSettings() {
     if (!pendingFormula || busy) return;
     setBusy(true); setError("");
     try { await post("formulas", pendingFormula); setMessage("บันทึกสูตรเวอร์ชันใหม่แล้ว"); setFormulas(await load()); setPendingFormula(null); }
-    catch (err) { setError((err as Error).message); }
+    catch (err) { setError(workspaceErrorCopy(err)); }
     finally { setBusy(false); }
   }
   return <section className={styles.panel}><p>ยังไม่มีอัตราเริ่มต้น กรุณากรอกเฉพาะอัตราที่เจ้าของงานรับรองแล้ว จำนวนเสาต้นทางมีลำดับก่อนการคำนวณจากระยะ รวมต้นทุนก่อนปัดยอดสรุปสองตำแหน่ง</p><form onSubmit={submit}><div className={styles.columns}><Field label="ชื่อสูตร"><input name="name" required maxLength={100} /></Field>{[["polesPerKm","จำนวนเสาต่อกิโลเมตร"],["rate","อัตราบาท / มม. / เสา"],["surchargePercent","ค่าเพิ่ม (%)"]].map(([name, title]) => <Field label={title} key={name}><input name={name} required inputMode="decimal" pattern="[0-9]+([.][0-9]{1,8})?" /></Field>)}<Field label="เริ่มใช้ (เวลาไทย)"><input name="effectiveFrom" type="datetime-local" required /></Field></div><Button type="submit" disabled={busy}>บันทึกสูตรเวอร์ชันใหม่</Button></form><ErrorMessage error={error} /><p role="status">{message}</p><ul className={styles.list}>{formulas.map(f => <li key={f.id}>{f.parameters.name} · {f.parameters.rate} บาท · เริ่ม {new Date(f.parameters.effectiveFrom).toLocaleString("th-TH", { timeZone: "Asia/Bangkok" })}</li>)}</ul><ConfirmDialog open={pendingFormula !== null} title="ยืนยันบันทึกสูตรเวอร์ชันใหม่หรือไม่" consequence="โครงการใหม่จะใช้สูตรนี้ตั้งแต่วันเริ่มใช้ ส่วนผลวิเคราะห์เดิมยังคงใช้สูตรเวอร์ชันเดิม" confirmLabel="บันทึกสูตรใหม่" intent="primary" pending={busy} onCancel={()=>setPendingFormula(null)} onConfirm={()=>void saveFormula()}/></section>;

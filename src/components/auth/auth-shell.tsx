@@ -23,7 +23,7 @@ export function AuthShell({ title, description, children, notice, contactText, i
       {notice && <p className="auth-notice" role="status">{notice}</p>}
       <div className="auth-panel-heading"><h1 id="auth-title">{title}</h1>{description && <p className="auth-description">{description}</p>}</div>
       {children}
-      <p className="auth-help">{copy.auth.help}<br/><strong>{copy.auth.contact}</strong>{contactText && <> · {contactText}</>}</p>
+      <p className="auth-help">{copy.auth.help}<br/>{contactText ? <><strong>{copy.auth.contact}</strong> · {contactText}</> : "ขอให้หัวหน้าทีมหรือผู้ประสานงานของทีมส่งคำขอตั้งรหัสผ่านใหม่ให้ผู้ดูแลระบบ โดยแจ้งชื่อและอีเมลที่ใช้ทำงาน ไม่ต้องส่งรหัสผ่าน"}</p>
     </div></div>
   </section></main>;
 }

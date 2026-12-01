@@ -13,7 +13,7 @@ import { Panel } from "@/components/ui/panel";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TableRegion } from "@/components/ui/table-region";
 import { DuctRentalSchema } from "../schemas/design";
-import { DesignEditor, type DesignValues } from "./design-editor";
+import { DesignEditor, designFieldLabels, designValueLabel, type DesignValues } from "./design-editor";
 import { AttachmentPicker } from "./attachment-picker";
 import { ApiError, apiPost, errorText, type RequestDetail } from "./api-client";
 import { Modal, Notice } from "./common";
@@ -85,10 +85,10 @@ export function RequestForm({ request, user, permissions, pause, sync }: { reque
   };
   const leave = (event: MouseEvent<HTMLAnchorElement>) => { if (busy || dirty) { event.preventDefault(); if (!busy) setLeaveTo(event.currentTarget.href); } };
   const sectionTabs: RequestTab[] = [
-    { id: "design", label: "Design" }, { id: "documents", label: "Documents" }, { id: "review", label: "Review" },
-    { id: "nt-form", label: "NT Form" }, { id: "signing", label: "Signing" }, { id: "complete", label: "Complete", disabled: !request || request.phase !== "COMPLETE" },
+    { id: "design", label: "ข้อมูลออกแบบ" }, { id: "documents", label: "เอกสาร" }, { id: "review", label: "ตรวจทาน" },
+    { id: "nt-form", label: "NT Form" }, { id: "signing", label: "ลงนาม" }, { id: "complete", label: "เสร็จสิ้น", disabled: !request || request.phase !== "COMPLETE" },
   ];
-  const documents = caps.includes("duct_rental.document.upload") && !readonly ? <Panel title="เอกสารจากทีมออกแบบ"><div className={styles.attachmentStack}><AttachmentPicker label="Memo (ถ้ามี)" file={memo} change={file => { setMemo(file); setDirty(true); pause?.(true); }} /><AttachmentPicker label="แบบท่อจากทีมออกแบบ (ถ้ามี)" file={drawing} change={file => { setDrawing(file); setDirty(true); pause?.(true); }} /></div></Panel> : <EmptyState title="ไม่มีเอกสารที่ต้องแนบ" description="คุณสามารถดำเนินการต่อได้โดยไม่แนบเอกสาร" />;
+  const documents = caps.includes("duct_rental.document.upload") && !readonly ? <Panel title="เอกสารจากทีมออกแบบ"><div className={styles.attachmentStack}><AttachmentPicker label="บันทึกข้อความ (ถ้ามี)" file={memo} change={file => { setMemo(file); setDirty(true); pause?.(true); }} /><AttachmentPicker label="แบบท่อจากทีมออกแบบ (ถ้ามี)" file={drawing} change={file => { setDrawing(file); setDirty(true); pause?.(true); }} /></div></Panel> : <EmptyState title="ไม่มีเอกสารที่ต้องแนบ" description="คุณสามารถดำเนินการต่อได้โดยไม่แนบเอกสาร" />;
   return <div className={`${styles.workspace} ${styles.ductSurface} ${styles.ductForm}`} data-ui-screen={request ? "duct-rental-request-edit" : "duct-rental-request-new"}>
     <PageHeader title={request ? `แก้ไขคำขอ ${request.code}` : "สร้างคำขอเช่าท่อร้อยสาย"} parent={{ label: "เช่าท่อร้อยสาย", href: "/duct-rental" }} description="บันทึกร่างได้ และกรอกข้อมูลให้ครบก่อนส่งให้ทีมเขียนแบบ" />
     {sync && <DuctSyncUtility {...sync} paused={busy || dirty} />}
@@ -100,10 +100,10 @@ export function RequestForm({ request, user, permissions, pause, sync }: { reque
         <RequestFormShell form={<div className={styles.requestFormContent}>
           {section === "design" && <DesignEditor values={values} change={change} errors={errors} readonly={!canSave && !canSubmit} />}
           {section === "documents" && documents}
-          {section === "review" && <Panel title="Review"><TableRegion label="ตารางตรวจสอบข้อมูลคำขอ เลื่อนแนวนอนได้" className={styles.reviewTableWrap}><table className={styles.reviewTable}><caption className={styles.visuallyHidden}>ข้อมูลที่กรอกในแบบคำขอ</caption><thead><tr><th scope="col">รายการ</th><th scope="col">ข้อมูล</th></tr></thead><tbody>{required.map(name => <tr key={name}><th scope="row">{name}</th><td>{String(values[name] ?? "—") || "—"}</td></tr>)}</tbody></table></TableRegion></Panel>}
-          {section === "nt-form" && <Panel title="NT Form"><p className={styles.muted}>ตรวจสอบข้อมูล Design และเอกสารให้ครบก่อนดำเนินการ</p></Panel>}
-          {section === "signing" && <Panel title="Signing"><p className={styles.muted}>ยังไม่สามารถลงนามได้ในขั้นตอนออกแบบ</p></Panel>}
-          {section === "complete" && <Panel title="Complete"><p>คำขอนี้เสร็จสมบูรณ์แล้ว</p></Panel>}
+          {section === "review" && <Panel title="ตรวจทาน"><TableRegion label="ตารางตรวจสอบข้อมูลคำขอ เลื่อนแนวนอนได้" className={styles.reviewTableWrap}><table className={styles.reviewTable}><caption className={styles.visuallyHidden}>ข้อมูลที่กรอกในแบบคำขอ</caption><thead><tr><th scope="col">รายการ</th><th scope="col">ข้อมูล</th></tr></thead><tbody>{required.map(name => <tr key={name}><th scope="row">{designFieldLabels[name]}</th><td>{designValueLabel(name, values[name])}</td></tr>)}</tbody></table></TableRegion></Panel>}
+          {section === "nt-form" && <Panel title="NT Form"><p className={styles.muted}>ตรวจสอบข้อมูลออกแบบและเอกสารให้ครบก่อนดำเนินการ</p></Panel>}
+          {section === "signing" && <Panel title="ลงนาม"><p className={styles.muted}>ยังไม่สามารถลงนามได้ในขั้นตอนออกแบบ</p></Panel>}
+          {section === "complete" && <Panel title="เสร็จสิ้น"><p>คำขอนี้เสร็จสมบูรณ์แล้ว</p></Panel>}
         </div>} coordinatorPanel={<div className={styles.coordinatorStack}>
           {!request && <Panel title="ทีมเจ้าของคำขอ"><FormField label="ทีมเจ้าของคำขอ"><select className="ui-building-field" value={teamId} disabled={busy || !canSave} onChange={event => setTeamId(event.target.value)}><option value="">ไม่ระบุทีม</option>{options.data?.teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}</select></FormField></Panel>}
           {!readonly && <Panel title="เลือกผู้ประสานหน้างาน"><FormField label="ผู้ประสานงานตามศูนย์บริการ"><select className="ui-building-field" value={coordinatorId} disabled={!canSave && !canSubmit} onChange={event => { const person = options.data?.coordinators.find(item => item.id === event.target.value); setCoordinatorId(event.target.value); if (person) change({ ...values, installContactName: person.display_name, installContactEmail: person.email, installContactPhone: person.phone }); }}><option value="">กรอกข้อมูลผู้ประสานงานเอง</option>{options.data?.coordinators.map(person => <option key={person.id} value={person.id}>{person.display_name}</option>)}</select></FormField>{!options.data?.coordinators.length && <EmptyState title="ไม่พบผู้ประสานงาน" description="สามารถกรอกชื่อและข้อมูลติดต่อเองได้" />}<Notice text={options.error} error /></Panel>}

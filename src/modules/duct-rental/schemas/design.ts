@@ -78,7 +78,7 @@ const ductRentalFields = z.object({
   supportInfo: z.string().optional(),
 
   cableType: z.enum([...CABLE_TYPE_OPTIONS], { error: "กรุณาเลือกชนิดสาย" }),
-  fiberType: z.string().min(1, "กรุณาเลือก Fiber Type"),
+  fiberType: z.string().min(1, "กรุณาเลือกชนิดเส้นใยนำแสง"),
   cableCount: optionalPositiveInteger,
   diameter: z.coerce.number().finite().min(0.1, "กรุณากรอกไดมิตเตอร์"),
   distance: z.coerce.number().finite().min(0.01, "กรุณากรอกระยะทาง"),

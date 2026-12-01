@@ -21,6 +21,8 @@ export function FormField({ label, hint, error, required, controlId, describedBy
   const describedByIds = [...new Set([describedBy, hintId, errorId].flatMap(value => value?.split(/\s+/).filter(Boolean) ?? []))];
   const childWithDescription = isValidElement<Record<string, unknown>>(children) && typeof children.type === "string"
     ? cloneElement(children, {
+        ...(!String(children.props.className ?? "").split(/\s+/).some(name => name === "ui-building-field" || name === "ui-field-control") && ["input", "select", "textarea"].includes(children.type) && !["checkbox", "radio", "hidden", "file", "button", "submit", "reset", "image", "range", "color"].includes(String(children.props.type ?? "text"))
+          ? { className: [children.props.className, "ui-field-control"].filter(Boolean).join(" ") } : {}),
         ...(["input", "select", "textarea"].includes(children.type) ? { "aria-invalid": children.props["aria-invalid"] ?? (error ? true : undefined) } : {}),
         "aria-describedby": [...new Set([
           ...describedByIds,

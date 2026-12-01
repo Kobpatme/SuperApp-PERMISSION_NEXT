@@ -1,5 +1,7 @@
 # Enterprise workspace design system
 
+Owner: UX/UI (`hermes-ux-ui`). This is the single current product design specification. Root `DESIGN_SYSTEM.md` and `DESIGN-SYSTEM.md` are historical references only; their geometry and test claims are not current release evidence. Implementation owners: `src/styles/tokens.css`, `src/components/ui`, and `src/styles/ui.css`.
+
 Status: Current foundation; domain selector migration remains incremental. UX polish applied across Work module (Phase B–E of PERMISSION-UX-001).
 
 ## Tokens and foundations

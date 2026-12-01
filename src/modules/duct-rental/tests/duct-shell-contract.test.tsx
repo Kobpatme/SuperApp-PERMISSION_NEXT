@@ -335,15 +335,15 @@ describe("duct shell contract: attachment stack (one full-width column per picke
     );
     expect(markup).toContain("สร้างคำขอเช่าท่อร้อยสาย");
     expect(markup).toContain("เอกสารจากทีมออกแบบ");
-    expect(markup).toContain("Memo (ถ้ามี)");
+    expect(markup).toContain("บันทึกข้อความ (ถ้ามี)");
     expect(markup).toContain("แบบท่อจากทีมออกแบบ (ถ้ามี)");
     // canonical trigger: label + 25 MB limit, hidden native input, .pdf accept preserved
-    expect(markup).toContain("Memo (ถ้ามี) · ไม่เกิน 25 MB");
+    expect(markup).toContain("บันทึกข้อความ (ถ้ามี) · ไม่เกิน 25 MB");
     expect(markup).toContain("แบบท่อจากทีมออกแบบ (ถ้ามี) · ไม่เกิน 25 MB");
     expect(markup).toContain('type="file"');
     expect(markup).toContain('accept=".pdf"');
     expect(markup).toContain("tabindex=\"-1\"");
-    expect(markup).toContain("aria-label=\"Memo (ถ้ามี)\"");
+    expect(markup).toContain("aria-label=\"บันทึกข้อความ (ถ้ามี)\"");
   });
 
   it("request-form.tsx attaches pickers via the dedicated stack class, not the shared 3-col .grid", () => {

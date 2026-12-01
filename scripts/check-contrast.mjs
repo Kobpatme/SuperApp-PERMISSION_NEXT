@@ -1,6 +1,11 @@
 import fs from 'node:fs';
 const source = fs.readFileSync('src/styles/tokens.css', 'utf8');
-const values = block => Object.fromEntries([...block.matchAll(/(--[\w-]+)\s*:\s*(#[\da-f]{3,8})\s*;/gi)].map(m => [m[1], m[2]]));
+const values = block => Object.fromEntries([...block.matchAll(/(--[\w-]+)\s*:\s*(#[\da-f]{3,8}|var\(--[\w-]+\))\s*;/gi)].map(m => [m[1], m[2]]));
+const resolve = (tokens, name, depth = 0) => {
+  if (depth > 8) throw new Error(`Circular token ${name}`);
+  const value = tokens[name], alias = value?.match(/^var\((--[\w-]+)\)$/);
+  return alias ? resolve(tokens, alias[1], depth + 1) : value;
+};
 const light = values(source.slice(source.indexOf(':root'), source.indexOf('html[data-theme="dark"]')));
 const dark = { ...light, ...values(source.slice(source.indexOf('html[data-theme="dark"]'))) };
 const luminance = hex => {
@@ -19,14 +24,15 @@ pairs.push(['color-on-brand-deep','color-brand-deep',4.5],['color-focus-ring','c
 pairs.push(['color-brand-mark','color-brand-soft',4.5]);
 /* Field boundary pairs: --field-border must clear 3:1 against the actual
    field surface in both themes. */
-pairs.push(['field-border','color-surface',3]);
+for (const bg of ['surface', 'surface-subtle', 'bg']) pairs.push(['field-border',`color-${bg}`,3]);
 for(const bg of ['bg','surface-subtle']) pairs.push(['color-focus-ring',`color-${bg}`,3],['color-border-strong',`color-${bg}`,3]);
 let failures = 0;
 for (const [theme, tokens] of Object.entries({ light, dark })) for (const [fg,bg,min] of pairs) {
-  const a = tokens[`--${fg}`], b = tokens[`--${bg}`];
+  const a = resolve(tokens, `--${fg}`), b = resolve(tokens, `--${bg}`);
   if (!a || !b) throw new Error(`Missing pair token ${fg}/${bg}`);
   const l = [luminance(a),luminance(b)].sort((a,b)=>b-a); const ratio = (l[0]+.05)/(l[1]+.05);
   if (ratio < min) { console.error(`${theme}: ${fg}/${bg} ${ratio.toFixed(2)} < ${min}`); failures++; }
+  if (fg === 'field-border') console.log(`${theme}: ${a} / ${b} = ${ratio.toFixed(4)}:1 (minimum ${min}:1)`);
 }
 console.log(`${pairs.length*2} contrast pairs checked; ${failures} failures`);
 process.exitCode = failures ? 1 : 0;
