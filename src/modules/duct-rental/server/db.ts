@@ -22,17 +22,19 @@ export function resolveDuctRentalPoolConfig(env: Record<string, string | undefin
   return { readSource: readSource as DuctReadSource, writeTarget: writeTarget as DuctWriteTarget, dualWrite };
 }
 
+export function assertDuctRentalRuntimeCredential(url: string | undefined, credentialName: string, migrateUrl = process.env.DATABASE_URL_MIGRATE): string {
+  if (!url) throw new Error(`${credentialName} is required for duct runtime`);
+  if (url === migrateUrl) throw new Error(`${credentialName} must not use DATABASE_URL_MIGRATE`);
+  return url;
+}
+
 export function resolveDuctRentalPoolUrl(source: DuctReadSource | DuctWriteTarget, env: Record<string, string | undefined> = process.env): string | undefined {
   if (source === "main") {
-    if (!env.DATABASE_URL) throw new Error("DATABASE_URL is required for duct main runtime");
-    if (env.DATABASE_URL === env.DATABASE_URL_MIGRATE) throw new Error("DATABASE_URL must not use DATABASE_URL_MIGRATE");
-    return env.DATABASE_URL;
+    return assertDuctRentalRuntimeCredential(env.DATABASE_URL, "DATABASE_URL");
   }
   const name = source === "legacy" ? "DUCT_RENTAL_DATABASE_URL" : "DUCT_RENTAL_SHADOW_DATABASE_URL";
   const url = env[name];
-  if (!url) throw new Error(`${name} is required for duct runtime`);
-  if (url === env.DATABASE_URL_MIGRATE) throw new Error(`${name} must not use DATABASE_URL_MIGRATE`);
-  return url;
+  return assertDuctRentalRuntimeCredential(url, name, env.DATABASE_URL_MIGRATE);
 }
 
 function getDuctRentalDbForSource(source: "legacy" | "shadow", fixtureRequestId?: string): Database {
@@ -48,11 +50,19 @@ function getDuctRentalDbForSource(source: "legacy" | "shadow", fixtureRequestId?
 // stage read-main before write-main without silently changing the legacy default.
 export function getDuctRentalReadDb(fixtureRequestId?: string): Database {
   const source = resolveDuctRentalPoolConfig().readSource;
-  return source === "main" ? getDb() : getDuctRentalDbForSource(source, fixtureRequestId);
+  if (source === "main") {
+    resolveDuctRentalPoolUrl("main");
+    return getDb();
+  }
+  return getDuctRentalDbForSource(source, fixtureRequestId);
 }
 export function getDuctRentalWriteDb(fixtureRequestId?: string): Database {
   const target = resolveDuctRentalPoolConfig().writeTarget;
-  return target === "main" ? getDb() : getDuctRentalDbForSource("legacy", fixtureRequestId);
+  if (target === "main") {
+    resolveDuctRentalPoolUrl("main");
+    return getDb();
+  }
+  return getDuctRentalDbForSource("legacy", fixtureRequestId);
 }
 // Backwards-compatible mutation name: existing transaction callers use the write target.
 export function getDuctRentalDb(fixtureRequestId?: string): Database { return getDuctRentalWriteDb(fixtureRequestId); }
