@@ -55,6 +55,10 @@ All entries below are runtime unless marked. `.env.example` inventories optional
 | DATABASE_URL_MIGRATE | operator only | migrate/bootstrap | DDL/bootstrap connection; never inject into web |
 | CAR_BOOKING_DATABASE_URL | runtime | when Car used; local stack supplies it | Separate non-owner Car login with reviewed grants |
 | DUCT_RENTAL_DATABASE_URL | runtime | when Duct used; local stack supplies it | Separate non-owner login inheriting duct_rental_runtime |
+| DUCT_RENTAL_READ_SOURCE | runtime | default `legacy` | `legacy`, `main` or `shadow`; invalid values fail closed |
+| DUCT_RENTAL_WRITE_TARGET | runtime | default `legacy` | `legacy` or `main`; selected writes remain in one pool transaction |
+| DUCT_RENTAL_DUAL_WRITE | runtime | default `false` | Disabled until an approved outbox-based rollout; never use for local cutover |
+| DUCT_RENTAL_SHADOW_DATABASE_URL | runtime | only for `shadow` reads | Separate least-privilege runtime credential; never `DATABASE_URL_MIGRATE` |
 | DATABASE_SSL | runtime/operator | set explicitly | disable (local), require (encryption without certificate validation), verify-full (trusted chain + hostname) |
 | DATABASE_SSL_CA_PATH | runtime/operator | optional verify-full | Path to read-only mounted CA PEM; invalid mode/CA fails closed |
 | PORT | runtime | default 3000 | App listener; Docker EXPOSE documents the default |
@@ -127,7 +131,9 @@ Bootstrap uses the existing Argon2id parameters, atomically adds the first platf
 
 ## TLS, port, storage and health
 
-DATABASE_SSL=disable is local only. `require` encrypts but accepts an unverified certificate; use `verify-full` when IT supplies a trusted endpoint/CA. With verify-full, mount the CA read-only, e.g. `--mount type=bind,src=<IT_CA_FILE>,dst=/run/certs/postgres-ca.pem,readonly` and set DATABASE_SSL_CA_PATH=/run/certs/postgres-ca.pem. The same policy covers all three app pools and schema/bootstrap tools. Unset DATABASE_SSL preserves existing postgres-js URL/PGSSL behaviour outside Compose; explicit mode takes precedence over URL sslmode. No client certificate/private-key requirement is assumed.
+`DATABASE_SSL=disable` is local only. `require` encrypts but accepts an unverified certificate; use `verify-full` when IT supplies a trusted endpoint/CA. With verify-full, mount the CA read-only, e.g. `--mount type=bind,src=<IT_CA_FILE>,dst=/run/certs/postgres-ca.pem,readonly` and set DATABASE_SSL_CA_PATH=/run/certs/postgres-ca.pem. The same policy covers all three app pools and schema/bootstrap tools. Unset DATABASE_SSL preserves existing postgres-js URL/PGSSL behaviour outside Compose; explicit mode takes precedence over URL sslmode. No client certificate/private-key requirement is assumed.
+
+For the Duct pool rollout, omit all three flags to retain legacy read/write behavior. The adapter rejects invalid flags and missing selected credentials rather than silently falling back. `DATABASE_URL_MIGRATE` is operator-only and is never used as a runtime pool. Dual-write remains disabled in local development; rollback is to remove the rollout flags and restart through the normal deployment process (no database rollback or DDL).
 
 `/api/health` keeps its existing response/behaviour: ready=HTTP200, degraded=HTTP503, no-store, build.shortCommit/branch/builtAt. It is **readiness**, including SELECT 1, not an independent DB-free liveness check. Docker probes it every30s with a4s request timeout. IT must provide HTTPS and preserve authentication headers/cookies, streamed responses and long-lived Duct change connections; size timeouts appropriately. Single-session/live-refresh code is unchanged. Do not cache authenticated pages/health at the proxy. For multi-instance deployments, review Next shared-cache/server-action/deployment coordination separately; it is not configured by this single-stack reference.
 

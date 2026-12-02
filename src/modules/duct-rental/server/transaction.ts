@@ -14,6 +14,9 @@ export class DuctError extends Error {
 export async function transaction<T>(context: DuctContext, run: (tx: DatabaseTransaction) => Promise<T>): Promise<T> {
   z.string().uuid().parse(context.actorId); z.string().uuid().parse(context.requestId);
   try {
+    const dualWrite = process.env.DUCT_RENTAL_DUAL_WRITE;
+    if (dualWrite === "true") throw new DuctError("DUAL_WRITE_UNAVAILABLE", "ยังไม่เปิดใช้งานการเขียนสองฐานข้อมูล", 503);
+    if (dualWrite !== undefined && dualWrite !== "false") throw new DuctError("INVALID_DUCT_POOL_FLAG", "ค่าการตั้งค่า Duct ไม่ถูกต้อง", 503);
     return await getDuctRentalDb(context.requestId).transaction(async tx => {
       const [role] = await tx.execute<{ unsafe: boolean }>(sql`select r.rolsuper or r.rolbypassrls or exists(select 1 from pg_class c where c.relname='duct_rental_requests' and c.relowner=r.oid) as unsafe from pg_roles r where r.rolname=current_user`);
       if (!role || role.unsafe) throw new DuctError("UNSAFE_RUNTIME_ROLE", "การเชื่อมต่อโมดูลยังไม่ได้กำหนดสิทธิ์ฐานข้อมูลที่จำกัด", 503);

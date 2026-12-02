@@ -15,6 +15,11 @@ const serverEnvSchema = z.object({
   AUTH_IDLE_TIMEOUT_MINUTES: z.coerce.number().int().min(5).max(720).default(30),
   AUTH_ABSOLUTE_TIMEOUT_HOURS: z.coerce.number().int().min(1).max(72).default(12),
   AUTH_SINGLE_SESSION: z.enum(["true", "false"]).default("true").transform(value => value === "true"),
+  DUCT_RENTAL_READ_SOURCE: z.enum(["legacy", "main", "shadow"]).default("legacy"),
+  DUCT_RENTAL_WRITE_TARGET: z.enum(["legacy", "main"]).default("legacy"),
+  DUCT_RENTAL_DUAL_WRITE: z.enum(["true", "false"]).default("false").transform(value => value === "true"),
+  DUCT_RENTAL_DATABASE_URL: z.string().url().optional().or(z.literal("")),
+  DUCT_RENTAL_SHADOW_DATABASE_URL: z.string().url().optional().or(z.literal("")),
 });
 
 let missingAppOriginLogged = false;
@@ -40,6 +45,11 @@ export function getServerEnv() {
     AUTH_IDLE_TIMEOUT_MINUTES: process.env.AUTH_IDLE_TIMEOUT_MINUTES,
     AUTH_ABSOLUTE_TIMEOUT_HOURS: process.env.AUTH_ABSOLUTE_TIMEOUT_HOURS,
     AUTH_SINGLE_SESSION: process.env.AUTH_SINGLE_SESSION,
+    DUCT_RENTAL_READ_SOURCE: process.env.DUCT_RENTAL_READ_SOURCE,
+    DUCT_RENTAL_WRITE_TARGET: process.env.DUCT_RENTAL_WRITE_TARGET,
+    DUCT_RENTAL_DUAL_WRITE: process.env.DUCT_RENTAL_DUAL_WRITE,
+    DUCT_RENTAL_DATABASE_URL: process.env.DUCT_RENTAL_DATABASE_URL,
+    DUCT_RENTAL_SHADOW_DATABASE_URL: process.env.DUCT_RENTAL_SHADOW_DATABASE_URL,
   });
   if (!result.success) throw new Error(`Invalid server environment: ${result.error.issues.map((issue) => issue.path.join(".")).join(", ")}`);
   if (result.data.NODE_ENV !== "development" && !result.data.APP_ORIGIN && !missingAppOriginLogged) {
@@ -51,6 +61,7 @@ export function getServerEnv() {
 
 export function getEnvironmentReadiness() {
   const serverEnv = getServerEnv();
+  const ductCredentialConfigured = serverEnv.DUCT_RENTAL_READ_SOURCE === "main" ? Boolean(serverEnv.DATABASE_URL) : Boolean(serverEnv.DUCT_RENTAL_READ_SOURCE === "shadow" ? serverEnv.DUCT_RENTAL_SHADOW_DATABASE_URL : serverEnv.DUCT_RENTAL_DATABASE_URL);
   const productionReadinessReasons = serverEnv.NODE_ENV === "production" ? [
     ...(!serverEnv.DATABASE_URL ? ["database_not_configured"] : []),
     ...(!serverEnv.GUARANTEE_STORAGE_DIR ? ["guarantee_storage_not_configured"] : []),
@@ -63,6 +74,7 @@ export function getEnvironmentReadiness() {
     sameOriginConfigured: Boolean(serverEnv.APP_ORIGIN),
     nasBridge: Boolean(serverEnv.PERMISSION_NAS_BRIDGE_URL && serverEnv.PERMISSION_NAS_BRIDGE_SECRET),
     auditHashConfigured: Boolean(serverEnv.AUDIT_HASH_SECRET && serverEnv.AUDIT_HASH_SECRET.length >= 32),
+    ductRental: { readSource: serverEnv.DUCT_RENTAL_READ_SOURCE, writeTarget: serverEnv.DUCT_RENTAL_WRITE_TARGET, dualWrite: serverEnv.DUCT_RENTAL_DUAL_WRITE, credentialConfigured: ductCredentialConfigured },
     productionReadinessReasons,
     productionReady: serverEnv.NODE_ENV !== "production" || Boolean(
       serverEnv.DATABASE_URL && serverEnv.GUARANTEE_STORAGE_DIR && serverEnv.APP_ORIGIN &&
