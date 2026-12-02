@@ -9,6 +9,9 @@ import {
   quotationStatusKeys,
   statusLabels,
   workStatusKeys,
+  workflowStatusKeys,
+  formatThaiDateTime,
+  formatThaiMoney,
 } from "./status-vocabulary";
 
 describe("canonical status vocabulary", () => {
@@ -32,5 +35,15 @@ describe("canonical status vocabulary", () => {
     expect(legacyStatusAliases.po.Open).toBe("open");
     expect(legacyStatusAliases.quotation["Revision Requested"]).toBe("revision_requested");
     expect(legacyStatusAliases.duct.CANCELLED).toBe("cancelled");
+  });
+
+  it("covers every persisted guarantee workflow status with a Thai display label", () => {
+    expect(workflowStatusKeys).toEqual(["new", "fin", "att", "tl_wait", "tl_process", "ret", "clo", "refund_process", "on_service", "off_service_pending", "done", "cancel"]);
+    for (const key of workflowStatusKeys) expect(statusLabels.guaranteeWorkflow[key]).toMatch(/[\u0e00-\u0e7f]/);
+  });
+
+  it("uses one locale formatter for money and timestamps", () => {
+    expect(formatThaiMoney("12345.6")).toBe("฿12,345.60");
+    expect(formatThaiDateTime("2026-01-02T03:04:00.000Z")).toContain("02/01/2569");
   });
 });

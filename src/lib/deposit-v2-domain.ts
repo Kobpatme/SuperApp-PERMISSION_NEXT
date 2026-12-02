@@ -1,6 +1,7 @@
 /** Business rules ported from ระบบขอคืนเงินประกัน_V2/domain-logic.js.
  * The source's Firebase access and client-side authorization are intentionally excluded. */
 import Decimal from "decimal.js";
+import { statusLabels } from "@/lib/status-vocabulary";
 export type DepositItem = {
   id?: string; id_firestore?: string; status?: string; status_final?: string;
   workflowKey?: string; complete_tl?: string; inspected_by?: string;
@@ -89,12 +90,7 @@ export function getWorkflowStatusKey(item: DepositItem) {
   if (normalize(item.complete_tl) === "on process") return "tl_process";
   return "new";
 }
-export const workflowLabels: Record<string, string> = {
-  new: "ข้อมูลทั่วไป", fin: "การเงิน", att: "แนบหลักฐาน", tl_wait: "รอทีมติดตั้งรับงาน",
-  tl_process: "ทีมติดตั้งดำเนินการ", ret: "ขอคืนเงิน", clo: "ปิดงาน",
-  refund_process: "ดำเนินการคืนเงิน", on_service: "On Service",
-  off_service_pending: "รอ Off Service", done: "เสร็จแล้ว", cancel: "ยกเลิก",
-};
+export const workflowLabels: Record<string, string> = statusLabels.guaranteeWorkflow;
 
 export const installationTeamPendingWorkflowKeys = ["tl_wait", "tl_process", "off_service_pending"] as const;
 

@@ -788,12 +788,9 @@ function Drawer({
     if (!anyFailed) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setReview(false);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPendingModuleGrants([]);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setPendingModuleRevokes({});
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAwaitingReviewClose(false);
   }, [
     awaitingReviewClose,

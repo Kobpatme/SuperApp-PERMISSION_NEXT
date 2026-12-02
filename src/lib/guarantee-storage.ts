@@ -48,10 +48,10 @@ async function safePath(storageKey: string, createParent = false): Promise<Stora
     await mkdir(dirname(target), { recursive: true });
   }
 
-  const realRoot = await realpath(result.root);
+  const realRoot = await realpath(/* turbopackIgnore: true */ result.root);
   let realTarget: string;
   try {
-    realTarget = await realpath(target);
+    realTarget = await realpath(/* turbopackIgnore: true */ target);
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     const realParent = await realpath(dirname(target));
@@ -132,7 +132,7 @@ export async function readGuaranteeEvidence(storageKey: string) {
     throw new Error(result.error ?? "ยังไม่ได้ตั้งค่าที่เก็บหลักฐานประกัน");
   }
 
-  return readFile(result.target);
+  return readFile(/* turbopackIgnore: true */ result.target);
 }
 
 export async function removeGuaranteeEvidence(storageKey: string) {

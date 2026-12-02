@@ -12,6 +12,7 @@ import {
   daysBetween, getLastActivityDate, getMissingDocumentLabels, getRemovalDepositMetrics, getSmartWorkQueue, getWorkflowStatusKey, parseDateValue, parseMoney, selectPersonalDepositItems, sortCompletedLast,
   workflowLabels, type DepositItem,
 } from "@/lib/deposit-v2-domain";
+import { formatThaiDate, formatThaiMoney } from "@/lib/status-vocabulary";
 import { GuaranteeExecutiveDashboard } from "@/components/guarantee-executive-dashboard";
 import { TruncatedText } from "@/components/ui/truncated-text";
 import { AnimatedNumber } from "@/components/ui/animated-number";
@@ -21,7 +22,7 @@ import { TableRegion } from "@/components/ui/table-region";
 import { SavedViews } from "@/components/ui/saved-views";
 import { BulkBar } from "@/components/ui/bulk-bar";
 
-const money = (value: number) => `฿${value.toLocaleString("th-TH", { maximumFractionDigits: 2 })}`;
+const money = formatThaiMoney;
 const pageSize = 20;
 const statusOptions = ["new", "fin", "att", "tl_wait", "tl_process", "ret", "clo", "refund_process", "on_service", "off_service_pending", "done", "cancel"];
 type WorkspaceView = "dashboard" | "list" | "on_service" | "done" | "queue" | "analytics";
@@ -33,10 +34,7 @@ const isDepositSavedSettings = (value: unknown): value is DepositSavedSettings =
 };
 const itemTotal = (item: DepositItem) => parseMoney(item.deposit) + parseMoney(item.demolish) + parseMoney(item.fee) + parseMoney(item.other);
 const normalized = (value: unknown) => String(value ?? "").trim().toLocaleLowerCase("th-TH");
-function formatDate(value: unknown) {
-  const date = parseDateValue(value);
-  return date ? date.toLocaleDateString("th-TH", { day: "2-digit", month: "2-digit", year: "numeric" }) : "—";
-}
+const formatDate = (value: unknown) => formatThaiDate(parseDateValue(value));
 
 export function DepositWorkspace({ items, preview, state, truncated, generatedAt, canCreate, installationTeamView = false, canPreview, personalUserId = "", canViewTlWorkspace = false, requestedTeamId }: {
   items: DepositItem[]; preview: boolean; state: "ready" | "not_configured" | "unavailable"; truncated: boolean; generatedAt: string; canCreate: boolean; installationTeamView?: boolean; canPreview: boolean;
