@@ -12,3 +12,5 @@
 - [ ] Domain owners approve KPI, guarantee and pricing rules
 
 Repository gates alone do not satisfy this checklist.
+
+Before every deployment, run `npm run check:predeploy` against the target environment using its read-only catalog credentials. Deployment is blocked unless every ledger, role, grant, policy, trigger, audit-chain, and Duct-object check passes; the command does not modify database objects.

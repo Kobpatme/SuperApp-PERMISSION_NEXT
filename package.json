@@ -19,6 +19,8 @@
     "test:car:services": "node scripts/car-booking-test-db.mjs && node scripts/car-booking-service-test.mjs",
     "test:car:browser": "node scripts/car-booking-test-db.mjs && node scripts/car-booking-browser-fixture.mjs && node scripts/car-booking-browser-test.mjs",
     "check:db:privilege-inventory": "node scripts/check-db-privilege-inventory.mjs --live",
+    "check:predeploy": "node scripts/check-predeploy.mjs",
+    "test:predeploy": "node --test scripts/check-predeploy.test.mjs",
     "test:db:privilege-inventory": "node --test scripts/check-db-privilege-inventory.test.mjs",
     "check:css": "node scripts/check-css-quality.mjs",
     "check:imports": "node scripts/check-import-closure.mjs",
