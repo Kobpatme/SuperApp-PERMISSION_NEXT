@@ -113,7 +113,10 @@ New additive migration **0059_core_runtime.sql** defines a NOLOGIN Core DML grou
 
 This migration is **authored but not applied/tested against a DB in this workspace**. Before release, run the disposable acceptance suite and representative existing Core/Car/Duct integration tests with these exact constrained logins. Future Core features must explicitly extend the allowlist only when needed. Do not solve missing privileges by granting table ownership, superuser or BYPASSRLS.
 
-## First-admin command
+## ตรวจสอบ Duct privilege inventory
+
+ก่อนและหลัง deploy ให้รัน `node scripts/check-db-privilege-inventory.mjs --live` โดยตั้ง `DATABASE_URL` จาก secret manager/session environment เป็นบัญชีอ่านอย่างเดียว (สคริปต์ใช้ SELECT catalog เท่านั้นและไม่แสดง DSN) แล้วบันทึกผลพร้อมวันเวลาไว้ใน release evidence. Drift คือ membership ไม่ตรงกับ `permission_core_runtime`, `duct_rental_runtime`; role attributes ไม่ใช่ LOGIN/NOSUPERUSER/NOBYPASSRLS/INHERIT; มี Duct DELETE, schema CREATE, policy-worker membership หรือ runtime-owned Duct object; หรือรายชื่อ EXECUTE/ตารางไม่ตรง allowlist ใน `scripts/check-db-privilege-inventory-core.mjs`. หากพบ drift ให้หยุด release และให้ DBA ตรวจสอบ ห้ามแก้ด้วยการ GRANT/REVOKE โดยพลการ. ทดสอบ fixture โดยไม่ใช้ DB ด้วย `npm run test:db:privilege-inventory`.
+
 
 For the local stack, fill INITIAL_ADMIN_EMAIL, INITIAL_ADMIN_DISPLAY_NAME and INITIAL_ADMIN_PASSWORD in private `.env`, then:
 
