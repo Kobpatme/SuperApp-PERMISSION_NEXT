@@ -14,6 +14,8 @@ WITH RECURSIVE memberships(role_oid) AS (
 SELECT json_build_object(
  'role', (SELECT row_to_json(role_data) FROM role_data),
  'memberships', COALESCE((SELECT json_agg(r.rolname ORDER BY r.rolname) FROM memberships m JOIN pg_roles r ON r.oid=m.role_oid), '[]'::json),
+ 'ductMembership', (SELECT json_build_object('inherit',m.inherit_option,'set',m.set_option) FROM pg_auth_members m JOIN pg_roles member_role ON member_role.oid=m.member JOIN pg_roles granted_role ON granted_role.oid=m.roleid WHERE member_role.rolname=$1 AND granted_role.rolname='duct_rental_runtime'),
+ 'ductAuditPolicy', (SELECT json_build_object('permissive',p.polpermissive,'withCheck',pg_get_expr(p.polwithcheck,p.polrelid)) FROM pg_policy p JOIN pg_class c ON c.oid=p.polrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='audit_logs' AND p.polname='duct_audit_boundary'),
  'policyWorkerMember', pg_has_role($1, 'duct_rental_policy_worker', 'MEMBER'),
  'schemaCreate', has_schema_privilege($1, 'public', 'CREATE'),
  'tables', (SELECT json_agg(json_build_object('name', c.relname,'select',has_table_privilege($1,c.oid,'SELECT'),'insert',has_table_privilege($1,c.oid,'INSERT'),'update',has_table_privilege($1,c.oid,'UPDATE'),'delete',has_table_privilege($1,c.oid,'DELETE')) ORDER BY c.relname)
@@ -44,6 +46,8 @@ async function main() {
     if (!inventory) throw new Error('Database returned no privilege inventory.');
     console.log(`Role ${roleName}: LOGIN=${inventory.role.login} NOSUPERUSER=${!inventory.role.superuser} NOBYPASSRLS=${!inventory.role.bypassRls} INHERIT=${inventory.role.inherit}`);
     console.log(`Memberships (${inventory.memberships.length}): ${inventory.memberships.join(', ') || '(none)'}`);
+    console.log(`Duct runtime membership=${inventory.ductMembership ? `INHERIT=${inventory.ductMembership.inherit} SET=${inventory.ductMembership.set}` : 'none'}`);
+    console.log(`duct_audit_boundary: RESTRICTIVE=${inventory.ductAuditPolicy?.permissive === false} WITH CHECK=${inventory.ductAuditPolicy?.withCheck ?? '(missing)'}`);
     console.log(`Duct functions EXECUTE (${inventory.functions.filter((fn) => fn.execute).length}/${inventory.functions.length}):`);
     for (const fn of inventory.functions) console.log(`  ${fn.execute ? 'ALLOW' : 'DENY '} ${fn.name}`);
     console.log('Duct table privileges (SELECT/INSERT/UPDATE/DELETE):');

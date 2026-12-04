@@ -9,7 +9,8 @@ const deniedFunctions = DENIED_FUNCTIONS;
 function fixture() {
   return {
     role: { login: true, superuser: false, bypassRls: false, inherit: true },
-    memberships: ['permission_core_runtime','duct_rental_runtime'],
+    memberships: ['permission_core_runtime'],
+    ductAuditPolicy: { permissive: false, withCheck: "((module_id = 'duct-rental'::text) AND (actor_id = current_platform_user_id()))" },
     policyWorkerMember: false,
     schemaCreate: false,
     tables: tables.map((name) => ({
@@ -30,6 +31,13 @@ test('reports unexpected membership drift and fails closed', () => {
   const inventory = fixture();
   inventory.memberships.push('unexpected_admin');
   assert.throws(() => assertInventory(inventory), /unexpected_admin/);
+});
+test('rejects Duct role membership and preserves restrictive audit boundary', () => {
+  const inventory = fixture();
+  inventory.ductMembership = { inherit: false, set: true };
+  inventory.ductAuditPolicy.permissive = true;
+  inventory.ductAuditPolicy.withCheck = "module_id = 'duct-rental'";
+  assert.throws(() => assertInventory(inventory), /must not be a member|duct_audit_boundary/);
 });
 test('rejects Duct DELETE, schema CREATE, worker membership and ownership', () => {
   const inventory = fixture();

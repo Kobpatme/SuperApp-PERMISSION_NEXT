@@ -1,4 +1,4 @@
-export const EXPECTED_MEMBERSHIPS = ['duct_rental_runtime', 'permission_core_runtime'];
+export const EXPECTED_MEMBERSHIPS = ['permission_core_runtime'];
 export const DUCT_TABLES = [
   'duct_rental_requests', 'duct_rental_rates', 'duct_rental_documents', 'duct_rental_sign_tasks',
   'duct_rental_signature_assets', 'duct_rental_renewals', 'duct_rental_renewal_routes',
@@ -21,6 +21,10 @@ export function inventoryDrift(inventory) {
   const actual = new Set(inventory.memberships);
   for (const role of [...actual].sort()) if (!expected.has(role)) issues.push(`unexpected membership: ${role}`);
   for (const role of [...expected].sort()) if (!actual.has(role)) issues.push(`missing membership: ${role}`);
+  if (inventory.ductMembership) issues.push('permission_core_app must not be a member of duct_rental_runtime');
+  if (inventory.ductAuditPolicy?.permissive !== false || !inventory.ductAuditPolicy?.withCheck?.includes("module_id = 'duct-rental'") || !inventory.ductAuditPolicy?.withCheck?.includes('current_platform_user_id')) {
+    issues.push('duct_audit_boundary must remain RESTRICTIVE with module and actor checks');
+  }
   if (!inventory.role?.login || inventory.role?.superuser || inventory.role?.bypassRls || !inventory.role?.inherit) {
     issues.push('unsafe permission_core_app role attributes (expected LOGIN, NOSUPERUSER, NOBYPASSRLS, INHERIT)');
   }

@@ -100,6 +100,23 @@ describe("platform admin full-system corrective migration contract", () => {
     }
   });
 
+  it("uses direct Core grants without activating the Duct role or changing RLS", () => {
+    const grant = readFileSync(join(process.cwd(), "supabase/migrations/0096_duct_core_runtime_direct_grants.sql"), "utf8").toLowerCase();
+    const rollback = readFileSync(join(process.cwd(), "supabase/rollback/0096_duct_core_runtime_direct_grants.rollback.sql"), "utf8").toLowerCase();
+    const transaction = readFileSync(join(process.cwd(), "src/modules/duct-rental/server/transaction.ts"), "utf8").toLowerCase();
+    const base = readFileSync(join(process.cwd(), "supabase/migrations/0033_duct_rental_runtime.sql"), "utf8").toLowerCase();
+    expect(grant).toContain("revoke duct_rental_runtime from permission_core_app");
+    expect(grant).toContain("grant select, insert, update on table");
+    expect(grant).toContain("bypassrls");
+    expect(rollback).toContain("revoke select, insert, update on table");
+    expect(transaction).not.toContain("set local role duct_rental_runtime");
+    const policyStart = base.indexOf("create policy duct_audit_boundary");
+    const auditPolicy = base.slice(policyStart, base.indexOf(";", policyStart));
+    expect(auditPolicy).toContain("as restrictive");
+    expect(auditPolicy).toContain("module_id='duct-rental'");
+    expect(auditPolicy).toContain("actor_id=public.current_platform_user_id()");
+  });
+
   it("requires active profiles and completed password setup for ordinary scoped access", () => {
     const sql = readFileSync(join(process.cwd(), "supabase/migrations/0060_platform_admin_full_system_access.sql"), "utf8").toLowerCase();
     const scopedBody = sql.match(/create or replace function public\.has_scoped_permission[\s\S]*?\$\$;/)?.[0] ?? "";

@@ -10,7 +10,7 @@ describe("duct transaction identity guard", () => {
   it("returns a typed identity-missing error before the business callback", async () => {
     const execute = vi.fn()
       .mockResolvedValueOnce([{ unsafe: false }])
-      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([]) // app.user_id
       .mockResolvedValueOnce([{ allowed: false }]);
     mocks.transaction.mockImplementation(async (callback: (tx: unknown) => Promise<unknown>) => callback({ execute }));
     const run = vi.fn();
