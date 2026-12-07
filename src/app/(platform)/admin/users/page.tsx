@@ -1,9 +1,9 @@
 import "../admin.css";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { and, asc, count, eq, gt, isNull, lte, or } from "drizzle-orm";
+import { and, asc, count, eq, gt, inArray, isNull, lte, or } from "drizzle-orm";
 import { getDb } from "@/db";
-import { authSessions, dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
+import { authSessions, auditLogs, dataScopeGrants, permissions, positions, positionSelectedTeams, profiles, rolePermissions, roles, teams, userRoleAssignments, userTeams } from "@/db/schema";
 import { AdminUserList } from "@/components/admin-user-list";
 import { PageHeader } from "@/components/ui/page-header";
 import { adminCapabilityCatalog } from "@/lib/admin-access-contract";
@@ -61,6 +61,11 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
       : Promise.resolve([]),
   ]);
 
+  const auditActorCounts = canManageUsers && userRows.length
+    ? await getDb().select({ userId: auditLogs.actorId, count: count() }).from(auditLogs)
+        .where(inArray(auditLogs.actorId, userRows.map((row) => row.id))).groupBy(auditLogs.actorId)
+    : [];
+  const auditActorCountByUser = Object.fromEntries(auditActorCounts.filter((row) => row.userId).map((row) => [row.userId as string, row.count]));
   const actorCapabilityCodes = new Set(access.subject?.grants.map((grant) => grant.permission) ?? []);
   const manualRoleMap = new Map<string, { id: string; code: string; name: string; description: string | null; capabilityCodes: string[] }>();
   for (const row of manualRoleRows) {
@@ -103,6 +108,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
         effectiveAccessErrorsByUser={effectiveAccessErrorsByUser}
         platformAdminUserIds={[...new Set(platformAdminRows.map((row) => row.userId))]}
         sessions={sessionRows}
+        auditActorCountByUser={auditActorCountByUser}
         canManageUsers={canManageUsers}
       />
     </div>

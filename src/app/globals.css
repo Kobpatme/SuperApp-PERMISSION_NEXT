@@ -154,3 +154,113 @@ html[data-theme="dark"] .shell-header{background:var(--color-surface)}html[data-
 @media(max-width:650px){.shell-header .topbar{gap:8px;padding-inline:14px}.shell-header .module-tabs{padding-inline:14px}.top-brand-copy small{display:none}.workspace-search{width:44px;flex:0 0 44px;margin-left:auto}.workspace-search .search{width:44px}.workspace-search .search input{width:44px;padding:0;opacity:0;cursor:pointer}.workspace-search .search svg{top:11px;left:12px}.workspace-search kbd{display:none}.workspace-search:focus-within{position:absolute;right:14px;left:14px;width:auto}.workspace-search:focus-within .search{width:100%}.workspace-search:focus-within .search input{width:100%;padding:0 12px 0 39px;opacity:1;cursor:text}.workspace-search-popover{right:-52px}.main{padding-inline:14px}.page-heading{display:block;padding-top:0}.heading-actions{align-items:flex-start;flex-wrap:wrap;margin-top:14px}.updated-at{width:100%}.environment-banner{align-items:flex-start;flex-wrap:wrap}.environment-banner a{margin-left:28px}.queue-toolbar{align-items:stretch;flex-wrap:wrap}.queue-search{max-width:none;flex-basis:100%}.saved-views-popover{right:auto;left:0}.queue-footer{align-items:flex-start;flex-direction:column}.detail-inner{padding:18px 18px 24px}.detail-fields{grid-template-columns:1fr}.detail-fields>div:nth-child(odd){padding-right:0}.module-directory{display:grid}.module-directory>a{min-width:0}.source-details .source-readiness-row{grid-template-columns:20px minmax(0,1fr);padding:8px 0}.source-details .source-readiness-row>a{grid-column:2;justify-self:start}.account-popover{right:-8px}}
 @media(prefers-reduced-motion:reduce){}
 
+/* Compact admin lists and the shared management drawer. */
+.admin-page .admin-table-wrap table.admin-compact-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+.admin-compact-table col:nth-child(1) { width: 40%; }
+.admin-compact-table col:nth-child(2) { width: 28%; }
+.admin-compact-table col:nth-child(3) { width: 12%; }
+.admin-compact-table col:nth-child(4) { width: 20%; }
+.admin-page .admin-table-wrap .admin-compact-table :is(th, td) {
+  padding: var(--space-1) var(--space-3);
+  vertical-align: middle;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.admin-compact-table td .admin-table-text {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-compact-table td:last-child > .ui-button {
+  width: 100%;
+  min-height: var(--size-control-touch);
+  padding-inline: var(--space-1);
+  white-space: nowrap;
+}
+.admin-compact-table td .ui-status { white-space: nowrap; }
+.admin-archived-list > .admin-table-wrap.admin-compact-table-wrap { display: block; padding: 0; }
+.admin-organization-empty { margin-block: var(--space-2); color: var(--color-text-muted); }
+
+.admin-manage-drawer.ui-dialog {
+  inset: 0 0 0 auto;
+  width: min(540px, 100%);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  transform: none;
+}
+.admin-manage-drawer.ui-dialog[open] { display: flex; flex-direction: column; gap: 0; }
+.admin-manage-drawer.ui-dialog > .ui-dialog-header { flex: none; margin: 0; padding: var(--space-3) var(--space-4); }
+.admin-manage-drawer > .ui-dialog-header > .ui-dialog-title-group { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.admin-manage-drawer > .ui-dialog-header h2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.admin-manage-drawer > .ui-dialog-header p { font-size: var(--text-caption); }
+.admin-manage-drawer > .ui-dialog-body { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 0; }
+.admin-manage-drawer .admin-user-drawer-status { flex-wrap: wrap; padding-block: var(--space-2); }
+.admin-drawer-scroll { flex: 1; min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+.admin-manage-drawer .admin-user-drawer-body { overflow: visible; }
+.admin-manage-drawer .admin-position-choice-copy strong { white-space: normal; overflow-wrap: anywhere; }
+.admin-manage-drawer .admin-effective-row, .admin-manage-drawer .admin-module-access-list { grid-template-columns: minmax(0, 1fr); }
+.admin-drawer-scroll :is(fieldset, label, input, select) { min-width: 0; }
+.admin-drawer-scroll :is(input:not([type="radio"], [type="checkbox"]), select) { max-width: 100%; }
+.admin-drawer-section, .admin-drawer-danger {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+.admin-drawer-section + .admin-drawer-section { border-top: var(--border-width) solid var(--color-border); }
+.admin-drawer-section h3, .admin-drawer-danger :is(h3, p) { margin: 0; }
+.admin-drawer-danger {
+  margin: var(--space-4);
+  border: var(--border-width) solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+}
+.admin-drawer-danger h3 { color: var(--color-danger); }
+.admin-manage-drawer :is(.admin-drawer-section, .admin-drawer-danger) .admin-action-fields {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.admin-manage-drawer :is(.admin-drawer-section, .admin-drawer-danger) .admin-action-fields > label {
+  display: grid;
+  width: 100%;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+.admin-drawer-footer { flex: none; }
+.admin-organization-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+@media (max-width: 700px) {
+  .admin-compact-table col:nth-child(1) { width: auto; }
+  .admin-compact-table col:nth-child(2) { width: 26%; }
+  .admin-compact-table col:nth-child(3) { width: 4rem; }
+  .admin-compact-table col:nth-child(4) { width: 4.5rem; }
+  .admin-page .admin-table-wrap .admin-compact-table :is(th, td) { padding-inline: var(--space-1); }
+  .admin-compact-table td .ui-status { padding-inline: var(--space-1); }
+  .admin-user-list-panel > header { flex-wrap: wrap; }
+  .admin-manage-drawer .admin-user-drawer-footer > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

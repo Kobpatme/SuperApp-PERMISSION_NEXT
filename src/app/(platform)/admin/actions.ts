@@ -13,6 +13,8 @@ import { getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import { dataScopeTypes, type DataScopeType } from "@/lib/authorization";
 import { runMaterialChange } from "@/lib/material-change";
+import { countAuditActorReferences, formatDeletionBlockers, getDeletionBlockingReferences, isForeignKeyViolation } from "@/lib/deletion-reference-guard";
+import { deletePositionOrTeamPermanentlyInTransaction, deleteUserPermanentlyInTransaction } from "@/lib/permanent-delete";
 import { validatePassword } from "@/lib/password-policy";
 import { activeAssignmentWindow } from "@/lib/assignment-window";
 import { modules } from "@/lib/module-registry";
@@ -43,6 +45,14 @@ async function requireAdmin(permission = "core.user.manage") {
   const access = await getIdentityAccessContext();
   if (access.passwordChangeRequired || !isAuthorized(access.subject, permission)) return null;
   return access;
+}
+
+async function requirePermanentDeleteAdmin(permission: string, action: string, entityType: string, message: string) {
+  const access = await getIdentityAccessContext();
+  if (!access.passwordChangeRequired && isAuthorized(access.subject, permission)) return access;
+  if (access.userId) await recordRejectedAdminAction({ actorId: access.userId, action, entityType,
+    reasonCode: access.passwordChangeRequired ? "PASSWORD_CHANGE_REQUIRED" : "CAPABILITY_REQUIRED", reason: message });
+  return null;
 }
 
 type AdminAccess = NonNullable<Awaited<ReturnType<typeof requireAdmin>>>;
@@ -88,9 +98,9 @@ async function loadUserPrivileges(userId: string) {
  * per-capability scopes (not only the ones being granted), and the same content is
  * recorded in the audit so a reviewer can reconstruct what the edit destroyed.
  */
-async function loadAssignmentPrivileges(userId: string) {
+async function loadAssignmentPrivileges(userId: string, db: Pick<ReturnType<typeof getDb>, "select"> = getDb()) {
   const now = new Date();
-  const rows = await getDb().select({
+  const rows = await db.select({
     id: userRoleAssignments.id, roleId: userRoleAssignments.roleId, teamId: userRoleAssignments.teamId,
     source: userRoleAssignments.source, roleCode: roles.code,
     capability: rolePermissions.permissionCode, grantPermission: dataScopeGrants.permissionCode, scopeType: dataScopeGrants.scopeType,
@@ -145,8 +155,8 @@ async function loadAssignmentPrivileges(userId: string) {
   };
 }
 
-async function roleCapabilityCodes(roleId: string) {
-  const rows = await getDb().select({ code: rolePermissions.permissionCode }).from(rolePermissions).where(eq(rolePermissions.roleId, roleId));
+async function roleCapabilityCodes(roleId: string, db: Pick<ReturnType<typeof getDb>, "select"> = getDb()) {
+  const rows = await db.select({ code: rolePermissions.permissionCode }).from(rolePermissions).where(eq(rolePermissions.roleId, roleId));
   return rows.map((row) => row.code);
 }
 
@@ -1292,6 +1302,183 @@ export async function setUserStatusAction(_state: AdminActionState, form: FormDa
   }
   revalidatePath("/admin");
   return { ok: true, message: status === "active" ? "เปิดใช้งานบัญชีอีกครั้งแล้ว" : "ปิดใช้งานบัญชีและยกเลิกทุกเซสชันแล้ว" };
+}
+
+export async function deleteUserPermanentlyAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const action = "user.delete.permanent";
+  const access = await requirePermanentDeleteAdmin("core.user.manage", action, "profile", "ไม่มีสิทธิ์ลบบัญชีถาวร");
+  if (!access) return denied;
+  const userId = String(form.get("userId") || "");
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return { ok: false, message: "ข้อมูลบัญชีไม่ถูกต้อง" };
+  if (userId === access.userId) {
+    const message = "ลบบัญชีของตนเองไม่ได้ กรุณาให้ผู้ดูแลระบบคนอื่นดําเนินการ";
+    await recordRejectedAdminAction({ actorId: access.userId, action, entityType: "profile", entityId: userId, reasonCode: "SELF_DELETE", reason: message });
+    return { ok: false, message };
+  }
+  const before = (await getDb().select().from(profiles).where(eq(profiles.id, userId)).limit(1))[0];
+  if (!before) return { ok: false, message: "ไม่พบบัญชีผู้ใช้" };
+  const privilegedReason = String(form.get("reason") || "").trim();
+  const confirmEmail = String(form.get("confirmEmail") || "").trim().toLocaleLowerCase("en-US");
+  if (confirmEmail !== before.email.toLocaleLowerCase("en-US")) {
+    const message = "อีเมลยืนยันไม่ตรงกับบัญชีเป้าหมาย";
+    await recordRejectedAdminAction({ actorId: access.userId, action, entityType: "profile", entityId: userId, reasonCode: "TYPED_CONFIRM_MISMATCH", reason: message });
+    return { ok: false, message };
+  }
+  if (privilegedReason.length < PRIVILEGED_REASON_MIN_LENGTH || privilegedReason.length > 500) {
+    const tooLong = privilegedReason.length > 500;
+    const message = tooLong ? "เหตุผลต้องมีความยาวไม่เกิน 500 ตัวอักษร" : `กรุณาระบุเหตุผลอย่างน้อย ${PRIVILEGED_REASON_MIN_LENGTH} ตัวอักษร`;
+    await recordRejectedAdminAction({ actorId: access.userId, action, entityType: "profile", entityId: userId,
+      reasonCode: tooLong ? "REASON_TOO_LONG" : "REASON_TOO_SHORT", reason: message });
+    return { ok: false, message };
+  }
+
+  let blockers: Awaited<ReturnType<typeof getDeletionBlockingReferences>> = [];
+  let auditActorReferences = 0;
+  let targetIsPlatformAdmin = false;
+  const auditMetadata: Record<string, unknown> = { privilegedReason, references: [], auditActorReferences: 0 };
+  try {
+    await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action, entityType: "profile", entityId: userId,
+      requestId: crypto.randomUUID(), before, metadata: auditMetadata } }, async (tx) => {
+      const result = await deleteUserPermanentlyInTransaction({ tx, actorId: access.userId, userId,
+        assertContainment: async (transaction) => {
+          const targetPrivileges = await loadAssignmentPrivileges(userId, transaction);
+          targetIsPlatformAdmin = targetPrivileges.isPlatformAdmin;
+          if (!actorPrivileges(access).isPlatformAdmin) {
+            const scopeDenial = scopeContainmentDenial({ actor: actorPrivileges(access), capabilities: targetPrivileges.capabilities,
+              scopesByCapability: targetPrivileges.scopesByCapability, selectedTeamIdsByCapability: targetPrivileges.selectedTeamIdsByCapability,
+              teamIdsByCapability: targetPrivileges.teamIdsByCapability, defaultScope: "OWN" });
+            if (scopeDenial) throw new Error(`DELETE_CONTAINMENT_DENIED:${scopeDenial.code}:${scopeDenial.message}`);
+          }
+        },
+        assertNotLastPlatformAdmin: async (transaction) => {
+          if (!targetIsPlatformAdmin) return;
+          const adminResult = await transaction.execute(sql`select count(distinct ura.user_id)::int as count from user_role_assignments ura join roles r on r.id=ura.role_id join profiles p on p.id=ura.user_id where r.code=${PLATFORM_ADMIN_ROLE_CODE} and p.status='active' and ura.user_id<>${userId}::uuid and (ura.valid_from is null or ura.valid_from<=now()) and (ura.valid_until is null or ura.valid_until>now())`);
+          const adminRows = Array.isArray(adminResult) ? adminResult as unknown as { count: number }[] : [];
+          if (Number(adminRows[0]?.count ?? 0) === 0) throw new Error("LAST_PLATFORM_ADMIN");
+        }, deleteTarget: async (transaction) => { await transaction.delete(profiles).where(eq(profiles.id, userId)); } });
+      blockers = result.blockers;
+      auditActorReferences = result.auditActorReferences ?? 0;
+      auditMetadata.references = blockers;
+      auditMetadata.auditActorReferences = auditActorReferences;
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "DELETE_REFERENCE_CHECK_UNAVAILABLE") {
+      const message = "ยังตรวจสอบรายการอ้างอิงได้ไม่ครบ จึงลบถาวรไม่ได้ กรุณาใช้ ‘ปิดใช้งาน’ แทน";
+      await recordRejectedAdminAction({ actorId: access.userId, action, entityType: "profile", entityId: userId,
+        reasonCode: "DELETE_REFERENCE_CHECK_UNAVAILABLE", reason: message });
+      return { ok: false, message };
+    }
+    if (error instanceof Error && error.message === "DELETE_REFERENCES_BLOCKED") {
+        const message = formatDeletionBlockers(blockers);
+      await recordRejectedAdminAction({ actorId: access.userId, action, entityType: "profile", entityId: userId,
+        reasonCode: "REFERENCES_BLOCK_DELETE", reason: message, metadata: { references: blockers } });
+      return { ok: false, message };
+    }
+    if (error instanceof Error && error.message === "LAST_PLATFORM_ADMIN") {
+      const message = "ไม่สามารถลบผู้ดูแลระบบ platform_admin คนสุดท้ายได้";
+      await recordRejectedAdminAction({ actorId: access.userId, action, entityType: "profile", entityId: userId, reasonCode: "LAST_PLATFORM_ADMIN", reason: message });
+      return { ok: false, message };
+    }
+    if (isForeignKeyViolation(error)) return { ok: false, message: "ลบไม่ได้เพราะยังมีรายการอ้างอิง กรุณาใช้ ‘ปิดใช้งาน’ แทน" };
+    throw error;
+  }
+  revalidatePath("/admin");
+  return { ok: true, message: `ลบบัญชี ${before.email} ถาวรแล้ว; ประวัติ audit ${auditActorReferences} รายการจะไม่ระบุชื่อผู้ทำอีก` };
+}
+
+export async function deletePositionPermanentlyAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requirePermanentDeleteAdmin("core.position.manage", "position.delete.permanent", "position", "ไม่มีสิทธิ์ลบตำแหน่งถาวร");
+  if (!access) return { ok: false, message: "ไม่มีสิทธิ์จัดการตําแหน่ง" };
+  return deleteSimpleAdminEntity(access, form, "positionId", "position", "ตำแหน่ง", positions);
+}
+
+export async function deleteTeamPermanentlyAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
+  const access = await requirePermanentDeleteAdmin("core.team.manage", "team.delete.permanent", "team", "ไม่มีสิทธิ์ลบทีมถาวร");
+  if (!access) return { ok: false, message: "ไม่มีสิทธิ์จัดการทีม" };
+  return deleteSimpleAdminEntity(access, form, "teamId", "team", "ทีม", teams);
+}
+
+async function deleteSimpleAdminEntity(access: AdminAccess, form: FormData, field: string, entity: "position" | "team", label: string,
+  table: typeof positions | typeof teams): Promise<AdminActionState> {
+  const id = String(form.get(field) || "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { ok: false, message: `ข้อมูล${label}ไม่ถูกต้อง` };
+  const before = (await getDb().select().from(table).where(eq(table.id, id)).limit(1))[0];
+  if (!before) return { ok: false, message: `ไม่พบ${label}ที่ต้องการลบ` };
+  const actor = actorPrivileges(access);
+  const confirmValue = String(form.get("confirmEmail") || "").trim().toLocaleLowerCase("en-US");
+  if (confirmValue !== before.code.toLocaleLowerCase("en-US")) {
+    const message = `รหัส${label}ยืนยันไม่ตรงกัน`;
+    await recordRejectedAdminAction({ actorId: access.userId, action: `${entity}.delete.permanent`, entityType: entity, entityId: id,
+      reasonCode: "TYPED_CONFIRM_MISMATCH", reason: message });
+    return { ok: false, message };
+  }
+  const reason = String(form.get("reason") || "").trim();
+  if (reason.length < PRIVILEGED_REASON_MIN_LENGTH || reason.length > 500) {
+    const tooLong = reason.length > 500;
+    const message = tooLong ? "เหตุผลต้องมีความยาวไม่เกิน 500 ตัวอักษร" : `กรุณาระบุเหตุผลอย่างน้อย ${PRIVILEGED_REASON_MIN_LENGTH} ตัวอักษร`;
+    await recordRejectedAdminAction({ actorId: access.userId, action: `${entity}.delete.permanent`, entityType: entity, entityId: id,
+      reasonCode: tooLong ? "REASON_TOO_LONG" : "REASON_TOO_SHORT", reason: message });
+    return { ok: false, message };
+  }
+  const parent = entity === "team" ? "teams" : "positions";
+  const action = `${entity}.delete.permanent`;
+  let blockers: Awaited<ReturnType<typeof getDeletionBlockingReferences>> = [];
+  const auditMetadata: Record<string, unknown> = { reason, references: [] };
+  try {
+    await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action, entityType: entity, entityId: id,
+      requestId: crypto.randomUUID(), before, metadata: auditMetadata } }, async (tx) => {
+      const result = await deletePositionOrTeamPermanentlyInTransaction({ tx, actorId: access.userId, id, entity,
+        assertContainment: async (transaction) => {
+          let denial: { code: string; message: string } | null = null;
+          if (entity === "position") {
+            const position = before as typeof positions.$inferSelect;
+            const [role] = await transaction.select({ code: roles.code }).from(roles).where(eq(roles.id, position.roleId)).limit(1);
+            if (!role) throw new Error("DELETE_POSITION_ROLE_NOT_FOUND");
+            const capabilities = await roleCapabilityCodes(position.roleId, transaction);
+            const assignmentDenial = roleAssignmentDenial({ actor, roleCode: role.code, roleCapabilities: capabilities });
+            const scopes = uniformScopes(capabilities, scopeOf(position.scopeType));
+            const selectedTeams = position.scopeType === "SELECTED_TEAMS"
+              ? await transaction.select({ teamId: positionSelectedTeams.teamId }).from(positionSelectedTeams).where(eq(positionSelectedTeams.positionId, id))
+              : [];
+            denial = assignmentDenial ?? scopeContainmentDenial({ actor, capabilities, scopesByCapability: scopes,
+              selectedTeamIdsByCapability: selectedTeamsForCapabilities(capabilities, scopes, selectedTeams.map((row) => row.teamId)),
+              teamIdsByCapability: actorTeamIdentitiesForCapabilities(actor, capabilities, scopes), defaultScope: scopeOf(position.scopeType) });
+          } else if (!actor.isPlatformAdmin) {
+            const manageScope = actor.scopesByCapability?.["core.team.manage"] ?? "OWN";
+            const inScope = manageScope === "ALL" || (manageScope === "TEAM" && actor.teamIds?.includes(id)) ||
+              (manageScope === "SELECTED_TEAMS" && actor.selectedTeamIdsByCapability?.["core.team.manage"]?.includes(id));
+            if (!inScope) denial = { code: "SCOPE_NOT_CONTAINED", message: "จัดการทีมนี้ไม่ได้ เพราะอยู่นอกขอบเขตข้อมูลที่คุณดูแล" };
+          }
+          if (denial) throw new Error(`DELETE_CONTAINMENT_DENIED:${denial.code}:${denial.message}`);
+        }, deleteTarget: async (transaction) => { await transaction.delete(table).where(eq(table.id, id)); } });
+      blockers = result.blockers;
+      auditMetadata.references = blockers;
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "DELETE_REFERENCE_CHECK_UNAVAILABLE") {
+      const message = "ยังตรวจสอบรายการอ้างอิงได้ไม่ครบ จึงลบถาวรไม่ได้ กรุณาใช้ ‘ปิดใช้งาน’ แทน";
+      await recordRejectedAdminAction({ actorId: access.userId, action, entityType: entity, entityId: id,
+        reasonCode: "DELETE_REFERENCE_CHECK_UNAVAILABLE", reason: message });
+      return { ok: false, message };
+    }
+    if (error instanceof Error && error.message === "DELETE_POSITION_ROLE_NOT_FOUND") return { ok: false, message: "ไม่พบชุดสิทธิ์ที่ผูกกับตำแหน่งนี้" };
+    if (error instanceof Error && error.message.startsWith("DELETE_CONTAINMENT_DENIED:")) {
+      const [, code, ...messageParts] = error.message.split(":");
+      const message = messageParts.join(":");
+      await recordRejectedAdminAction({ actorId: access.userId, action, entityType: entity, entityId: id, reasonCode: code, reason: message });
+      return { ok: false, message };
+    }
+    if (error instanceof Error && error.message === "DELETE_REFERENCES_BLOCKED") {
+      const message = formatDeletionBlockers(blockers);
+      await recordRejectedAdminAction({ actorId: access.userId, action, entityType: entity, entityId: id,
+        reasonCode: "REFERENCES_BLOCK_DELETE", reason: message, metadata: { references: blockers } });
+      return { ok: false, message };
+    }
+    if (isForeignKeyViolation(error)) return { ok: false, message: `ลบ${label}ไม่ได้เพราะยังมีรายการอ้างอิง กรุณาใช้ ‘ปิดใช้งาน’ แทน` };
+    throw error;
+  }
+  revalidatePath("/admin");
+  return { ok: true, message: `ลบ${label}${before.name}ถาวรแล้ว` };
 }
 
 export async function resetPasswordAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {

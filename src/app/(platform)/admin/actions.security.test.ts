@@ -28,6 +28,8 @@ const mocks = vi.hoisted(() => ({
   revokes: [] as { userId: string; reason: string }[],
   returning: [] as Row[],
   events: [] as { kind: string; table?: string; sql?: string; params?: unknown[] }[],
+  executeResults: [] as Row[],
+  tablePrivilegeAllowed: true,
   access: null as unknown,
 }));
 
@@ -88,6 +90,8 @@ class QueryBuilder implements PromiseLike<Row[]> {
     mocks.writes.push({ kind: this.kind, table: this.table, values: this.valuesToWrite, where: this.whereClause ?? this.statement });
     const query = this.kind === "execute" ? sqlQuery(this.statement) : undefined;
     mocks.events.push({ kind: this.kind, table: this.table, sql: query?.sql, params: query?.params });
+    if (this.kind === "execute" && query?.sql.includes("count(distinct ura.user_id)")) return mocks.executeResults;
+    if (this.kind === "execute" && query?.sql.includes("has_table_privilege")) return [{ allowed: mocks.tablePrivilegeAllowed }];
     return this.kind === "insert" ? mocks.returning : [];
   }
 
@@ -111,6 +115,8 @@ function install(script: SelectStep[]) {
   mocks.revokes = [];
   mocks.returning = [];
   mocks.events = [];
+  mocks.executeResults = [];
+  mocks.tablePrivilegeAllowed = true;
   mocks.db = {
     select: () => new QueryBuilder("select"),
     insert: (table: Table) => new QueryBuilder("insert", table),
@@ -1101,6 +1107,142 @@ describe("B security: team archive concurrency", () => {
       expect(body, `${action} takes the team advisory lock`).toContain(", 1))");
       expect(body, `${action} rechecks active teams after locking`).toContain("eq(teams.isActive, true)");
     }
+  });
+});
+
+describe("permanent deletion guards", () => {
+  it("denies users without the matching capability before reading the target", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [] });
+    install([]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID }));
+    expect(result.ok).toBe(false);
+    expect(mocks.cursor).toBe(0);
+    expect(mocks.writes).toHaveLength(0);
+  });
+
+  it("rejects self-deletion and records a rejected audit event", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: ACTOR_ID }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ตนเอง");
+    expect(rejectedAudits("user.delete.permanent")).toHaveLength(1);
+    expect(mocks.writes.filter((write) => write.kind === "delete")).toHaveLength(0);
+  });
+
+  it("rejects a mismatched typed email before deleting", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([{ table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Target" }] }]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID, confirmEmail: "wrong@example.test", reason: "เหตุผลที่ยาวพอสมควร" }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("ไม่ตรง");
+    expect(mocks.writes.filter((write) => write.kind === "delete")).toHaveLength(0);
+    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "TYPED_CONFIRM_MISMATCH" });
+  });
+
+  it("rejects a short deletion reason", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([{ table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Target" }] }]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID, confirmEmail: "target@example.test", reason: "สั้น" }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("อย่างน้อย");
+    expect(mocks.writes.filter((write) => write.kind === "delete")).toHaveLength(0);
+    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "REASON_TOO_SHORT" });
+  });
+
+  it("rejects deletion reasons longer than 500 characters", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([{ table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Target" }] }]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
+      confirmEmail: "target@example.test", reason: "x".repeat(501) }));
+    expect(result).toEqual({ ok: false, message: "เหตุผลต้องมีความยาวไม่เกิน 500 ตัวอักษร" });
+    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "REASON_TOO_LONG" });
+  });
+
+  it("refuses to delete the last platform administrator and records the rejection", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Last admin", positionId: POSITION_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment", roleId: ROLE_ID, roleCode: "platform_admin", teamId: null,
+        source: "manual", capability: null, grantPermission: null, scopeType: null, selectedTeamId: null }] },
+    ]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
+      confirmEmail: "target@example.test", reason: "ลบบัญชีตามคำขอและสิ้นสุดสัญญาจ้าง" }));
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("คนสุดท้าย");
+    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "LAST_PLATFORM_ADMIN" });
+    expect(mocks.writes.some((write) => write.kind === "delete")).toBe(false);
+  });
+
+  it("blocks deleting a platform admin when every peer is inactive", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Last admin", positionId: POSITION_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment", roleId: ROLE_ID, roleCode: "platform_admin", teamId: null,
+        source: "manual", capability: null, grantPermission: null, scopeType: null, selectedTeamId: null }] },
+    ]);
+    mocks.executeResults = [{ count: 0 }];
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
+      confirmEmail: "target@example.test", reason: "ลบบัญชีตามคำขอและสิ้นสุดสัญญาจ้าง" }));
+    expect(result).toEqual({ ok: false, message: "ไม่สามารถลบผู้ดูแลระบบ platform_admin คนสุดท้ายได้" });
+    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "LAST_PLATFORM_ADMIN" });
+    expect(mocks.writes.some((write) => write.kind === "delete")).toBe(false);
+  });
+
+  it("deletes a platform admin when another active platform admin exists", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Target", status: "active", positionId: POSITION_ID }] },
+      { table: "user_role_assignments", rows: [{ id: "assignment", roleId: ROLE_ID, roleCode: "platform_admin", teamId: null,
+        source: "manual", capability: null, grantPermission: null, scopeType: null, selectedTeamId: null }] },
+    ]);
+    mocks.executeResults = [{ count: 1 }];
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
+      confirmEmail: "target@example.test", reason: "ลบบัญชีตามคำขอและสิ้นสุดสัญญาจ้าง" }));
+    expect(result.ok).toBe(true);
+    expect(rejectedAudits("user.delete.permanent")).toHaveLength(0);
+    expect(mocks.writes.some((write) => write.kind === "delete" && write.table === "profiles")).toBe(true);
+  });
+
+  it("fails closed and records a rejected audit when attribution references cannot be read", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Target", status: "inactive" }] },
+      { table: "user_role_assignments", rows: [] },
+    ]);
+    mocks.tablePrivilegeAllowed = false;
+
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
+      confirmEmail: "target@example.test", reason: "ลบบัญชีตามคำขอและสิ้นสุดสัญญาจ้าง" }));
+
+    expect(result).toEqual({ ok: false, message: "ยังตรวจสอบรายการอ้างอิงได้ไม่ครบ จึงลบถาวรไม่ได้ กรุณาใช้ ‘ปิดใช้งาน’ แทน" });
+    expect(mocks.writes.filter((write) => write.kind === "delete")).toHaveLength(0);
+    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "DELETE_REFERENCE_CHECK_UNAVAILABLE" });
+  });
+
+  it("audits and deletes a clean user after catalog checks pass", async () => {
+    const { deleteUserPermanentlyAction } = await import("./actions");
+    mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
+    install([
+      { table: "profiles", rows: [{ id: TARGET_ID, email: "target@example.test", displayName: "Target", status: "inactive", positionId: POSITION_ID }] },
+      { table: "user_role_assignments", rows: [] },
+    ]);
+    const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
+      confirmEmail: "target@example.test", reason: "ลบบัญชีตามคำขอและสิ้นสุดสัญญาจ้าง" }));
+    expect(result.ok).toBe(true);
+    expect(mocks.writes.some((write) => write.kind === "delete" && write.table === "profiles")).toBe(true);
+    expect(mocks.audits).toHaveLength(1);
+    expect(mocks.audits[0]).toMatchObject({ action: "user.delete.permanent", entityId: TARGET_ID,
+      before: { email: "target@example.test", displayName: "Target" }, metadata: { references: [], auditActorReferences: 0 } });
   });
 });
 

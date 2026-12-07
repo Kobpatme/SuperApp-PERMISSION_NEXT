@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("@/app/(platform)/admin/actions", () => ({
   archivePositionAction: () => null, createPositionAction: () => null, createRoleAction: () => null, createTeamAction: () => null, createUserAction: () => null,
-  deleteTeamAction: () => null, deleteRoleAction: () => null, resetPasswordAction: () => null, restorePositionAction: () => null, restoreTeamAction: () => null, revokeUserSessionsAction: () => null,
+  deleteTeamAction: () => null, deletePositionPermanentlyAction: () => null, deleteTeamPermanentlyAction: () => null, deleteRoleAction: () => null, resetPasswordAction: () => null, restorePositionAction: () => null, restoreTeamAction: () => null, revokeUserSessionsAction: () => null,
   setUserStatusAction: () => null, unlockUserLockoutAction: () => null, updatePositionAction: () => null, updateRolePermissionsAction: () => null, updateTeamAction: () => null, updateUserAccessAction: () => null,
 }));
 vi.mock("@/app/(platform)/admin/work-actions", () => ({ saveWorkAdminAction: () => null, previewWorkAdminAction: () => null, confirmWorkAdminAction: () => null }));
@@ -106,7 +106,7 @@ describe("admin composed presentation", () => {
     expect(filtered).toContain("admin-filter-chip");
   });
 
-  it("renders position and team cards, confirms archive, and separates archived items", () => {
+  it("renders compact position and team tables with separate archived items", () => {
     const shared = {
       roles: base.roles,
       positionTeams: base.positionTeams,
@@ -121,14 +121,14 @@ describe("admin composed presentation", () => {
     };
     const positionsHtml = renderToStaticMarkup(<AdminPositionsTeams section="positions" {...shared} />);
     expect(positionsHtml).toContain('data-admin-surface="positions"');
-    expect(positionsHtml).toContain("ปิดใช้งานตําแหน่ง");
+    expect(positionsHtml).toContain('aria-label="จัดการตำแหน่ง ');
     expect(positionsHtml).toContain("ปิดใช้งานแล้ว (1)");
-    expect(positionsHtml).toContain("เปิดใช้งานอีกครั้ง");
+    expect(positionsHtml).not.toContain("เปิดใช้งานอีกครั้ง");
     expect(positionsHtml.indexOf("ตําแหน่งเดิม")).toBeGreaterThan(positionsHtml.indexOf("ปิดใช้งานแล้ว (1)"));
 
     const teamsHtml = renderToStaticMarkup(<AdminPositionsTeams section="teams" {...shared} />);
     expect(teamsHtml).toContain('data-admin-surface="teams"');
-    expect(teamsHtml).toContain("ปิดใช้งานทีม");
+    expect(teamsHtml).toContain('aria-label="จัดการทีม ');
     expect(teamsHtml).toContain("ปิดใช้งานแล้ว (1)");
   });
 

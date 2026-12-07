@@ -11,6 +11,7 @@ import {
 } from "react";
 import {
   createUserAction,
+  deleteUserPermanentlyAction,
   grantManualAccess,
   revokeManualAccess,
   revokeUserSessionsAction,
@@ -19,6 +20,7 @@ import {
   type AdminActionState,
 } from "@/app/(platform)/admin/actions";
 import { AdminActionForm } from "@/components/admin-action-form";
+import { AdminPermanentDelete } from "@/components/admin-permanent-delete";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { diffFields, type AdminFieldDiff } from "@/lib/admin-form-diff";
@@ -80,6 +82,7 @@ export type AdminUserListProps = {
   effectiveAccessErrorsByUser: Record<string, string | undefined>;
   platformAdminUserIds: string[];
   sessions: { userId: string; count: number }[];
+  auditActorCountByUser: Record<string, number>;
   canManageUsers: boolean;
 };
 const initial: AdminActionState = { ok: false, message: "" };
@@ -438,11 +441,13 @@ function Drawer({
   p,
   open,
   setOpen,
+  deletion,
 }: {
   user: AdminUser;
   p: AdminUserListProps;
   open: boolean;
   setOpen: (v: boolean) => void;
+  deletion: { action: (data: FormData) => void; state: AdminActionState; pending: boolean };
 }) {
   const {
       positions,
@@ -474,7 +479,7 @@ function Drawer({
   const [name, setName] = useState(user.displayName ?? ""),
     [email, setEmail] = useState(user.email),
     [employee, setEmployee] = useState(user.employeeCode ?? ""),
-    [status, setStatus] = useState(user.status),
+    [draftStatus, setStatus] = useState<string | null>(null),
     [positionId, setPosition] = useState(user.positionId ?? ""),
     [teamId, setTeam] = useState(user.teamId ?? ""),
     [scope, setScope] = useState(initialScope),
@@ -495,6 +500,8 @@ function Drawer({
     [pendingModuleRevokes, setPendingModuleRevokes] = useState<
       Record<string, string[]>
     >({});
+  const status = draftStatus ?? user.status;
+  const [statusState, setUserStatus, changingStatus] = useActionState(setUserStatusAction, initial);
   const [state, save, saving] = useActionState(updateUserAccessAction, initial),
     [transitioning, startTransition] = useTransition(),
     [revokeState, revoke, revoking] = useActionState(
@@ -672,7 +679,7 @@ function Drawer({
     setName(user.displayName ?? "");
     setEmail(user.email);
     setEmployee(user.employeeCode ?? "");
-    setStatus(user.status);
+    setStatus(null);
     setPosition(user.positionId ?? "");
     setTeam(user.teamId ?? "");
     setScope(initialScope);
@@ -813,10 +820,10 @@ function Drawer({
         beforeClose={() =>
           !dirty || window.confirm("ข้อมูลยังไม่บันทึก ต้องการละทิ้งหรือไม่")
         }
-        busy={saving || transitioning}
+        busy={saving || transitioning || changingStatus || deletion.pending}
         title={user.displayName ?? user.email}
         description={`${user.email} · ${user.employeeCode ?? "ไม่ระบุรหัสพนักงาน"}`}
-        className="admin-user-drawer"
+        className="admin-user-drawer admin-manage-drawer"
       >
         <div className="admin-user-drawer-status">
           <span
@@ -860,8 +867,13 @@ function Drawer({
             บัญชีและเซสชัน
           </button>
         </div>
+        <div className="admin-drawer-scroll" {...{
+          onCancel: (event: React.SyntheticEvent) => event.stopPropagation(),
+          onClose: (event: React.SyntheticEvent) => event.stopPropagation(),
+        }}>
         <form
           ref={form}
+          id={`admin-user-edit-${user.id}`}
           className="admin-user-drawer-form"
           onSubmit={(e) => {
             e.preventDefault();
@@ -1231,7 +1243,33 @@ function Drawer({
             <Result state={revokeState} />
           </section>
           <Result state={state} />
-          <footer className="admin-user-drawer-footer">
+        </form>
+        {open && p.canManageUsers && tab === "security" && (
+          <section className="admin-drawer-section">
+            <h3>จัดการสถานะบัญชี</h3>
+            <AdminActionForm action={setUserStatus} confirmation={user.status === "active" ? {
+              title: "ปิดใช้งานบัญชี",
+              consequence: `บัญชี ${user.email} จะเข้าใช้งานไม่ได้และทุกเซสชันจะถูกยกเลิก`,
+              label: "ปิดใช้งานบัญชี",
+            } : undefined}>
+              <input type="hidden" name="userId" value={user.id} />
+              <input type="hidden" name="status" value={user.status === "active" ? "inactive" : "active"} />
+              <Button type="submit" variant="secondary" disabled={changingStatus}>
+                {user.status === "active" ? "ปิดใช้งานบัญชี" : "เปิดใช้งานอีกครั้ง"}
+              </Button>
+            </AdminActionForm>
+            <Result state={statusState} />
+          </section>
+        )}
+        {open && p.canManageUsers && (
+          <AdminPermanentDelete action={deletion.action} pending={deletion.pending} field="userId" targetId={user.id}
+            confirmValue={user.email} title="ลบบัญชีถาวร"
+            consequence={`บัญชี ${user.email} จะถูกลบและกู้คืนไม่ได้ ประวัติ audit ${p.auditActorCountByUser[user.id] ?? 0} รายการจะไม่ระบุชื่อผู้ทำ หากมีประวัติงานอ้างอิง ระบบจะไม่ลบและแนะนำให้ปิดใช้งานแทน`}>
+            <Result state={deletion.state} />
+          </AdminPermanentDelete>
+        )}
+        </div>
+          <footer className="admin-user-drawer-footer admin-drawer-footer">
             <span>
               {dirty ? "มีการเปลี่ยนแปลงที่ยังไม่บันทึก" : "ยังไม่มีการเปลี่ยนแปลง"}
             </span>
@@ -1246,6 +1284,7 @@ function Drawer({
               </Button>
               <Button
                 type="submit"
+                form={`admin-user-edit-${user.id}`}
                 variant="primary"
                 disabled={
                   !dirty ||
@@ -1258,7 +1297,6 @@ function Drawer({
               </Button>
             </div>
           </footer>
-        </form>
       </Dialog>
       <Review
         open={review}
@@ -1341,8 +1379,12 @@ export function AdminUserList(p: AdminUserListProps) {
     params.delete("userId");
     window.history.replaceState(null, "", `${pathname}${params.size ? `?${params}` : ""}`);
   };
-  const [createState, createUser, creating] = useActionState(createUserAction, initial),
-    [statusState, setUserStatus, changingStatus] = useActionState(setUserStatusAction, initial);
+  const [createState, createUser, creating] = useActionState(createUserAction, initial);
+  const [permanentDeleteState, deleteUserPermanently, deletingUser] = useActionState<AdminActionState & { targetId?: FormDataEntryValue | null }, FormData>(
+    async (previous, data) => ({
+      ...await deleteUserPermanentlyAction(previous, data), targetId: data.get("userId"),
+    }), initial,
+  );
   const visible = useMemo(
       () => filterAdminUsers(p.users, p.teams, query, status),
       [p.users, p.teams, query, status],
@@ -1382,31 +1424,31 @@ export function AdminUserList(p: AdminUserListProps) {
         </div>
         {visible.length ? (
           <div
-            className="admin-table-wrap"
+            className="admin-table-wrap admin-compact-table-wrap"
             role="region"
             aria-label="รายชื่อผู้ใช้"
-            tabIndex={0}
           >
-            <table>
+            <table className="admin-compact-table">
+              <colgroup><col /><col /><col /><col /></colgroup>
               <thead>
                 <tr>
-                  <th>ผู้ใช้</th>
-                  <th>ชุดงาน / ทีมหลัก</th>
-                  <th>สถานะ</th>
-                  <th>จัดการ</th>
+                  <th scope="col">ผู้ใช้</th>
+                  <th scope="col">ชุดงาน / ทีมหลัก</th>
+                  <th scope="col">สถานะ</th>
+                  <th scope="col">จัดการ</th>
                 </tr>
               </thead>
               <tbody>
                 {visible.map((u) => (
                   <tr key={u.id}>
                     <td>
-                      <strong>{u.displayName ?? "ไม่ระบุชื่อ"}</strong>
-                      <small>{u.email}</small>
-                      <small>{u.employeeCode ?? "—"}</small>
+                      <strong className="admin-table-text" title={u.displayName ?? undefined}>{u.displayName ?? "ไม่ระบุชื่อ"}</strong>
+                      <small className="admin-table-text" title={u.email}>{u.email}</small>
+                      <small className="admin-table-text" title={u.employeeCode ?? undefined}>{u.employeeCode ?? "—"}</small>
                     </td>
                     <td>
-                      <strong>{u.positionName ?? "ยังไม่กำหนด"}</strong>
-                      <small>
+                      <strong className="admin-table-text" title={u.positionName ?? undefined}>{u.positionName ?? "ยังไม่กำหนด"}</strong>
+                      <small className="admin-table-text" title={p.teams.find((t) => t.id === u.teamId)?.name}>
                         {p.teams.find((t) => t.id === u.teamId)?.name ??
                           "ไม่กำหนดทีม"}
                       </small>
@@ -1420,9 +1462,11 @@ export function AdminUserList(p: AdminUserListProps) {
                     </td>
                     <td>
                       {p.canManageUsers ? (
-                        <div className="admin-user-row-actions"><Button
+                        <Button
                           type="button"
                           variant="secondary"
+                          aria-label={`จัดการสิทธิ์ ${u.displayName ?? u.email}`}
+                          aria-haspopup="dialog"
                           onClick={() => {
                             setSelected(u.id);
                             const params = new URLSearchParams(searchKey);
@@ -1431,8 +1475,8 @@ export function AdminUserList(p: AdminUserListProps) {
                             setOpen(true);
                           }}
                         >
-                          จัดการสิทธิ์ {u.displayName ?? u.email}
-                        </Button><AdminActionForm action={setUserStatus} confirmation={u.status === "active" ? { title: "ปิดใช้งานบัญชี", consequence: `บัญชี ${u.email} จะเข้าใช้งานไม่ได้และทุกเซสชันจะถูกยกเลิก`, label: "ปิดใช้งานบัญชี" } : undefined}><input type="hidden" name="userId" value={u.id} /><input type="hidden" name="status" value={u.status === "active" ? "inactive" : "active"} /><Button type="submit" variant={u.status === "active" ? "danger" : "secondary"} disabled={changingStatus}>{u.status === "active" ? "ปิดใช้งานบัญชี" : "เปิดใช้งานอีกครั้ง"}</Button></AdminActionForm></div>
+                          จัดการ
+                        </Button>
                       ) : (
                         "ดูข้อมูลเท่านั้น"
                       )}
@@ -1457,7 +1501,7 @@ export function AdminUserList(p: AdminUserListProps) {
             </Button>
           </div>
         )}
-        <Result state={statusState} />
+        {(!open || !user) && <Result state={permanentDeleteState} />}
         <footer className="admin-user-list-footer">
           <span>
             แสดง {visible.length} จาก {p.users.length} บัญชี
@@ -1466,7 +1510,8 @@ export function AdminUserList(p: AdminUserListProps) {
         </footer>
       </section>
       {user && (
-        <Drawer key={user.id} user={user} p={p} open={open} setOpen={(next) => { if (!next) closeUser(); else setOpen(true); }} />
+        <Drawer key={user.id} user={user} p={p} open={open} setOpen={(next) => { if (!next) closeUser(); else setOpen(true); }}
+          deletion={{ action: deleteUserPermanently, state: permanentDeleteState.targetId === user.id ? permanentDeleteState : initial, pending: deletingUser }} />
       )}
     </div>
   );

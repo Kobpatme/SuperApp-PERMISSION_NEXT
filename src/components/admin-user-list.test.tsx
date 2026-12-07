@@ -11,16 +11,19 @@ const actionMocks = vi.hoisted(() => ({
   updateUserAccessAction: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: false, message: "บันทึกผู้ใช้ไม่สำเร็จ" })),
   grantManualAccess: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "บันทึกแล้ว" })),
   revokeManualAccess: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "บันทึกแล้ว" })),
+  setUserStatus: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: true, message: "เปลี่ยนสถานะแล้ว" })),
+  deleteUser: vi.fn(async (_state: unknown, _data: FormData) => ({ ok: false, message: "มีข้อมูลอ้างอิง" })),
 }));
 
 vi.mock("server-only", () => ({}));
 vi.mock("@/app/(platform)/admin/actions", () => ({
   createUserAction: () => null,
+  deleteUserPermanentlyAction: actionMocks.deleteUser,
   grantManualAccess: actionMocks.grantManualAccess,
   resetPasswordAction: () => null,
   revokeManualAccess: actionMocks.revokeManualAccess,
   revokeUserSessionsAction: () => null,
-  setUserStatusAction: () => null,
+  setUserStatusAction: actionMocks.setUserStatus,
   unlockUserLockoutAction: () => null,
   updateUserAccessAction: actionMocks.updateUserAccessAction,
 }));
@@ -69,10 +72,24 @@ const base: AdminUserListProps = {
   effectiveAccessErrorsByUser: {},
   platformAdminUserIds: ["u1"],
   sessions: [{ userId: "u1", count: 2 }, { userId: "u2", count: 1 }],
+  auditActorCountByUser: { u1: 4, u2: 0 },
   canManageUsers: true,
 };
 
 describe("user-centric admin", () => {
+  it("keeps exactly one named manage button and no forms in each user row", () => {
+    const host = document.createElement("div");
+    host.innerHTML = renderToStaticMarkup(<AdminUserList {...base} selectedUserId={undefined} />);
+    const rows = [...host.querySelectorAll(".admin-table-wrap > table > tbody > tr")];
+    expect(rows).toHaveLength(2);
+    for (const [index, row] of rows.entries()) {
+      expect(row.querySelector("input, form")).toBeNull();
+      const buttons = row.querySelectorAll("button");
+      expect(buttons).toHaveLength(1);
+      expect(buttons[0].textContent).toBe("จัดการ");
+      expect(buttons[0].getAttribute("aria-label")).toBe(`จัดการสิทธิ์ ${base.users[index].displayName}`);
+    }
+  });
   it("renders the searchable user list with a status filter", () => {
     const html = renderToStaticMarkup(<AdminUserList {...base} />);
     expect(html).toContain("ค้นหาผู้ใช้");
@@ -80,9 +97,70 @@ describe("user-centric admin", () => {
     expect(html).toContain('value="inactive"');
     expect(html).toContain("จัดการสิทธิ์");
     expect(html).toContain("เพิ่มผู้ใช้");
-    expect(html).toContain("ปิดใช้งานบัญชี");
-    expect(html).toContain("เปิดใช้งานอีกครั้ง");
+    expect(html).toContain("ลบถาวร");
+    expect(html).toContain("ประวัติ audit 0 รายการจะไม่ระบุชื่อผู้ทำ");
+    expect(html).toContain('name="confirmEmail"');
+    expect(html).toContain('name="reason"');
     expect(html).toContain('href="/admin"');
+  });
+
+  it.each([["ผู้ดูแล", "u1", "inactive", "ปิดใช้งานบัญชี"], ["พนักงาน", "u2", "active", "เปิดใช้งานอีกครั้ง"]])(
+    "submits the unchanged account status action for %s from the security tab", async (name, id, status, buttonLabel) => {
+      actionMocks.setUserStatus.mockClear();
+      const host = document.body.appendChild(document.createElement("div"));
+      const root = createRoot(host);
+      try {
+        await act(async () => root.render(<AdminUserList {...base} selectedUserId={undefined} />));
+        await act(async () => host.querySelector<HTMLButtonElement>(`button[aria-label="จัดการสิทธิ์ ${name}"]`)!.click());
+        const drawer = host.querySelector<HTMLDialogElement>(".admin-user-drawer[open]")!;
+        await act(async () => drawer.querySelector<HTMLButtonElement>('[data-tab="security"]')!.click());
+        const statusForm = drawer.querySelector<HTMLFormElement>(".admin-drawer-section form")!;
+        expect(statusForm.querySelector('button[type="submit"]')?.textContent).toBe(buttonLabel);
+        await act(async () => statusForm.requestSubmit());
+        if (status === "inactive") {
+          expect(actionMocks.setUserStatus).not.toHaveBeenCalled();
+          const confirm = drawer.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-danger')!;
+          await act(async () => confirm.click());
+        }
+        expect(actionMocks.setUserStatus).toHaveBeenCalledTimes(1);
+        expect(Object.fromEntries(actionMocks.setUserStatus.mock.calls[0][1])).toEqual({ userId: id, status });
+      } finally {
+        act(() => root.unmount());
+        host.remove();
+      }
+    },
+  );
+
+  it("keeps deletion isolated in the drawer with audit impact, review, and confirmation", async () => {
+    actionMocks.deleteUser.mockClear();
+    const host = document.body.appendChild(document.createElement("div"));
+    const root = createRoot(host);
+    try {
+      await act(async () => root.render(<AdminUserList {...base} selectedUserId="u1" />));
+      const drawer = host.querySelector<HTMLDialogElement>(".admin-user-drawer[open]")!;
+      const danger = drawer.querySelector<HTMLElement>(".admin-drawer-danger")!;
+      expect(danger.textContent).toContain("ประวัติ audit 4 รายการจะไม่ระบุชื่อผู้ทำ");
+      const form = danger.querySelector("form")!;
+      const email = form.querySelector<HTMLInputElement>('[name="confirmEmail"]')!;
+      const reason = form.querySelector<HTMLInputElement>('[name="reason"]')!;
+      expect(email.required).toBe(true);
+      expect(reason.required).toBe(true);
+      await act(async () => form.requestSubmit());
+      expect(danger.querySelector("dialog[open]")).toBeNull();
+      email.value = "admin@example.invalid";
+      reason.value = "ทดสอบโดยไม่แก้ข้อมูลจริง";
+      await act(async () => form.requestSubmit());
+      await act(async () => danger.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-primary')!.click());
+      expect(actionMocks.deleteUser).not.toHaveBeenCalled();
+      await act(async () => danger.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-danger')!.click());
+      expect(actionMocks.deleteUser).toHaveBeenCalledTimes(1);
+      expect(Object.fromEntries(actionMocks.deleteUser.mock.calls[0][1])).toEqual({ userId: "u1", confirmEmail: email.value, reason: reason.value });
+      expect(danger.querySelector('[role="alert"]')?.textContent).toBe("มีข้อมูลอ้างอิง");
+      expect(drawer.open).toBe(true);
+    } finally {
+      act(() => root.unmount());
+      host.remove();
+    }
   });
 
   it("searches name, email, employee id, position, and team and filters by status", () => {
@@ -97,7 +175,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const editButtons = [...host.querySelectorAll<HTMLButtonElement>("button")].filter((button) => button.textContent?.includes("จัดการสิทธิ์"));
+    const editButtons = [...host.querySelectorAll<HTMLButtonElement>("button")].filter((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์"));
     expect(editButtons).toHaveLength(2);
     await act(async () => editButtons[1].click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog[open]");
@@ -124,7 +202,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const building = host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')!;
     const work = host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="work"]')!;
@@ -156,7 +234,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog.ui-dialog.admin-user-drawer[open]")!;
     const name = drawer.querySelector<HTMLInputElement>('input[name="displayName"]')!;
@@ -188,7 +266,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="work"]')?.click());
@@ -228,7 +306,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const choices = [...host.querySelectorAll<HTMLInputElement>('input[name="positionChoice"]')];
     expect(choices.map((choice) => choice.parentElement?.querySelector("strong")?.textContent)).toEqual(["Staff", "Section", "Manager", "กำหนดเอง"]);
@@ -257,7 +335,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>(`input[name="positionChoice"][value="${choice}"]`)?.click());
     expect(host.querySelector<HTMLInputElement>('input[name="positionId"]')?.value).toBe(positionId);
@@ -278,7 +356,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     expect(host.querySelector("dialog[open]")?.textContent).toContain("ตำแหน่งปัจจุบัน: เจ้าหน้าที่");
     await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="custom"]')?.click());
@@ -309,7 +387,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ ผู้ดูแล"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ ผู้ดูแล"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="custom"]')?.click());
 
@@ -339,7 +417,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ ผู้ดูแล"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ ผู้ดูแล"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="custom"]')?.click());
     const custom = host.querySelector<HTMLSelectElement>('select[aria-label="ตำแหน่งกำหนดเองหรือเดิม"]')!;
@@ -375,7 +453,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="positionChoice"][value="section"]')?.click());
     const dialog = host.querySelector<HTMLDialogElement>("dialog[open]")!;
@@ -394,7 +472,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const name = host.querySelector<HTMLInputElement>('dialog[open] input[name="displayName"]');
     await act(async () => { if (name) { const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set; setter?.call(name, "พนักงานแก้ไข"); name.dispatchEvent(new Event("input", { bubbles: true })); } });
@@ -417,7 +495,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const securityTab = [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
       .find((button) => button.textContent === "บัญชีและเซสชัน");
@@ -459,7 +537,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const tabs = [...host.querySelectorAll<HTMLButtonElement>('.admin-user-tabs [role="tab"]')];
     expect(tabs.map((tab) => tab.tabIndex)).toEqual([0, -1]);
@@ -488,7 +566,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
     const advanced = [...drawer.querySelectorAll<HTMLDetailsElement>("details")].find((item) => item.textContent?.includes("ขั้นสูง · บทบาทและรหัสสิทธิ์"));
@@ -507,7 +585,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ ผู้ดูแล"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ ผู้ดูแล"));
     await act(async () => edit?.click());
     expect(host.querySelector("dialog[open]")?.textContent).toContain("เข้าถึงทุกโมดูลตามนโยบายระบบ");
     expect(host.querySelector("dialog[open]")?.textContent).not.toContain("บัญชีนี้ยังไม่มีสิทธิ์ที่มีผลในขณะนี้");
@@ -521,7 +599,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     expect(host.querySelector("dialog[open]")?.textContent).toContain("โหลดสิทธิ์ที่มีผลจริงไม่สำเร็จ");
     expect(host.querySelector("dialog[open]")?.textContent).toContain("req-123");
@@ -568,7 +646,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')?.click());
     await act(async () => [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก")?.click());
@@ -601,7 +679,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...props} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
     await act(async () => {
@@ -620,7 +698,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     const drawer = host.querySelector<HTMLDialogElement>("dialog[open]")!;
     await act(async () => {
@@ -643,7 +721,7 @@ describe("user-centric admin", () => {
     document.body.append(host);
     const root = createRoot(host);
     await act(async () => root.render(<AdminUserList {...base} />));
-    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent?.includes("จัดการสิทธิ์ พนักงาน"));
+    const edit = [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.getAttribute("aria-label")?.includes("จัดการสิทธิ์ พนักงาน"));
     await act(async () => edit?.click());
     await act(async () => host.querySelector<HTMLInputElement>('input[name="moduleAccess"][value="buildings"]')?.click());
     await act(async () => [...host.querySelectorAll<HTMLButtonElement>("button")].find((button) => button.textContent === "ทบทวนก่อนบันทึก")?.click());
