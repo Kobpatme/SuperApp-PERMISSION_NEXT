@@ -6,6 +6,7 @@ export type PermanentDeleteResult = { blockers: DeletionReference[]; auditActorR
 
 async function prepare(tx: DatabaseTransaction, actorId: string, id: string, lockSeed: 0 | 1) {
   await tx.execute(sql`select set_config('app.user_id', ${actorId}, true)`);
+  if (lockSeed === 0) await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended('permanent-delete:platform-admin', 1))`);
   await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${id}, ${lockSeed}))`);
 }
 

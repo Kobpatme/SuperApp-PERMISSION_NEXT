@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getTableName, type SQL, type Table } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
+import { attributionReferences } from "@/lib/deletion-reference-guard";
 
 /**
  * Action-level tests for the Core administration guards.
@@ -91,6 +92,10 @@ class QueryBuilder implements PromiseLike<Row[]> {
     const query = this.kind === "execute" ? sqlQuery(this.statement) : undefined;
     mocks.events.push({ kind: this.kind, table: this.table, sql: query?.sql, params: query?.params });
     if (this.kind === "execute" && query?.sql.includes("count(distinct ura.user_id)")) return mocks.executeResults;
+    if (this.kind === "execute" && query?.sql.includes("permanent_delete_attribution_references")) {
+      const parent = String(query.params?.[0]);
+      return (attributionReferences[parent as keyof typeof attributionReferences] ?? []).map(({ table, column }) => ({ table_name: table, column_name: column, count: 0 }));
+    }
     if (this.kind === "execute" && query?.sql.includes("has_table_privilege")) return [{ allowed: mocks.tablePrivilegeAllowed }];
     return this.kind === "insert" ? mocks.returning : [];
   }
@@ -1212,7 +1217,7 @@ describe("permanent deletion guards", () => {
     expect(mocks.writes.some((write) => write.kind === "delete" && write.table === "profiles")).toBe(true);
   });
 
-  it("fails closed and records a rejected audit when attribution references cannot be read", async () => {
+  it("no longer depends on application SELECT grants for attribution references", async () => {
     const { deleteUserPermanentlyAction } = await import("./actions");
     mocks.access = actorAccess({ grants: [grant("core.user.manage", "ALL")], isPlatformAdmin: true });
     install([
@@ -1224,9 +1229,9 @@ describe("permanent deletion guards", () => {
     const result = await deleteUserPermanentlyAction({ ok: false, message: "" }, form({ userId: TARGET_ID,
       confirmEmail: "target@example.test", reason: "ลบบัญชีตามคำขอและสิ้นสุดสัญญาจ้าง" }));
 
-    expect(result).toEqual({ ok: false, message: "ยังตรวจสอบรายการอ้างอิงได้ไม่ครบ จึงลบถาวรไม่ได้ กรุณาใช้ ‘ปิดใช้งาน’ แทน" });
-    expect(mocks.writes.filter((write) => write.kind === "delete")).toHaveLength(0);
-    expect(rejectedAudits("user.delete.permanent")[0].metadata).toMatchObject({ reasonCode: "DELETE_REFERENCE_CHECK_UNAVAILABLE" });
+    expect(result.ok).toBe(true);
+    expect(mocks.writes.some((write) => write.kind === "delete" && write.table === "profiles")).toBe(true);
+    expect(rejectedAudits("user.delete.permanent")).toHaveLength(0);
   });
 
   it("audits and deletes a clean user after catalog checks pass", async () => {

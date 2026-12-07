@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDeletionBlockers, getDeletionBlockingReferences } from "@/lib/deletion-reference-guard";
+import { formatDeletionBlockers, getDeletionBlockingReferences, attributionReferences } from "@/lib/deletion-reference-guard";
 import type { DatabaseTransaction } from "@/db";
 
 describe("getDeletionBlockingReferences attribution references", () => {
@@ -8,7 +8,9 @@ describe("getDeletionBlockingReferences attribution references", () => {
       execute: async (query: { queryChunks?: unknown[] }) => {
         const text = JSON.stringify(query);
         if (text.includes("permanent_delete_blockers")) return [];
-        if (text.includes("has_table_privilege")) return [{ allowed: true }];
+        if (text.includes("permanent_delete_attribution_references")) {
+          return Object.values(attributionReferences).flat().map(({ table, column }) => ({ table_name: table, column_name: column, count: 3 }));
+        }
         return [{ count: 3 }];
       },
     } as unknown as DatabaseTransaction;

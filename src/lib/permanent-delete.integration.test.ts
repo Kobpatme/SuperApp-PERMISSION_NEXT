@@ -3,10 +3,10 @@ import { parse } from "dotenv";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import * as schema from "@/db/schema";
-import { deleteUserPermanentlyInTransaction } from "@/lib/permanent-delete";
-import { formatDeletionBlockers, getDeletionBlockingReferences } from "@/lib/deletion-reference-guard";
+import { deletePositionOrTeamPermanentlyInTransaction, deleteUserPermanentlyInTransaction } from "@/lib/permanent-delete";
+import { formatDeletionBlockers, getDeletionBlockingReferences, attributionReferences } from "@/lib/deletion-reference-guard";
 
 const databaseName = "permission_next_admin_delete_test";
 const ids = Object.fromEntries(["actor", "target", "bookingOwner", "member", "held", "role", "team", "cleanTeam", "position", "cleanPosition", "car", "booking"].map((key) => [key, crypto.randomUUID()])) as Record<string, string>;
@@ -32,6 +32,8 @@ describe.skipIf(process.env.PERMANENT_DELETE_INTEGRATION !== "1")("permanent-del
     await admin`insert into public.profiles(id,email,display_name) values
       (${ids.actor},${`${ids.actor}@admin-delete.test`},'Fixture actor'),(${ids.target},${`${ids.target}@admin-delete.test`},'Clean target'),
       (${ids.bookingOwner},${`${ids.bookingOwner}@admin-delete.test`},'Booking owner'),(${ids.member},${`${ids.member}@admin-delete.test`},'Team member'),(${ids.held},${`${ids.held}@admin-delete.test`},'Inactive holder')`;
+    await admin`insert into public.local_credentials(user_id,password_hash,must_change_password) values (${ids.actor},'fixture-not-a-credential',false)`;
+    await admin`insert into public.user_role_assignments(user_id,role_id) select ${ids.actor},id from public.roles where code='platform_admin'`;
     await admin`insert into public.teams(id,code,name) values (${ids.team},${`team-${ids.team}`},'Blocked team'),(${ids.cleanTeam},${`team-${ids.cleanTeam}`},'Clean team')`;
     await admin`insert into public.positions(id,code,name,role_id) values (${ids.position},${`position-${ids.position}`},'Held position',${ids.role}),(${ids.cleanPosition},${`position-${ids.cleanPosition}`},'Clean position',${ids.role})`;
     await admin`update public.profiles set position_id=${ids.position},status='inactive' where id=${ids.held}`;
@@ -92,6 +94,97 @@ describe.skipIf(process.env.PERMANENT_DELETE_INTEGRATION !== "1")("permanent-del
     expect(booking).toHaveLength(1);
     expect(booking[0].user_id).toBe(ids.bookingOwner);
     process.stdout.write(`PASS Car-booking blocker: ${message}; booking retained after read-only rollback check\n`);
+  });
+
+  it("keeps the last-platform-admin check behind one system-wide transaction lock", () => {
+    const source = readFileSync("src/lib/permanent-delete.ts", "utf8");
+    const systemLock = source.indexOf("hashtextextended('permanent-delete:platform-admin', 1)");
+    const protectedCheck = source.indexOf("await input.assertNotLastPlatformAdmin(tx)");
+    expect(systemLock).toBeGreaterThanOrEqual(0);
+    expect(protectedCheck).toBeGreaterThan(systemLock);
+    process.stdout.write("PASS F1 query contract: system-wide advisory xact lock precedes last-admin count; not a concurrent stress test\n");
+  });
+
+  it("matches every attribution table/column to the live disposable schema", async () => {
+    const pairs: { table: string; column: string }[] = (Object.values(attributionReferences) as readonly (readonly { table: string; column: string }[])[]).flat();
+    const columns = await admin`select table_name,column_name from information_schema.columns where table_schema='public'`;
+    const available = new Set(columns.map(({ table_name, column_name }) => `${table_name}.${column_name}`));
+    expect(pairs.filter(({ table, column }) => !available.has(`${table}.${column}`))).toEqual([]);
+  });
+
+  it("deletes an unreferenced team and blocks a referenced team with its exact reference", async () => {
+    const blockers = await appDb.transaction(async (tx) => {
+      await tx.execute(sql`select set_config('app.user_id', ${ids.actor}, true)`);
+      const references = await getDeletionBlockingReferences(tx, "teams", ids.cleanTeam);
+      expect(references).toEqual([]);
+      return references;
+    });
+    expect(blockers).toEqual([]);
+    const clean = await app.begin(async (tx) => tx`delete from public.teams where id=${ids.cleanTeam} returning id`);
+    expect(clean).toHaveLength(1);
+    process.stdout.write(`EVIDENCE F2: permission_core_app DELETE affected rows=${clean.length}; policy core_service_delete via permission_core_runtime membership\n`);
+    const referenced = await appDb.transaction(async (tx) => {
+      await tx.execute(sql`select set_config('app.user_id', ${ids.actor}, true)`);
+      return getDeletionBlockingReferences(tx, "teams", ids.team);
+    });
+    expect(formatDeletionBlockers(referenced)).toContain("user_teams.team_id 1 รายการ");
+    expect(formatDeletionBlockers(referenced)).not.toContain("guarantee_deposits.team_id");
+    let deletedReferencedTeam = false;
+    await expect(appDb.transaction((tx) => deletePositionOrTeamPermanentlyInTransaction({
+      tx, actorId: ids.actor, id: ids.team, entity: "team",
+      assertContainment: async () => {},
+      deleteTarget: async () => { deletedReferencedTeam = true; },
+    }))).rejects.toThrow("DELETE_REFERENCES_BLOCKED");
+    expect(deletedReferencedTeam).toBe(false);
+    process.stdout.write("PASS D1: clean team DELETE affected rows=1; referenced team blocked by user_teams.team_id; no 42703\n");
+  });
+
+  it("sees profile references to a position despite the deleting actor's RLS identity", async () => {
+    const isAdmin = await appDb.transaction(async (tx) => {
+      await tx.execute(sql`select set_config('app.user_id', ${ids.actor}, true)`);
+      const result = await tx.execute(sql`select public.is_platform_admin() as is_admin`);
+      return (result as unknown as { is_admin: boolean }[])[0]?.is_admin;
+    });
+    expect(isAdmin).toBe(true);
+    let deleted = false;
+    await expect(appDb.transaction((tx) => deletePositionOrTeamPermanentlyInTransaction({
+      tx, actorId: ids.actor, id: ids.position, entity: "position",
+      assertContainment: async () => {},
+      deleteTarget: async () => { deleted = true; },
+    }))).rejects.toThrow("DELETE_REFERENCES_BLOCKED");
+    expect(deleted).toBe(false);
+    const blockers = await appDb.transaction(async (tx) => {
+      await tx.execute(sql`select set_config('app.user_id', ${ids.actor}, true)`);
+      return getDeletionBlockingReferences(tx, "positions", ids.position);
+    });
+    expect(blockers).toContainEqual({ table: "profiles", column: "position_id", count: 1 });
+    expect(formatDeletionBlockers(blockers)).toContain("profiles.position_id 1 รายการ");
+    process.stdout.write("PASS D2/F3: non-owner actor sees profile position reference through SECURITY DEFINER count\n");
+  });
+
+  it("does not need the app role's SELECT grant on attribution tables", async () => {
+    await admin`revoke select on public.guarantee_cases from permission_core_runtime`;
+    try {
+      const privilege = await app`select has_table_privilege(current_user,'public.guarantee_cases','SELECT') as allowed`;
+      expect(privilege[0].allowed).toBe(false);
+      const result = await appDb.transaction((tx) => deletePositionOrTeamPermanentlyInTransaction({
+        tx, actorId: ids.actor, id: ids.cleanPosition, entity: "position",
+        assertContainment: async () => {},
+        deleteTarget: async (transaction) => { await transaction.delete(schema.positions).where(eq(schema.positions.id, ids.cleanPosition)); },
+      }));
+      expect(result.blockers).toEqual([]);
+      process.stdout.write("PASS F3 no-SELECT: app role lacks SELECT on public.guarantee_cases; clean position delete still passed via definer counts\n");
+    } finally {
+      await admin`grant select on public.guarantee_cases to permission_core_runtime`;
+    }
+  });
+
+  it("proves permission_core_app can delete through the live core_service_delete policy", async () => {
+    const proof = await admin`select policyname,roles::text,cmd,qual from pg_policies where schemaname='public' and tablename='teams' and policyname='core_service_delete'`;
+    const membership = await admin`select pg_has_role('permission_core_app','permission_core_runtime','member') as member`;
+    expect(proof).toHaveLength(1);
+    expect(membership[0].member).toBe(true);
+    process.stdout.write(`EVIDENCE F2 policy=${JSON.stringify(proof[0])} membership=${membership[0].member} app_role=permission_core_app\n`);
   });
 
   it("retains existing blocker and privilege assertions", async () => {
