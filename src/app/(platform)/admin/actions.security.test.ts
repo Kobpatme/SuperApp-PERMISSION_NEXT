@@ -1247,7 +1247,7 @@ describe("permanent deletion guards", () => {
     expect(mocks.writes.some((write) => write.kind === "delete" && write.table === "profiles")).toBe(true);
     expect(mocks.audits).toHaveLength(1);
     expect(mocks.audits[0]).toMatchObject({ action: "user.delete.permanent", entityId: TARGET_ID,
-      before: { email: "target@example.test", displayName: "Target" }, metadata: { references: [], auditActorReferences: 0 } });
+      before: { id: TARGET_ID, email: "t***@example.test", displayName: "***" }, metadata: { references: [], auditActorReferences: 0 } });
   });
 });
 

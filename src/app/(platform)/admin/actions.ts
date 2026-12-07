@@ -13,6 +13,7 @@ import { getIdentityAccessContext } from "@/lib/access";
 import { isAuthorized } from "@/lib/authorization";
 import { dataScopeTypes, type DataScopeType } from "@/lib/authorization";
 import { runMaterialChange } from "@/lib/material-change";
+import { maskPiiForAudit } from "@/lib/mask-pii-for-audit";
 import { countAuditActorReferences, formatDeletionBlockers, getDeletionBlockingReferences, isForeignKeyViolation } from "@/lib/deletion-reference-guard";
 import { deletePositionOrTeamPermanentlyInTransaction, deleteUserPermanentlyInTransaction } from "@/lib/permanent-delete";
 import { validatePassword } from "@/lib/password-policy";
@@ -1338,7 +1339,7 @@ export async function deleteUserPermanentlyAction(_state: AdminActionState, form
   const auditMetadata: Record<string, unknown> = { privilegedReason, references: [], auditActorReferences: 0 };
   try {
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action, entityType: "profile", entityId: userId,
-      requestId: crypto.randomUUID(), before, metadata: auditMetadata } }, async (tx) => {
+      requestId: crypto.randomUUID(), before: maskPiiForAudit(before), metadata: auditMetadata } }, async (tx) => {
       const result = await deleteUserPermanentlyInTransaction({ tx, actorId: access.userId, userId,
         assertContainment: async (transaction) => {
           const targetPrivileges = await loadAssignmentPrivileges(userId, transaction);
@@ -1383,7 +1384,7 @@ export async function deleteUserPermanentlyAction(_state: AdminActionState, form
     throw error;
   }
   revalidatePath("/admin");
-  return { ok: true, message: `ลบบัญชี ${before.email} ถาวรแล้ว; ประวัติ audit ${auditActorReferences} รายการจะไม่ระบุชื่อผู้ทำอีก` };
+  return { ok: true, message: `ลบบัญชีถาวรแล้ว; ประวัติ audit ${auditActorReferences} รายการจะไม่ระบุชื่อผู้ทำอีก` };
 }
 
 export async function deletePositionPermanentlyAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
@@ -1426,7 +1427,7 @@ async function deleteSimpleAdminEntity(access: AdminAccess, form: FormData, fiel
   const auditMetadata: Record<string, unknown> = { reason, references: [] };
   try {
     await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action, entityType: entity, entityId: id,
-      requestId: crypto.randomUUID(), before, metadata: auditMetadata } }, async (tx) => {
+      requestId: crypto.randomUUID(), before: maskPiiForAudit(before), metadata: auditMetadata } }, async (tx) => {
       const result = await deletePositionOrTeamPermanentlyInTransaction({ tx, actorId: access.userId, id, entity,
         assertContainment: async (transaction) => {
           let denial: { code: string; message: string } | null = null;
@@ -1478,7 +1479,7 @@ async function deleteSimpleAdminEntity(access: AdminAccess, form: FormData, fiel
     throw error;
   }
   revalidatePath("/admin");
-  return { ok: true, message: `ลบ${label}${before.name}ถาวรแล้ว` };
+  return { ok: true, message: `ลบ${label}ถาวรแล้ว` };
 }
 
 export async function resetPasswordAction(_state: AdminActionState, form: FormData): Promise<AdminActionState> {
