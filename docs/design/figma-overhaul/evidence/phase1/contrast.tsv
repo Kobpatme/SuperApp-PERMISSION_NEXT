@@ -1,0 +1,20 @@
+mode	role	foreground	background	threshold	ratio_display	result
+light	primary	#ffffff	#244fb8	4.5	7.278	PASS
+light	primary hover	#ffffff	#2563eb	4.5	5.169	PASS
+light	body	#0f172a	#ffffff	4.5	17.853	PASS
+light	muted header	#475569	#f1f5f9	4.5	6.917	PASS
+light	active nav	#244fb8	#dbeafe	4.5	5.965	PASS
+light	focus	#244fb8	#f8fafc	3	6.956	PASS
+light	field edge	#6b7280	#ffffff	3	4.834	PASS
+light	success	#047857	#ecfdf5	4.5	5.206	PASS
+light	warning	#b45309	#fffbeb	4.5	4.842	PASS
+light	danger	#b91c1c	#fef2f2	4.5	5.915	PASS
+dark	primary	#0f172a	#60a5fa	4.5	7.022	PASS
+dark	body	#f8fafc	#1e293b	4.5	13.982	PASS
+dark	muted header	#cbd5e1	#334155	4.5	6.974	PASS
+dark	active nav	#60a5fa	#173a5e	4.5	4.580	PASS
+dark	focus	#93c5fd	#1e293b	3	8.112	PASS
+dark	field edge	#94a3b8	#1e293b	3	5.705	PASS
+dark	success	#4ade80	#064e3b	4.5	5.578	PASS
+dark	warning	#fcd34d	#451a03	4.5	10.387	PASS
+dark	danger	#fca5a5	#450a0a	4.5	8.506	PASS

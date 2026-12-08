@@ -1,0 +1,54 @@
+[
+  {
+    "file": "login-1440x900-default.png",
+    "status": 200,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "passwordType": "password",
+    "heading": "เข้าสู่ระบบ",
+    "focused": "email",
+    "responseStartMs": 22,
+    "domContentLoadedMs": 88
+  },
+  {
+    "file": "login-1440x900-password-visible.png",
+    "status": 200,
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "passwordType": "text",
+    "heading": "เข้าสู่ระบบ",
+    "focused": "ซ่อนรหัสผ่าน: รหัสผ่าน",
+    "responseStartMs": 22,
+    "domContentLoadedMs": 88
+  },
+  {
+    "file": "login-375x812-default.png",
+    "status": 200,
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "scrollWidth": 375,
+    "theme": "light",
+    "passwordType": "password",
+    "heading": "เข้าสู่ระบบ",
+    "focused": "email",
+    "responseStartMs": 18,
+    "domContentLoadedMs": 61
+  },
+  {
+    "file": "login-375x812-password-visible.png",
+    "status": 200,
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "scrollWidth": 375,
+    "theme": "light",
+    "passwordType": "text",
+    "heading": "เข้าสู่ระบบ",
+    "focused": "ซ่อนรหัสผ่าน: รหัสผ่าน",
+    "responseStartMs": 18,
+    "domContentLoadedMs": 61
+  }
+]

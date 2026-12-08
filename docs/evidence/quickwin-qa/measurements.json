@@ -1,0 +1,6017 @@
+{
+  "login375Focus": {
+    "tag": "BUTTON",
+    "cls": "auth-visibility",
+    "aria": "แสดงรหัสผ่าน: รหัสผ่าน",
+    "outline": "rgb(36, 79, 184) solid 3px",
+    "outlineOffset": "2px",
+    "rect": {
+      "x": 297,
+      "y": 401.03125,
+      "width": 44,
+      "height": 44,
+      "top": 401.03125,
+      "right": 341,
+      "bottom": 445.03125,
+      "left": 297
+    }
+  },
+  "root-1440x900-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/",
+      "path": "/",
+      "theme": "light",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1693,
+      "clientH": 900,
+      "tables": [
+        {
+          "cls": "ui-table workspace-queue-table",
+          "caption": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอียดด้วยปุ่มชื่อรายการ",
+          "thCount": 5,
+          "thFonts": [
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px"
+          ],
+          "thPos": [
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "46.7969px",
+              "w": "700",
+              "rectH": 46.796875
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "46.7969px",
+              "w": "700",
+              "rectH": 46.796875
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "46.7969px",
+              "w": "700",
+              "rectH": 46.796875
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "46.7969px",
+              "w": "700",
+              "rectH": 46.796875
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "46.7969px",
+              "w": "700",
+              "rectH": 46.796875
+            }
+          ],
+          "tdCount": 40,
+          "tdFonts": [
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px"
+          ],
+          "rowRects": [
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            },
+            {
+              "h": 79,
+              "buttonCount": 1
+            }
+          ],
+          "lastCellButtons": [
+            {
+              "fs": "14px",
+              "minH": "32px",
+              "h": 32,
+              "w": 155.140625
+            }
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "40px",
+          "h": 44,
+          "w": 149.46875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 74,
+          "w": 222,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "secondary-action",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 132.546875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-metric  is-active",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 102.78125,
+          "w": 267,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-metric ui-metric-danger ",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 102.78125,
+          "w": 267,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-metric ui-metric-warning ",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 102.78125,
+          "w": 267,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-metric ui-metric-info ",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 102.78125,
+          "w": 267,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "secondary-action ",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 46,
+          "w": 107.875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "primary",
+          "fontSize": "12px",
+          "minH": "44px",
+          "h": 44,
+          "w": 286,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "",
+          "fontSize": "13px",
+          "minH": "0px",
+          "h": 22.796875,
+          "w": 98.25,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "",
+          "fontSize": "13px",
+          "minH": "0px",
+          "h": 22.796875,
+          "w": 50.5,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 139.671875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 179.609375,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 140.4375,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 142.171875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 170.3125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 154.625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 155.140625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "record-title",
+          "fontSize": "14px",
+          "minH": "32px",
+          "h": 32,
+          "w": 155.140625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "secondary-action",
+          "fontSize": "12px",
+          "minH": "44px",
+          "h": 44,
+          "w": 64.03125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "secondary-action",
+          "fontSize": "12px",
+          "minH": "44px",
+          "h": 44,
+          "w": 48.28125,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "วันนี้ต้องจัดการอะไรบ้าง"
+        },
+        {
+          "tag": "H2",
+          "text": "สรุปรายการติดตาม"
+        },
+        {
+          "tag": "H2",
+          "text": "งานที่ต้องทำต่อ"
+        },
+        {
+          "tag": "H2",
+          "text": "ทำงานต่อในพื้นที่ของคุณ"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_components_overview_module_0odqtw3aq7p8j.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  },
+  "work-mine-1440x900-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/work/mine",
+      "path": "/work/mine",
+      "theme": "light",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1100,
+      "clientH": 900,
+      "tables": [
+        {
+          "cls": "work-list-module__lhJ7hG__table",
+          "caption": "รายการงานในขอบเขตสิทธิ์ของคุณ",
+          "thCount": 7,
+          "thFonts": [
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px"
+          ],
+          "thPos": [
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            }
+          ],
+          "tdCount": 28,
+          "tdFonts": [
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px"
+          ],
+          "rowRects": [
+            {
+              "h": 108.953125,
+              "buttonCount": 6
+            },
+            {
+              "h": 108.953125,
+              "buttonCount": 3
+            },
+            {
+              "h": 108.953125,
+              "buttonCount": 3
+            },
+            {
+              "h": 107.953125,
+              "buttonCount": 3
+            }
+          ],
+          "lastCellButtons": [
+            {
+              "fs": "13px",
+              "minH": "36px",
+              "h": 39.5,
+              "w": 66.453125
+            },
+            {
+              "fs": "13px",
+              "minH": "36px",
+              "h": 39.5,
+              "w": 54.765625
+            },
+            {
+              "fs": "14px",
+              "minH": "44px",
+              "h": 0,
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "40px",
+          "h": 44,
+          "w": 149.46875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 74,
+          "w": 222,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-primary",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 88.84375,
+          "hidden": false
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 103.859375,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 56.3125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 59.46875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 74.71875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "36px",
+          "h": 39.5,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "หน้าก่อนหน้า",
+          "cls": "",
+          "fontSize": "20px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "หน้าถัดไป",
+          "cls": "",
+          "fontSize": "20px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "งานของฉัน"
+        },
+        {
+          "tag": "H2",
+          "text": "รายการงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/work/mine",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/work/mine",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_features_work_screens_1svcl9w32gqku._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  },
+  "work-mine-375x812-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/work/mine",
+      "path": "/work/mine",
+      "theme": "light",
+      "viewport": {
+        "w": 375,
+        "h": 812
+      },
+      "scrollW": 375,
+      "clientW": 375,
+      "scrollH": 2654,
+      "clientH": 812,
+      "tables": [
+        {
+          "cls": "work-list-module__lhJ7hG__table",
+          "caption": "รายการงานในขอบเขตสิทธิ์ของคุณ",
+          "thCount": 7,
+          "thFonts": [
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px"
+          ],
+          "thPos": [
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 0
+            }
+          ],
+          "tdCount": 28,
+          "tdFonts": [
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px"
+          ],
+          "rowRects": [
+            {
+              "h": 447.46875,
+              "buttonCount": 6
+            },
+            {
+              "h": 447.46875,
+              "buttonCount": 3
+            },
+            {
+              "h": 447.46875,
+              "buttonCount": 3
+            },
+            {
+              "h": 447.46875,
+              "buttonCount": 3
+            }
+          ],
+          "lastCellButtons": [
+            {
+              "fs": "13px",
+              "minH": "44px",
+              "h": 44,
+              "w": 66.453125
+            },
+            {
+              "fs": "13px",
+              "minH": "44px",
+              "h": 44,
+              "w": 54.765625
+            },
+            {
+              "fs": "14px",
+              "minH": "44px",
+              "h": 0,
+              "w": 0
+            }
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "24px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-primary",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 155.984375,
+          "hidden": false
+        },
+        {
+          "tag": "A",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 171.015625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 56.3125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 59.46875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 74.71875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 66.453125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-danger",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 44,
+          "w": 54.765625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "หน้าก่อนหน้า",
+          "cls": "",
+          "fontSize": "20px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "หน้าถัดไป",
+          "cls": "",
+          "fontSize": "20px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "งานของฉัน"
+        },
+        {
+          "tag": "H2",
+          "text": "รายการงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        },
+        {
+          "tag": "H2",
+          "text": "คำสั่งงาน"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/work/mine",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/work/mine",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_features_work_screens_1svcl9w32gqku._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  },
+  "po-tracking-1440x900-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/po-tracking",
+      "path": "/po-tracking",
+      "theme": "light",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 1088,
+      "clientH": 900,
+      "tables": [
+        {
+          "cls": "ui-table po-table po-table-with-price",
+          "caption": "รายการใบสั่งซื้อ พร้อมจำนวนสั่ง รับแล้ว ยอดคงค้าง และสถานะติดตาม",
+          "thCount": 14,
+          "thFonts": [
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px"
+          ],
+          "thPos": [
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            }
+          ],
+          "tdCount": 700,
+          "tdFonts": [
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px"
+          ],
+          "rowRects": [
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            }
+          ],
+          "lastCellButtons": []
+        }
+      ],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "40px",
+          "h": 44,
+          "w": 149.46875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 74,
+          "w": 222,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 66.21875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "primary",
+          "fontSize": "12px",
+          "minH": "44px",
+          "h": 44,
+          "w": 251,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "ติดตามใบสั่งซื้อ"
+        },
+        {
+          "tag": "H2",
+          "text": "รายการ PO"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/po-tracking",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/po-tracking",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_features_po-tracking_po-tracking_0hp8w7ywtzxy4.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  },
+  "po-tracking-375x812-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/po-tracking",
+      "path": "/po-tracking",
+      "theme": "light",
+      "viewport": {
+        "w": 375,
+        "h": 812
+      },
+      "scrollW": 375,
+      "clientW": 375,
+      "scrollH": 1609,
+      "clientH": 812,
+      "tables": [
+        {
+          "cls": "ui-table po-table po-table-with-price",
+          "caption": "รายการใบสั่งซื้อ พร้อมจำนวนสั่ง รับแล้ว ยอดคงค้าง และสถานะติดตาม",
+          "thCount": 14,
+          "thFonts": [
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px",
+            "13px"
+          ],
+          "thPos": [
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            },
+            {
+              "pos": "sticky",
+              "top": "0px",
+              "z": "1",
+              "h": "44px",
+              "w": "700",
+              "rectH": 44
+            }
+          ],
+          "tdCount": 700,
+          "tdFonts": [
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px",
+            "14px"
+          ],
+          "rowRects": [
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            },
+            {
+              "h": 63.578125,
+              "buttonCount": 0
+            }
+          ],
+          "lastCellButtons": []
+        }
+      ],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "24px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-secondary",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 66.21875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "primary",
+          "fontSize": "12px",
+          "minH": "44px",
+          "h": 44,
+          "w": 251,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "ติดตามใบสั่งซื้อ"
+        },
+        {
+          "tag": "H2",
+          "text": "รายการ PO"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/po-tracking",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/po-tracking",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_features_po-tracking_po-tracking_0hp8w7ywtzxy4.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  },
+  "buildings-1440x900-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+      "path": "/buildings",
+      "theme": "light",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "scrollW": 1440,
+      "clientW": 1440,
+      "scrollH": 969,
+      "clientH": 900,
+      "tables": [],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "40px",
+          "h": 44,
+          "w": 149.46875,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 74,
+          "w": 222,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44.390625,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "permission-filter-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 90.578125,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 65.75,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 58.140625,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "ข้อมูลอาคาร"
+        },
+        {
+          "tag": "H2",
+          "text": "รายละเอียดอาคาร"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/buildings",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_1xuxkg-nm4q3p._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/node_modules_next_dist_compiled_react-dom_0grqycjrj6mju._.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  },
+  "buildings-375x812-ssr": {
+    "data": {
+      "url": "http://127.0.0.1:3000/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+      "path": "/buildings",
+      "theme": "light",
+      "viewport": {
+        "w": 375,
+        "h": 812
+      },
+      "scrollW": 375,
+      "clientW": 375,
+      "scrollH": 1002,
+      "clientH": 812,
+      "tables": [],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดเมนูนำทาง",
+          "cls": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+          "fontSize": "14px",
+          "minH": "auto",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปิดค้นหาส่วนกลาง",
+          "cls": "workspace-search-trigger",
+          "fontSize": "14px",
+          "minH": "0px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ปิดการค้นหา",
+          "cls": "workspace-search-close",
+          "fontSize": "24px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+          "cls": "round-btn notification-trigger",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "เปลี่ยนเป็นโหมดมืด",
+          "cls": "round-btn workspace-theme-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "บัญชีผู้ใช้ Admin UIH",
+          "cls": "account-trigger",
+          "fontSize": "12.5px",
+          "minH": "44px",
+          "h": 44,
+          "w": 44,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "btn-logout",
+          "fontSize": "13px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": true
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูด้านข้าง",
+          "cls": "app-shell-module__YkrCmq__collapse",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ยุบเมนูข้อมูลอาคาร",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเงินประกัน",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูระบบจองรถ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูเช่าท่อและพาดสาย",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "ขยายเมนูงานและ KPI",
+          "cls": "sidebar-section-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "permission-filter-toggle",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 163.5,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 76.75,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 44,
+          "w": 76.75,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "Find my location",
+          "cls": "maplibregl-ctrl-geolocate",
+          "fontSize": "12px",
+          "minH": "0px",
+          "h": 29,
+          "w": 29,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "Zoom in",
+          "cls": "maplibregl-ctrl-zoom-in",
+          "fontSize": "12px",
+          "minH": "0px",
+          "h": 29,
+          "w": 29,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "Zoom out",
+          "cls": "maplibregl-ctrl-zoom-out",
+          "fontSize": "12px",
+          "minH": "0px",
+          "h": 29,
+          "w": 29,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "Reset bearing to north",
+          "cls": "maplibregl-ctrl-compass",
+          "fontSize": "12px",
+          "minH": "0px",
+          "h": 29,
+          "w": 29,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "maplibregl-ctrl-terrain",
+          "fontSize": "12px",
+          "minH": "0px",
+          "h": 29,
+          "w": 29,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": "Enter fullscreen",
+          "cls": "maplibregl-ctrl-fullscreen",
+          "fontSize": "12px",
+          "minH": "0px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        },
+        {
+          "tag": "BUTTON",
+          "role": null,
+          "aria": null,
+          "cls": "ui-button ui-button-ghost",
+          "fontSize": "14px",
+          "minH": "44px",
+          "h": 0,
+          "w": 0,
+          "hidden": false
+        }
+      ],
+      "smallText": [
+        {
+          "size": 11,
+          "tag": "P",
+          "cls": "",
+          "text": "แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ",
+          "hidden": false
+        }
+      ],
+      "headings": [
+        {
+          "tag": "H2",
+          "text": "การแจ้งเตือน"
+        },
+        {
+          "tag": "H2",
+          "text": "Permission Next"
+        },
+        {
+          "tag": "H1",
+          "text": "ข้อมูลอาคาร"
+        },
+        {
+          "tag": "H2",
+          "text": "รายละเอียดอาคาร"
+        }
+      ]
+    },
+    "finalUrl": "http://127.0.0.1:3000/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+    "responses": [
+      {
+        "url": "http://127.0.0.1:3000/buildings",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_styles_app-shell_module_0ah_-928r7oi6.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_0rwqt08dp4b9i._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/src_1xuxkg-nm4q3p._.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/manrope-s.p.1p_a2k8qd5zhp.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/noto_sans_thai-s.p.35a9qnauvobla.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/media/nunito-s.p.1wzrasd95pxo_.woff2",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/image?url=%2Flogo.png&w=48&q=75",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0fb9-gqu7_t97._.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/1q96_modules_next_dist_compiled_react-dom_cjs_react-dom_development_1sqry0_53krp4.js",
+        "status": 200
+      }
+    ],
+    "usedCookie": true
+  }
+}

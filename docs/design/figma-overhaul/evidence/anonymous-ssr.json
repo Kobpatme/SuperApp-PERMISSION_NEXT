@@ -1,0 +1,410 @@
+[
+  {
+    "route": "/login",
+    "requested": "/login",
+    "status": 200,
+    "redirect": null,
+    "bodyBytes": 18270,
+    "hasLoginEmail": true,
+    "elapsedMs": 31
+  },
+  {
+    "route": "/change-password",
+    "requested": "/change-password",
+    "status": 307,
+    "redirect": "/login?next=%2Fchange-password",
+    "bodyBytes": 30,
+    "hasLoginEmail": false,
+    "elapsedMs": 5
+  },
+  {
+    "route": "/",
+    "requested": "/",
+    "status": 307,
+    "redirect": "/login?next=%2F",
+    "bodyBytes": 15,
+    "hasLoginEmail": false,
+    "elapsedMs": 4
+  },
+  {
+    "route": "/admin",
+    "requested": "/admin",
+    "status": 307,
+    "redirect": "/login?next=%2Fadmin",
+    "bodyBytes": 20,
+    "hasLoginEmail": false,
+    "elapsedMs": 20
+  },
+  {
+    "route": "/admin/car-booking",
+    "requested": "/admin/car-booking",
+    "status": 307,
+    "redirect": "/login?next=%2Fadmin%2Fcar-booking",
+    "bodyBytes": 34,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/admin/modules",
+    "requested": "/admin/modules",
+    "status": 307,
+    "redirect": "/login?next=%2Fadmin%2Fmodules",
+    "bodyBytes": 30,
+    "hasLoginEmail": false,
+    "elapsedMs": 6
+  },
+  {
+    "route": "/admin/positions-teams",
+    "requested": "/admin/positions-teams",
+    "status": 307,
+    "redirect": "/login?next=%2Fadmin%2Fpositions-teams",
+    "bodyBytes": 38,
+    "hasLoginEmail": false,
+    "elapsedMs": 3
+  },
+  {
+    "route": "/admin/users",
+    "requested": "/admin/users",
+    "status": 307,
+    "redirect": "/login?next=%2Fadmin%2Fusers",
+    "bodyBytes": 28,
+    "hasLoginEmail": false,
+    "elapsedMs": 6
+  },
+  {
+    "route": "/buildings",
+    "requested": "/buildings",
+    "status": 307,
+    "redirect": "/login?next=%2Fbuildings",
+    "bodyBytes": 24,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/buildings/[id]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/buildings/[id]/edit",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/buildings/[id]/quotations/[quoteId]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/buildings/[id]/quotations/new",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/buildings/map",
+    "requested": "/buildings/map",
+    "status": 307,
+    "redirect": "/login?next=%2Fbuildings%2Fmap",
+    "bodyBytes": 30,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/buildings/new",
+    "requested": "/buildings/new",
+    "status": 307,
+    "redirect": "/login?next=%2Fbuildings%2Fnew",
+    "bodyBytes": 30,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/buildings/quotation-settings",
+    "requested": "/buildings/quotation-settings",
+    "status": 307,
+    "redirect": "/login?next=%2Fbuildings%2Fquotation-settings",
+    "bodyBytes": 45,
+    "hasLoginEmail": false,
+    "elapsedMs": 17
+  },
+  {
+    "route": "/car-booking",
+    "requested": "/car-booking",
+    "status": 307,
+    "redirect": "/login?next=%2Fcar-booking",
+    "bodyBytes": 26,
+    "hasLoginEmail": false,
+    "elapsedMs": 5
+  },
+  {
+    "route": "/duct-rental",
+    "requested": "/duct-rental",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental",
+    "bodyBytes": 26,
+    "hasLoginEmail": false,
+    "elapsedMs": 11
+  },
+  {
+    "route": "/duct-rental/[id]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/duct-rental/[id]/[view]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/duct-rental/[id]/edit",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/duct-rental/cancellation",
+    "requested": "/duct-rental/cancellation",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Fcancellation",
+    "bodyBytes": 41,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/duct-rental/cancellation/[id]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/duct-rental/cancellation/new",
+    "requested": "/duct-rental/cancellation/new",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Fcancellation%2Fnew",
+    "bodyBytes": 47,
+    "hasLoginEmail": false,
+    "elapsedMs": 14
+  },
+  {
+    "route": "/duct-rental/communication-cable",
+    "requested": "/duct-rental/communication-cable",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Fcommunication-cable",
+    "bodyBytes": 48,
+    "hasLoginEmail": false,
+    "elapsedMs": 17
+  },
+  {
+    "route": "/duct-rental/downloads",
+    "requested": "/duct-rental/downloads",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Fdownloads",
+    "bodyBytes": 38,
+    "hasLoginEmail": false,
+    "elapsedMs": 14
+  },
+  {
+    "route": "/duct-rental/new",
+    "requested": "/duct-rental/new",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Fnew",
+    "bodyBytes": 32,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/duct-rental/renewal",
+    "requested": "/duct-rental/renewal",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Frenewal",
+    "bodyBytes": 36,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/duct-rental/renewal/[id]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/duct-rental/settings",
+    "requested": "/duct-rental/settings",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Fsettings",
+    "bodyBytes": 37,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/duct-rental/tasks",
+    "requested": "/duct-rental/tasks",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Ftasks",
+    "bodyBytes": 34,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/duct-rental/tracking",
+    "requested": "/duct-rental/tracking",
+    "status": 307,
+    "redirect": "/login?next=%2Fduct-rental%2Ftracking",
+    "bodyBytes": 37,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/guarantees",
+    "requested": "/guarantees",
+    "status": 307,
+    "redirect": "/login?next=%2Fguarantees",
+    "bodyBytes": 25,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/guarantees/[id]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/guarantees/new",
+    "requested": "/guarantees/new",
+    "status": 307,
+    "redirect": "/login?next=%2Fguarantees%2Fnew",
+    "bodyBytes": 31,
+    "hasLoginEmail": false,
+    "elapsedMs": 3
+  },
+  {
+    "route": "/notifications",
+    "requested": "/notifications",
+    "status": 307,
+    "redirect": "/login?next=%2Fnotifications",
+    "bodyBytes": 28,
+    "hasLoginEmail": false,
+    "elapsedMs": 4
+  },
+  {
+    "route": "/permission-out/[[...view]]",
+    "requested": "/permission-out",
+    "status": 307,
+    "redirect": "/login?next=%2Fpermission-out",
+    "bodyBytes": 29,
+    "hasLoginEmail": false,
+    "elapsedMs": 9
+  },
+  {
+    "route": "/po-tracking",
+    "requested": "/po-tracking",
+    "status": 307,
+    "redirect": "/login?next=%2Fpo-tracking",
+    "bodyBytes": 26,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/po-tracking/[id]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/po-tracking/new",
+    "requested": "/po-tracking/new",
+    "status": 307,
+    "redirect": "/login?next=%2Fpo-tracking%2Fnew",
+    "bodyBytes": 32,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/po-tracking/stock",
+    "requested": "/po-tracking/stock",
+    "status": 307,
+    "redirect": "/login?next=%2Fpo-tracking%2Fstock",
+    "bodyBytes": 34,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/po-tracking/stock/[material]",
+    "skipped": "requires real scoped record / view"
+  },
+  {
+    "route": "/site-facility/[[...view]]",
+    "requested": "/site-facility",
+    "status": 307,
+    "redirect": "/login?next=%2Fsite-facility",
+    "bodyBytes": 28,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/work",
+    "requested": "/work",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork",
+    "bodyBytes": 19,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/work/assign",
+    "requested": "/work/assign",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Fassign",
+    "bodyBytes": 28,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/work/kpi",
+    "requested": "/work/kpi",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Fkpi",
+    "bodyBytes": 25,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/work/mine",
+    "requested": "/work/mine",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Fmine",
+    "bodyBytes": 26,
+    "hasLoginEmail": false,
+    "elapsedMs": 16
+  },
+  {
+    "route": "/work/new",
+    "requested": "/work/new",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Fnew",
+    "bodyBytes": 25,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/work/people",
+    "requested": "/work/people",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Fpeople",
+    "bodyBytes": 28,
+    "hasLoginEmail": false,
+    "elapsedMs": 17
+  },
+  {
+    "route": "/work/reports",
+    "requested": "/work/reports",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Freports",
+    "bodyBytes": 29,
+    "hasLoginEmail": false,
+    "elapsedMs": 15
+  },
+  {
+    "route": "/work/team",
+    "requested": "/work/team",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Fteam",
+    "bodyBytes": 26,
+    "hasLoginEmail": false,
+    "elapsedMs": 23
+  },
+  {
+    "route": "/work/tracker",
+    "requested": "/work/tracker",
+    "status": 307,
+    "redirect": "/login?next=%2Fwork%2Ftracker",
+    "bodyBytes": 29,
+    "hasLoginEmail": false,
+    "elapsedMs": 7
+  }
+]

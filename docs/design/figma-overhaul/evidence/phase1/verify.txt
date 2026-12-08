@@ -1,0 +1,77 @@
+
+> permission-next-super-app@0.1.0 verify
+> npm run lint && npm run typecheck && npm test -- --exclude "**/*.integration.test.ts" && npm run test:db:privilege-inventory && npm run check:css && npm run check:imports && node --test scripts/check-import-closure.test.mjs
+
+
+> permission-next-super-app@0.1.0 lint
+> eslint .
+
+
+> permission-next-super-app@0.1.0 pretypecheck
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 typecheck
+> tsc --noEmit
+
+
+> permission-next-super-app@0.1.0 pretest
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 test
+> vitest run --exclude **/*.integration.test.ts
+
+
+ RUN  v5.0.0 D:/WebApp/SuperApp PERMISSION_NEXT
+
+
+ Test Files  246 passed | 1 skipped (247)
+      Tests  7628 passed | 5 skipped (7633)
+   Start at  11:36:02
+   Duration  75.31s (import 52%, environment 18%, transform 15%, tests 15%, worker 1%)
+
+    Isolate  247 workers spawned · ~815ms startup each (spawn + environment, per file)
+             at least ~27.95s faster with isolate: false — reuses workers across files instead of one per file
+
+
+> permission-next-super-app@0.1.0 test:db:privilege-inventory
+> node --test scripts/check-db-privilege-inventory.test.mjs
+
+✔ accepts expected privilege inventory (1.7512ms)
+✔ reports unexpected membership drift and fails closed (1.8046ms)
+✔ rejects Duct role membership and preserves restrictive audit boundary (0.4109ms)
+✔ rejects Duct DELETE, schema CREATE, worker membership and ownership (0.4252ms)
+✔ pins denied functions by name rather than count alone (0.2977ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.8726
+
+> permission-next-super-app@0.1.0 check:css
+> node scripts/check-css-quality.mjs
+
+553 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)
+
+> permission-next-super-app@0.1.0 check:imports
+> node scripts/check-import-closure.mjs
+
+import closure OK: 783 files checked
+✔ healthy committed imports exit zero (1935.8873ms)
+✔ an imported file left untracked is reported with importer and target (1513.5592ms)
+✔ an imported file deleted before the check is reported (1551.8062ms)
+✔ alias and relative specifiers resolve while bare packages are ignored (1561.9685ms)
+✔ generated JSON and Next dev type imports are ignored (1620.8866ms)
+✔ --json emits the same violations as the text report (1826.613ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10159.1032
