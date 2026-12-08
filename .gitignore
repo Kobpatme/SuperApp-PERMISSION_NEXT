@@ -99,3 +99,6 @@ docs/metrix-integration/09-ui-control-evidence.md
 docs/metrix-integration/11-requirement-recheck.md
 docs/metrix-integration/12-parity-closure.md
 docs/metrix-integration/99-final-report.md
+
+# kanban worker worktrees (local only)
+.worktrees/
