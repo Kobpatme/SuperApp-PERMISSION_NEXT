@@ -41,7 +41,7 @@ function pageHref(query: PoListQuery, page: number, cursor?: {after?:string;befo
 
 function PoToolbar({ view, query = "", canManage = false }: { view: "list" | "report"; query?: string; canManage?: boolean }) {
   return <div className="po-toolbar">
-    <nav className="po-tabs" aria-label="มุมมองติดตาม PO">
+    <nav className="po-tabs" aria-label="มุมมองติดตามใบสั่งซื้อ">
       <Link href="/po-tracking" aria-current={view === "list" ? "page" : undefined}>รายการ PO</Link>
       <Link href="/po-tracking?view=report" aria-current={view === "report" ? "page" : undefined}>รายงานและกระทบยอด</Link>
     </nav>
@@ -107,14 +107,14 @@ export function PoTrackingList({ data, report, today, canManage }: {
           </colgroup>
             <thead><tr>
               <th scope="col"><input ref={selectAllRef} type="checkbox" aria-label="เลือก PO ทุกแถวในหน้านี้" checked={data.rows.length > 0 && selectedRows.length === data.rows.length} onChange={(event) => setSelection(event.target.checked ? new Set(data.rows.map((row) => row.id)) : new Set())}/></th>
-              <th scope="col">PO</th>
+              <th scope="col">เลขที่ใบสั่งซื้อ</th>
               <th scope="col">รหัสวัสดุ</th>
               <th scope="col">รายละเอียดวัสดุ</th>
               <th scope="col">หน่วย</th>
               <th scope="col" className="po-num">สั่ง</th>
               <th scope="col" className="po-num">รับแล้ว</th>
               <th scope="col" className="po-num">คงค้าง</th>
-              <th scope="col">ETA</th>
+              <th scope="col">กำหนดรับของ</th>
               <th scope="col">สถานะ</th>
               <th scope="col">Project code</th>
               {data.priceVisible && <th scope="col" className="po-num">ราคาต่อหน่วย</th>}
@@ -133,7 +133,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
                   <td className="po-num">{formatQty(line.orderedQty)}</td>
                   <td className="po-num">{formatQty(line.totals.received)}{line.receiptCount > 0 && <small className="po-sub">นำเข้า {formatQty(line.initialReceivedQty)} + รับใหม่ {formatQty(line.receiptQty)}</small>}</td>
                   <td className="po-num">{line.totals.outstanding ? <strong className={Number(line.totals.outstanding) > 0 ? "po-outstanding" : undefined}>{formatQty(line.totals.outstanding)}</strong> : <span className="po-muted">ไม่ทราบ</span>}</td>
-                  <td className="po-eta">{line.etaDate ? <>{formatIsoDate(line.etaDate)}{overdue && <StatusBadge label="เลย ETA" tone="danger" />}</> : line.etaText || <span className="po-muted">—</span>}</td>
+                  <td className="po-eta">{line.etaDate ? <>{formatIsoDate(line.etaDate)}{overdue && <StatusBadge label="เลยกำหนดรับของ" tone="danger" />}</> : line.etaText || <span className="po-muted">—</span>}</td>
                   <td><StatusBadge label={poDeliveryLabels[line.totals.delivery]} tone={deliveryTone[line.totals.delivery]} />{line.status !== "open" && <small className="po-sub">{poStatusLabels[line.status]}</small>}</td>
                   <td>{line.orderCode || <span className="po-muted">—</span>}</td>
                   {data.priceVisible && <td className="po-num">{formatAmount(line.unitPrice)}</td>}

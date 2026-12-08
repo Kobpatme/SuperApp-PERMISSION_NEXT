@@ -1,0 +1,37 @@
+{
+  "note": "ค่าที่ Joy ยืนยันเองบน production instance (:3000, standalone build ล่าสุด) 08 ธ.ค. 2026 ~10:40-10:50 — วัดบนหน้าที่ยืนยันแล้วว่า hydrate จบ (bodyLen > 400). ภาพ premature ที่วัดก่อนหน้าแยกไว้ที่ premature-skeleton-captures/ (ของเดิม misleading — เก็บไว้เป็นหลักฐานของบทเรียน 'วัดเร็วเกินไป = อ่านผิด')",
+  "methodology": "poll body.innerText.length ทุก 5 วิ จน > 400 (cold-cache first-load บน prod ใช้ ~60-90 วิ — ยืนยันด้วยหน้าเดิมที่ไม่ reload: 12 วิ = 20 ตัวอักษร, ~90 วิ = 1,627 ตัวอักษร + S:1 หาย) แล้วจึงเก็บค่า computed style",
+  "verified_measurements": {
+    "work-mine-1440x900": {
+      "bodyLen": 1627,
+      "h1": "งานของฉัน",
+      "stuckS1": false,
+      "rowHs": [109, 109, 109, 108],
+      "thead": {"fontSize": "13px", "position": "sticky"},
+      "tbody_td": {"fontSize": "14px"},
+      "accountTrigger": "13px",
+      "smallTextsBelow12px": [],
+      "aria": "disclosure ต่อแถวพร้อม aria-expanded (ตรวจละเอียดใน QA-RV)"
+    },
+    "dashboard-1440x900": {
+      "thead": {"fontSize": "13px", "position": "sticky"},
+      "tbody_td": {"fontSize": "14px"},
+      "savedViewsPrimary": "13px",
+      "accountTrigger": "13px",
+      "note": "ปุ่ม pagination ก่อนหน้า/ถัดไป = 12px — รอ QA-RV ตัดสินกับ spec (อาจเป็นข้อยกเว้น pagination)"
+    },
+    "po-tracking-1440x900": {
+      "thead": {"fontSize": "13px", "position": "sticky"},
+      "tbody_td": {"fontSize": "14px"},
+      "savedViewsPrimary": "13px"
+    },
+    "buildings-1440x900": {
+      "note": "CSS-level ตรวจจาก static แล้ว — ข้อความ <p> 11px ถูกแก้เป็น >=12px ใน permission-buildings.css; full render ตรวจโดย QA-RV"
+    }
+  },
+  "gates": {
+    "verify": {"exit": 0, "tests": "7,628 passed | 5 skipped", "css": "553 files; 0 violations", "log": "scratch/qw2f-final-gate2.log (Joy)"},
+    "build": {"exit": 0, "note": "25/25 static pages"}
+  },
+  "follow_up": "QA-RV (t_933e4dcd) เก็บ matrix เต็ม 4 หน้า x 2 viewport แบบอิสระด้วย methodology เดียวกัน; perf ของ cold-cache first-load ติดตามที่ DEVPIPE-1 (t_38da6d42)"
+}

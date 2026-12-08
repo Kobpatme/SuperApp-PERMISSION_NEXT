@@ -8,7 +8,7 @@ import { getPoReport, listPoLines, poPermissions } from "@/modules/po-tracking/s
 import { PoTrackingList, PoTrackingReport } from "@/features/po-tracking/po-tracking-list";
 import "@/features/po-tracking/po-tracking.css";
 
-export const metadata: Metadata = { title: "ติดตาม PO" };
+export const metadata: Metadata = { title: "ติดตามใบสั่งซื้อ" };
 
 function first(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
@@ -35,7 +35,7 @@ export default async function PoTrackingPage({ searchParams }: { searchParams: P
   const clientData = { ...data, rows: data.rows.map(toPoLineViewDto) };
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Bangkok" });
   return <div data-ui-screen="po-tracking">
-    <PageHeader title="ติดตาม PO" description="ติดตามใบสั่งซื้อ การรับของ ยอดคงค้าง และ ETA จากข้อมูล PO Pending"
+    <PageHeader title="ติดตามใบสั่งซื้อ" description="ติดตามใบสั่งซื้อ การรับของ ยอดคงค้าง และกำหนดรับของจากข้อมูลใบสั่งซื้อค้างส่ง"
       parent={{ label: "ภาพรวม", href: "/" }} breadcrumbMode="hidden" />
     {wantsReport && report
       ? <PoTrackingReport report={report} canManage={canCreate} />

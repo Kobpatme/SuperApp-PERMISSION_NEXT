@@ -27,7 +27,7 @@ export function SiteFacilityWorkspace({view="sites",permissions,canViewRoutes=fa
  const [toolbarTarget,setToolbarTarget]=useState<HTMLDivElement|null>(null);
  const can=(code:string)=>permissions.includes("*")||permissions.includes(`site_facility.${code}`);
  return <div className={styles.workspace} data-ui-screen="site-facility">
-  <PageHeader title={view==="datasets"?copy.glossary.siteFacility:copy.glossary.siteFacilityDesign} parent={{label:"ภาพรวม",href:"/"}} actions={view!=="datasets"&&can("site.read")?<div ref={setToolbarTarget} className="ui-map-header-tools"/>:undefined}/>
+  <PageHeader title={view==="datasets"?copy.glossary.siteFacility.split(" (")[0]:copy.glossary.siteFacilityDesign.split(" (")[0]} parent={{label:"ภาพรวม",href:"/"}} actions={view!=="datasets"&&can("site.read")?<div ref={setToolbarTarget} className="ui-map-header-tools"/>:undefined}/>
   {view==="datasets"?(can("dataset.manage")?<DatasetWorkspace moduleId="site-facility" canPublish={can("dataset.publish")} canDownload={can("opex.read")}/>:<p>คุณไม่มีสิทธิ์จัดการชุดข้อมูลไซต์</p>):<Sites canRead={can("site.read")} canUpdate={can("site.update")} canComment={can("comment.create")} canExport={can("report.export")} canViewRoutes={canViewRoutes} showReport={view==="reports"} toolbarTarget={toolbarTarget}/>}
  </div>;
 }

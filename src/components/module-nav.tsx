@@ -73,6 +73,7 @@ function getNavItems(moduleId: string): NavChildItem[] | undefined {
 }
 
 function moduleNavLabel(item: { name: string; shortLabel: string }) {
+  if (item.name === "ติดตามใบสั่งซื้อ" || item.name === "ข้อมูลสถานที่และงานออกแบบ") return item.shortLabel.replace(/\s*\([^)]*\)\s*$/, "");
   return /\([^)]*\)/.test(item.name)
     ? item.shortLabel.replace(/\s*\([^)]*\)\s*$/, "")
     : item.name;
@@ -160,19 +161,30 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
       const sectionId = hasChildren ? `${idPrefix}-${item.id}` : undefined;
       const destination = `${item.href}${params.get("preview") === "1" ? "?preview=1" : ""}`;
       const label = moduleNavLabel(item);
-      const parentControl = <Link
+      const moduleTitle = item.name.replace(/\s*\([^)]*\)\s*$/, "");
+      const parentControl = sectionId && !collapsed ? <button
+        className={`sidebar-link sidebar-section-heading ${active ? "active" : ""}`}
+        type="button"
+        aria-current={parentCurrent ? "page" : undefined}
+        aria-expanded={expanded}
+        aria-controls={sectionId}
+        aria-label={`${expanded ? "ยุบ" : "ขยาย"}เมนู${moduleTitle}`}
+        onClick={() => toggleSection(item.id)}
+      >
+        <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label" title={moduleTitle}>{label}</span><WorkspaceIcon name="chevron" size={18}/>
+      </button> : <Link
         className={`sidebar-link ${active ? "active" : ""}`}
         href={destination}
         aria-current={parentCurrent ? "page" : undefined}
-        aria-label={collapsed ? item.name : undefined}
-        title={collapsed ? item.name : undefined}
+        aria-label={collapsed ? moduleTitle : undefined}
+        title={collapsed ? moduleTitle : undefined}
         onClick={onNavigate}
       >
-        <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label" title={!collapsed ? item.name : undefined}>{label}</span>
+        <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label" title={!collapsed ? moduleTitle : undefined}>{label}</span>
       </Link>;
       return <div className="sidebar-nav-entry" key={item.href}>
         {!collapsed && items[index - 1]?.group !== item.group && moduleGroupLabels[item.group] && <span className="sidebar-group-label">{moduleGroupLabels[item.group]}</span>}
-        <div className="sidebar-module-row">{parentControl}{sectionId && !collapsed && <button className="sidebar-section-toggle" type="button" data-module-id={item.id} aria-label={`${expanded ? "ยุบ" : "ขยาย"}เมนู${item.name}`} aria-expanded={expanded} aria-controls={sectionId} onClick={() => toggleSection(item.id)}><WorkspaceIcon name="chevron" size={18}/></button>}</div>
+        <div className="sidebar-module-row">{parentControl}</div>
         {hasChildren && sectionId && <div className={`sidebar-subnav-panel ${expanded ? "is-open" : ""}`} id={sectionId} aria-hidden={!expanded} inert={!expanded}>
           <div className="sidebar-subnav" aria-label={`เมนู${item.name}`}>
           {item.id === "work" && workNavigation.map((child) => {

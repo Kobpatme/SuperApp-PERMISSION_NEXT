@@ -1,0 +1,49 @@
+{
+ "dashboard": {
+  "bodyLen": 20,
+  "stuckS1": false,
+  "thFs": "13px",
+  "thPos": "sticky",
+  "tdFs": "14px",
+  "rowHs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "smallTxt": [],
+  "acctFs": "13px",
+  "svFs": "13px",
+  "smallBtns": [
+   {
+    "l": "ก่อนหน้า",
+    "fs": "12px"
+   },
+   {
+    "l": "ถัดไป",
+    "fs": "12px"
+   }
+  ],
+  "rowMenu": null,
+  "rowMenuCount": 0
+ },
+ "work-mine": {
+  "bodyLen": 343,
+  "stuckS1": true,
+  "thFs": "13px",
+  "thPos": "sticky",
+  "tdFs": "14px",
+  "rowHs": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "smallTxt": [],
+  "acctFs": "13px",
+  "svFs": null,
+  "smallBtns": [],
+  "rowMenu": null,
+  "rowMenuCount": 0
+ }
+}

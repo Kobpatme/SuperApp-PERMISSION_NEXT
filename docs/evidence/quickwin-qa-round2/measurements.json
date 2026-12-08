@@ -1,0 +1,96 @@
+{
+  "taskId": "t_933e4dcd",
+  "title": "QA-RV · QA RE-VERIFY: ตรวจ 6 defect รอบปิด บน production mode",
+  "assignee": "hermes-qa",
+  "origin": "http://127.0.0.1:3000 (prod instance ของ Joy, standalone build ล่าสุด)",
+  "auth": "pn_session ตั้งผ่าน CDP Network.setCookie ก่อนเข้าแต่ละหน้า; ห้ามล็อกอินผ่านฟอร์ม (ค่าคุกกี้เว็บไซต์ถูกเก็บเป็นความลับ ไม่ใส่ในรายงานนี้)",
+  "method": "เข้าหน้าแล้ว poll ทุก 5 วินาที จน body text ยาว > 400 ตัวอักษรและมี <h1> (เพดาน 240 วินาทีต่อหน้า ตามคำแก้เกณฑ์ของ Joy) ถึงจึง assert ข้อ 1-9; ถึง 240 วินาทีแล้วยังไม่ขึ้น = FAIL จริง; ข้อ 2-9 วัดหลังหน้า render เต็มเท่านั้น",
+  "scope": "ตรวจอย่างเดียว ไม่แก้โค้ด สเปก หรือไฟล์ใด ๆ; git diff --name-only ของผู้ตรวจ = ว่างเปล่า",
+  "pages": [
+    {
+      "path": "/",
+      "title": "ภาพรวม | Permission Next",
+      "h1": "วันนี้ต้องจัดการอะไรบ้าง",
+      "s1Present": false,
+      "s1StuckDisplayNone": false,
+      "stuckSkeletons": 9,
+      "maxBodyTextChars": 230,
+      "bodyTextExceeds400": false,
+      "h1Present": true,
+      "apiCallsObserved": 0,
+      "totalWaitSeconds": 480,
+      "result": "FAIL",
+      "evidenceImage": "docs/evidence/quickwin-qa-round2/01-home-1440x900-stuck.png"
+    },
+    {
+      "path": "/work/mine",
+      "title": "งานของฉัน | Permission Next",
+      "h1": "งานของฉัน",
+      "s1Present": false,
+      "s1StuckDisplayNone": false,
+      "stuckSkeletons": 19,
+      "dataRowsInDom": 4,
+      "maxBodyTextChars": 343,
+      "bodyTextExceeds400": false,
+      "h1Present": true,
+      "apiCallsObserved": 0,
+      "totalWaitSeconds": 180,
+      "result": "FAIL",
+      "evidenceImage": "docs/evidence/quickwin-qa-round2/02-workmine-1440x900-stuck.png"
+    },
+    {
+      "path": "/po-tracking",
+      "title": "ติดตามใบสั่งซื้อ | Permission Next",
+      "h1": "ติดตามใบสั่งซื้อ",
+      "s1Present": false,
+      "s1StuckDisplayNone": false,
+      "stuckSkeletons": 9,
+      "dataRowsInDom": 50,
+      "maxBodyTextChars": 258,
+      "bodyTextExceeds400": false,
+      "h1Present": true,
+      "apiCallsObserved": 0,
+      "totalWaitSeconds": 60,
+      "result": "FAIL",
+      "evidenceImage": "docs/evidence/quickwin-qa-round2/03-potracking-1440x900-stuck.png"
+    },
+    {
+      "path": "/buildings",
+      "title": "ข้อมูลอาคาร | Permission Next",
+      "h1": "ข้อมูลอาคาร",
+      "s1Present": false,
+      "s1StuckDisplayNone": false,
+      "stuckSkeletons": 19,
+      "maxBodyTextChars": 253,
+      "bodyTextExceeds400": false,
+      "h1Present": true,
+      "rightsParagraphFontSizePx": 12,
+      "apiCallsObserved": 0,
+      "totalWaitSeconds": 60,
+      "result": "FAIL",
+      "evidenceImage": "docs/evidence/quickwin-qa-round2/04-buildings-1440x900-stuck.png"
+    }
+  ],
+  "item1Verdict": "FAIL — ทั้ง 4 หน้าไม่ถึงเกณฑ์ body text > 400 ภายใน 240 วินาที (รอรวมเกินพิกัดทุกหน้า); เปลือกรender ถูกต้อง (h1 ตรง, ไม่มี #S:1) แต่ skeleton ค้างและไม่มีการเรียก API เลย (static assets 200 OK เท่านั้น)",
+  "styleIndicativeShellOnly": {
+    "item2TypeScale": { "theadThFontSizePx": 13, "theadThFontWeight": 700, "theadSticky": true, "theadStickyTopPx": 0, "tbodyTdFontSizePx": 14, "note": "วัดบน shell ที่ยังค้าง; พฤติกรรม sticky ตอนสクロลยังไม่ได้ทดสอบ" },
+    "item3RowActions": { "rowActionButtonsWithAriaLabelPresent": false, "note": "แถวข้อมูลค้างที่ skeleton → ปุ่มแถวพร้อม aria-label `คำสั่งงาน: {ชื่องาน}, รหัส {รหัสงาน}` ไม่ปรากฏในข้อมูลจริง; ปุ่มเปลือกวัดได้: ฟอนต์ 13px, สูง 44px, กว้าง 55-75px (อ้างอิงเท่านั้น)" },
+    "item4ButtonFonts": { "anyButton12pxOr12_5px": false, "accountTriggerFontSizePx": 13, "savedViewsPopoverPrimary": "notMounted-on-shell-waiting-for-click" },
+    "item5SmallText": { "buildingsRightsParagraphFontSizePx": 12, "workmineRightsParagraphFontSizePx": 11, "note": "/buildings ผ่าน (>= 12px); /work/mine shell วัดได้ `<p> แสดงข้อมูลตามสิทธิ์ของบัญชีคุณ` ขนาด 11px (ไม่ใช่ decorative) -> เข้าเค้า defect 5 ต้องยืนยันบนหน้าที่ render เต็ม" },
+    "item6SidebarHeaders": { "headersAreButtons": true, "headersHaveAriaExpanded": true, "childrenAreLinksWithHref": true, "note": "indicative บน shell; ต้องยืนยันบนหน้าเต็มอีกครั้ง" },
+    "item7Mobile375x812": { "horizontalOverflow": false, "scrollWidth": 375, "clientWidth": 375, "focusRingVisible": true, "focusOutline": "rgb(36, 79, 184) solid 3px" }
+  },
+  "item8Behavior": "ไม่สามารถทดสอบ (หน้าไม่โหลดเต็ม ไม่มีข้อมูลจริงให้โต้ตอบ)",
+  "gates": {
+    "npm run build": { "exitCode": 0, "note": "รันเองหลังวัดเสร็จ ตามที่ Joy อนุญาต (ห้าม build ระหว่างวัด)" },
+    "npm run verify": { "status": "running", "note": "timeout >= 900 วินาที; รอดูผล (spec ภีพจน์ §6 แจ้งปัญหาเดิมใน src/__security_evidence__/f06-audit-evidence.test.ts:56 ซึ่งอยู่นอก scope — ผู้ตรวจไม่แก้ไข)" }
+  },
+  "overallVerdict": "FAIL (ข้อ 1 ไม่ผ่านทั้ง 4 หน้า -> defect เรื่อง hydration ยังไม่พิสูจน์ว่าหายจริง ขัดกับสรุปของ parent card t_8e462215 ที่ปิด defect 6/6)",
+  "screenshots": [
+    "docs/evidence/quickwin-qa-round2/01-home-1440x900-stuck.png",
+    "docs/evidence/quickwin-qa-round2/02-workmine-1440x900-stuck.png",
+    "docs/evidence/quickwin-qa-round2/03-potracking-1440x900-stuck.png",
+    "docs/evidence/quickwin-qa-round2/04-buildings-1440x900-stuck.png",
+    "docs/evidence/quickwin-qa-round2/02-workmine-375x812-stuck.png"
+  ]
+}

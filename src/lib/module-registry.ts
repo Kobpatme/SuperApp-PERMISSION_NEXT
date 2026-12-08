@@ -78,13 +78,13 @@ export const modules = defineModuleRegistry([
     id: "po-tracking", version: "1.0.0", owner: "Operations", icon: "work", group: "operations", order: 50,
     lifecycle: "active", enabledByDefault: true, capabilities: poTrackingCapabilities,
     entryPermissions: ["po_tracking.po.read"],
-    number: 5, href: "/po-tracking", name: "ติดตาม PO", shortLabel: "PO",
-    description: "ติดตามใบสั่งซื้อ การรับของ และยอดคงค้างจากข้อมูล PO Pending",
+    number: 5, href: "/po-tracking", name: "ติดตามใบสั่งซื้อ", shortLabel: "ใบสั่งซื้อ",
+    description: "ติดตามใบสั่งซื้อ การรับของ ยอดคงค้าง และกำหนดรับของจากข้อมูลใบสั่งซื้อค้างส่ง",
     purpose: "ติดตามการจัดซื้อและรับของ", repository: "ข้อมูล/PO Pending Max.xlsx",
     accent: "blue", searchTerms: ["po", "pending", "รับของ", "จัดซื้อ", "vendor", "eta"],
     navigationItems: [
-      { href: "/po-tracking", label: "ติดตาม PO", icon: "work", activeMatch: "exact" },
-      { href: "/po-tracking/stock", label: "Stock", icon: "info", activeMatch: "prefix" },
+      { href: "/po-tracking", label: "ติดตามใบสั่งซื้อ", icon: "work", activeMatch: "exact" },
+      { href: "/po-tracking/stock", label: "สต็อกวัสดุ", icon: "info", activeMatch: "prefix" },
     ],
   },
 ]);

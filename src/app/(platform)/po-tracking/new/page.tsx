@@ -17,13 +17,13 @@ export default async function NewPoPage() {
   if (!canManage || !priceVisible) {
     return <div data-ui-screen="po-tracking-new">
       <PageHeader title="สร้าง PO ใหม่" description="ต้องมีสิทธิ์แก้ไข PO และดูราคาเพื่อสร้างใบสั่งซื้อ"
-        parent={{ label: "ติดตาม PO", href: "/po-tracking" }} breadcrumbMode="parent-only" />
+        parent={{ label: "ติดตามใบสั่งซื้อ", href: "/po-tracking" }} breadcrumbMode="parent-only" />
       <AccessDenied moduleName="สร้าง PO ใหม่" />
     </div>;
   }
   return <div data-ui-screen="po-tracking-new">
     <PageHeader title="สร้าง PO ใหม่" description="กรอกใบสั่งซื้อเอง หรือนำเข้าจาก Excel พร้อมตรวจรายการซ้ำก่อนบันทึก"
-      parent={{ label: "ติดตาม PO", href: "/po-tracking" }} breadcrumbMode="parent-only" />
+      parent={{ label: "ติดตามใบสั่งซื้อ", href: "/po-tracking" }} breadcrumbMode="parent-only" />
     <PoCreateWorkspace canImport={isAuthorized(access.subject, poPermissions.importManage)} />
   </div>;
 }

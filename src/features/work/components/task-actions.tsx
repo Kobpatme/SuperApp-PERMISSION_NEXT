@@ -31,7 +31,9 @@ export function TaskActionControls({ task, capabilities }: { task: WorkTaskRecor
   useWorkMutationSignal(editState);
   useWorkMutationSignal(deleteState);
 
-  const opener = useRef<HTMLButtonElement | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const menu = useRef<HTMLDetailsElement | null>(null);
+  const menuTrigger = useRef<HTMLElement | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const submittedDraft = useRef<FormData | null>(null);
   const state = choice?.kind === "edit" ? editState : choice?.kind === "delete" ? deleteState : transitionState;
@@ -47,13 +49,13 @@ export function TaskActionControls({ task, capabilities }: { task: WorkTaskRecor
       if (typeof value === "string") control.value = value;
     }
   }, [state]);
-  function open(event: React.MouseEvent<HTMLButtonElement>, next: NonNullable<typeof choice>) { opener.current = event.currentTarget; submittedDraft.current = null; setChoice(next); }
+  function open(next: NonNullable<typeof choice>) { opener.current = menuTrigger.current; submittedDraft.current = null; menu.current?.removeAttribute("open"); setChoice(next); }
   const choices = capabilities.update ? (nextStatuses[task.status] ?? []).filter(item => task.status !== "queued" || item.status !== "in_progress" || capabilities.accept) : [];
-  return <div className="work-action-stack"><div className="work-action-row">
-    {choices.map(item => <Button key={item.status} type="button" variant="secondary" onClick={event => open(event, { kind: "transition", status: item.status, label: item.label })}>{item.label}</Button>)}
-    {capabilities.edit && <Button type="button" variant="secondary" onClick={event => open(event, { kind: "edit", label: "แก้ไขงาน" })}>แก้ไขงาน</Button>}
-        {capabilities.delete && <Button type="button" variant="danger" onClick={event => open(event, { kind: "delete", label: "ลบงาน" })}>ลบงาน</Button>}
-  </div><Dialog open={choice !== null} title={choice?.label ?? "คำสั่งงาน"} description={task.title} busy={pending} returnFocusRef={opener} onOpenChange={next => { if (!next) setChoice(null); }}>
+  return <div className="work-action-stack"><details ref={menu} className="work-action-menu"><summary ref={menuTrigger} aria-label={`คำสั่งงาน: ${task.title}, รหัส ${task.jobCode ?? task.title}`} style={{ minHeight: 44 }}>คำสั่ง</summary><div className="work-action-row">
+    {choices.map(item => <Button key={item.status} type="button" variant="secondary" onClick={() => open({ kind: "transition", status: item.status, label: item.label })}>{item.label}</Button>)}
+    {capabilities.edit && <Button type="button" variant="secondary" onClick={() => open({ kind: "edit", label: "แก้ไขงาน" })}>แก้ไขงาน</Button>}
+        {capabilities.delete && <Button type="button" variant="danger" onClick={() => open({ kind: "delete", label: "ลบงาน" })}>ลบงาน</Button>}
+  </div></details><Dialog open={choice !== null} title={choice?.label ?? "คำสั่งงาน"} description={task.title} busy={pending} returnFocusRef={opener} onOpenChange={next => { if (!next) setChoice(null); }}>
     {choice && <form ref={formRef} action={action} onSubmit={event => { submittedDraft.current = new FormData(event.currentTarget); }} className={`${styles.commandForm} ui-form`} aria-busy={pending}><IdentityFields task={task} action={`${choice.kind}:${choice.status ?? ""}`}/>
       {choice.kind === "transition" && <><input type="hidden" name="toStatus" value={choice.status}/>{choice.status==="completed" && task.subKpi?.toLowerCase().includes("open pr") && <><label>Fund Number<input className="ui-building-field" name="fundNumber" required maxLength={180}/></label><label>จำนวนเงิน<input className="ui-building-field" name="amount" type="number" min={0} step="0.01" required/></label></>}<label>เหตุผล / ความคืบหน้า<textarea className="ui-building-field" name="reason" maxLength={1000} required={choice.status === "blocked" || choice.status === "cancelled" || !capabilities.accept} autoFocus rows={3}/></label></>}
       {choice.kind === "delete" && <><p>ซ่อนงานนี้จากรายการและรายงาน ผู้ดูแลกู้คืนได้ ประวัติงานยังคงอยู่</p><label>เหตุผลที่ลบ<textarea className="ui-building-field" name="reason" required maxLength={1000} autoFocus rows={3}/></label></>}

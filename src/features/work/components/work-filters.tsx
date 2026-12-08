@@ -10,7 +10,7 @@ export function WorkFiltersForm({ filters = {}, model, appearance = "default", r
   if (appearance === "workspace") {
     const count = [filters.year, filters.month, filters.status, filters.team, filters.source].filter(value => value !== undefined && value !== "").length;
     return <FilterBar method="get" className={`${styles.filters} ${compact ? styles.compactFilters : ""}`.trim()} aria-label="ตัวกรองงาน" data-compact={compact || undefined}>
-      <FormField label="ค้นหา Job / ชื่องาน" className={`${styles.searchField} ${compact ? styles.compactSearchField : ""}`.trim()}><input type="search" name="q" defaultValue={filters.q} placeholder="ค้นหางานหรือรหัส Job…" className="ui-field-control ui-building-field"/></FormField>
+      <FormField label="ค้นหาชื่องานหรือรหัสงาน" className={`${styles.searchField} ${compact ? styles.compactSearchField : ""}`.trim()}><input type="search" name="q" defaultValue={filters.q} placeholder="ค้นหาชื่องานหรือรหัสงาน" className="ui-field-control ui-building-field"/></FormField>
       <div className={`${styles.filterActions} ui-filter-actions`}><Button variant="primary" type="submit">ค้นหางาน</Button><ButtonLink variant="secondary" href={resetHref}>ล้างตัวกรอง</ButtonLink></div>
       <details className={styles.advanced} open={count > 0}><summary><WorkspaceIcon name="filter" size={18}/>ตัวกรองเพิ่มเติม{count > 0 ? ` · ${count}` : ""}</summary><div className={styles.filterGrid}>{fields}</div></details>
       {filters.owner && <input type="hidden" name="owner" value={filters.owner}/>}

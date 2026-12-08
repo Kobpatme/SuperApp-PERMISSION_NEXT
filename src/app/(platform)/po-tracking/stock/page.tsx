@@ -33,7 +33,7 @@ export default async function StockPage({ searchParams }: { searchParams: Promis
       className="stock-page-header"
       title="สต็อกวัสดุ"
       description="ตรวจสอบจำนวนวัสดุแยกตามวันที่ข้อมูล โรงงาน และสถานที่จัดเก็บ"
-      parent={{ label: "ติดตาม PO", href: "/po-tracking" }}
+      parent={{ label: "ติดตามใบสั่งซื้อ", href: "/po-tracking" }}
       breadcrumbMode="parent-only"
       actions={data ? <StockListControls data={data} /> : undefined}
     />

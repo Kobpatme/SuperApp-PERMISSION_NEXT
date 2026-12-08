@@ -249,12 +249,16 @@
 @media(max-width:640px) { .ui-panel-header { display:grid; gap:var(--space-2); } .ui-panel-actions { justify-content:flex-start; } .ui-metric-grid { grid-template-columns:1fr; } }
 .ui-table-scroll { overflow:auto; max-width:100%; }
 .ui-table { width:100%; border-collapse:collapse; text-align:left; }
+.ui-table:is(.workspace-queue-table,.po-table) { border-collapse:separate; border-spacing:0; }
+.ui-table-scroll:has(> .ui-table:is(.workspace-queue-table,.po-table)) { isolation:isolate; max-block-size:min(60dvh,calc(12 * var(--size-control-touch))); scroll-padding-block-start:calc(var(--size-control-touch) + var(--space-2)); }
 .ui-table th,.ui-table td { padding:var(--space-2) var(--space-3); border-bottom:1px solid var(--color-border); vertical-align:top; }
 /* Material identifiers must remain readable/copyable without hover or a pointer.
    Shared table owner deliberately overrides the legacy one-line PO cell skin. */
 .po-table td.po-material-code { white-space:normal; overflow:visible; overflow-wrap:anywhere; text-overflow:clip; }
 .ui-table td > .truncated-text-wrap { min-width:0; }
-.ui-table th { height:var(--size-control-touch); background:var(--color-surface-subtle); color:var(--color-text-muted); position:sticky; top:0; }
+.ui-table th { height:var(--size-control-touch); background:var(--color-surface-subtle); color:var(--color-text-muted); position:sticky; inset-block-start:0; z-index:1; }
+.ui-table:is(.workspace-queue-table,.po-table) tbody td { font-size:14px; line-height:1.6; }
+.ui-table:is(.workspace-queue-table,.po-table) th { font-size:13px; line-height:1.6; font-weight:700; }
 .ui-table th button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; }
 .ui-table th button:focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:var(--focus-ring-offset); }
 .ui-table tbody tr:hover { background:var(--color-surface-subtle); }

@@ -211,14 +211,14 @@ describe("collapsed and mobile accessibility", () => {
     expect(html).toContain('class="sidebar-group-label">งานปฏิบัติการ</span>');
     expect(html).toContain('class="sidebar-group-label">งานและ KPI</span>');
     expect(html.indexOf("ภาพรวม</span>")).toBeLessThan(html.indexOf("ข้อมูลอาคาร</span>"));
-    expect(html.indexOf("เช่าท่อและพาดสาย</span>")).toBeLessThan(html.indexOf("ติดตาม PO</span>"));
+    expect(html.indexOf("เช่าท่อและพาดสาย</span>")).toBeLessThan(html.indexOf("ใบสั่งซื้อ</span>"));
   });
 
   it("uses concise module labels and exposes every full label as a title", () => {
     const html = renderToStaticMarkup(
       <ModuleNav allowedModuleIds={["site-facility", "duct-rental"]} workNavigation={[]} />,
     );
-    expect(html).toContain('title="ข้อมูลสถานที่และงานออกแบบ (Site Facility &amp; Design)"');
+    expect(html).toContain('title="ข้อมูลสถานที่และงานออกแบบ"');
     expect(html).toContain('>ข้อมูลสถานที่</span>');
     expect(html).not.toContain('>ข้อมูลสถานที่ (Site Facility)</span>');
     expect(html).toContain('title="เช่าท่อและพาดสาย"');

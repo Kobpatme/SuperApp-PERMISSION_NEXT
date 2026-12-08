@@ -23,7 +23,7 @@ describe("WorkFiltersForm shared presentation", () => {
     expect(html).toContain('type="search"');
     expect(html).toContain('name="q"');
     expect(html).toContain('value="ด่วน"');
-    expect(html).toContain("ค้นหา Job / ชื่องาน");
+    expect(html).toContain("ค้นหาชื่องานหรือรหัสงาน");
     expect(html).toContain("ตัวกรองเพิ่มเติม · 1");
     expect(html).toContain('href="/work/mine"');
   });
@@ -31,6 +31,6 @@ describe("WorkFiltersForm shared presentation", () => {
   it("keeps existing workspace callers on the default non-compact presentation", () => {
     const html = renderToStaticMarkup(<WorkFiltersForm appearance="workspace" resetHref="/work/team" />);
     expect(html).not.toContain("data-compact");
-    expect(html).toContain("ค้นหา Job / ชื่องาน");
+    expect(html).toContain("ค้นหาชื่องานหรือรหัสงาน");
   });
 });
