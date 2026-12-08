@@ -12,5 +12,5 @@ export default defineConfig([
       }],
     },
   },
-  globalIgnores([".next/**", ".data/**", "out/**", "build/**", "_discovery_sources/**", "**/.obsidian/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".worktrees/**", "scratch/**", ".data/**", "out/**", "build/**", "_discovery_sources/**", "**/.obsidian/**", "next-env.d.ts"]),
 ]);

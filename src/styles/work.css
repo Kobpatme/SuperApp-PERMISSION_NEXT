@@ -170,3 +170,7 @@
   .work-create-form .ui-form-grid,.work-create-form .work-create-details-grid,.work-create-form .work-create-col-2,.work-assignment-form .ui-form-grid { grid-template-columns:1fr; }
   .work-create-form .work-create-col-2 > .ui-field:first-child,.work-create-form .work-create-col-2 > .work-form-hint,.work-assignment-form .ui-form-grid > .ui-field-full { grid-column:auto; }
 }
+@container (max-width:901px) {
+  .work-create-page-form .ui-form-grid { grid-template-columns:minmax(0,1fr); }
+  .work-create-page-form .ui-form-grid:nth-of-type(2) > .ui-field:first-child { grid-column:auto; }
+}
