@@ -23,6 +23,30 @@ describe("audit hash chain", () => {
     expect(verifyAuditChain([legacy, ...chain(["one", "two"])], secret)).toEqual({ valid: true, failures: [] });
   });
 
+  it("continues a purged chain from a trusted checkpoint", () => {
+    const rows = chain(["one", "two", "three"]);
+    expect(verifyAuditChain(rows.slice(2), secret, { sequence: 2, hash: rows[1].hash! })).toEqual({ valid: true, failures: [] });
+  });
+
+  it("detects tampering after a checkpoint", () => {
+    const rows = chain(["one", "two", "three"]);
+    const result = verifyAuditChain([{ ...rows[2], action: "tampered" }], secret, { sequence: 2, hash: rows[1].hash! });
+    expect(result.valid).toBe(false);
+    expect(result.failures.map(({ reason }) => reason)).toEqual(expect.arrayContaining(["hash-mismatch"]));
+  });
+
+  it("rejects a malformed checkpoint", () => {
+    const rows = chain(["one"]);
+    expect(verifyAuditChain(rows, secret, { sequence: 0, hash: "" }).failures).toContainEqual({ index: 0, sequence: 0, reason: "missing-checkpoint" });
+  });
+
+  it("rejects a truncated chain without its checkpoint", () => {
+    const rows = chain(["one", "two"]);
+    const result = verifyAuditChain(rows.slice(1), secret);
+    expect(result.valid).toBe(false);
+    expect(result.failures).toContainEqual({ index: 0, sequence: 2, reason: "missing-checkpoint" });
+  });
+
   it("reports a deleted row as a sequence gap and broken predecessor", () => {
     const result = verifyAuditChain(chain(["one", "two", "three"]).filter((row) => row.sequence !== 2), secret);
     expect(result.valid).toBe(false);

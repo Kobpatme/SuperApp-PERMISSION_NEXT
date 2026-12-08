@@ -48,6 +48,7 @@
     "test:po:import": "node --test scripts/po-tracking-import-unit.test.mjs scripts/migration-ledger.test.mjs",
     "test:position-scope:db": "node scripts/position-scope-test-db.mjs",
     "test:admin-delete:db": "node scripts/admin-delete-test-db.mjs",
+    "audit:purge-expired": "node --experimental-strip-types scripts/audit-purge-expired.mjs",
     "test:position-scope": "vitest run src/lib/position-scope.integration.test.ts",
     "test:po:db": "node scripts/po-tracking-test-db.mjs",
     "test:po:excel": "node scripts/po-excel-test-db.mjs",
