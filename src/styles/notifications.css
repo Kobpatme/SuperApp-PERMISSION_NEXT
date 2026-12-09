@@ -27,10 +27,14 @@
 .notification-state { display:grid; justify-items:center; gap:var(--space-2); padding:var(--space-8) var(--space-4); border:1px dashed var(--color-border); border-radius:var(--radius-md); color:var(--color-text-muted); text-align:center; }
 .notification-state p { margin:0; }
 .notification-all-link { display:flex; justify-content:center; align-items:center; width:100%; margin-top:var(--space-4); text-decoration:none; }
-.notification-page { display:grid; gap:var(--space-4); }
-.notification-page-panel { width:min(820px,100%); }
+.notification-page { display:grid; gap:var(--space-4); min-width:0; }
+.notification-page-panel { width:min(960px,100%); }
 .notification-content:not(.is-compact) .notification-list { gap:var(--space-3); }
 .notification-content:not(.is-compact) .notification-list li { padding:var(--space-5); }
+.notification-page :is(.notification-list button,.notification-toolbar button,.notification-list a) { min-height:var(--size-control-touch); display:inline-flex; align-items:center; font-size:var(--text-body-strong); }
+.notification-page .notification-list li { min-height:64px; }
+.notification-page :is(button,a):focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:var(--focus-ring-offset); }
+@media(prefers-reduced-motion:reduce) { .notification-page *, .notification-page *::before, .notification-page *::after { scroll-behavior:auto; animation-duration:.01ms; transition-duration:.01ms; } }
 
 @media (max-width:600px) {
   .notification-dialog { padding:var(--space-4); }

@@ -1,0 +1,14 @@
+{
+  "batch": 8,
+  "modules": ["admin/permissions", "notifications", "leftovers"],
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T13:00+07:00",
+  "origin": "http://127.0.0.1:3442",
+  "build": { "branch": "codex/system-improvements-round-1", "shortCommit": "69e25955c2da (HEAD; B8 CSS uncommitted)", "health": "ready, database true" },
+  "results": {
+    "/admin": { "bodyTextLen": 308, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [0,0,0], "smallControls": 0, "note": "empty state in this account; no rows" },
+    "/notifications": { "bodyTextLen": 362, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [0,0,0], "smallControls": 0 }
+  },
+  "screenshots": ["admin-1440-light.png","admin-1440-dark.png","admin-375-light.png","notifications-1440-light.png","notifications-1440-dark.png","notifications-375-light.png"],
+  "diff": ["src/app/(platform)/admin/admin.css (+?)", "src/styles/notifications.css (+19/-2 total)"]
+}
