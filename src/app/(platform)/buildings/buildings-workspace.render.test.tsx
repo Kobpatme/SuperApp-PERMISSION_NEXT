@@ -179,6 +179,21 @@ describe("BuildingsWorkspace rendered contract", () => {
     expect(presentation).toContain(".permission-overview-card-actions { grid-column:1 / -1; grid-row:3; }");
   });
 
+  it("keeps building controls, list rows and editor geometry within rollout targets", () => {
+    const presentation = readFileSync(new URL("./buildings-presentation.css", import.meta.url), "utf8");
+    const editor = readFileSync(new URL("../../../features/buildings/building-editor.css", import.meta.url), "utf8");
+    const map = readFileSync(new URL("../../../features/buildings/map/building-map.css", import.meta.url), "utf8");
+    expect(presentation).toContain(".permission-workspace .permission-overview-card { min-height:64px;");
+    expect(presentation).toContain(".building-form-page { max-width:960px;");
+    expect(presentation).toContain(".permission-drawer.ui-dialog { width:min(480px,100vw);");
+    expect(editor).toContain("@container building-form (max-width:901px)");
+    expect(editor).toContain("grid-template-columns:repeat(2,minmax(0,1fr))");
+    expect(map).toContain(".building-map-page :is(button,a),.building-location-picker :is(button,a){min-height:var(--size-control-touch)}");
+    for (const stylesheet of [css, presentation, editor, map]) {
+      expect(stylesheet).not.toMatch(/(?:font-size|font):[^;}]*\b(?:8|10|11)px/);
+    }
+  });
+
   it("keeps the expanded summary full-width with responsive value tracks", () => {
     const presentation = readFileSync(new URL("./buildings-presentation.css", import.meta.url), "utf8");
     expect(presentation).toMatch(/\.permission-workspace \.permission-overview-summary \{[^}]*display:block;[^}]*grid-column:1 \/ -1;[^}]*width:100%/);

@@ -1,0 +1,28 @@
+{
+  "batch": 4,
+  "module": "buildings",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T11:20+07:00",
+  "origin": "http://127.0.0.1:3434",
+  "build": { "branch": "codex/system-improvements-round-1", "shortCommit": "957bf0091137", "builtAt": "2026-12-09T03:54:20Z (includes uncommitted B4 CSS)", "health": "ready, database true" },
+  "provenanceNote": "IMPORTANT: earlier :3432 measurement was on a stale worker server (build 09:11, shortCommit 3acc711) due to EADDRINUSE; this file supersedes it. Only :3434 (built 10:54) reflects B4 CSS.",
+  "results": {
+    "mapView1440x900": {
+      "bodyTextLen": 767, "thFont": "13px", "tdFont": "14px", "theadPosition": "sticky",
+      "smallControls": [
+        {"label": "Longdo map: Find my location", "size": "29x29"},
+        {"label": "Longdo map: Zoom in", "size": "29x29"},
+        {"label": "Longdo map: Zoom out", "size": "29x29"},
+        {"label": "Longdo map: Reset bearing", "size": "29x29"},
+        {"label": "Longdo map: Fullscreen", "size": "29x29"}
+      ],
+      "verdict": "third-party Longdo WebMap controls 29x29 — external widget; app-level filter/list/map toggles now pass >=44. Document as external-control exception or enlarge via CSS override if safe."
+    },
+    "listView1440x900": {
+      "bodyTextLen": 10210, "rowsPx": [0,0,0],
+      "note": "list view renders cards (no table tbody) -> row-density target N/A; card layout reviewed via screenshots"
+    }
+  },
+  "screenshots": ["buildings-list-1440-light.png","buildings-list-1440-dark.png","buildings-list-375-light.png"],
+  "diff": ["src/app/(platform)/buildings/buildings-presentation.css", "src/app/(platform)/buildings/buildings-workspace.render.test.tsx", "src/features/buildings/building-editor.css", "src/features/buildings/map/building-map.css"]
+}

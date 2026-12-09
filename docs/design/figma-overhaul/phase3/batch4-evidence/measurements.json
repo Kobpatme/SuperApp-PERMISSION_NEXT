@@ -1,0 +1,29 @@
+{
+  "batch": 4,
+  "module": "buildings",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T11:10+07:00",
+  "origin": "http://127.0.0.1:3432",
+  "build": { "branch": "codex/system-improvements-round-1", "health": "ready, database true" },
+  "results": {
+    "viewport1440x900": {
+      "bodyTextLen": 766,
+      "thFont": "13px",
+      "tdFont": "14px",
+      "theadPosition": "sticky",
+      "rowsPx": [0,0,0],
+      "note": "table hidden in this state (map view); row density check via list view toggle needed"
+    },
+    "findings": {
+      "smallControls": [
+        {"label": "ตัวกรอง", "size": "89x40", "issue": "height 40 < 44"},
+        {"label": "รายการ (view toggle)", "size": "68x40", "issue": "height 40 < 44"},
+        {"label": "แผนที่ (view toggle)", "size": "60x40", "issue": "height 40 < 44"},
+        {"label": "map cluster pins (10/2/3 อาคาร)", "size": "23-29x26", "issue": "cluster marker hit area < 44"}
+      ],
+      "smallFont": {"text": "◢", "class": "ldmap-arrow", "size": "8px", "verdict": "decorative arrow — allowed exception"}
+    }
+  },
+  "screenshots": ["buildings-1440-light.png","buildings-1440-dark.png","buildings-375-light.png"],
+  "diff": ["src/app/(platform)/buildings/buildings-presentation.css", "src/app/(platform)/buildings/buildings-workspace.render.test.tsx", "src/features/buildings/building-editor.css", "src/features/buildings/map/building-map.css"]
+}

@@ -140,4 +140,22 @@
   .building-form-page .building-editor-actions { margin-inline:calc(var(--space-3) * -1); padding-inline:var(--space-3); }
   .building-detail-page .ui-tabs { overflow-x:auto; flex-wrap:nowrap; }
   .building-detail-page .ui-tabs a { flex:0 0 auto; }
-}
+  }
+
+  /* Batch 4: size the working list and edit surface to their content, not the viewport. */
+  .permission-workspace .permission-overview-card { min-height:64px; }
+  .permission-workspace .permission-overview-card-main { font-size:var(--text-body); }
+  .permission-workspace .permission-overview-card-actions a { font-size:var(--text-body); font-weight:600; }
+  .permission-workspace .permission-create-action { font-size:var(--text-body-strong); font-weight:700; }
+  .permission-workspace .permission-overview-card > input[type="checkbox"] { min-width:var(--size-control-touch); min-height:var(--size-control-touch); }
+.permission-workspace .permission-overview-list-head label { display:inline-flex; align-items:center; min-height:var(--size-control-touch); cursor:pointer; }
+.permission-drawer.ui-dialog { width:min(480px,100vw); }
+  .building-form-page { max-width:960px; }
+  .building-form-page.building-create-page,
+  .building-form-page.building-create-page[data-ui-screen="building-create"] { max-width:960px; margin-inline:auto; }
+  .building-detail-page .ui-table-scroll { max-block-size:min(60dvh,528px); overflow:auto; }
+  .building-detail-page .ui-table-scroll th { position:sticky; top:0; z-index:1; background:var(--color-surface-subtle); font-size:var(--text-body); font-weight:700; }
+  .building-detail-page .ui-table-scroll td { font-size:var(--text-body-strong); }
+  @media(max-width:480px) {
+   .building-form-page .building-editor-actions :is(a,button) { flex:1 1 100%; justify-content:center; }
+  }

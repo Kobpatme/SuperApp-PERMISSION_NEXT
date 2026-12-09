@@ -27,3 +27,15 @@
 .building-editor-form .ui-button{box-shadow:none}
 .building-editor-form .ui-button-primary{background:var(--color-brand);color:var(--color-on-brand)}
 .building-editor-form .ui-button-danger{border-color:var(--color-danger);background:transparent;color:var(--color-danger)}
+
+.building-editor-form{container:building-form / inline-size;gap:var(--space-6)}
+.building-editor-grid,.building-editor-other{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) var(--space-6)}
+.building-editor-section{padding:var(--space-6)}
+.building-editor-form label{gap:var(--space-1);font-size:var(--text-body);font-weight:700}
+.building-editor-form :is(input,select,textarea){font-size:var(--text-body-strong);font-weight:400}
+.building-editor-form small{color:var(--color-text-muted);font-size:var(--text-caption);font-weight:400}
+.building-editor-form textarea{min-height:96px}
+.building-editor-form .ui-button-primary{font-size:var(--text-body-strong);font-weight:700}
+.building-editor-actions{gap:var(--space-2)}
+@container building-form (max-width:901px){.building-editor-grid,.building-editor-other{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.building-editor-section{padding:var(--space-4)}}

@@ -114,3 +114,7 @@
 .building-longdo-map-state .ui-button{min-height:var(--size-control-touch);padding:9px 16px;box-shadow:none}
 .building-longdo-map-state .ui-button-primary{border-color:var(--color-brand);background:var(--color-brand);color:var(--color-on-brand)}
 .building-longdo-map-state .ui-button-secondary{border-color:var(--color-text);background:transparent;color:var(--color-text)}
+.building-map-page :is(button,a),.building-location-picker :is(button,a){min-height:var(--size-control-touch)}
+.building-map-page :is(button,a),.building-location-picker :is(button,a){font-size:var(--text-body-strong);font-weight:700}
+.building-map-page :is(input,select),.building-location-picker :is(input,select){min-height:var(--size-control-touch)}
+@media(prefers-reduced-motion:reduce){.building-map-marker-dot,.building-map-marker-cluster,.building-map-marker-label{transition:none;transform:none}}
