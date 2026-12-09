@@ -199,7 +199,7 @@ export function DepositWorkspace({ items, preview, state, truncated, generatedAt
       ["on_service", "มีประกันรื้อถอน (On Service)", items.filter((item) => ["on_service", "off_service_pending"].includes(getWorkflowStatusKey(item))).length],
       ["done", "งานสำเร็จ", items.filter((item) => getWorkflowStatusKey(item) === "done").length]];
 
-  return <div className="deposit-workspace legacy-deposit-workspace">
+  return <div className="deposit-workspace deposit-module-page legacy-deposit-workspace">
     <header className="deposit-head legacy-deposit-head">
       <PageHeader parent={{ label: "ภาพรวม", href: "/" }} breadcrumbMode="hidden" eyebrow={installationTeamView ? "งานทีมติดตั้ง" : isAnalytics ? "รายงานวิเคราะห์" : undefined} title={isAnalytics ? "ภาพรวมเงินประกันอาคาร" : installationTeamView ? "งานที่ทีมติดตั้งต้องดำเนินการ" : "รายการขอคืนเงินประกันอาคาร"} description={isAnalytics ? "รายงานหลักสำหรับติดตามเงินประกัน การคืนเงิน และประเด็นที่ต้องดำเนินการ" : `ติดตามเอกสาร ขั้นตอน และสถานะการขอคืนเงินประกัน · อัปเดตล่าสุด ${lastUpdated ? lastUpdated.toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short" }) : "—"}`} actions={<div className="legacy-head-actions">{isAnalytics ? <button type="button" className="analytics-back-button" aria-label="กลับรายการเงินประกัน" onClick={returnFromAnalytics}>← กลับรายการเงินประกัน</button> : <>
         <button type="button" className="executive-nav-button" onClick={openAnalytics}>วิเคราะห์ข้อมูล</button>

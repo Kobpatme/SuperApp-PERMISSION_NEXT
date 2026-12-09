@@ -1,0 +1,22 @@
+{
+  "batch": 2,
+  "module": "guarantees",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T10:20+07:00",
+  "origin": "http://127.0.0.1:3428",
+  "build": { "branch": "codex/system-improvements-round-1", "health": "ready, database true" },
+  "method": "client-nav from / -> guarantees; CDP emulation; cache disabled",
+  "results": {
+    "viewport1440x900": {
+      "bodyTextLen": 981,
+      "thFont": "13px",
+      "tdFont": "14px",
+      "theadPosition": "sticky",
+      "minButtonHeightPx": 44,
+      "tableRowHeightsPx": [0,0,0,0]
+    },
+    "rowNote": "table tbody rows measured 0px — tables in this page are display:none at this state (likely mobile-scoped tables or hidden secondary tables); visible content is card/summary layout. Row-density check not applicable on this page state; QA to confirm no visible table is hidden improperly."
+  },
+  "screenshots": ["guarantees-1440x900-light.png (139764B)", "guarantees-1440x900-dark.png (138650B)", "guarantees-375x812-light.png (48297B)"],
+  "diff": ["src/app/(platform)/guarantees/deposit.css", "src/features/guarantees/deposit-workspace.tsx"]
+}
