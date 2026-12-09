@@ -1,0 +1,27 @@
+Command from FG-2a worktree: npm run verify (terminal timeout budget: 900s)
+Process proc_4ed6816c61ad completed normally; exit 0. No runtime env sourced.
+Test Files  246 passed (246)
+Tests       7628 passed | 1 skipped (7629)
+DB privilege inventory fixture: 5 passed
+
+Last 20 captured lines (including blank lines; process log offset 57):
+
+
+> permission-next-super-app@0.1.0 check:imports
+> node scripts/check-import-closure.mjs
+
+import closure OK: 783 files checked
+✔ healthy committed imports exit zero (3343.1021ms)
+✔ an imported file left untracked is reported with importer and target (2487.3794ms)
+✔ an imported file deleted before the check is reported (3641.8699ms)
+✔ alias and relative specifiers resolve while bare packages are ignored (3619.2373ms)
+✔ generated JSON and Next dev type imports are ignored (2588.5057ms)
+✔ --json emits the same violations as the text report (3991.1273ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20077.3176

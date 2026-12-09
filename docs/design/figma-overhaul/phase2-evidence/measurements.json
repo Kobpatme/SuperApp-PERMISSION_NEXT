@@ -1,0 +1,29 @@
+{
+  "status": "partial_pending_authenticated_capture",
+  "source": "production build in worktree, browser DOM measurement",
+  "runtime": {
+    "origin": "http://127.0.0.1:3401",
+    "observedRoute": "/work/mine",
+    "observedAt": "2026-12-08",
+    "authentication": "Rendered once; subsequent navigation redirected to /login?next=%2Fwork%2Fmine (session superseded/invalidated). No further authenticated requests made."
+  },
+  "baselineObservationBeforePilotCss": {
+    "viewportCssPx": { "width": 764, "height": 429 },
+    "documentCssPx": { "scrollWidth": 749, "scrollHeight": 517 },
+    "taskRows": 4,
+    "measurementMethod": "Browser page_info() and live DOM on authenticated /work/mine; this is a baseline observation before the pilot CSS changes, not final acceptance evidence."
+  },
+  "requiredMatrix": {
+    "viewportsCssPx": [320, 375, 768, 1024, 1440, 1920],
+    "themes": ["light", "dark"],
+    "routes": ["shell", "/work/mine", "/work/new", "task detail/dialog"],
+    "status": "pending fresh authorized session and final-build captures"
+  },
+  "referenceSideBySide": "pending; no reference exports were copied into the application or evidence folder",
+  "keyboardFlow": "pending authenticated session",
+  "limitations": [
+    "No measurements are claimed for viewports/themes not actually opened.",
+    "No final-build screenshot matrix or side-by-side reference images were captured.",
+    "Authenticated capture is blocked by session invalidation; do not use the login form."
+  ]
+}

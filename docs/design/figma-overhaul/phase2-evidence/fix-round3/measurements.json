@@ -1,0 +1,24 @@
+{
+  "round": "fix-round3 (G3 + mobile height verification)",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-08T17:35+07:00",
+  "origin": "http://127.0.0.1:3419 (worker's post-fix build; health database:true, branch wt/t_28b631ac)",
+  "g3FormTracks": {
+    "method": "client-nav /po-tracking -> /work/new; Emulation widths; .ui-form-grid computed gridTemplateColumns",
+    "viewport1440": { "tracks": [2, 2], "verdict": "PASS (expect 2 at form outer ~960)" },
+    "viewport976": { "tracks": [1, 1], "verdict": "PASS (expect 1 at outer <=901)" },
+    "viewport640": { "tracks": [1, 1], "verdict": "PASS (expect 1)" }
+  },
+  "g1Desktop": { "viewport1440": { "rowHeightPx": 93 }, "verdict": "PASS (64-96)" },
+  "g1Mobile": {
+    "viewport375": { "cardHeightPx": 390 },
+    "viewport320": { "cardHeightPx": 425 },
+    "target": "<=320",
+    "verdict": "NOT MET — document as D3 finding (content-driven height: title+status+KPI+actions in Thai); further compaction risks content loss"
+  },
+  "g2": { "checkboxRectPx": "44x44 (verified earlier on post-fix build :3408)", "verdict": "PASS" },
+  "notes": [
+    "npm start/run-with-nas serves MAIN checkout build — always use 'npx next start -p PORT' from worktree cwd with env sourced (set -a; . ../../.env.local; set +a)",
+    "Direct-URL document SSR hits Next streamed-Suspense anomaly (S:1) — capture via client-side navigation from /po-tracking"
+  ]
+}

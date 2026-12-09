@@ -1,0 +1,78 @@
+{
+  "markers": {
+    "checkbox44": [
+      {
+        "sheet": "37wyqwncryvly.css",
+        "text": "[data-work-mine-prototype] .lhJ7hG_table td:first-child input[type=\"checkbox\"], [data-work-mine-prototype] .lhJ7hG_table th input[type=\"checkbox\"] { box-sizing: border-box; width: 44px; height: 44px; margin: 0px; padding: 12px; }"
+      }
+    ],
+    "sidebarTouch": [
+      {
+        "sheet": "2p3--0-83kmn1.css",
+        "text": "[data-shell-sidebar] :is(a, button) { box-sizing: border-box; min-width: var(--size-control-touch); min-height: var(--size-control-touch); }"
+      }
+    ],
+    "railBlock": [
+      {
+        "sheet": "2p3--0-83kmn1.css",
+        "text": "@media (min-width: 900px) and (max-width: 1439px) { [data-app-shell]:not(.collapsed) { --app-sidebar-width: var(--size-shell-sidebar-collapsed); } [data-app-shell]:not(.collapsed) [data-shell-sidebar] :is(.sidebar-link-label, .sidebar-section-label, .sidebar-heading-label) { display: none; } [data-a"
+      }
+    ],
+    "formCap": [
+      {
+        "sheet": "2p3--0-83kmn1.css",
+        "text": ".work-create-page-form { width: min(100%, 960px); margin-inline: auto; container-type: inline-size; }"
+      }
+    ],
+    "container900": [
+      {
+        "sheet": "2p3--0-83kmn1.css",
+        "text": "@container (max-width: 900px) { .work-create-page-form .work-create-col-2, .work-create-page-form .work-create-details-grid { grid-template-columns: minmax(0px, 1fr); gap: 16px; } .work-create-page-form .work-create-col-2 > :is(label:first-child, p), .work-create-page-form .work-create-details-grid "
+      }
+    ],
+    "container480": [
+      {
+        "sheet": "2p3--0-83kmn1.css",
+        "text": "@container (max-width: 480px) { .work-create-page-form .work-create-form :is(input, select, textarea), .work-create-page-form :is(input, select, textarea) { width: 100%; } }"
+      }
+    ]
+  },
+  "gridComputed": "286.656px 286.672px 286.656px",
+  "gridRulesInOrder": [
+    {
+      "i": 605,
+      "sheet": "01ymu9381fko3.css",
+      "text": ".ui-form-grid { gap: var(--space-4); grid-template-columns: repeat(3, minmax(0px, 1fr)); min-width: 0px; display: grid; }"
+    },
+    {
+      "i": 615,
+      "sheet": "01ymu9381fko3.css",
+      "text": "@media (max-width: 1024px) { .ui-form-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); } }"
+    },
+    {
+      "i": 616,
+      "sheet": "01ymu9381fko3.css",
+      "text": "@media (max-width: 600px) { .ui-form-grid { grid-template-columns: 1fr; } .ui-form-grid > .ui-field-full { grid-column: auto; } .ui-form-actions-page { flex-direction: column; align-items: stretch; } }"
+    },
+    {
+      "i": 1375,
+      "sheet": "2p3--0-83kmn1.css",
+      "text": ".work-create-form .ui-form-grid, .work-create-form .work-create-details-grid { grid-template-columns: repeat(3, minmax(0px, 1fr)); }"
+    },
+    {
+      "i": 1378,
+      "sheet": "2p3--0-83kmn1.css",
+      "text": ".work-assignment-form .ui-form-grid { grid-template-columns: repeat(3, minmax(0px, 1fr)); }"
+    },
+    {
+      "i": 1382,
+      "sheet": "2p3--0-83kmn1.css",
+      "text": "@media (max-width: 1024px) { .work-create-form .ui-form-grid, .work-create-form .work-create-details-grid, .work-create-form .work-create-col-2, .work-assignment-form .ui-form-grid { grid-template-columns: repeat(2, minmax(0px, 1fr)); } }"
+    },
+    {
+      "i": 1383,
+      "sheet": "2p3--0-83kmn1.css",
+      "text": "@media (max-width: 600px) { .work-create-form .ui-form-grid, .work-create-form .work-create-details-grid, .work-create-form .work-create-col-2, .work-assignment-form .ui-form-grid { grid-template-columns: 1fr; } .work-create-form .work-crea"
+    }
+  ]
+}

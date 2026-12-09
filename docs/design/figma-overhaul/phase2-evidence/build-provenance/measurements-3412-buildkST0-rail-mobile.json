@@ -1,0 +1,230 @@
+{
+  "rail": {
+    "1440": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "sidebar": [
+        248,
+        868
+      ],
+      "sidebarVisible": true,
+      "controlCount": 40,
+      "minControlHeight": 44,
+      "minControlWidth": 179,
+      "under44": [],
+      "headerToggle": [
+        0,
+        0
+      ],
+      "shellWidthVar": "248px"
+    },
+    "1024": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "sidebar": [
+        80,
+        868
+      ],
+      "sidebarVisible": true,
+      "controlCount": 40,
+      "minControlHeight": 44,
+      "minControlWidth": 44,
+      "under44": [],
+      "headerToggle": [
+        0,
+        0
+      ],
+      "shellWidthVar": "80px"
+    },
+    "901": {
+      "viewport": [
+        901,
+        900
+      ],
+      "sidebar": [
+        80,
+        868
+      ],
+      "sidebarVisible": true,
+      "controlCount": 40,
+      "minControlHeight": 44,
+      "minControlWidth": 44,
+      "under44": [],
+      "headerToggle": [
+        0,
+        0
+      ],
+      "shellWidthVar": "80px"
+    },
+    "900": {
+      "viewport": [
+        900,
+        900
+      ],
+      "sidebar": [
+        0,
+        0
+      ],
+      "sidebarVisible": false,
+      "controlCount": 0,
+      "minControlHeight": null,
+      "minControlWidth": null,
+      "under44": [],
+      "headerToggle": [
+        0,
+        0
+      ],
+      "shellWidthVar": "80px"
+    }
+  },
+  "cards": {
+    "375": {
+      "viewport": [
+        375,
+        812
+      ],
+      "theadDisplay": "none",
+      "trDisplay": "grid",
+      "cards": [
+        [
+          318,
+          389.91
+        ],
+        [
+          318,
+          389.91
+        ],
+        [
+          318,
+          389.91
+        ],
+        [
+          318,
+          389.91
+        ]
+      ],
+      "hiddenMetaOrNote": {
+        "meta": "absent",
+        "note": "absent"
+      },
+      "checkboxes": [
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            286,
+            44
+          ]
+        },
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            286,
+            44
+          ]
+        },
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            286,
+            44
+          ]
+        },
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            286,
+            44
+          ]
+        }
+      ]
+    },
+    "320": {
+      "viewport": [
+        320,
+        812
+      ],
+      "theadDisplay": "none",
+      "trDisplay": "grid",
+      "cards": [
+        [
+          263,
+          424.69
+        ],
+        [
+          263,
+          424.69
+        ],
+        [
+          263,
+          424.69
+        ],
+        [
+          263,
+          424.69
+        ]
+      ],
+      "hiddenMetaOrNote": {
+        "meta": "absent",
+        "note": "absent"
+      },
+      "checkboxes": [
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            231,
+            44
+          ]
+        },
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            231,
+            44
+          ]
+        },
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            231,
+            44
+          ]
+        },
+        {
+          "box": [
+            44,
+            44
+          ],
+          "cell": [
+            231,
+            44
+          ]
+        }
+      ]
+    }
+  }
+}

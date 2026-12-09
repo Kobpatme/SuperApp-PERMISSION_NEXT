@@ -1,0 +1,68 @@
+{
+  "metrics": {
+    "searchName": "q",
+    "checkbox": {
+      "rect": [
+        13,
+        13
+      ],
+      "type": "checkbox",
+      "disabled": false,
+      "outline": "3px",
+      "background": "rgba(0, 0, 0, 0)",
+      "opacity": "1"
+    },
+    "checkboxLabel": null,
+    "disabledPager": {
+      "rect": [
+        44,
+        44
+      ],
+      "type": "button",
+      "disabled": true,
+      "outline": "3px",
+      "background": "rgb(255, 255, 255)",
+      "opacity": "0.45"
+    },
+    "tableScroll": {
+      "class": "lhJ7hG_scroll",
+      "client": [
+        1087,
+        479
+      ],
+      "scroll": [
+        1280,
+        479
+      ],
+      "afterScroll": 0,
+      "sticky": "sticky",
+      "initialTop": 463.890625,
+      "afterTop": 463.890625
+    },
+    "headerHeight": 64
+  },
+  "hoverBefore": {
+    "hover": false,
+    "size": [
+      127.71875,
+      44
+    ],
+    "bg": "rgb(36, 79, 184)",
+    "shadow": "rgba(255, 255, 255, 0.15) -3px -3px 8px 0px, rgba(15, 23, 42, 0.15) 3px 3px 8px 0px"
+  },
+  "hoverAfter": {
+    "hover": true,
+    "size": [
+      127.71875,
+      44
+    ],
+    "bg": "rgb(37, 99, 235)",
+    "shadow": "rgba(255, 255, 255, 0.15) -3px -3px 8px 0px, rgba(15, 23, 42, 0.15) 3px 3px 8px 0px"
+  },
+  "exact900": {
+    "width": 900,
+    "aside": 0,
+    "topbar": 72,
+    "menu": 44
+  }
+}

@@ -409,3 +409,22 @@ html { scroll-padding-top:calc(var(--size-shell-header) + var(--space-4)); }
 }
 @media (prefers-reduced-motion: reduce) {
 }
+
+/* Phase 2 pilot: keep the shell flat, compact, and legible at every rail size. */
+[data-app-shell] { background:var(--color-bg); }
+[data-shell-header], [data-shell-sidebar] { border-radius:var(--radius-lg); box-shadow:none; }
+[data-shell-header] { border:0; border-bottom:var(--border-width) solid var(--color-border); }
+[data-shell-sidebar] { box-shadow:none; }
+[data-shell-sidebar] :is(a,button) { box-sizing:border-box; min-width:var(--size-control-touch); min-height:var(--size-control-touch); }
+@media (min-width:900px) and (max-width:1439px) {
+  [data-app-shell]:not(.collapsed) { --app-sidebar-width:var(--size-shell-sidebar-collapsed); }
+  [data-app-shell]:not(.collapsed) [data-shell-sidebar] :is(.sidebar-link-label,.sidebar-section-label,.sidebar-heading-label) { display:none; }
+  [data-app-shell]:not(.collapsed) [data-shell-sidebar] :is(.sidebar-link,.sidebar-child-link) { justify-content:center; padding-inline:0; }
+}
+@media (max-width:900px) {
+  [data-app-shell] { --app-shell-gap:var(--space-4); }
+  [data-shell-header] { border:var(--border-width) solid var(--color-border); }
+}
+@media (max-width:360px) {
+  [data-app-shell] { --app-shell-gap:var(--space-3); }
+}

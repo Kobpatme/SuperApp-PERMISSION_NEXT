@@ -1,0 +1,27 @@
+{
+  "round": "fix-round4 (re-verification of FG-2b-R3 findings)",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-08T17:50+07:00",
+  "origin": "http://127.0.0.1:3419 (build verified by FG-2b-R3: CSS SHA-256 matched disk, branch wt/t_28b631ac)",
+  "method": "client-nav from /po-tracking; CDP emulation widths; direct rect measurement of input[type=checkbox] and .sidebar-child-link",
+  "f1_selectAll": {
+    "measured": "44x44 at viewports 1440/1200/1024/960/944/910",
+    "verdict": "PASS (no deviation reproduced; FG-2b reported 38x44 — likely measured a different element/wrapper, please confirm selector in R4)"
+  },
+  "f2_railSubLinks": {
+    "measured": "44x44 at viewports 1440/1200/1024/960/944/910 (expanded sidebar links measured 179x44; rail-mode links 44x44)",
+    "verdict": "PASS (no 33x44 reproduced)"
+  },
+  "f3_formSplit": {
+    "measured": "grid tracks = 1 at container<=901 (viewport 901/910/944); 2 at wider (1440/976 earlier); 1 at 640",
+    "verdict": "PASS (switch at 901 as spec; 944 viewport yields 1 track)",
+    "note": "FG-2b's 'outer 944' observation may use a different outer-width definition — R4 to reconcile with container width numbers"
+  },
+  "g1_desktopRows": { "measured": "93px at 1440/1200/1024/960", "verdict": "PASS (64-96)" },
+  "g2_checkbox": { "measured": "44x44", "verdict": "PASS" },
+  "f4_mobileCard": {
+    "measured": "375x812 => 390px; 320x812 => 425px",
+    "target": "<=320",
+    "verdict": "NOT MET — content-driven; recommend documented D3 exception (title/status/KPI/actions in Thai, meta/note already hidden)"
+  }
+}

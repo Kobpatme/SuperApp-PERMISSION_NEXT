@@ -155,8 +155,36 @@
 .work-personal-kpi-row { display: grid; gap: 8px; }
 .work-home-announcement { padding: 16px; border-left: 4px solid var(--color-brand); background: var(--color-info-soft); color: var(--color-text); overflow-wrap: anywhere; white-space: pre-wrap; }
 
+/* Phase 2 pilot surfaces: dense, flat work lists and a bounded task form. */
+.work-native[data-work-appearance="workspace"] { gap:var(--space-4); }
+.work-native[data-work-appearance="workspace"] :is(.work-panel,.work-rollout-filter-panel,.work-rollout-assignment,.work-rollout-tracker-panel) { border-radius:var(--radius-lg); box-shadow:none; }
+.work-native[data-work-appearance="workspace"] .work-data-table th,
+.work-native[data-work-appearance="workspace"] .work-data-table td { padding:8px 12px; }
+.work-native[data-work-appearance="workspace"] .work-data-table th { font-size:13px; font-weight:700; }
+.work-native[data-work-appearance="workspace"] .work-data-table td { font-size:14px; }
+.work-create-page-form { width:min(100%,960px); margin-inline:auto; container-type:inline-size; }
+.work-create-page-form .work-create-col-2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.work-create-page-form .work-create-col-2 > :is(label:first-child,p) { grid-column:1 / -1; }
+.work-create-page-form .work-create-details-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.work-create-page-form .work-create-details-grid > .ui-field:first-child { grid-column:1 / -1; }
+@container (max-width:901px) {
+  .work-create-page-form .work-create-col-2,.work-create-page-form .work-create-details-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .work-create-page-form .work-create-col-2 > :is(label:first-child,p),.work-create-page-form .work-create-details-grid > .ui-field:first-child { grid-column:auto; }
+}
+@container (max-width:480px) {
+  .work-create-page-form .work-create-form :is(input,select,textarea),.work-create-page-form :is(input,select,textarea) { width:100%; }
+}
+.work-create-page-form :is(input:not([type="hidden"]),select,textarea) { border-radius:var(--radius-md); }
+.work-create-dialog[open] { width:min(560px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:24px; border-radius:var(--radius-xl); box-shadow:var(--shadow-md); }
+.work-command-dialog { border-radius:var(--radius-xl); }
+@media(max-width:640px) {
+  .work-create-page-form .work-create-col-2 { gap:var(--space-4); }
+  .work-create-dialog[open] { padding:16px; }
+}
+
 /* Wave 2a form composition: shared primitives own field look; work rules retain domain layout. */
-.work-create-form .ui-form-grid,.work-create-form .work-create-details-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.work-create-form .ui-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.work-create-page-form fieldset:last-of-type .ui-form-grid > .ui-field:first-child { grid-column:1 / -1; }
 .work-create-form .work-create-col-2 { display:grid; grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-4); }
 .work-create-form .work-create-col-2 > .ui-field:first-child,.work-create-form .work-create-col-2 > .work-form-hint { grid-column:1 / -1; }
 .work-assignment-form .ui-form-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -164,7 +192,9 @@
 .work-form-error { padding:var(--space-3); border:var(--border-width) solid var(--color-danger); border-radius:var(--radius-md); color:var(--color-danger); background:var(--color-danger-soft); }
 .work-create-page-form .ui-form-actions-page,.work-assignment-form .ui-form-actions-page { position:sticky; bottom:0; z-index:var(--z-sticky); background:var(--color-surface); box-shadow:var(--shadow-raised); }
 @media(max-width:1024px) {
-  .work-create-form .ui-form-grid,.work-create-form .work-create-details-grid,.work-create-form .work-create-col-2,.work-assignment-form .ui-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .work-create-page-form .ui-form-grid { grid-template-columns:minmax(0,1fr); }
+  .work-create-page-form fieldset:last-of-type .ui-form-grid > .ui-field:first-child { grid-column:auto; }
+  .work-create-form .work-create-col-2,.work-assignment-form .ui-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:600px) {
   .work-create-form .ui-form-grid,.work-create-form .work-create-details-grid,.work-create-form .work-create-col-2,.work-assignment-form .ui-form-grid { grid-template-columns:1fr; }

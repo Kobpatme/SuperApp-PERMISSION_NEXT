@@ -1,0 +1,115 @@
+{
+  "task": "t_f5f21148",
+  "generated_at": "2026-12-08T09:30:00Z",
+  "verdict": {
+    "reviewed_candidate_contains_fix": false,
+    "reason": "build served on :3406 is the main-checkout production build (BUILD_ID mwujxOoI7ONEurrWVEztp, mtimes 14:37-14:38) built before the four FG-2a-FIX files were written (14:49:59-15:16:07) and from a tree that does not contain those files",
+    "loopback_ready": true,
+    "loopback_origin": "http://127.0.0.1:3414",
+    "sign_off": "none; owner decision pending",
+    "release_claim": "none"
+  },
+  "origins": {
+    "reviewed_3406": {
+      "origin": "http://127.0.0.1:3406",
+      "process": "node ...\\SUPERAPP PERMISSION_NEXT\\node_modules\\next\\dist\\bin\\next start (pid 8808, parent scripts/run-with-nas.cjs start pid 21384)",
+      "tree": "D:/WebApp/SuperApp PERMISSION_NEXT (main checkout)",
+      "build_id": "mwujxOoI7ONEurrWVEztp",
+      "build_mtime_local": "2026-12-08T14:37-14:38+07:00",
+      "health": {"shortCommit": "96483d783590", "branch": "codex/system-improvements-round-1", "builtAt": "2026-12-08T07:29:38.056Z", "productionReady": true},
+      "css_assets": [
+        {"file": "_next/static/chunks/0-ikb8hlo1yxg.css", "sha256": "c45cd13b024e5169ca0d887066cab795b64e282af16026f5eb55978eef3fdc0c", "bytes": 109904, "equals_main_checkout_disk": true},
+        {"file": "_next/static/chunks/42rcy4zs3ykjl.css", "sha256": "6ffe27bfcddde69c5a0c69727f699798307aa498c1da8ff98995e175dfddc5aa", "bytes": 66751, "equals_main_checkout_disk": true}
+      ],
+      "fix_markers_found": "0/4"
+    },
+    "candidate_kST0_3412": {
+      "origin": "http://127.0.0.1:3412 (stopped; .next was rebuilt underneath it at 16:21:51)",
+      "tree": "D:/WebApp/SuperApp PERMISSION_NEXT/.worktrees/t_28b631ac",
+      "build_id": "kST0cxXI-gV9n2KM_EH8l",
+      "build_mtime_local": "2026-12-08T15:34:36-15:35:07+07:00",
+      "health": {"shortCommit": "96483d783590", "branch": "wt/t_28b631ac", "builtAt": "2026-12-08T08:34:17.345Z", "productionReady": true, "databaseReachable": true},
+      "css_assets": [
+        {"file": "_next/static/chunks/01ymu9381fko3.css", "sha256": "3cd766586e10897a18b0390b5bae7b584ee5b84d83490de6f2c8de460b49b318", "bytes": 109350, "network_equals_disk": true},
+        {"file": "_next/static/chunks/2p3--0-83kmn1.css", "sha256": "03fff6e4087c2384d995058cb4be5f37b8826706d4fce41b54ce7131c451de39", "bytes": 69662, "network_equals_disk": true},
+        {"file": "_next/static/chunks/37wyqwncryvly.css", "sha256": "5ab9541b8c97e536a52017892412a0aa5d16cf4f533dedbe7e16c7232878e1dc", "bytes": null, "note": "recorded from disk before the concurrent rebuild replaced .next"},
+        {"file": "_next/static/chunks/12vd9tsi80xz-.css", "sha256": "17d983c6cd276701de1445897cfc42d025167e183be900fe4a9e95e827c1773e", "bytes": 6961, "network_equals_disk": true},
+        {"file": "_next/static/chunks/3vly9kyiwfku-.css", "sha256": "76d9eda92e7c4725762e5ecf6e656fd4bc0ca499d21b63d77c77bfeb4a74c5e8", "bytes": 9807, "network_equals_disk": true}
+      ],
+      "fix_markers_found": "4/4"
+    },
+    "candidate_9tku_3414": {
+      "origin": "http://127.0.0.1:3414",
+      "tree": "D:/WebApp/SuperApp PERMISSION_NEXT/.worktrees/t_28b631ac",
+      "build_id": "9tkuIbUH-TJVTVQM07diS",
+      "build_mtime_local": "2026-12-08T16:21:51-16:22:07+07:00",
+      "health": {"shortCommit": "96483d783590", "branch": "wt/t_28b631ac", "builtAt": "2026-12-08T09:20:59.492Z", "productionReady": true, "databaseReachable": true},
+      "css_assets": [
+        {"file": "_next/static/chunks/01ymu9381fko3.css", "sha256": "3cd766586e10897a18b0390b5bae7b584ee5b84d83490de6f2c8de460b49b318", "bytes": 109350},
+        {"file": "_next/static/chunks/2p3--0-83kmn1.css", "sha256": "03fff6e4087c2384d995058cb4be5f37b8826706d4fce41b54ce7131c451de39", "bytes": 69662},
+        {"file": "_next/static/chunks/0y7w6omrd1hr0.css", "sha256": "f202dba965cdec58d20e527b7bd4bed430900a892a15adc77b31b7d1ec23c217", "bytes": 19117},
+        {"file": "_next/static/chunks/12vd9tsi80xz-.css", "sha256": "17d983c6cd276701de1445897cfc42d025167e183be900fe4a9e95e827c1773e", "bytes": 6961}
+      ],
+      "fix_markers_found": "4/4"
+    }
+  },
+  "source_fingerprints": {
+    "head": "96483d7835903f26f5f859cf063ee5433ee9a63c",
+    "branch": "wt/t_28b631ac",
+    "revision_of_build_kST0": [
+      {"file": "src/components/work-create-form.tsx", "git_blob": "db7a7f95eab32f63394d08b20740a4b2d3b26ee3", "sha256": "fd7e54a58b7c82d773f010f20be2be1eedc324ce9a8811b7d8df802909b6791b", "bytes": 7277, "mtime": "2026-12-08T14:49:59+07:00"},
+      {"file": "src/features/work/screens/work-list.module.css", "git_blob": "61d10fee6949df20519c6db7b6c55b5dc2f88a57", "sha256": null, "bytes": 12179, "mtime": "2026-12-08T15:04:51+07:00"},
+      {"file": "src/styles/shell.css", "git_blob": "ec7cfca5b56a0f53477449230aecdeee24cf79bf", "sha256": "0ab5db216ce96d1c8ab882a9dbbf941221a148e117abb1671f56104f3b0a6413", "bytes": 11935, "mtime": "2026-12-08T15:16:07+07:00"},
+      {"file": "src/styles/work.css", "git_blob": "f86108296575e6ebd1fc0a876cddefff935bd56a", "sha256": "3e2cadbaf6c39652c0f27b5b7b5c3e17cbe739001f2c700c8d314dbe39a24246", "bytes": 27779, "mtime": "2026-12-08T14:50:19+07:00"}
+    ],
+    "revision_of_build_9tku": [
+      {"file": "src/components/work-create-form.tsx", "git_blob": "db7a7f95eab32f63394d08b20740a4b2d3b26ee3", "sha256": "fd7e54a58b7c82d773f010f20be2be1eedc324ce9a8811b7d8df802909b6791b", "bytes": 7277},
+      {"file": "src/features/work/screens/work-list.module.css", "git_blob": "5d56fccc1a20e7ab243ac7149daf0bfd938552e9", "sha256": "0217c83580e1fd0f77a20e1074b6d0229330d6410de6e3b8ebb5fd32335b757c", "bytes": 12410, "mtime": "2026-12-08T16:20:42+07:00"},
+      {"file": "src/styles/shell.css", "git_blob": "ec7cfca5b56a0f53477449230aecdeee24cf79bf", "sha256": "0ab5db216ce96d1c8ab882a9dbbf941221a148e117abb1671f56104f3b0a6413", "bytes": 11935},
+      {"file": "src/styles/work.css", "git_blob": "f86108296575e6ebd1fc0a876cddefff935bd56a", "sha256": "3e2cadbaf6c39652c0f27b5b7b5c3e17cbe739001f2c700c8d314dbe39a24246", "bytes": 27779}
+    ]
+  },
+  "cssom_markers": {
+    "checkbox44": "[data-work-mine-prototype] .lhJ7hG_table td:first-child input[type=\"checkbox\"], ... th input[type=\"checkbox\"] { box-sizing:border-box; width:44px; height:44px; margin:0; padding:12px }",
+    "sidebarTouch": "[data-shell-sidebar] :is(a, button) { box-sizing:border-box; min-width:var(--size-control-touch); min-height:var(--size-control-touch) }",
+    "rail900_1439": "@media (min-width:900px) and (max-width:1439px) { [data-app-shell]:not(.collapsed){--app-sidebar-width:var(--size-shell-sidebar-collapsed)} ... }",
+    "formCap960": ".work-create-page-form { width:min(100%,960px); margin-inline:auto; container-type:inline-size }",
+    "container900": "@container (max-width:900px) { .work-create-page-form .work-create-col-2, .work-create-page-form .work-create-details-grid { grid-template-columns:minmax(0,1fr); gap:16px } ... }",
+    "note": "cssRules[].cssText re-serializes whitespace and attribute-value quotes; normalize before substring matching"
+  },
+  "measurements_build_9tku": {
+    "list_1440x1324": {"rows": [93.47, 93.47, 93.47, 92.47], "header": 67.8, "table": [1280, 440.67], "wrapper": [1102, 457.67], "checkbox": [44, 44], "selectAll": [44, 44]},
+    "list_375x812": {"cards": [389.91, 389.91, 389.91, 389.91], "checkbox": [44, 44], "cell": [286, 44]},
+    "list_320x812": {"cards": [424.69, 424.69, 424.69, 424.69], "checkbox": [44, 44], "cell": [231, 44]},
+    "rail": {"1440": {"sidebar": 248, "minControl": [179, 44]}, "1024": {"sidebar": 80, "minControl": [44, 44]}, "901": {"sidebar": 80, "minControl": [44, 44]}, "900": {"sidebar": 0, "drawerButton": [44, 44]}},
+    "form": {"outerByViewport": {"1440": 960, "1296": 960, "1237": 960, "1236": 960, "1235": 960, "976": 793, "640": 600, "375": 320, "320": 265}, "containerType": "inline-size", "uiFormGridTracks": {"1440": 3, "1296": 3, "1235": 3, "976": 2, "899": 2, "640": 2, "375": 1, "320": 1}}
+  },
+  "gates": {
+    "G1_desktop_rows": "PASS (93.47 within 64-96)",
+    "G1_mobile_cards": "FAIL (389.91@375, 424.69@320 vs target 224-320)",
+    "G2_hit_target": "PASS (44x44 input at all breakpoints; rail 80px with 44px controls at 901-1439)",
+    "G3_form_cap": "PASS (960)",
+    "G3_tracks": "FAIL (3 tracks at 960 container; expected 2, and 1 below container 900)"
+  },
+  "remaining_defects": [
+    {"id": "G3-selector", "root_cause": "FG-2a-FIX @container rules target .work-create-page-form .work-create-col-2 and .work-create-page-form .work-create-details-grid, but /work/new renders neither class; the live grids are .ui-form-grid, governed later by 01ymu9381fko3.css:605/615/616 and 2p3--0-83kmn1.css:1375/1382/1383 (viewport media queries, repeat(3) at >=1025)."},
+    {"id": "G1-mobile-cards", "root_cause": "cards remain 389.91/424.69 tall after hiding .meta/.note and tightening gaps; needs further padding/track reduction to reach 224-320."}
+  ],
+  "auth_handoff": {
+    "method": "session cookie for admin101@uih.co.th minted in the local staging DB, written to a gitignored file; no token in any card/comment/chat",
+    "file": "D:/WebApp/SuperApp PERMISSION_NEXT/.data/fg2a-loopback/fg-token.env",
+    "format": "FG_TOKEN=<pn_session value>, FG_ORIGIN=http://127.0.0.1:3414",
+    "cookie_scope": "host 127.0.0.1, path /, httpOnly, sameSite Lax (ports irrelevant)",
+    "expires_local": "2026-12-09T00:20:22+07:00",
+    "cleanup_sql": "delete from auth_sessions where user_agent='fg2a-provenance-loopback'",
+    "db_write_disclosure": "exactly 1 row inserted into auth_sessions (local staging permission_superapp_staging_20261104_1157); no business data, no grants, no app code touched"
+  },
+  "scope": {
+    "app_code_changed": false,
+    "grants_changed": false,
+    "commit_or_push": false,
+    "deploy": false,
+    "npm_run_verify": "not rerun; inherited from t_4c1b416e (exit 0) per FG-2b-R2 report",
+    "docs_written": "docs/design/figma-overhaul/phase2-evidence/build-provenance/ only"
+  }
+}

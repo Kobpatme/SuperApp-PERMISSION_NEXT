@@ -1,0 +1,21 @@
+{
+  "drawer375": {
+    "opened": true,
+    "width": 320,
+    "focusInside": true,
+    "escaped": true,
+    "restored": false
+  },
+  "detail": {
+    "path": "/work",
+    "recordQuery": true,
+    "heading": true,
+    "panels": [
+      [
+        "work-panel work-premium-card",
+        1104
+      ]
+    ],
+    "modal": false
+  }
+}
