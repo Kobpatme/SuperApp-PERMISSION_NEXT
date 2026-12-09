@@ -214,7 +214,7 @@ describe("duct shell contract: CSS ownership (no route-specific global override)
 
   it("request form outer layout is two-column with no empty third column and rail collapse", () => {
     expect(cssModules.shared).toContain(".ductSurface.ductForm .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px)");
-    expect(cssModules.shared).toContain("@container (max-width: 860px)");
+    expect(cssModules.shared).toContain("@container (max-width: 901px)");
     expect(cssModules.shared).toContain("@media(max-width: 600px)");
     expect(cssModules.shared).toContain("grid-template-columns:1fr");
     // detail split keeps its own 300px rail (out of form scope) — not the form outer layout

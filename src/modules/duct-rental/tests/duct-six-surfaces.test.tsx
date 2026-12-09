@@ -77,6 +77,16 @@ beforeEach(() => {
 });
 
 describe("approved six duct-rental surfaces: shared CSS owner (ductSurface)", () => {
+  it("keeps the rollout density, touch, form and dialog contracts in duct CSS", () => {
+    expect(css).not.toContain("11px");
+    expect(css).toMatch(/\.workspace \.table thead th\{[^}]*position:sticky;top:0;[^}]*font-size:var\(--text-body\)/);
+    expect(css).toMatch(/\.workspace \.table tbody td\{height:64px;font-size:var\(--text-body-strong\)/);
+    expect(css).toMatch(/input\[type="checkbox"\]\{width:var\(--size-control-touch\);height:var\(--size-control-touch\)/);
+    expect(css).toContain(".workspace .filterChip{min-height:var(--size-control-touch)}");
+    expect(css).toContain(".ductForm{container-type:inline-size;max-width:960px}");
+    expect(css).toContain("@container (max-width:901px){.requestFormShell{grid-template-columns:1fr}");
+    expect(css).toContain(".modal{max-width:560px;max-height:calc(100dvh - var(--space-6));overflow:auto}");
+  });
   it("declares one shared container owner for the six surfaces", () => {
     expect(css).toContain(".ductSurface{");
 

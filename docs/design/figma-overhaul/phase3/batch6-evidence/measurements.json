@@ -1,0 +1,19 @@
+{
+  "batch": 6,
+  "module": "duct-rental",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T12:05+07:00",
+  "origin": "http://127.0.0.1:3438",
+  "build": { "branch": "codex/system-improvements-round-1", "shortCommit": "dd7068e86ba3 (HEAD; B6 CSS uncommitted included)", "health": "ready, database true" },
+  "results": {
+    "viewport1440x900": {
+      "bodyTextLen": 572,
+      "thFont": "13px",
+      "rowsPx": [0,0,0],
+      "note": "default view shows shell/dashboard; no table rows in this state",
+      "smallControls": 0
+    }
+  },
+  "screenshots": ["duct-rental-1440-light.png","duct-rental-1440-dark.png","duct-rental-375-light.png"],
+  "diff": ["src/modules/duct-rental/ui-request/ui-request.module.css", "src/modules/duct-rental/ui-shared/ui-shared.module.css", "src/modules/duct-rental/tests/duct-shell-contract.test.tsx", "src/modules/duct-rental/tests/duct-six-surfaces.test.tsx", "src/modules/duct-rental/tests/phase2-regression.test.tsx"]
+}

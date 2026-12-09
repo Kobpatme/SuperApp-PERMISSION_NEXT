@@ -303,7 +303,7 @@ describe("Phase 2 duct-rental visual unification — regression tests", () => {
       const cssPath = require("path").resolve(__dirname, "../ui-shared/ui-shared.module.css");
       const raw = fs.readFileSync(cssPath, "utf8");
       expect(raw).toContain(".ductSurface.ductForm .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px)");
-      expect(raw).toContain("@container (max-width: 860px)");
+      expect(raw).toContain("@container (max-width: 901px)");
       expect(raw).toContain("@media(max-width: 600px)");
       expect(raw).toContain("grid-template-columns:1fr");
     });
