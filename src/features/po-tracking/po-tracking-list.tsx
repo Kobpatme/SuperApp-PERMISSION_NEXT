@@ -114,7 +114,7 @@ export function PoTrackingList({ data, report, today, canManage }: {
               <th scope="col" className="po-num">สั่ง</th>
               <th scope="col" className="po-num">รับแล้ว</th>
               <th scope="col" className="po-num">คงค้าง</th>
-              <th scope="col">กำหนดรับของ</th>
+              <th scope="col">กำหนดรับ (ETA)</th>
               <th scope="col">สถานะ</th>
               <th scope="col">Project code</th>
               {data.priceVisible && <th scope="col" className="po-num">ราคาต่อหน่วย</th>}

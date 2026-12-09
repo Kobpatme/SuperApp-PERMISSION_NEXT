@@ -7,6 +7,7 @@ import { stockListQuerySchema } from "@/modules/po-tracking/stock/domain";
 import { listStock } from "@/modules/po-tracking/stock/service";
 import { StockWorkspace } from "@/features/po-tracking/stock/stock-workspace";
 import { StockListControls } from "@/features/po-tracking/stock/stock-view";
+import "@/features/po-tracking/stock/stock.css";
 
 export const metadata: Metadata = { title: "สต็อกวัสดุ" };
 

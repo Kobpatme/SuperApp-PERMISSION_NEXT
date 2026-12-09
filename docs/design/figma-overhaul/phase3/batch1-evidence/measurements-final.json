@@ -1,0 +1,20 @@
+{
+  "batch": 1,
+  "round": "final (post QA Low-finding fixes)",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T09:55+07:00",
+  "origin": "http://127.0.0.1:3426",
+  "build": { "branch": "codex/system-improvements-round-1" },
+  "fixesApplied": [
+    "stock table tbody tr block-size:64px (rows 39/61 -> 64, within 64-96)",
+    "PO list header copy 'กำหนดรับของ' -> 'กำหนดรับ (ETA)' per glossary",
+    "stock.css P3-B1 rules duplicated into po-tracking.css because Turbopack emits stock.css as orphan chunk (1sjtxhd309h49.css) not linked on /po-tracking/stock"
+  ],
+  "results": {
+    "/po-tracking": { "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [84,84,84,84], "minButton": 44 },
+    "/po-tracking/stock": { "thFont": "13px", "tdFont": "14px", "rowsPx": [64,64,64,64], "ruleLoaded": true },
+    "stickyNote": "stock table with 4 rows is not internally scrollable -> sticky not observable on current data; css scroll-padding present for long lists"
+  },
+  "screenshots": ["po-tracking-1440x900-light.png","po-tracking-1440x900-dark.png","po-tracking-375x812-light.png","stock-1440x900-light.png","stock-1440x900-dark.png","stock-375x812-light.png","stock-1440x900-light-final.png"],
+  "verify": "npm run verify clean shell exit 0 (before CSS move; provider re-run after commit)"
+}

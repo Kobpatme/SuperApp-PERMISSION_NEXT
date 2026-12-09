@@ -1,0 +1,22 @@
+{
+  "batch": 1,
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T08:55+07:00",
+  "origin": "http://127.0.0.1:3424",
+  "build": { "branch": "codex/system-improvements-round-1", "method": "npm run build && PORT=3424 npx next start", "health": "status ready, database true" },
+  "method": "CDP emulation + client-side navigation (direct URL hits S:1 anomaly). Cookie via CDP from session file.",
+  "pages": {
+    "/po-tracking": {
+      "viewport1440x900": { "bodyTextLen": 7912, "thFont": "13px", "tdFont": "14px", "thPosition": "sticky", "rowHeightsPx": [84,84,84,84], "minButtonHeightPx": 44, "buttonsBelow44": 0 },
+      "screenshots": ["po-tracking-1440x900-light.png (188469B)", "po-tracking-1440x900-dark.png (186810B)", "po-tracking-375x812-light.png (42717B)"],
+      "verdict": "PASS — type scale 13/14, sticky, rows 84 in 64-96, touch 44"
+    },
+    "/po-tracking/stock": {
+      "viewport1440x900": { "bodyTextLen": 4162, "thFont": "13px", "tdFont": "14px", "rowHeightsPx": [61,61,61,61], "minButtonHeightPx": 44 },
+      "screenshots": ["stock-1440x900-light.png (437473B)", "stock-1440x900-dark.png (148306B)", "stock-375x812-light.png (36916B)"],
+      "verdict": "PASS-WITH-NOTE — rows 61px: 3px below 64 lower bound (single-line stock rows); decide Low finding or accept 61-96 for single-line rows"
+    }
+  },
+  "diffScope": ["src/features/po-tracking/po-tracking.css (+36)", "src/features/po-tracking/stock/stock.css (+32/-1)"],
+  "verify": "npm run verify clean shell exit 0 (worker re-run + Joy confirmation)"
+}

@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { getAccessContext } from "@/lib/access";
 import { getStockDetail } from "@/modules/po-tracking/stock/service";
 import { StockDetail } from "@/features/po-tracking/stock/stock-view";
+import "@/features/po-tracking/stock/stock.css";
 
 export const metadata: Metadata = { title: "รายละเอียดสต็อกวัสดุ" };
 
