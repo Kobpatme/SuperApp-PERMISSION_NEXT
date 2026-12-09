@@ -52,6 +52,16 @@
 .workspace :global(.work-form-guidance) { margin:0; max-width:70ch; font-size:var(--text-body); color:var(--color-text-muted); line-height:1.7; }
 .workspace :global(.work-assignment-form > .ui-button) { justify-self:start; min-width:180px; }
 .workspace :global(.work-assignment-form > .ui-button-primary) { justify-self:end; }
+/* The assignment form owns its width; viewport breakpoints must not split narrow panels. */
+.workspace :global(.work-rollout-assignment) { box-sizing:border-box; width:min(100%,960px); margin-inline:auto; container-type:inline-size; }
+.workspace :global(.work-rollout-assignment .ui-form-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@container (max-width:901px) {
+  .workspace :global(.work-rollout-assignment .ui-form-grid) { grid-template-columns:minmax(0,1fr); }
+  .workspace :global(.work-rollout-assignment .ui-form-grid > .ui-field-full) { grid-column:auto; }
+}
+.workspace :global(.work-rollout-assignment .ui-button-primary) { min-height:var(--size-control-touch); font-size:14px; font-weight:700; }
+.workspace :global(.work-kpi-business-card), .workspace :global(.work-person-card) { box-shadow:none; }
+.workspace :global(.work-kpi-business-card dt), .workspace :global(.work-person-card dt), .workspace :global(.work-kpi-footnote) { font-size:var(--text-caption); }
 /* The legacy modal-scale animation replaces native Dialog's centering transform.
    Work's migrated modal animates opacity only; shared geometry stays canonical. */
 .workspace :global(.work-create-dialog) { animation-name:workDialogEnter; }

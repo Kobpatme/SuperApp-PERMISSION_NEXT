@@ -1,0 +1,15 @@
+{
+  "batch": 3,
+  "module": "work/KPI",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T10:45+07:00",
+  "origin": "http://127.0.0.1:3430",
+  "build": { "branch": "codex/system-improvements-round-1", "health": "ready, database true" },
+  "results": {
+    "/work": { "bodyTextLen": 1145, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [0,0,0], "note": "tables hidden in this state" },
+    "/work/team": { "bodyTextLen": 1526, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [117,117,117], "minButtonPx": 44, "note": "rows 117px EXCEED 64-96 upper bound -> finding for QA/decision" },
+    "/work/kpi": { "bodyTextLen": 661, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [0,0,0], "minButtonPx": 44, "note": "tables hidden in this state" }
+  },
+  "screenshots": ["work-dashboard-1440-light.png","work-dashboard-1440-dark.png","work-dashboard-375-light.png","work-team-1440-light.png","work-team-1440-dark.png","work-team-375-light.png","work-kpi-1440-light.png","work-kpi-1440-dark.png","work-kpi-375-light.png"],
+  "diff": ["src/features/work/screens/work-composition.module.css (+?)", "src/features/work/screens/work-list.module.css (+18)"]
+}

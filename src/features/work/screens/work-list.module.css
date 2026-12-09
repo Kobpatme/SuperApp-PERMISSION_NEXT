@@ -40,6 +40,14 @@
 .table td:last-child :global(.work-action-stack) { min-width:0; max-width:100%; }
 .table td:last-child :global(.work-action-row) { display:flex; flex-wrap:wrap; gap:var(--space-2); max-width:100%; margin-top:0; }
 .table td:last-child :global(.work-action-row button) { min-width:0; min-height:44px; padding-inline:var(--space-2); white-space:nowrap; }
+/* Team table shares the component with the pilot; keep the new density isolated. */
+@media(min-width:651px) {
+  [data-work-rollout-content] .scroll { max-block-size:60dvh; isolation:isolate; }
+  [data-work-rollout-content] .table { border-collapse:separate; border-spacing:0; }
+  [data-work-rollout-content] .table th { position:sticky; inset-block-start:0; z-index:1; font-size:13px; }
+  [data-work-rollout-content] .table td { height:64px; box-sizing:border-box; font-size:14px; }
+  [data-work-rollout-content] .table :is(th,td):first-child :global(input[type="checkbox"]) { box-sizing:border-box; width:44px; height:44px; min-width:44px; min-height:44px; margin:0; padding:12px; }
+}
 .taskLink { display:block; color:var(--color-text); font-size:var(--text-body-strong); font-weight:700; text-decoration:none; }.taskLink:hover { color:var(--color-brand); text-decoration:underline; text-underline-offset:3px; }
 .meta { display:block; margin-top:var(--space-1); color:var(--color-text-muted); font-size:var(--text-caption); }.note { display:block; margin-top:var(--space-2); color:var(--color-text-muted); font-size:var(--text-caption); }
 .person { display:flex; align-items:flex-start; gap:var(--space-2); min-width:0; }.person > div { min-width:0; }.initials { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; border-radius:var(--radius-pill); background:var(--color-brand-soft); color:var(--color-brand); font-size:var(--text-caption); font-weight:700; }
