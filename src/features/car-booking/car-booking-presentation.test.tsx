@@ -39,5 +39,10 @@ describe("car booking presentation contract", () => {
     expect(css).toContain("@media(max-width:700px)");
     expect(css).toContain(":focus-visible");
     expect(css).toContain("prefers-reduced-motion");
+    expect(css).toContain("@container (max-width:901px)");
+    expect(css).toContain("width:min(100%,960px)");
+    expect(css).toContain("width:min(560px");
+    expect(css).toContain(".cb-table-wrap thead th { position:sticky");
+    expect(css).toContain(".cb-table-wrap tbody :is(th,td) { height:64px;font-size:var(--text-body-strong)");
   });
 });

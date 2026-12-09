@@ -1,0 +1,21 @@
+{
+  "batch": 5,
+  "module": "car-booking",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T11:45+07:00",
+  "origin": "http://127.0.0.1:3436",
+  "build": { "branch": "codex/system-improvements-round-1", "shortCommit": "1d6a88ac272e (HEAD; B5 CSS uncommitted included)", "health": "ready, database true" },
+  "results": {
+    "viewport1440x900": {
+      "bodyTextLen": 628,
+      "thFont": "13px",
+      "tdFont": "14px",
+      "theadPosition": "sticky",
+      "rowsPx": [0,0,0],
+      "note": "default tab shows dashboard/empty table region; no table body rows rendered",
+      "smallControls": []
+    }
+  },
+  "screenshots": ["car-booking-1440-light.png","car-booking-1440-dark.png","car-booking-375-light.png"],
+  "diff": ["src/features/car-booking/car-booking.css", "src/features/car-booking/car-booking-presentation.test.tsx"]
+}

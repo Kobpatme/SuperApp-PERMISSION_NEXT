@@ -9,10 +9,13 @@
 .cb-filter { margin-bottom:var(--space-4);align-items:flex-end; }
 .cb-panel {padding:var(--space-5);margin-block:var(--space-4)}
 .cb-panel form,.cb-dialog form { display:grid;gap:var(--space-4); }
+.cb-panel:has(> form) { box-sizing:border-box;width:min(100%,960px);margin-inline:auto; }
+.cb-panel form { container-type:inline-size; }
 .cb-workspace label,.cb-dialog label { display:grid;align-content:start;min-width:0;gap:var(--space-2);font-weight:600; }
 .cb-workspace input,.cb-workspace select,.cb-workspace textarea,.cb-dialog input,.cb-dialog select,.cb-dialog textarea { width:100%;min-width:0;min-height:var(--size-control-touch);padding:var(--space-2) var(--space-3);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);font:inherit;box-shadow:var(--shadow-inset); }
 .cb-workspace textarea,.cb-dialog textarea { resize:vertical; }
 .cb-form-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4); }
+@container (max-width:901px) { .cb-form-grid { grid-template-columns:minmax(0,1fr); } }
 .cb-check { display:flex!important;align-items:center;gap:var(--space-3)!important;min-height:var(--size-control-touch); }
 .cb-check input { width:var(--space-5)!important;height:var(--space-5);min-height:var(--space-5)!important;flex-shrink:0;accent-color:var(--color-brand); }
 .cb-muted { color:var(--color-text-muted);font-size:var(--text-body-strong); }
@@ -33,6 +36,8 @@
 .cb-table-wrap:focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:var(--focus-ring-offset); }
 .cb-table-wrap table { border-collapse:collapse;width:100%;text-align:left; }
 .cb-table-wrap th,.cb-table-wrap td { padding:var(--space-3) var(--space-3);border-bottom:var(--border-width) solid var(--color-border);vertical-align:top; }
+.cb-table-wrap thead th { position:sticky;top:0;z-index:1;background:var(--color-surface-subtle);font-size:var(--text-body); }
+.cb-table-wrap tbody :is(th,td) { height:64px;font-size:var(--text-body-strong); }
 .cb-table-wrap thead { background:var(--color-surface-subtle); }
 .cb-legend { display:flex;flex-wrap:wrap;gap:var(--space-4);margin-bottom:var(--space-5); }
 .cb-legend span { display:flex;align-items:center;gap:var(--space-2); }
@@ -127,7 +132,7 @@
 .cb-panel.ui-panel { padding:var(--space-5); }
 .cb-pending-fields { display:grid; gap:var(--space-4); min-width:0; margin:0; padding:0; border:0; }
 .cb-dialog fieldset.cb-pending-fields { padding:0; border:0; }
-.cb-dialog { width:min(calc(var(--size-panel-max) * 2 + var(--space-10)),calc(100vw - var(--space-6))); }
+.cb-dialog { box-sizing:border-box;width:min(560px,calc(100vw - var(--space-6)));max-height:calc(100dvh - var(--space-6)); }
 .cb-dialog .ui-dialog-header { align-items:flex-start; }
 .cb-dialog .ui-dialog-header h2 { margin:0; }
 .cb-dialog fieldset { min-width:0; margin:0; }
@@ -135,6 +140,10 @@
 .cb-workspace label,.cb-dialog label,.cb-form-grid,.cb-table-wrap { min-width:0; }
 .cb-table-wrap tbody tr:hover { color:var(--color-text); background:var(--color-bg); }
 .cb-table-wrap { box-shadow:none; font-variant-numeric:tabular-nums; }
+.cb-workspace .ui-button-primary,.cb-dialog .ui-button-primary { font-size:var(--text-body-strong);font-weight:700;box-shadow:none; }
+.cb-workspace .ui-button:not(.ui-button-primary),.cb-dialog .ui-button:not(.ui-button-primary) { font-size:var(--text-body);font-weight:600;box-shadow:none; }
+.cb-workspace .ui-button,.cb-dialog .ui-button,.cb-workspace .cb-link { min-height:var(--size-control-touch); }
+.cb-panel,.cb-toolbar { box-shadow:none; }
 .cb-workspace .cb-calendar-event { white-space:normal; box-shadow:none; color:var(--color-text); }
 .cb-workspace .cb-calendar-event:hover { color:var(--color-text); background:var(--color-surface-subtle); }
 .cb-check input { box-shadow:none; }
@@ -157,6 +166,8 @@
 .cb-filter.cb-month-scope > label { flex:0 1 auto; min-width:0; width:auto; }
 .cb-month-scope input[type="month"] { width:auto; max-width:100%; }
 .cb-month-scope .cb-muted { flex:0 1 auto; }
+.cb-table-wrap { max-height:min(70dvh,720px);overflow:auto; }
+@media(max-width:430px) { .cb-table-wrap tbody :is(th,td) { height:auto;min-height:64px; } }
 @media(max-width:700px) {
   .cb-toolbar > .cb-navigation { flex-basis:100%; }
   .cb-filter.cb-month-scope > label { flex-basis:auto; }
