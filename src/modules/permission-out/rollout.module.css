@@ -1,0 +1,21 @@
+.workspace :global(.ui-button-primary) { font-size: 14px; font-weight: 700; }
+.workspace :global(.ui-button-secondary) { font-size: 13px; font-weight: 600; }
+.workspace :global(.ui-map-table .ui-table) { border-collapse: separate; border-spacing: 0; }
+.workspace :global(.ui-map-table .ui-table thead th) { font-size: 13px; font-weight: 700; }
+.workspace :global(.ui-map-table .ui-table tbody :is(th, td)) { height: 64px; font-size: 14px; line-height: 1.5; vertical-align: middle; }
+.workspace :global(.ui-map-list > li) { min-height: 64px; align-items: center; }
+.workspace :global(.ui-map-list a) { display: inline-flex; align-items: center; min-height: 44px; }
+.workspace :global(.ui-map-table .ui-table tbody button) { min-height: 44px; }
+.workspace :global(.ui-map-stack:has(> form)) { container-type: inline-size; }
+.workspace :global(.ui-map-stack > form) { width: 100%; max-width: 960px; }
+.workspace :global(.ui-map-stack > form .ui-map-fields) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.workspace :global(.ui-dialog[data-dialog-size="wide"]) { width: min(560px, calc(100vw - 32px)); }
+.workspace :global(.ui-dialog .ui-map-fields) { grid-template-columns: 1fr; }
+.workspace :global(:is(p, li, label, dd)) { font-size: max(13px, var(--text-body)); }
+.workspace :global(:is(small, caption, dt)) { font-size: max(12px, var(--text-caption)); }
+@container (max-width: 901px) {
+  .workspace :global(.ui-map-stack > form .ui-map-fields) { grid-template-columns: 1fr; }
+}
+@media (max-width: 430px) {
+  .workspace :global(.ui-map-table .ui-table tbody :is(th, td)) { height: auto; }
+}

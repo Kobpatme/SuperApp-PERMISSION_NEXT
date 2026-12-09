@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ChangeEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { PageHeader } from "@/components/ui/page-header";
+import rollout from "./rollout.module.css";
 import type { DatasetView, ProjectSnapshot } from "./service";
 import type { Formula, Segment, RouteLine } from "./domain";
 import { NetworkMap } from "@/components/map-workspace/network-map";
@@ -51,7 +52,7 @@ export function PermissionOutWorkspace({ view, permissions, canOpenCable=false }
   const [toolbarTarget,setToolbarTarget]=useState<HTMLDivElement|null>(null);
   const can = (code: string) => permissions.includes("*") || permissions.includes(`permission_out.${code}`);
   const name=({analysis:"วิเคราะห์เส้นทาง PEA / UFM",projects:"โครงการวิเคราะห์",reports:"รายงานเส้นทาง",datasets:"ชุดข้อมูล PEA / UFM",settings:"สูตรค่าพาดสาย"} as Record<string,string>)[view];
-  return <div className={styles.workspace} data-ui-screen="route-intelligence">
+  return <div className={`${styles.workspace} ${rollout.workspace}`} data-ui-screen="route-intelligence">
     <PageHeader title={name} parent={{label:"ภาพรวม",href:"/"}} actions={view==="analysis"?<div ref={setToolbarTarget} className="ui-map-header-tools"/>:undefined}/>
     {view==="analysis"&&<Analysis toolbarTarget={toolbarTarget} canRun={can("analysis.run")&&can("project.manage")} canExport={can("report.export")} canOpenCable={canOpenCable}/>}
     {(view==="projects"||view==="reports")&&<Projects/>}

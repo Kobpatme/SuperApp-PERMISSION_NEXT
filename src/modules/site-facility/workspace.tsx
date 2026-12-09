@@ -2,6 +2,7 @@
 import {useCallback,useEffect,useRef,useState,type FormEvent} from "react";
 import {useSearchParams} from "next/navigation";
 import {PageHeader} from "@/components/ui/page-header";
+import rollout from "@/modules/permission-out/rollout.module.css";
 import {DatasetWorkspace} from "@/components/map-workspace/dataset-workspace";
 import {NetworkMap,type MapSite} from "@/components/map-workspace/network-map";
 import {styles,Field,ErrorMessage,Button,readWorkspaceApi} from "@/components/map-workspace/ui";
@@ -26,7 +27,7 @@ type SiteResult={rows:{datasetId:string;baseVersion:string;key:string;data:Site;
 export function SiteFacilityWorkspace({view="sites",permissions,canViewRoutes=false}:{view?:string;permissions:string[];canViewRoutes?:boolean}){
  const [toolbarTarget,setToolbarTarget]=useState<HTMLDivElement|null>(null);
  const can=(code:string)=>permissions.includes("*")||permissions.includes(`site_facility.${code}`);
- return <div className={styles.workspace} data-ui-screen="site-facility">
+ return <div className={`${styles.workspace} ${rollout.workspace}`} data-ui-screen="site-facility">
   <PageHeader title={view==="datasets"?copy.glossary.siteFacility.split(" (")[0]:copy.glossary.siteFacilityDesign.split(" (")[0]} parent={{label:"ภาพรวม",href:"/"}} actions={view!=="datasets"&&can("site.read")?<div ref={setToolbarTarget} className="ui-map-header-tools"/>:undefined}/>
   {view==="datasets"?(can("dataset.manage")?<DatasetWorkspace moduleId="site-facility" canPublish={can("dataset.publish")} canDownload={can("opex.read")}/>:<p>คุณไม่มีสิทธิ์จัดการชุดข้อมูลไซต์</p>):<Sites canRead={can("site.read")} canUpdate={can("site.update")} canComment={can("comment.create")} canExport={can("report.export")} canViewRoutes={canViewRoutes} showReport={view==="reports"} toolbarTarget={toolbarTarget}/>}
  </div>;

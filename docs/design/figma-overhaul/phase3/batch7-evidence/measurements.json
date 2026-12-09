@@ -1,0 +1,14 @@
+{
+  "batch": 7,
+  "modules": ["permission-out", "site-facility"],
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-09T12:35+07:00",
+  "origin": "http://127.0.0.1:3440",
+  "build": { "branch": "codex/system-improvements-round-1", "shortCommit": "1d317b293a38 (HEAD; B7 changes uncommitted)", "health": "ready, database true" },
+  "results": {
+    "/permission-out": { "bodyTextLen": 783, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [0,0,0], "smallControls": [{"label":"Leaflet zoom-in","size":"30x30"},{"label":"Leaflet zoom-out","size":"30x30"}], "note": "Leaflet map widget controls = third-party external exception (same class as Longdo)" },
+    "/site-facility": { "bodyTextLen": 999, "thFont": "13px", "tdFont": "14px", "sticky": true, "rowsPx": [0,0,0], "smallControls": 2, "note": "map view default; table rows empty in this state" }
+  },
+  "screenshots": ["permission-out-1440-light.png","permission-out-1440-dark.png","permission-out-375-light.png","site-facility-1440-light.png","site-facility-1440-dark.png","site-facility-375-light.png"],
+  "diff": ["src/modules/permission-out/workspace.tsx", "src/modules/site-facility/workspace.tsx", "src/modules/permission-out/rollout.module.css (new)"]
+}
