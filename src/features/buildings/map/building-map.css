@@ -65,7 +65,7 @@
 .building-location-actions{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px}.building-location-actions button:last-child{border-color:var(--color-brand);background:var(--color-brand);color:var(--color-on-brand)}
 .building-map-page button:disabled,.building-location-picker button:disabled{opacity:.6}
 .building-create-page{display:grid;gap:18px;min-width:0;max-width:100%;padding:var(--space-5);color:var(--color-text)}
-.building-create-page>header a{display:inline-flex;min-height:36px;align-items:center;color:var(--color-brand);font-size:var(--text-body);font-weight:700;text-decoration:none}
+.building-create-page>header a{display:inline-flex;min-height:var(--size-control-touch);align-items:center;color:var(--color-brand);font-size:var(--text-body);font-weight:700;text-decoration:none}
 .building-create-page h1{margin:2px 0 4px;font-size:var(--text-h1);line-height:1.35;overflow-wrap:anywhere}.building-create-page header p{margin:0;color:var(--color-text-muted);font-size:var(--text-body-strong);line-height:1.6}
 .building-create-form{display:grid;gap:14px;min-width:0}.building-create-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px}
 .building-create-fields>div{grid-column:1/-1}.building-create-fields h2{margin:0;font-size:var(--text-h2)}.building-create-fields p{margin:3px 0 0;color:var(--color-text-muted);font-size:var(--text-body);line-height:1.6}

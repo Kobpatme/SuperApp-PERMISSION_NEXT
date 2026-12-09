@@ -4,7 +4,7 @@ import { getDb, type DatabaseTransaction } from "@/db";
 import { guaranteeWorkItems } from "@/db/schema";
 import { getAccessContext, type AccessContext } from "./access";
 import { depositRowToRecord, depositScopeCondition } from "./deposit-v2-server";
-import { depositInstallationSqlPredicate, depositListSqlPredicate, depositWorkflowSql, depositMoneySql, depositRequestYearSql, type DepositListQuery, type DepositListCursor, depositKeysetSqlPredicate, encodeDepositListCursor } from "./deposit-list-query";
+import { depositInstallationSqlPredicate, depositListSqlPredicate, depositWorkflowSql, depositMoneySql, depositRequestYearSql, type DepositListQuery } from "./deposit-list-query";
 
 const PAGE_SIZE = 20;
 const jsonText = (key: string) => sql`coalesce(btrim(${guaranteeWorkItems.data}->>${key}), '')`;
@@ -48,15 +48,7 @@ export async function readDepositListPage(query: DepositListQuery) {
   return getDb().transaction(async tx => {
     const summary = await readSummary(tx, scope);
     const page = Math.min(query.page, Math.max(1, Math.ceil(summary.total / PAGE_SIZE)));
-    let cursor: DepositListCursor | undefined;
-    if (page > 1) {
-      const offset = (page - 1) * PAGE_SIZE;
-      const cursorRows = await tx.select({ workflowKey: depositWorkflowSql, updatedAt: guaranteeWorkItems.updatedAt, id: guaranteeWorkItems.id, no: jsonText("no") })
-        .from(guaranteeWorkItems).where(scope).orderBy(...orderFor(query)).limit(offset).offset(offset - 1);
-      cursor = encodeDepositListCursor(cursorRows[0] as unknown as { workflowKey?: string; updatedAt: string; id: string; no?: string } | undefined, query.sort);
-    }
-    const where = and(scope, cursor ? depositKeysetSqlPredicate(query.sort, cursor) : undefined);
-    const [rows, facets] = await Promise.all([tx.select().from(guaranteeWorkItems).where(where).orderBy(...orderFor(query)).limit(PAGE_SIZE), readFacets(tx, scope)]);
+    const [rows, facets] = await Promise.all([tx.select().from(guaranteeWorkItems).where(scope).orderBy(...orderFor(query)).limit(PAGE_SIZE).offset((page - 1) * PAGE_SIZE), readFacets(tx, scope)]);
     return { ...facets, ...summary, items: rows.map(depositRowToRecord), page };
   }, { isolationLevel: "repeatable read", accessMode: "read only" });
 }

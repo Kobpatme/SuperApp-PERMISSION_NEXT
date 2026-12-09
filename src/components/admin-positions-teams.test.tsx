@@ -193,6 +193,7 @@ describe("AdminPositionsTeams regressions", () => {
         const form = danger.querySelector("form")!;
         const code = form.querySelector<HTMLInputElement>('[name="confirmEmail"]')!;
         const reason = form.querySelector<HTMLInputElement>('[name="reason"]')!;
+        expect(code.closest("label")?.textContent?.trim()).toBe(section === "teams" ? "พิมพ์รหัสทีมยืนยัน" : "พิมพ์รหัสตำแหน่งยืนยัน");
         expect(code.required).toBe(true);
         expect(reason.required).toBe(true);
         expect(form.textContent).toContain("ลบถาวร");
@@ -201,8 +202,9 @@ describe("AdminPositionsTeams regressions", () => {
         code.value = status;
         reason.value = "ทดสอบโดยไม่แก้ข้อมูลจริง";
         await act(async () => form.requestSubmit());
-        await act(async () => danger.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-primary')!.click());
+        expect(danger.querySelector('dialog[open]')?.textContent).toContain("ลบถาวร");
         expect(action).toHaveBeenCalledTimes(index);
+        await act(async () => danger.querySelector<HTMLInputElement>('dialog[open] .admin-delete-ack input')!.click());
         await act(async () => danger.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-danger')!.click());
         expect(action).toHaveBeenCalledTimes(index + 1);
         expect(Object.fromEntries(action.mock.calls[index][1])).toEqual({ [field]: `${prefix}-${status}`, confirmEmail: status, reason: reason.value });

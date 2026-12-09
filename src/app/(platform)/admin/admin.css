@@ -26,7 +26,7 @@
 .admin-more { max-width:720px; padding-top:var(--space-4); border-top:var(--border-width) solid var(--color-border); }
 .admin-more > summary { min-height:var(--size-control-touch); padding:var(--space-2) 0; font-size:var(--text-body-strong); font-weight:700; cursor:pointer; }
 .admin-more ul { display:grid; gap:var(--space-2); margin:var(--space-2) 0 0; padding:0; list-style:none; }
-.admin-more a { color:var(--color-text); font-size:var(--text-body); text-decoration:none; }
+.admin-more a { display:inline-flex; align-items:center; min-width:var(--size-control-touch); min-height:var(--size-control-touch); color:var(--color-text); font-size:var(--text-body); text-decoration:none; }
 .admin-more a:hover { text-decoration:underline; }
 .admin-tabs { display:flex; gap:var(--space-4); border-bottom:var(--border-width) solid var(--color-border); }
 .admin-tabs a { min-height:var(--size-control-touch); padding:var(--space-3) 0; border-bottom:2px solid var(--color-border); color:var(--color-text-muted); font-size:var(--text-body-strong); font-weight:700; text-decoration:none; }
@@ -176,7 +176,7 @@
 .admin-user-list-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.3fr);gap:var(--space-4);padding:var(--space-4) var(--space-5);border-bottom:var(--border-width) solid var(--color-border)}
 .admin-user-list-panel>header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4)}.admin-user-create{min-width:min(100%,180px);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-md)}.admin-user-create>summary{padding:var(--space-3)}.admin-user-row-actions,.admin-card-edit-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}.admin-card-edit-actions{grid-column:1/-1;justify-content:flex-end}
 .admin-user-list-toolbar label,.admin-user-drawer label,.admin-review-dialog label,.admin-revoke-dialog label{display:grid;gap:var(--space-2);font-size:var(--text-body-strong);font-weight:600}
-.admin-user-list-footer{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-5);color:var(--color-text-muted);font-size:var(--text-body)}
+.admin-user-list-footer{display:flex;justify-content:space-between;gap:var(--space-4);padding:var(--space-3) var(--space-5);color:var(--color-text-muted);font-size:var(--text-body)}.admin-user-list-footer a{display:inline-flex;align-items:center;min-height:var(--size-control-touch)}
 .admin-user-empty{display:grid;justify-items:center;gap:var(--space-3);padding:var(--space-8);text-align:center}.admin-user-empty h3{margin:0;font-size:var(--text-h3)}
 .admin-user-drawer{width:min(860px,calc(100vw - var(--space-8)));max-width:none;height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:0}
 .admin-user-drawer .ui-dialog-header{padding:var(--space-5);border-bottom:var(--border-width) solid var(--color-border)}.admin-user-drawer .ui-dialog-body{display:flex;flex-direction:column;min-height:0;padding:0}
@@ -212,7 +212,9 @@
 .admin-page { container-type:inline-size; }
 .admin-page :is(.admin-form,.admin-team-form,.admin-role-meta,.admin-card-edit-form,.admin-manual-access-fields) { max-width:960px; }
 .admin-page :is(button,.admin-section-nav a,.admin-primary-menu a,.admin-tabs a,.admin-module-card-roles,.admin-capability-scopes > summary,.admin-request-history > summary,.access-request-form > summary) { min-height:var(--size-control-touch); }
-.admin-page :is(.admin-team-picker label,.admin-capability-matrix label,.admin-manual-role-groups label) { min-height:var(--size-control-touch); align-items:center; }
+.admin-page :is(.admin-team-picker label,.admin-capability-matrix label,.admin-manual-role-groups label,.admin-inline-list label:has(> input[type="checkbox"])) { min-height:var(--size-control-touch); align-items:center; }
+.admin-page .admin-inline-list label:has(> input[type="checkbox"]) { display:flex; gap:var(--space-2); cursor:pointer; }
+.admin-page .admin-delete-ack { display:flex; align-items:center; gap:var(--space-2); min-height:var(--size-control-touch); cursor:pointer; }
 .admin-page :is(.admin-table-wrap,.admin-review-table,.admin-diff-preview) thead th { position:sticky; top:0; z-index:1; background:var(--color-surface-subtle); font-size:var(--text-body); }
 .admin-page :is(.admin-table-wrap,.admin-review-table,.admin-diff-preview) tbody tr { height:64px; }
 .admin-page :is(.admin-table-wrap,.admin-review-table,.admin-diff-preview) tbody td { font-size:var(--text-body-strong); }

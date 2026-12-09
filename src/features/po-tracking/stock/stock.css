@@ -395,7 +395,9 @@
   }
 }
 
-/* P3-B1: scoped stock controls, table density, and sheet presentation. */
+/* Stock identifiers remain direct links with a full-row touch target. */
+.stock-workspace :is(.stock-table,.stock-location-table,.stock-po-table) td a { display:inline-flex; align-items:center; min-height:var(--size-control-touch); }
+
 .stock-snapshot, .stock-detail-feedback { font-size: var(--text-body); line-height: 1.6; }
 .stock-query .ui-field-control { font-size: var(--text-body-strong); }
 .stock-search > button, .stock-filter-details > summary { font-size: var(--text-body); font-weight: 600; }

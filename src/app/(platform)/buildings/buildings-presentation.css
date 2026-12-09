@@ -132,7 +132,8 @@
 .building-form-page .building-editor-form { gap:var(--space-4); }
 .building-form-page .building-editor-section { border-radius:var(--radius-lg); box-shadow:var(--shadow-raised); }
 .building-form-page .building-editor-section legend { font-size:var(--text-h3); }
-.building-form-page .building-editor-actions { position:sticky; bottom:0; z-index:2; margin-inline:calc(var(--space-5) * -1); padding:var(--space-3) var(--space-5); border-top:1px solid var(--color-border); background:var(--color-surface); }
+.building-form-page .building-editor-actions { position:static; z-index:auto; margin-inline:0; padding:var(--space-3) var(--space-5); border-top:1px solid var(--color-border); background:var(--color-surface); }
+/* P1: แถบคำสั่งสร้างอาคารวางอยู่ใน flow (ไม่ติดท้ายจออีกต่อไป) จะได้ไม่ทับช่องกรอกตัวสุดท้ายเมื่อฟอร์มยาว */
 .permission-bulk-results{display:grid;gap:8px;margin:10px 0;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-subtle)}.permission-bulk-results ul{display:grid;gap:5px;margin:0;padding-left:20px}.permission-bulk-results li span{margin-left:8px;color:var(--color-danger)}
 @media(max-width:720px) {
   .building-detail-page,.building-form-page { padding:var(--space-3); }
@@ -150,9 +151,9 @@
   .permission-workspace .permission-overview-card > input[type="checkbox"] { min-width:var(--size-control-touch); min-height:var(--size-control-touch); }
 .permission-workspace .permission-overview-list-head label { display:inline-flex; align-items:center; min-height:var(--size-control-touch); cursor:pointer; }
 .permission-drawer.ui-dialog { width:min(480px,100vw); }
-  .building-form-page { max-width:960px; }
+  .building-form-page { max-inline-size:min(100%,1200px); }
   .building-form-page.building-create-page,
-  .building-form-page.building-create-page[data-ui-screen="building-create"] { max-width:960px; margin-inline:auto; }
+  .building-form-page.building-create-page[data-ui-screen="building-create"] { max-inline-size:min(100%,1200px); margin-inline:auto; }
   .building-detail-page .ui-table-scroll { max-block-size:min(60dvh,528px); overflow:auto; }
   .building-detail-page .ui-table-scroll th { position:sticky; top:0; z-index:1; background:var(--color-surface-subtle); font-size:var(--text-body); font-weight:700; }
   .building-detail-page .ui-table-scroll td { font-size:var(--text-body-strong); }

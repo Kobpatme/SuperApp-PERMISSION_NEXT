@@ -148,6 +148,10 @@ body {
 }
 .workspace-search-results,
 .saved-views-popover { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+/* A filter bar must never squeeze this control: the Thai label wrapped to three lines
+   inside a 117px shrunk flex item and stood 87px tall next to 44px fields. */
+.saved-views { flex: 0 0 auto; }
+.saved-views > summary { white-space: nowrap; }
 .workspace-search-result { border-radius: var(--radius-md); }
 .workspace-search-result:hover,
 .workspace-search-result.active { background: var(--color-surface-subtle); }

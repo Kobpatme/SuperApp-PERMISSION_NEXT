@@ -184,7 +184,7 @@ describe("BuildingsWorkspace rendered contract", () => {
     const editor = readFileSync(new URL("../../../features/buildings/building-editor.css", import.meta.url), "utf8");
     const map = readFileSync(new URL("../../../features/buildings/map/building-map.css", import.meta.url), "utf8");
     expect(presentation).toContain(".permission-workspace .permission-overview-card { min-height:64px;");
-    expect(presentation).toContain(".building-form-page { max-width:960px;");
+    expect(presentation).toContain(".building-form-page { max-inline-size:min(100%,1200px);");
     expect(presentation).toContain(".permission-drawer.ui-dialog { width:min(480px,100vw);");
     expect(editor).toContain("@container building-form (max-width:901px)");
     expect(editor).toContain("grid-template-columns:repeat(2,minmax(0,1fr))");

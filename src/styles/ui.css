@@ -6,7 +6,7 @@
 .page-heading-row { display: flex; width:100%; align-items: flex-end; justify-content:space-between; gap: var(--space-4); flex-wrap: wrap; }
 .page-heading-content { display: flex; flex:1 1 240px; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .page-heading-breadcrumb { display: flex; flex-wrap:wrap; align-items: center; gap: var(--space-1); overflow-wrap:anywhere; font-size: var(--text-caption); color: var(--color-text-muted); }
-.page-heading-breadcrumb a { color: var(--color-text-muted); text-decoration: none; }
+.page-heading-breadcrumb a { display:inline-flex; align-items:center; min-height:var(--size-control-touch); color: var(--color-text-muted); text-decoration: none; }
 .page-heading-breadcrumb a:hover { color: var(--color-brand); text-decoration: underline; }
 .page-heading-breadcrumb span[aria-current="page"] { color: var(--color-text); font-weight: 600; }
 .page-heading-actions { display: flex; flex-wrap:wrap; gap: var(--space-2); align-items: center; justify-content:flex-end; min-width:0; max-width:100%; margin-inline-start: auto; }
@@ -85,7 +85,10 @@
 .btn-secondary:disabled,
 .btn-danger:disabled,
 .btn-ghost:disabled {
-  opacity: 0.55;
+  opacity: 1;
+  background: var(--color-surface-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text);
   cursor: not-allowed;
 }
 
@@ -385,9 +388,9 @@ textarea.ui-building-field.ui-building-field.ui-building-field.ui-building-field
 .work-create-dialog .work-create-form fieldset:disabled .ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field:disabled { opacity:1; }
 
 /* Disabled actions must not look interactive when the pointer passes over them. */
-:is(.primary,.btn-primary):disabled:hover { background:var(--color-brand); border-color:var(--color-brand); transform:none; box-shadow:none; }
+:is(.primary,.btn-primary):disabled:hover { background:var(--color-surface-subtle); border-color:var(--color-border); color:var(--color-text); transform:none; box-shadow:none; }
 :is(.secondary-action,.btn-secondary):disabled:hover { background:var(--color-surface); color:var(--color-text); border-color:var(--color-border); transform:none; box-shadow:none; }
-:is(.primary,.secondary-action):disabled { opacity:.55; cursor:not-allowed; }
+:is(.primary,.secondary-action):disabled { opacity:1; background:var(--color-surface-subtle); color:var(--color-text); cursor:not-allowed; }
 :is(.primary,.btn-primary):not(:disabled):active { background:var(--color-brand-strong); }
 :is(.secondary-action,.btn-secondary):not(:disabled):active { background:var(--color-brand-soft); color:var(--color-brand); }
 .ui-status { max-width:100%; overflow-wrap:anywhere; line-height:1.6; }
@@ -426,6 +429,7 @@ textarea.ui-building-field.ui-building-field.ui-building-field.ui-building-field
 .ui-table.workspace-queue-table td { height:70px; font-size:var(--text-caption); }
 .ui-table.workspace-queue-table .record-title { display:inline-flex; align-items:center; gap:var(--space-1); max-width:100%; min-height:var(--space-8); padding:0; border:0; appearance:none; background:none; color:var(--color-text); font:inherit; font-weight:750; line-height:1.35; text-align:left; cursor:pointer; }
 .ui-table.workspace-queue-table .record-title:hover { color:var(--color-brand); }
+.ui-table.workspace-queue-table :is(th button,.record-title) { min-height:var(--size-control-touch); }
 .ui-table.workspace-queue-table .record-title svg { color:var(--color-brand); opacity:0; transition:opacity var(--motion-fast) var(--ease-out); }
 .ui-table.workspace-queue-table tbody tr:hover .record-title svg,.ui-table.workspace-queue-table .record-title:focus-visible svg { opacity:1; }
 .ui-table.workspace-queue-table .record-subtitle { display:flex; flex-wrap:wrap; gap:var(--space-1) var(--space-2); min-width:0; margin-top:var(--space-1); color:var(--color-text-muted); font-size:var(--text-caption); line-height:1.5; white-space:normal; overflow-wrap:anywhere; }
@@ -437,11 +441,45 @@ textarea.ui-building-field.ui-building-field.ui-building-field.ui-building-field
 .ui-table.workspace-queue-table .ui-status { margin-top:var(--space-1); }
 .ui-table.workspace-queue-table .due-date { display:block; color:var(--color-text); font-size:var(--text-caption); }
 .ui-table.workspace-queue-table .selection-cell { text-align:center; }
+/* Table selection checkbox: 20px glyph inside a 44x44 hit target.
+   Chrome suppresses padding on a native checkbox (appearance:auto paints the
+   whole 44px box), so the glyph is drawn on the input's own pseudo-elements. */
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"],
+.po-excel-table input[type="checkbox"] {
+  appearance:none; -webkit-appearance:none; position:relative; box-sizing:border-box;
+  width:var(--size-control-touch); height:var(--size-control-touch);
+  min-width:var(--size-control-touch); min-height:var(--size-control-touch);
+  margin:0; padding:0; border:0; background:transparent; vertical-align:middle; cursor:pointer;
+}
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]::before,
+.po-excel-table input[type="checkbox"]::before {
+  content:""; position:absolute; inset:calc((var(--size-control-touch) - 20px) / 2);
+  border:calc(var(--border-width) * 2) solid var(--color-border-strong);
+  border-radius:var(--radius-sm); background:var(--color-surface);
+}
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]:checked::before,
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]:indeterminate::before,
+.po-excel-table input[type="checkbox"]:checked::before,
+.po-excel-table input[type="checkbox"]:indeterminate::before { border-color:var(--color-brand); background:var(--color-brand); }
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]::after,
+.po-excel-table input[type="checkbox"]::after { content:""; position:absolute; left:50%; top:50%; }
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]:checked::after,
+.po-excel-table input[type="checkbox"]:checked::after {
+  width:10px; height:5px; border-left:calc(var(--border-width) * 2) solid var(--color-on-brand);
+  border-bottom:calc(var(--border-width) * 2) solid var(--color-on-brand);
+  transform:translate(-50%,-62%) rotate(-45deg);
+}
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]:indeterminate::after,
+.po-excel-table input[type="checkbox"]:indeterminate::after {
+  width:10px; height:calc(var(--border-width) * 2); background:var(--color-on-brand);
+  transform:translate(-50%,-50%);
+}
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]:focus-visible::before,
+.po-excel-table input[type="checkbox"]:focus-visible::before { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:var(--space-1); }
+:is(.deposit-table,.po-table,.workspace-queue-table) :is(thead,tbody) input[type="checkbox"]:disabled,
+.po-excel-table input[type="checkbox"]:disabled { cursor:not-allowed; opacity:.45; }
 .ui-table.workspace-queue-table .record-cell { min-width:280px; }
 .ui-table.workspace-queue-table .ui-status { white-space:nowrap; }
-@media(max-width:650px) {
-  .ui-table.workspace-queue-table th button,.ui-table.workspace-queue-table .record-title { min-height:var(--size-control-touch); }
-}
 
 /* Core utility surfaces share the same shell language without changing their behavior. */
 .core-utility-state {

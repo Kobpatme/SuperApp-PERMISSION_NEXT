@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 type Props = Omit<ComponentProps<"form">, "action" | "onSubmit"> & {
   action: (data: FormData) => void;
   confirmation?: { title: string; consequence: string; label: string };
+  skipReview?: boolean;
   resetOnSuccess?: boolean;
 };
 
@@ -85,10 +86,12 @@ export function diffAdminFormSnapshots(before: SnapshotField[], after: SnapshotF
 }
 
 /** Client-owned drafts survive rejected actions; server validation remains authoritative. */
-export function AdminActionForm({ action, confirmation, resetOnSuccess = false, children, ...props }: Props) {
+export function AdminActionForm({ action, confirmation, skipReview = false, resetOnSuccess = false, children, ...props }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const baseline = useRef<SnapshotField[]>([]);
   const stagedData = useRef<FormData | null>(null);
+  const acknowledgement = useRef<HTMLInputElement>(null);
+  const [acknowledged, setAcknowledged] = useState(false);
   const [review, setReview] = useState<AdminFormDiff[]>([]);
   const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
@@ -107,6 +110,7 @@ export function AdminActionForm({ action, confirmation, resetOnSuccess = false, 
     if (!data) return;
     setReview([]);
     setConfirming(false);
+    setAcknowledged(false);
     startTransition(() => action(data));
   }
   function continueAfterReview() {
@@ -117,7 +121,8 @@ export function AdminActionForm({ action, confirmation, resetOnSuccess = false, 
     if (pending || !form.current?.reportValidity()) return;
     stagedData.current = new FormData(form.current);
     const changes = diffAdminFormSnapshots(baseline.current, captureAdminFormSnapshot(form.current));
-    if (changes.length) setReview(changes);
+    if (skipReview && confirmation) setConfirming(true);
+    else if (changes.length) setReview(changes);
     else if (confirmation) setConfirming(true);
     else execute();
   }
@@ -129,6 +134,6 @@ export function AdminActionForm({ action, confirmation, resetOnSuccess = false, 
     <ConfirmDialog open={review.length > 0} size="wide" intent="primary" title="ตรวจสอบการเปลี่ยนแปลงก่อนบันทึก" consequence={`มี ${review.length} รายการที่กำลังจะเปลี่ยนแปลง`} confirmLabel="ยืนยันและบันทึก" onCancel={() => { setReview([]); stagedData.current = null; }} onConfirm={continueAfterReview}>
       <div className="admin-diff-preview" role="region" aria-label="รายการเปลี่ยนแปลง"><table><thead><tr><th>ข้อมูล</th><th>ค่าปัจจุบัน</th><th>ค่าหลังบันทึก</th></tr></thead><tbody>{review.map((change) => <tr key={change.name}><th scope="row">{change.label}</th><td>{change.before}</td><td>{change.after}</td></tr>)}</tbody></table></div>
     </ConfirmDialog>
-    {confirmation && <div {...{ onCancel: (event: React.SyntheticEvent) => event.stopPropagation(), onClose: (event: React.SyntheticEvent) => event.stopPropagation() }}><ConfirmDialog open={confirming} size="compact" intent="danger" title={confirmation.title} consequence={confirmation.consequence} confirmLabel={confirmation.label} onCancel={() => { setConfirming(false); stagedData.current = null; }} onConfirm={execute}/></div>}
+    {confirmation && <div {...{ onCancel: (event: React.SyntheticEvent) => event.stopPropagation(), onClose: (event: React.SyntheticEvent) => event.stopPropagation() }}><ConfirmDialog open={confirming} size="compact" intent="danger" title={confirmation.title} consequence={confirmation.consequence} confirmLabel={confirmation.label} confirmDisabled={skipReview && !acknowledged} initialFocusRef={skipReview ? acknowledgement : undefined} onCancel={() => { setConfirming(false); setAcknowledged(false); stagedData.current = null; }} onConfirm={execute}>{skipReview && <label className="admin-delete-ack"><input ref={acknowledgement} type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} />ตรวจสอบเป้าหมายและผลกระทบของการลบแล้ว</label>}</ConfirmDialog></div>}
   </>;
 }

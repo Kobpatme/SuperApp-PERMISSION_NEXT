@@ -57,7 +57,7 @@ export function BulkBar({ selectedCount, actions, onClear }: { selectedCount: nu
   if (!selectedCount) return null;
   return <>
     <div className="batch-toolbar" role="status">
-      <strong>เลือก {selectedCount} รายการในหน้านี้</strong>
+      <strong>เลือก {selectedCount} รายการ</strong>
       {actions.map((action) => <button key={action.id} ref={(node) => { if (node) actionRefs.current.set(action.id, node); else actionRefs.current.delete(action.id); }} data-bulk-action={action.id} type="button" className="secondary-action" disabled={pendingId !== null} onClick={() => action.destructive ? setConfirmAction(action) : void execute(action)}>{pendingId === action.id ? "กำลังดำเนินการ…" : action.label}</button>)}
       <button type="button" className="text-btn" disabled={pendingId !== null} onClick={onClear}>ยกเลิกการเลือก</button>
       <span className="inline-feedback">{message}</span>

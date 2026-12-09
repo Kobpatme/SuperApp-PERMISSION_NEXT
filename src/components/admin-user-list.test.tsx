@@ -143,6 +143,7 @@ describe("user-centric admin", () => {
       const form = danger.querySelector("form")!;
       const email = form.querySelector<HTMLInputElement>('[name="confirmEmail"]')!;
       const reason = form.querySelector<HTMLInputElement>('[name="reason"]')!;
+      expect(email.closest("label")?.textContent?.trim()).toBe("พิมพ์อีเมลยืนยัน");
       expect(email.required).toBe(true);
       expect(reason.required).toBe(true);
       await act(async () => form.requestSubmit());
@@ -150,8 +151,9 @@ describe("user-centric admin", () => {
       email.value = "admin@example.invalid";
       reason.value = "ทดสอบโดยไม่แก้ข้อมูลจริง";
       await act(async () => form.requestSubmit());
-      await act(async () => danger.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-primary')!.click());
+      expect(danger.querySelector('dialog[open]')?.textContent).toContain("ลบบัญชีถาวร");
       expect(actionMocks.deleteUser).not.toHaveBeenCalled();
+      await act(async () => danger.querySelector<HTMLInputElement>('dialog[open] .admin-delete-ack input')!.click());
       await act(async () => danger.querySelector<HTMLButtonElement>('dialog[open] .ui-dialog-actions .ui-button-danger')!.click());
       expect(actionMocks.deleteUser).toHaveBeenCalledTimes(1);
       expect(Object.fromEntries(actionMocks.deleteUser.mock.calls[0][1])).toEqual({ userId: "u1", confirmEmail: email.value, reason: reason.value });

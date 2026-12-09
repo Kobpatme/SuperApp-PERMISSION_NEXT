@@ -88,23 +88,29 @@ describe("admin form diff preview", () => {
     expect(action.mock.calls[0][0].get("name")).toBe("ทีมใหม่");
   });
 
-  it("keeps the existing destructive confirmation after diff review", async () => {
+  it("shows one destructive confirmation without a second diff dialog", async () => {
     const action = vi.fn<(data: FormData) => void>();
     await act(async () => {
-      root.render(<AdminActionForm action={action} confirmation={{ title: "ยืนยันรายการอันตราย", consequence: "มีผลทันที", label: "ดำเนินการ" }}>
+      root.render(<AdminActionForm action={action} skipReview confirmation={{ title: "ยืนยันรายการอันตราย", consequence: "มีผลทันที", label: "ดำเนินการ" }}>
         <label>เหตุผล<input name="reason" defaultValue=""/></label>
         <button type="submit">บันทึก</button>
       </AdminActionForm>);
     });
     host.querySelector<HTMLInputElement>('input[name="reason"]')!.value = "จำเป็นต้องแก้ไข";
     await act(async () => { host.querySelector<HTMLButtonElement>('button[type="submit"]')!.click(); });
-    let dialog = document.querySelector<HTMLDialogElement>('dialog[open]')!;
-    await act(async () => { [...dialog.querySelectorAll("button")].find((button) => button.textContent === "ยืนยันและบันทึก")!.click(); });
-
-    expect(action).not.toHaveBeenCalled();
-    dialog = document.querySelector<HTMLDialogElement>('dialog[open]')!;
+    const dialog = document.querySelector<HTMLDialogElement>('dialog[open]')!;
     expect(dialog.textContent).toContain("ยืนยันรายการอันตราย");
-    await act(async () => { [...dialog.querySelectorAll("button")].find((button) => button.textContent === "ดำเนินการ")!.click(); });
+    expect(dialog.textContent).not.toContain("ตรวจสอบการเปลี่ยนแปลงก่อนบันทึก");
+    expect(document.querySelectorAll('dialog[open]')).toHaveLength(1);
+    expect(action).not.toHaveBeenCalled();
+    const ack = dialog.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+    const confirm = [...dialog.querySelectorAll("button")].find((button) => button.textContent === "ดำเนินการ")!;
+    expect(ack.checked).toBe(false);
+    expect(confirm.disabled).toBe(true);
+    await act(async () => { ack.click(); });
+    expect(confirm.disabled).toBe(false);
+    await act(async () => { confirm.click(); });
     expect(action).toHaveBeenCalledTimes(1);
+    expect(action.mock.calls[0][0].get("reason")).toBe("จำเป็นต้องแก้ไข");
   });
 });

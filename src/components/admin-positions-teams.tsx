@@ -107,7 +107,7 @@ function OrganizationDrawer({ item, roles, teams, positionTeams, open, onOpenCha
         <Result state={archiveState} /><Result state={restoreState} />
       </section>}
       {open && <AdminPermanentDelete action={deletion.action} pending={busy} field={field} targetId={item.id}
-        confirmValue={item.code} title={position ? "ลบตำแหน่งถาวร" : "ลบทีมถาวร"}
+        title={position ? "ลบตำแหน่งถาวร" : "ลบทีมถาวร"}
         consequence={`ข้อมูล ${item.name} จะถูกลบเมื่อไม่มีรายการอ้างอิง และกู้คืนไม่ได้`}>
         <Result state={deletion.state} />
       </AdminPermanentDelete>}

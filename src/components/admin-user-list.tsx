@@ -1263,7 +1263,7 @@ function Drawer({
         )}
         {open && p.canManageUsers && (
           <AdminPermanentDelete action={deletion.action} pending={deletion.pending} field="userId" targetId={user.id}
-            confirmValue={user.email} title="ลบบัญชีถาวร"
+            title="ลบบัญชีถาวร"
             consequence={`บัญชี ${user.email} จะถูกลบและกู้คืนไม่ได้ ประวัติ audit ${p.auditActorCountByUser[user.id] ?? 0} รายการจะไม่ระบุชื่อผู้ทำ หากมีประวัติงานอ้างอิง ระบบจะไม่ลบและแนะนำให้ปิดใช้งานแทน`}>
             <Result state={deletion.state} />
           </AdminPermanentDelete>

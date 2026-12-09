@@ -167,7 +167,7 @@
 .work-create-page-form .work-create-col-2 > :is(label:first-child,p) { grid-column:1 / -1; }
 .work-create-page-form .work-create-details-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
 .work-create-page-form .work-create-details-grid > .ui-field:first-child { grid-column:1 / -1; }
-@container (max-width:901px) {
+@container (max-width: 576px) {
   .work-create-page-form .work-create-col-2,.work-create-page-form .work-create-details-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
   .work-create-page-form .work-create-col-2 > :is(label:first-child,p),.work-create-page-form .work-create-details-grid > .ui-field:first-child { grid-column:auto; }
 }
@@ -191,7 +191,7 @@
 .work-assignment-form .ui-form-grid > .ui-field-full { grid-column:1 / -1; }
 .work-form-error { padding:var(--space-3); border:var(--border-width) solid var(--color-danger); border-radius:var(--radius-md); color:var(--color-danger); background:var(--color-danger-soft); }
 .work-create-page-form .ui-form-actions-page,.work-assignment-form .ui-form-actions-page { position:sticky; bottom:0; z-index:var(--z-sticky); background:var(--color-surface); box-shadow:var(--shadow-raised); }
-@media(max-width:1024px) {
+@media(max-width: 576px) {
   .work-create-page-form .ui-form-grid { grid-template-columns:minmax(0,1fr); }
   .work-create-page-form fieldset:last-of-type .ui-form-grid > .ui-field:first-child { grid-column:auto; }
   .work-create-form .work-create-col-2,.work-assignment-form .ui-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -200,7 +200,7 @@
   .work-create-form .ui-form-grid,.work-create-form .work-create-details-grid,.work-create-form .work-create-col-2,.work-assignment-form .ui-form-grid { grid-template-columns:1fr; }
   .work-create-form .work-create-col-2 > .ui-field:first-child,.work-create-form .work-create-col-2 > .work-form-hint,.work-assignment-form .ui-form-grid > .ui-field-full { grid-column:auto; }
 }
-@container (max-width:901px) {
+@container (max-width: 576px) {
   .work-create-page-form .ui-form-grid { grid-template-columns:minmax(0,1fr); }
   .work-create-page-form .ui-form-grid:nth-of-type(2) > .ui-field:first-child { grid-column:auto; }
 }

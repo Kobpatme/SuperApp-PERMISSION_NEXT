@@ -29,7 +29,7 @@
 .deposit-table td { padding: var(--space-4) var(--space-4); border-bottom: var(--border-width) solid var(--color-border); font-size: var(--text-body); white-space: nowrap; }
 .deposit-table tr:last-child td { border-bottom: 0; }
 .deposit-table tbody tr:hover { background:var(--color-bg); }
-.deposit-table td:first-child { min-width: var(--size-panel-min); white-space: normal; }
+.deposit-table :is(th,td):first-child { width:56px; min-width:56px; max-width:56px; padding-inline:var(--space-1); text-align:center; white-space:nowrap; }
 .deposit-table td strong, .deposit-table td small { display: block; }
 .deposit-table td small { margin-top: var(--space-1); color: var(--color-text-muted); }
 .deposit-table td:last-child a, .deposit-link, .deposit-queue-row a { border: 0; background: transparent; color: var(--color-brand); font-weight: 700; white-space: nowrap; }
@@ -156,8 +156,8 @@
 .deposit-list-summary-values :is(span,small) { color:var(--color-text-muted); font-size:var(--text-caption); }
 .deposit-list-summary-values strong { min-width:0; color:var(--color-text); font-size:var(--text-body-strong); font-variant-numeric:tabular-nums; white-space:normal; }
 .deposit-list-summary-values .tone-blue { border-inline-start:var(--space-1) solid var(--color-brand); }.deposit-list-summary-values .tone-orange { border-inline-start:var(--space-1) solid var(--color-warning); }.deposit-list-summary-values .tone-green { border-inline-start:var(--space-1) solid var(--color-success); }.deposit-list-summary-values .tone-violet { border-inline-start:var(--space-1) solid var(--color-info); }.deposit-list-summary-values .tone-red { border-inline-start:var(--space-1) solid var(--color-danger); }
-.legacy-filter-bar { display:flex; align-items:center; gap:var(--space-2); margin-bottom:var(--space-3); padding:var(--space-3); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface); }
-.legacy-filter-bar .deposit-search { max-width:none; }
+.legacy-filter-bar { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-2); margin-bottom:var(--space-3); padding:var(--space-3); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-md); background:var(--color-surface); }
+.legacy-filter-bar .deposit-search { flex:1 1 180px; max-width:none; }
 .legacy-filter-bar :is(input,select) { background:var(--color-bg); box-shadow:var(--shadow-inset); }
 .legacy-filter-bar select { flex:0 1 var(--size-panel-min); min-width:var(--size-panel-min); }
 .legacy-clear { min-height:var(--size-control-touch); padding:var(--space-2) var(--space-3); border:0; background:transparent; color:var(--color-warning); font-weight:750; white-space:nowrap; }
@@ -171,7 +171,7 @@
 .legacy-deposit-table td { padding:var(--space-3) var(--space-3); font-size:var(--text-caption); }
 .legacy-deposit-table tbody tr { cursor:pointer; }
 .legacy-deposit-table tbody tr:focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:calc(-1 * var(--focus-ring-width)); }
-.legacy-deposit-table td:first-child { min-width:var(--size-panel-min); white-space:normal; }
+.legacy-deposit-table td:first-child { white-space:nowrap; }
 .deposit-table td .truncated-text-wrap,
 .deposit-queue-row > div { min-width:0; }
 .deposit-table td .truncated-text-wrap { display:block; }
@@ -182,7 +182,7 @@
 .area-badge .truncated-text-wrap { min-width:0; }
 .deposit-queue-row > div > .truncated-text-wrap { min-width:0; }
 .deposit-queue-row .deposit-money { white-space:nowrap; font-variant-numeric:tabular-nums; }
-.legacy-deposit-table td:nth-child(4) { min-width:var(--size-panel-min); white-space:normal; }
+.legacy-deposit-table td:nth-child(4) { min-width:132px; white-space:normal; }
 .copy-cid { min-height:var(--size-control-touch); padding:0; border:0; background:transparent; color:var(--color-brand); font-size:var(--text-caption); text-decoration:underline; cursor:copy; }
 .owner-badge,.area-badge { display:inline-flex; padding:var(--space-1) var(--space-2); border-radius:var(--radius-pill); background:color-mix(in srgb,var(--color-info) 12%,var(--color-surface)); color:var(--color-info); font-size:var(--text-caption); font-weight:800; }
 .area-badge { background:color-mix(in srgb,var(--color-warning) 12%,var(--color-surface)); color:var(--color-warning); }
@@ -373,3 +373,20 @@
 .legacy-filter-bar select.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field { width:auto; min-width:min(100%,var(--size-panel-min)); }
 .deposit-transition textarea.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field.ui-building-field { min-height:var(--size-shell-header-mobile); }
 .deposit-bulk-results{display:grid;gap:8px;margin:10px 0;padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-subtle)}.deposit-bulk-results ul{display:grid;gap:5px;margin:0;padding-left:20px}.deposit-bulk-results li{display:flex;gap:8px;flex-wrap:wrap}.deposit-bulk-results li span{color:var(--color-danger)}
+/* Keep selection and row actions usable while scanning wide tables. */
+.deposit-module-page .deposit-table :is(th,td):first-child{position:sticky;left:0;z-index:2;background:var(--color-surface)}
+.deposit-module-page .deposit-table thead th:first-child{z-index:3;background:var(--color-surface-subtle)}
+.deposit-module-page .deposit-table tbody tr:hover td:first-child,.deposit-module-page .deposit-table tbody tr:focus-within td:first-child{background:var(--color-brand-soft)}
+.deposit-module-page .deposit-table td:last-child a,.deposit-module-page .deposit-link,.deposit-module-page .deposit-queue-row a{display:inline-flex;align-items:center;justify-content:center;min-width:var(--size-control-touch);min-height:var(--size-control-touch)}
+.deposit-module-page .deposit-table :is(th,td):nth-child(5){min-width:220px;max-width:320px;white-space:normal}
+.deposit-module-page .deposit-table :is(th,td):nth-child(12){min-width:120px;white-space:normal}
+.deposit-module-page .deposit-table :is(th,td):nth-child(9),.deposit-module-page .deposit-table :is(th,td):nth-child(10){text-align:right}
+.deposit-module-page .deposit-table td.deposit-money{font-size:var(--text-body-strong)}
+.deposit-module-page .deposit-evidence-list small{font-size:var(--text-caption)}
+.deposit-module-page .deposit-detail-grid-create{max-width:min(100%,960px);margin-inline:auto;width:100%}
+.deposit-module-page .deposit-table-wrap>.deposit-loading{display:grid;gap:var(--space-3);min-height:240px;padding:var(--space-4)}
+.deposit-module-page .deposit-table-wrap>.deposit-loading>div{height:64px;background:var(--color-surface-subtle);border-radius:var(--radius-md)}
+.deposit-loading.skeleton-detail .skeleton-detail{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(var(--size-form-panel-min),.7fr);gap:var(--space-4)}
+.deposit-loading.skeleton-detail .skeleton-detail .loading-line:first-child{grid-column:1/-1}
+.deposit-module-page .page-heading-breadcrumb a{display:inline-flex;align-items:center;min-height:var(--size-control-touch)}
+@media(max-width:620px){.deposit-loading.skeleton-detail .skeleton-detail{grid-template-columns:minmax(0,1fr)}.deposit-module-page .deposit-queue-row{gap:var(--space-2);padding:var(--space-3)}.deposit-module-page .deposit-queue-row>div{flex:1 1 60%}.deposit-module-page .legacy-filter-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2)}.deposit-module-page .legacy-filter-bar .deposit-search{grid-column:span 2;grid-row:1;max-width:none}.deposit-module-page .legacy-filter-bar .saved-views{grid-column:3;grid-row:1;min-width:0}.deposit-module-page .legacy-filter-bar .saved-views>summary{max-width:100%;overflow:hidden;text-overflow:ellipsis}.deposit-module-page .legacy-filter-bar select{min-width:0;width:100%}.deposit-module-page .legacy-head-actions .executive-nav-button,.deposit-module-page .deposit-export-panel{flex:1 1 auto}.deposit-module-page .legacy-head-actions .primary{order:-1}}
