@@ -1,0 +1,78 @@
+
+> permission-next-super-app@0.1.0 verify
+> npm run lint && npm run typecheck && npm test -- --exclude "**/*.integration.test.ts" && npm run test:db:privilege-inventory && npm run check:css && npm run check:imports && node --test scripts/check-import-closure.test.mjs
+
+
+> permission-next-super-app@0.1.0 lint
+> eslint .
+
+
+> permission-next-super-app@0.1.0 pretypecheck
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 typecheck
+> tsc --noEmit
+
+
+> permission-next-super-app@0.1.0 pretest
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 test
+> vitest run --exclude **/*.integration.test.ts
+
+
+ RUN  v5.0.0 D:/WebApp/SuperApp PERMISSION_NEXT/.worktrees/t_28b631ac
+
+
+ Test Files  246 passed (246)
+      Tests  7628 passed | 1 skipped (7629)
+   Start at  12:41:32
+   Duration  94.34s (import 46%, environment 21%, tests 17%, transform 15%, worker 1%)
+
+     Import  635 modules were evaluated 1476 times · 229.80s total, 46% of tracked time
+             ~6.58s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+
+> permission-next-super-app@0.1.0 test:db:privilege-inventory
+> node --test scripts/check-db-privilege-inventory.test.mjs
+
+✔ accepts expected privilege inventory (3.5784ms)
+✔ reports unexpected membership drift and fails closed (3.5256ms)
+✔ rejects Duct role membership and preserves restrictive audit boundary (1.1103ms)
+✔ rejects Duct DELETE, schema CREATE, worker membership and ownership (1.1479ms)
+✔ pins denied functions by name rather than count alone (1.0819ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.4389
+
+> permission-next-super-app@0.1.0 check:css
+> node scripts/check-css-quality.mjs
+
+553 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)
+
+> permission-next-super-app@0.1.0 check:imports
+> node scripts/check-import-closure.mjs
+
+import closure OK: 783 files checked
+✔ healthy committed imports exit zero (3159.5936ms)
+✔ an imported file left untracked is reported with importer and target (2305.3332ms)
+✔ an imported file deleted before the check is reported (1917.4309ms)
+✔ alias and relative specifiers resolve while bare packages are ignored (2224.4482ms)
+✔ generated JSON and Next dev type imports are ignored (2225.5804ms)
+✔ --json emits the same violations as the text report (1832.7481ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13917.1612

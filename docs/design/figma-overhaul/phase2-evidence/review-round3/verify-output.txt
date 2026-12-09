@@ -1,0 +1,20 @@
+375-light check=4@44×44 checkHits=20/20 header={"i":0,"box":[44,44],"disabled":false,"points":[true,true,true,true,true]} overflow(l/f)=0/0 textLengths=0,87,19,28,11,16,6
+320-light check=4@44×44 checkHits=20/20 header={"i":0,"box":[44,44],"disabled":false,"points":[true,true,true,true,true]} overflow(l/f)=0/0 textLengths=0,87,19,28,11,16,6
+1440-dark check=5@44×44 checkHits=20/20 header={"i":0,"box":[44,44],"disabled":false,"points":[true,false,true,true,false]} overflow(l/f)=0/0 textLengths=0,87,19,28,11,16,6
+1024-dark check=5@44×44 checkHits=20/20 header={"i":0,"box":[44,44],"disabled":false,"points":[true,false,true,true,false]} overflow(l/f)=0/0 textLengths=0,87,19,28,11,16,6
+375-dark check=4@44×44 checkHits=20/20 header={"i":0,"box":[44,44],"disabled":false,"points":[true,true,true,true,true]} overflow(l/f)=0/0 textLengths=0,87,19,28,11,16,6
+320-dark check=4@44×44 checkHits=20/20 header={"i":0,"box":[44,44],"disabled":false,"points":[true,true,true,true,true]} overflow(l/f)=0/0 textLengths=0,87,19,28,11,16,6
+rail 320: 0×0, DOM boxes=0, min=—, active=0, spans=—, drawer=44×44, selectAll=—
+rail 375: 0×0, DOM boxes=0, min=—, active=0, spans=—, drawer=44×44, selectAll=—
+rail 899: 0×0, DOM boxes=0, min=—, active=0, spans=—, drawer=—, selectAll=—
+rail 900: 0×0, DOM boxes=0, min=—, active=0, spans=—, drawer=44×44, selectAll=38×44
+ selectAll obstruction: self/TH/self/TH
+rail 901: 80×1068, DOM boxes=40, min=44×44, active=21, spans=54×44/50×44/33×44, drawer=—, selectAll=38×44
+ selectAll obstruction: self/TH/self/TH
+rail 1024: 80×1068, DOM boxes=40, min=44×44, active=21, spans=54×44/50×44/33×44, drawer=—, selectAll=38×44
+ selectAll obstruction: self/TH/self/TH
+rail 1439: 80×1068, DOM boxes=40, min=44×44, active=21, spans=54×44/50×44/33×44, drawer=—, selectAll=38×44
+ selectAll obstruction: self/TH/self/TH
+rail 1440: 248×1068, DOM boxes=40, min=189×44, active=21, spans=222×74/218×44/189×44, drawer=—, selectAll=38×44
+ selectAll obstruction: self/TH/self/TH
+Verified 20 PNG dimensions, 8 same-document pairs, SHA-256 equality, exact natural outer widths and detailed evidence structure.

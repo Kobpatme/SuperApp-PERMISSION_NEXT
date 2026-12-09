@@ -1,0 +1,61 @@
+{
+  "nativeValidation": {
+    "valid": false,
+    "invalid": [
+      [
+        "FIELDSET",
+        "ui-form-section",
+        null
+      ],
+      [
+        "SELECT",
+        "ui-building-field",
+        null
+      ],
+      [
+        "SELECT",
+        "ui-building-field",
+        null
+      ],
+      [
+        "FIELDSET",
+        "ui-form-section",
+        null
+      ],
+      [
+        "TEXTAREA",
+        "ui-building-field",
+        null
+      ]
+    ],
+    "active": [
+      "SELECT",
+      "ui-building-field"
+    ],
+    "missing": true,
+    "customError": false
+  },
+  "thaiExtreme": {
+    "length": 633,
+    "root": [
+      305,
+      305
+    ],
+    "rect": [
+      205,
+      129.953125
+    ],
+    "internal": [
+      188,
+      188,
+      128,
+      621
+    ],
+    "wrap": "",
+    "whiteSpace": "pre-wrap",
+    "font": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif",
+    "line": "22.4px",
+    "outline": "rgb(36, 79, 184) solid 2px"
+  },
+  "submitPerformed": false
+}

@@ -1,0 +1,19 @@
+{
+  "filteredEmpty": {
+    "ready": true,
+    "empty": [
+      "○ยังไม่มีข้อมูลยังไม่มีงานในรายการนี้ลองปรับตัวกรอง หรือเพิ่มงานใหม่เมื่อคุณพร้อม งานที่ได้รับมอบหมายจะแสดงที่นี่ตามสิทธิ์เดิมเพิ่มงานใหม่"
+    ],
+    "rows": 0,
+    "clear": true
+  },
+  "drawer320": {
+    "open": true,
+    "width": 304,
+    "inside": true,
+    "afterEscape": {
+      "open": false,
+      "restored": true
+    }
+  }
+}

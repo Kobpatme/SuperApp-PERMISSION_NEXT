@@ -1,0 +1,89 @@
+{
+  "mobileFormControls": [
+    [
+      "A",
+      37,
+      718,
+      231,
+      44
+    ],
+    [
+      "BUTTON",
+      37,
+      774,
+      231,
+      44
+    ]
+  ],
+  "scrollStickyAndRail": {
+    "scrollTop": 110,
+    "extent": 160,
+    "scrollportHeight": 319,
+    "headerDelta": 0,
+    "nav": [
+      {
+        "width": 45.15625,
+        "height": 44,
+        "ariaLabel": false,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 54.203125,
+        "height": 44,
+        "ariaLabel": true,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 25.203125,
+        "height": 40,
+        "ariaLabel": false,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 25.203125,
+        "height": 40,
+        "ariaLabel": false,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 40,
+        "height": 44,
+        "ariaLabel": true,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 20,
+        "height": 40,
+        "ariaLabel": false,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 20,
+        "height": 40,
+        "ariaLabel": false,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 40,
+        "height": 44,
+        "ariaLabel": true,
+        "title": false,
+        "domText": true
+      },
+      {
+        "width": 20,
+        "height": 40,
+        "ariaLabel": false,
+        "title": false,
+        "domText": true
+      }
+    ]
+  }
+}

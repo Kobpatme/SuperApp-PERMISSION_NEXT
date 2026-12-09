@@ -1,0 +1,203 @@
+{
+  "skipToToolbar": [
+    {
+      "tag": "A",
+      "cls": "skip-link",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": false,
+      "size": [
+        125.8125,
+        37.1875
+      ],
+      "covered": false
+    },
+    {
+      "tag": "MAIN",
+      "cls": "YkrCmq_main min-w-0",
+      "outline": [
+        "auto",
+        "1px",
+        "rgb(16, 16, 16)",
+        "0px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        1160,
+        1020.890625
+      ],
+      "covered": false
+    },
+    {
+      "tag": "A",
+      "cls": "underline-offset-4 hover:text-[var(--color-brand)] hover:underline",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        57.5625,
+        19.1875
+      ],
+      "covered": false
+    },
+    {
+      "tag": "A",
+      "cls": "btn-primary",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        127.71875,
+        44
+      ],
+      "covered": false
+    },
+    {
+      "tag": "INPUT",
+      "cls": "ui-field-control ui-building-field",
+      "outline": [
+        "solid",
+        "2px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        444.5625,
+        44
+      ],
+      "covered": false
+    }
+  ],
+  "rowMenu": {
+    "open": false,
+    "actions": [
+      "พักงาน",
+      "เสร็จสิ้น",
+      "ยกเลิกงาน",
+      "แก้ไขงาน",
+      "ลบงาน"
+    ]
+  },
+  "rowSequence": [
+    {
+      "tag": "SUMMARY",
+      "cls": "",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        257.640625,
+        44
+      ],
+      "covered": true
+    },
+    {
+      "tag": "INPUT",
+      "cls": "",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        13,
+        13
+      ],
+      "covered": false
+    },
+    {
+      "tag": "A",
+      "cls": "lhJ7hG_taskLink",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        308.796875,
+        22.390625
+      ],
+      "covered": false
+    },
+    {
+      "tag": "SUMMARY",
+      "cls": "",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        257.640625,
+        44
+      ],
+      "covered": true
+    },
+    {
+      "tag": "INPUT",
+      "cls": "",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        13,
+        13
+      ],
+      "covered": false
+    },
+    {
+      "tag": "A",
+      "cls": "lhJ7hG_taskLink",
+      "outline": [
+        "solid",
+        "3px",
+        "rgb(36, 79, 184)",
+        "2px"
+      ],
+      "visible": true,
+      "inMain": true,
+      "size": [
+        308.796875,
+        22.390625
+      ],
+      "covered": false
+    }
+  ]
+}

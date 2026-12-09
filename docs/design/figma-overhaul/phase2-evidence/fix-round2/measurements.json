@@ -1,0 +1,34 @@
+{
+  "round": "fix-round2 (TRUE worktree build verification)",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-08T17:00+07:00",
+  "origin": "http://127.0.0.1:3408",
+  "build": { "branch": "wt/t_28b631ac", "builtAt": "2026-12-08T09:39:47Z", "shortCommit": "96483d783590" },
+  "provenanceNote": "CRITICAL: all instances :3400/:3402/:3405/:3406 (started via npm start -> scripts/run-with-nas.cjs) serve the MAIN checkout .next (branch codex/system-improvements-round-1), NOT the worktree. Only :3408 (npx next start from worktree cwd) serves the worktree build. Prior measurements (fix-round/) are INVALID for judging FG-2a-FIX.",
+  "captureMethod": "client-side navigation from /po-tracking -> click a[href=/work/mine] (RSC path). Cookies via CDP Network.setCookie.",
+  "g1": {
+    "desktopRowHeightsPx": [93],
+    "targetRangePx": "64-96",
+    "verdict": "PASS (93 within 64-96)",
+    "mobileCardHeightPx": 390,
+    "mobileNote": "mobile card 390px (baseline 381-434); spec mobile target 224-320 — exceeds, review as finding per D3 (content growth) or fix in next round"
+  },
+  "g2": {
+    "checkboxRectPx": "44x44",
+    "verdict": "PASS (>=44 both axes)",
+    "mobileNote": "checkbox hidden on mobile cards (0x0) — tap target likely on card itself; reviewer to confirm"
+  },
+  "typography": { "tdLineHeightPx": 20.3, "tdFontSizePx": 14, "tdPaddingTopPx": 0 },
+  "g3": {
+    "status": "pending measurement",
+    "note": "form page reached via client-nav; .work-create-page-form selector not found by Joy probe (len 798, formW 0). Screenshot work-new-1440x900-light.png (302KB) shows full form. Reviewer to measure .work-create-page-form width + .work-create-col-2 grid columns at frame widths 960/900/640 on :3408."
+  },
+  "screenshots": [
+    "work-mine-1440x1324-light.png (204493B)",
+    "work-mine-1440x1324-dark.png (204912B)",
+    "work-mine-375x812-light.png (50081B)",
+    "work-new-1440x900-light.png (302433B)",
+    "work-new-375x812-light.png (40685B)"
+  ],
+  "sessionNote": "pn_session token minted 16:47 for admin101; idle timeout 30 min; single-active-session. Reviewer should use origin http://127.0.0.1:3408 and client-nav path."
+}

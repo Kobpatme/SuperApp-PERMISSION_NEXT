@@ -1,0 +1,117 @@
+{
+  "menuOpenedBySpace": true,
+  "dialogTabSequence": [
+    {
+      "open": true,
+      "width": 560,
+      "height": 370.34375,
+      "active": [
+        "BUTTON",
+        "ui-button ui-button-ghost"
+      ],
+      "inside": true,
+      "outline": [
+        "3px",
+        "solid",
+        "rgb(36, 79, 184)"
+      ],
+      "visible": true
+    },
+    {
+      "open": true,
+      "width": 560,
+      "height": 370.34375,
+      "active": [
+        "TEXTAREA",
+        "ui-building-field"
+      ],
+      "inside": true,
+      "outline": [
+        "2px",
+        "solid",
+        "rgb(36, 79, 184)"
+      ],
+      "visible": true
+    },
+    {
+      "open": true,
+      "width": 560,
+      "height": 370.34375,
+      "active": [
+        "BUTTON",
+        "ui-button ui-button-secondary"
+      ],
+      "inside": true,
+      "outline": [
+        "3px",
+        "solid",
+        "rgb(36, 79, 184)"
+      ],
+      "visible": true
+    },
+    {
+      "open": true,
+      "width": 560,
+      "height": 370.34375,
+      "active": [
+        "BUTTON",
+        "ui-button ui-button-danger"
+      ],
+      "inside": true,
+      "outline": [
+        "3px",
+        "solid",
+        "rgb(36, 79, 184)"
+      ],
+      "visible": true
+    },
+    {
+      "open": true,
+      "width": 560,
+      "height": 370.34375,
+      "active": [
+        "BODY",
+        ""
+      ],
+      "inside": false,
+      "outline": [
+        "3px",
+        "none",
+        "rgb(15, 23, 42)"
+      ],
+      "visible": false
+    },
+    {
+      "open": true,
+      "width": 560,
+      "height": 370.34375,
+      "active": [
+        "BUTTON",
+        "ui-button ui-button-ghost"
+      ],
+      "inside": true,
+      "outline": [
+        "3px",
+        "solid",
+        "rgb(36, 79, 184)"
+      ],
+      "visible": true
+    }
+  ],
+  "afterEscape": {
+    "open": false,
+    "active": [
+      "SUMMARY",
+      ""
+    ],
+    "inside": false,
+    "outline": [
+      "3px",
+      "solid",
+      "rgb(36, 79, 184)"
+    ],
+    "visible": true
+  },
+  "menuRestored": true,
+  "submitPerformed": false
+}

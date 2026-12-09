@@ -1,0 +1,40 @@
+{
+  "light": {
+    "primaryText": 7.28,
+    "labelOnForm": 17.85,
+    "focusTokenOnForm": 7.28,
+    "pairs": {
+      "primary": [
+        "rgb(255, 255, 255)",
+        "rgb(36, 79, 184)"
+      ],
+      "label": [
+        "rgb(15, 23, 42)",
+        "rgb(255, 255, 255)"
+      ],
+      "focusToken": [
+        "rgb(36, 79, 184)",
+        "rgb(255, 255, 255)"
+      ]
+    }
+  },
+  "dark": {
+    "primaryText": 7.02,
+    "labelOnForm": 13.98,
+    "focusTokenOnForm": 8.11,
+    "pairs": {
+      "primary": [
+        "rgb(15, 23, 42)",
+        "rgb(96, 165, 250)"
+      ],
+      "label": [
+        "rgb(248, 250, 252)",
+        "rgb(30, 41, 59)"
+      ],
+      "focusToken": [
+        "rgb(147, 197, 253)",
+        "rgb(30, 41, 59)"
+      ]
+    }
+  }
+}

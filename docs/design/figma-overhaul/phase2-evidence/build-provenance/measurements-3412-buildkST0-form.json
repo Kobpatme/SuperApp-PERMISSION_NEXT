@@ -1,0 +1,282 @@
+{
+  "1440": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "outer": [
+      960,
+      659.52
+    ],
+    "containerType": "inline-size",
+    "widthCss": "960px",
+    "uiFormGrid": {
+      "rect": [
+        892,
+        161.59
+      ],
+      "tracks": "286.656px 286.672px 286.656px",
+      "n": 3
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      1129,
+      786.41
+    ]
+  },
+  "1296": {
+    "viewport": [
+      1296,
+      900
+    ],
+    "outer": [
+      960,
+      659.52
+    ],
+    "containerType": "inline-size",
+    "widthCss": "960px",
+    "uiFormGrid": {
+      "rect": [
+        892,
+        161.59
+      ],
+      "tracks": "286.656px 286.672px 286.656px",
+      "n": 3
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      1153,
+      782.38
+    ]
+  },
+  "1237": {
+    "viewport": [
+      1237,
+      900
+    ],
+    "outer": [
+      960,
+      659.52
+    ],
+    "containerType": "inline-size",
+    "widthCss": "960px",
+    "uiFormGrid": {
+      "rect": [
+        892,
+        161.59
+      ],
+      "tracks": "286.656px 286.672px 286.656px",
+      "n": 3
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      1094,
+      780.72
+    ]
+  },
+  "1236": {
+    "viewport": [
+      1236,
+      900
+    ],
+    "outer": [
+      960,
+      659.52
+    ],
+    "containerType": "inline-size",
+    "widthCss": "960px",
+    "uiFormGrid": {
+      "rect": [
+        892,
+        161.59
+      ],
+      "tracks": "286.656px 286.672px 286.656px",
+      "n": 3
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      1093,
+      780.69
+    ]
+  },
+  "1235": {
+    "viewport": [
+      1235,
+      900
+    ],
+    "outer": [
+      960,
+      659.52
+    ],
+    "containerType": "inline-size",
+    "widthCss": "960px",
+    "uiFormGrid": {
+      "rect": [
+        892,
+        161.59
+      ],
+      "tracks": "286.656px 286.672px 286.656px",
+      "n": 3
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      1092,
+      780.67
+    ]
+  },
+  "976": {
+    "viewport": [
+      976,
+      900
+    ],
+    "outer": [
+      793,
+      748.31
+    ],
+    "containerType": "inline-size",
+    "widthCss": "793px",
+    "uiFormGrid": {
+      "rect": [
+        725,
+        250.39
+      ],
+      "tracks": "354.5px 354.5px",
+      "n": 2
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      833,
+      868.48
+    ]
+  },
+  "375": {
+    "viewport": [
+      375,
+      900
+    ],
+    "outer": [
+      320,
+      1180.67
+    ],
+    "containerType": "inline-size",
+    "widthCss": "320px",
+    "uiFormGrid": {
+      "rect": [
+        260,
+        427.98
+      ],
+      "tracks": "260px",
+      "n": 1
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      344,
+      1323.23
+    ]
+  },
+  "320": {
+    "viewport": [
+      320,
+      900
+    ],
+    "outer": [
+      265,
+      1180.67
+    ],
+    "containerType": "inline-size",
+    "widthCss": "265px",
+    "uiFormGrid": {
+      "rect": [
+        205,
+        427.98
+      ],
+      "tracks": "205px",
+      "n": 1
+    },
+    "col2": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "details": {
+      "rect": null,
+      "tracks": null,
+      "n": null
+    },
+    "detailsFirstField": null,
+    "formParent": [
+      289,
+      1323.23
+    ]
+  }
+}

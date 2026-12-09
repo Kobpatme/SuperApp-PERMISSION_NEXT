@@ -1,0 +1,33 @@
+client-nav /po-tracking -> /work/mine: same document, content rendered
+client-nav /po-tracking -> /work/mine: same document, content rendered
+client-nav /po-tracking -> /work/mine: same document, content rendered
+client-nav /po-tracking -> /work/new: same document, content rendered
+Chrome 158.0.8127.108; main-frame documents: /po-tracking, /po-tracking, /po-tracking, /po-tracking
+CSSOM markers list: {"checkboxFix":0,"railFix":0,"formFixWidth":0,"formFixContainer":0} form: {"checkboxFix":0,"railFix":0,"formFixWidth":0,"formFixContainer":0}
+desktop rows 108.95/108.95/108.95/107.95 header 44 checkbox 13x13 cell 51.19x108.95 labels 0
+desktopDark rows 108.95/108.95/108.95/107.95 header 44 checkbox 13x13 cell 51.19x108.95 labels 0
+mobile375 rows 447.47/447.47/447.47/447.47 header 0 checkbox 270x13 cell 301x31 labels 0
+mobile320 rows 485.84/485.84/485.84/485.84 header 0 checkbox 215x13 cell 246x31 labels 0
+rail 899 sidebar 0 min control height hidden drawer trigger 44x44
+rail 900 sidebar 0 min control height hidden drawer trigger 44x44
+rail 901 sidebar 248 min control height 40 drawer trigger 0x0
+rail 1024 sidebar 248 min control height 40 drawer trigger 0x0
+rail 1440 sidebar 248 min control height 40 drawer trigger 0x0
+natural-1440 viewport/outer/content 1440/1104/1062 tracks 334.656px 334.672px 334.656px | 334.656px 334.672px 334.656px
+natural-1366 viewport/outer/content 1366/1030/988 tracks 310px 310px 310px | 310px 310px 310px
+natural-1024 viewport/outer/content 1024/688/646 tracks 302px 302px | 302px 302px
+natural-768 viewport/outer/content 768/696/654 tracks 306px 306px | 306px 306px
+natural-712 viewport/outer/content 712/656/614 tracks 286px 286px | 286px 286px
+natural-375 viewport/outer/content 375/335/301 tracks 275px | 275px
+target-960 viewport/outer/content 1296/960/918 tracks 286.656px 286.672px 286.656px | 286.656px 286.672px 286.656px
+target-901 viewport/outer/content 1237/901/859 tracks 267px 267px 267px | 267px 267px 267px
+target-900 viewport/outer/content 1236/900/858 tracks 266.656px 266.672px 266.656px | 266.656px 266.672px 266.656px
+target-899 viewport/outer/content 1235/899/857 tracks 266.328px 266.328px 266.344px | 266.328px 266.328px 266.344px
+target-640 viewport/outer/content 976/640/598 tracks 278px 278px | 278px 278px
+query-content-960 viewport/outer/content 1440/1002/960 tracks 300.656px 300.672px 300.656px | 300.656px 300.672px 300.656px
+query-content-928 viewport/outer/content 1440/970/928 tracks 290px 290px 290px | 290px 290px 290px
+query-content-902 viewport/outer/content 1440/944/902 tracks 281.328px 281.328px 281.344px | 281.328px 281.328px 281.344px
+query-content-901 viewport/outer/content 1440/943/901 tracks 281px 281px 281px | 281px 281px 281px
+query-content-900 viewport/outer/content 1440/942/900 tracks 280.656px 280.672px 280.656px | 280.656px 280.672px 280.656px
+query-content-899 viewport/outer/content 1440/941/899 tracks 280.328px 280.328px 280.344px | 280.328px 280.328px 280.344px
+query-content-640 viewport/outer/content 1440/682/640 tracks 194px 194px 194px | 194px 194px 194px

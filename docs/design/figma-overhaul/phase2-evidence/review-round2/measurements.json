@@ -1,0 +1,6371 @@
+{
+  "capturedAt": "2026-12-08T09:08:49.103Z",
+  "origin": "http://127.0.0.1:3406",
+  "list": {
+    "desktop": {
+      "file": "mine-1440-light.png",
+      "theme": "light",
+      "viewport": [
+        1440,
+        1324
+      ],
+      "scrollport": [
+        1102,
+        480.81
+      ],
+      "scrollClient": [
+        1102,
+        479
+      ],
+      "scrollSize": [
+        1280,
+        479
+      ],
+      "table": [
+        1280,
+        478.81
+      ],
+      "header": [
+        1280,
+        44
+      ],
+      "rows": [
+        {
+          "rect": [
+            1280,
+            108.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 20
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 42
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-info",
+                  "rect": [
+                    103.42,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 15
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 83
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            1280,
+            108.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 39
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    75.28,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 56
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            1280,
+            108.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 9
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 31
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    75.28,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 48
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            1280,
+            107.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 104
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 73
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 24
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 10
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 16
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    75.28,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 91
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        }
+      ],
+      "checkboxes": [
+        {
+          "index": 0,
+          "type": "TH",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            44
+          ],
+          "parentTag": "TH",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TH",
+            "TH"
+          ]
+        },
+        {
+          "index": 1,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            108.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 2,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            108.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 3,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            108.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 4,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            107.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        }
+      ]
+    },
+    "desktopDark": {
+      "file": "mine-1440-dark.png",
+      "theme": "dark",
+      "viewport": [
+        1440,
+        1324
+      ],
+      "scrollport": [
+        1102,
+        480.81
+      ],
+      "scrollClient": [
+        1102,
+        479
+      ],
+      "scrollSize": [
+        1280,
+        479
+      ],
+      "table": [
+        1280,
+        478.81
+      ],
+      "header": [
+        1280,
+        44
+      ],
+      "rows": [
+        {
+          "rect": [
+            1280,
+            108.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 20
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 42
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-info",
+                  "rect": [
+                    103.42,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 15
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 83
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            1280,
+            108.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 39
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    75.28,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 56
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            1280,
+            108.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 9
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 31
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    75.28,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 48
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            1280,
+            107.95
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    13,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    308.8,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 104
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    308.8,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 73
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    308.8,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    168,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 24
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    142.39,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 10
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    142.39,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 16
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    75.28,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    257.64,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 91
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        }
+      ],
+      "checkboxes": [
+        {
+          "index": 0,
+          "type": "TH",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            44
+          ],
+          "parentTag": "TH",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TH",
+            "TH"
+          ]
+        },
+        {
+          "index": 1,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            108.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 2,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            108.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 3,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            108.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 4,
+          "type": "TD",
+          "input": [
+            13,
+            13
+          ],
+          "parent": [
+            51.19,
+            107.95
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        }
+      ]
+    },
+    "mobile375": {
+      "file": "mine-375-light.png",
+      "theme": "light",
+      "viewport": [
+        375,
+        812
+      ],
+      "scrollport": [
+        333,
+        1790.88
+      ],
+      "scrollClient": [
+        333,
+        1791
+      ],
+      "scrollSize": [
+        333,
+        1791
+      ],
+      "table": [
+        333,
+        1790.88
+      ],
+      "header": [
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "rect": [
+            333,
+            447.47
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    270,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 40
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 62
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    120.5,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-info",
+                  "rect": [
+                    120.5,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 15
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    277,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 83
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            333,
+            447.47
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    270,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 39
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    120.5,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    120.5,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    277,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 56
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            333,
+            447.47
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    270,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 9
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 31
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    120.5,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 17
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 16
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    120.5,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    277,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 48
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            333,
+            447.47
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    270,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 104
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 125
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    120.5,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 24
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    120.5,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 10
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    120.5,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 16
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    120.5,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    277,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 91
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        }
+      ],
+      "checkboxes": [
+        {
+          "index": 0,
+          "type": "TH",
+          "input": [
+            0,
+            0
+          ],
+          "parent": [
+            0,
+            0
+          ],
+          "parentTag": "TH",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [],
+          "cellInsetPoints": [
+            "DIV",
+            null
+          ]
+        },
+        {
+          "index": 1,
+          "type": "TD",
+          "input": [
+            270,
+            13
+          ],
+          "parent": [
+            301,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 2,
+          "type": "TD",
+          "input": [
+            270,
+            13
+          ],
+          "parent": [
+            301,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [
+            false,
+            false,
+            false
+          ],
+          "cellInsetPoints": [
+            null,
+            null
+          ]
+        },
+        {
+          "index": 3,
+          "type": "TD",
+          "input": [
+            270,
+            13
+          ],
+          "parent": [
+            301,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [
+            false,
+            false,
+            false
+          ],
+          "cellInsetPoints": [
+            null,
+            null
+          ]
+        },
+        {
+          "index": 4,
+          "type": "TD",
+          "input": [
+            270,
+            13
+          ],
+          "parent": [
+            301,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [
+            false,
+            false,
+            false
+          ],
+          "cellInsetPoints": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "mobile320": {
+      "file": "mine-320-light.png",
+      "theme": "light",
+      "viewport": [
+        320,
+        812
+      ],
+      "scrollport": [
+        278,
+        1944.38
+      ],
+      "scrollClient": [
+        278,
+        1944
+      ],
+      "scrollSize": [
+        278,
+        1944
+      ],
+      "table": [
+        278,
+        1944.38
+      ],
+      "header": [
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "rect": [
+            278,
+            485.84
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    215,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 40
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    57.56
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 62
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    93,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    93,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 26
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 32
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-info",
+                  "rect": [
+                    103.42,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 15
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    222,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 83
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            278,
+            485.84
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    215,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 34
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    57.56
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 56
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    93,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    93,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 26
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 32
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    93,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    222,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 56
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            278,
+            485.84
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    215,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 9
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    57.56
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 31
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    93,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    93,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 26
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 32
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 11
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    93,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    222,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 48
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        },
+        {
+          "rect": [
+            278,
+            485.84
+          ],
+          "cells": [
+            {
+              "content": [
+                {
+                  "tag": "INPUT",
+                  "class": "",
+                  "rect": [
+                    215,
+                    13
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 0
+                }
+              ],
+              "padY": [
+                "8px",
+                "4px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "A",
+                  "class": "lhJ7hG_taskLink",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 104
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    57.56
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 125
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_note",
+                  "rect": [
+                    93,
+                    38.38
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 23
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "lhJ7hG_person",
+                  "rect": [
+                    93,
+                    45.58
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 46
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "truncated-text-wrap",
+                  "rect": [
+                    93,
+                    22.39
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 10
+                },
+                {
+                  "tag": "SPAN",
+                  "class": "lhJ7hG_meta",
+                  "rect": [
+                    93,
+                    19.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 16
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "SPAN",
+                  "class": "ui-status ui-status-success",
+                  "rect": [
+                    93,
+                    27.19
+                  ],
+                  "lineHeight": "19.2px",
+                  "textLength": 10
+                }
+              ],
+              "padY": [
+                "8px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            },
+            {
+              "content": [
+                {
+                  "tag": "DIV",
+                  "class": "work-action-stack",
+                  "rect": [
+                    222,
+                    44
+                  ],
+                  "lineHeight": "22.4px",
+                  "textLength": 91
+                }
+              ],
+              "padY": [
+                "4px",
+                "8px"
+              ],
+              "lineHeight": "22.4px"
+            }
+          ]
+        }
+      ],
+      "checkboxes": [
+        {
+          "index": 0,
+          "type": "TH",
+          "input": [
+            0,
+            0
+          ],
+          "parent": [
+            0,
+            0
+          ],
+          "parentTag": "TH",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [],
+          "cellInsetPoints": [
+            "DIV",
+            null
+          ]
+        },
+        {
+          "index": 1,
+          "type": "TD",
+          "input": [
+            215,
+            13
+          ],
+          "parent": [
+            246,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": true,
+          "hitInsetPoints": [
+            true,
+            true,
+            true
+          ],
+          "cellInsetPoints": [
+            "TD",
+            "TD"
+          ]
+        },
+        {
+          "index": 2,
+          "type": "TD",
+          "input": [
+            215,
+            13
+          ],
+          "parent": [
+            246,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [
+            false,
+            false,
+            false
+          ],
+          "cellInsetPoints": [
+            null,
+            null
+          ]
+        },
+        {
+          "index": 3,
+          "type": "TD",
+          "input": [
+            215,
+            13
+          ],
+          "parent": [
+            246,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [
+            false,
+            false,
+            false
+          ],
+          "cellInsetPoints": [
+            null,
+            null
+          ]
+        },
+        {
+          "index": 4,
+          "type": "TD",
+          "input": [
+            215,
+            13
+          ],
+          "parent": [
+            246,
+            31
+          ],
+          "parentTag": "TD",
+          "wrappingLabel": null,
+          "associatedLabels": [],
+          "onScreen": false,
+          "hitInsetPoints": [
+            false,
+            false,
+            false
+          ],
+          "cellInsetPoints": [
+            null,
+            null
+          ]
+        }
+      ]
+    }
+  },
+  "rail": {
+    "899": {
+      "viewport": [
+        899,
+        1324
+      ],
+      "side": [
+        0,
+        0
+      ],
+      "header": [
+        867,
+        74
+      ],
+      "trigger": [
+        44,
+        44
+      ],
+      "controls": []
+    },
+    "900": {
+      "viewport": [
+        900,
+        1324
+      ],
+      "side": [
+        0,
+        0
+      ],
+      "header": [
+        868,
+        74
+      ],
+      "trigger": [
+        44,
+        44
+      ],
+      "controls": []
+    },
+    "901": {
+      "viewport": [
+        901,
+        1324
+      ],
+      "side": [
+        248,
+        1292
+      ],
+      "header": [
+        605,
+        66
+      ],
+      "trigger": [
+        0,
+        0
+      ],
+      "controls": [
+        {
+          "name": "ยุบเมนูด้านข้าง",
+          "type": "BUTTON",
+          "rect": [
+            222,
+            74
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวม",
+          "type": "A",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูข้อมูลอาคาร",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ข้อมูลอาคาร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "เพิ่มอาคาร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูเงินประกัน",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมเงินประกัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ทีมติดตั้ง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูระบบจองรถ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ระบบจองรถ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูเช่าท่อและพาดสาย",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "เช่าท่อร้อยสาย",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "พาดสายสื่อสาร",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามงานต่อสัญญาและยกเลิก",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ศูนย์ดาวน์โหลด",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามใบสั่งซื้อ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "สต็อกวัสดุ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "วิเคราะห์เส้นทาง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "โครงการวิเคราะห์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ชุดข้อมูลกลาง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "สูตรค่าพาดสาย",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "แผนที่ไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงานไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ชุดข้อมูลไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ยุบเมนูงานและ KPI",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมองค์กร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "งานของฉัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "เพิ่มงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมทีม",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "มอบหมายงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "บุคลากร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามรหัสงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ผลการทำงานของฉัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงานงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "กิจกรรมงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ผู้ดูแลระบบ",
+          "type": "A",
+          "rect": [
+            218,
+            44
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        }
+      ]
+    },
+    "1024": {
+      "viewport": [
+        1024,
+        1324
+      ],
+      "side": [
+        248,
+        1292
+      ],
+      "header": [
+        728,
+        66
+      ],
+      "trigger": [
+        0,
+        0
+      ],
+      "controls": [
+        {
+          "name": "ยุบเมนูด้านข้าง",
+          "type": "BUTTON",
+          "rect": [
+            222,
+            74
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวม",
+          "type": "A",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูข้อมูลอาคาร",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ข้อมูลอาคาร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "เพิ่มอาคาร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูเงินประกัน",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมเงินประกัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ทีมติดตั้ง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูระบบจองรถ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ระบบจองรถ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูเช่าท่อและพาดสาย",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "เช่าท่อร้อยสาย",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "พาดสายสื่อสาร",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามงานต่อสัญญาและยกเลิก",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ศูนย์ดาวน์โหลด",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามใบสั่งซื้อ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "สต็อกวัสดุ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "วิเคราะห์เส้นทาง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "โครงการวิเคราะห์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ชุดข้อมูลกลาง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "สูตรค่าพาดสาย",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "แผนที่ไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงานไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ชุดข้อมูลไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ยุบเมนูงานและ KPI",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมองค์กร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "งานของฉัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "เพิ่มงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมทีม",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "มอบหมายงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "บุคลากร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามรหัสงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ผลการทำงานของฉัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงานงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "กิจกรรมงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ผู้ดูแลระบบ",
+          "type": "A",
+          "rect": [
+            218,
+            44
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        }
+      ]
+    },
+    "1440": {
+      "viewport": [
+        1440,
+        1324
+      ],
+      "side": [
+        248,
+        1292
+      ],
+      "header": [
+        1144,
+        66
+      ],
+      "trigger": [
+        0,
+        0
+      ],
+      "controls": [
+        {
+          "name": "ยุบเมนูด้านข้าง",
+          "type": "BUTTON",
+          "rect": [
+            222,
+            74
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวม",
+          "type": "A",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูข้อมูลอาคาร",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ข้อมูลอาคาร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "เพิ่มอาคาร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูเงินประกัน",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมเงินประกัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ทีมติดตั้ง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูระบบจองรถ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ระบบจองรถ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูเช่าท่อและพาดสาย",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "เช่าท่อร้อยสาย",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "พาดสายสื่อสาร",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามงานต่อสัญญาและยกเลิก",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ศูนย์ดาวน์โหลด",
+          "type": "A",
+          "rect": [
+            226.05,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูติดตามใบสั่งซื้อ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามใบสั่งซื้อ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "สต็อกวัสดุ",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "วิเคราะห์เส้นทาง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "โครงการวิเคราะห์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ชุดข้อมูลกลาง",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "สูตรค่าพาดสาย",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "แผนที่ไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงานไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ชุดข้อมูลไซต์",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        },
+        {
+          "name": "ยุบเมนูงานและ KPI",
+          "type": "BUTTON",
+          "rect": [
+            218,
+            44.39
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมองค์กร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "งานของฉัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "เพิ่มงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ภาพรวมทีม",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "มอบหมายงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "บุคลากร",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ติดตามรหัสงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ผลการทำงานของฉัน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "รายงานงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "กิจกรรมงาน",
+          "type": "A",
+          "rect": [
+            189,
+            40
+          ],
+          "centerHit": true,
+          "overflowInline": 0
+        },
+        {
+          "name": "ผู้ดูแลระบบ",
+          "type": "A",
+          "rect": [
+            218,
+            44
+          ],
+          "centerHit": false,
+          "overflowInline": 0
+        }
+      ]
+    }
+  },
+  "forms": {
+    "natural-1440": {
+      "mode": "natural",
+      "file": "form-1440-natural.png",
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 1104,
+        "contentBox": 1062,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 1036,
+          "tracks": "334.656px 334.672px 334.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 334.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 334.671875
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 334.65625
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 334.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 334.671875
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 1036,
+          "tracks": "334.656px 334.672px 334.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 334.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 334.671875
+            }
+          ]
+        }
+      ]
+    },
+    "natural-1366": {
+      "mode": "natural",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1366,
+        1100
+      ],
+      "form": {
+        "borderBox": 1030,
+        "contentBox": 988,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 962,
+          "tracks": "310px 310px 310px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 310
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 310
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 310
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 310
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 310
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 962,
+          "tracks": "310px 310px 310px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 310
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 310
+            }
+          ]
+        }
+      ]
+    },
+    "natural-1024": {
+      "mode": "natural",
+      "file": "form-1024-natural.png",
+      "theme": "light",
+      "viewport": [
+        1024,
+        1100
+      ],
+      "form": {
+        "borderBox": 688,
+        "contentBox": 646,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 620,
+          "tracks": "302px 302px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 302
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 302
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 302
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 302
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 302
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 620,
+          "tracks": "302px 302px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 302
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 302
+            }
+          ]
+        }
+      ]
+    },
+    "natural-768": {
+      "mode": "natural",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        768,
+        1100
+      ],
+      "form": {
+        "borderBox": 696,
+        "contentBox": 654,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 628,
+          "tracks": "306px 306px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 306
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 306
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 306
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 306
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 306
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 628,
+          "tracks": "306px 306px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 306
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 306
+            }
+          ]
+        }
+      ]
+    },
+    "natural-712": {
+      "mode": "natural",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        712,
+        1100
+      ],
+      "form": {
+        "borderBox": 656,
+        "contentBox": 614,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 588,
+          "tracks": "286px 286px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 286
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 286
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 286
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 286
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 286
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 588,
+          "tracks": "286px 286px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 286
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 286
+            }
+          ]
+        }
+      ]
+    },
+    "natural-375": {
+      "mode": "natural",
+      "file": "form-375-natural.png",
+      "theme": "light",
+      "viewport": [
+        375,
+        1100
+      ],
+      "form": {
+        "borderBox": 335,
+        "contentBox": 301,
+        "padding": [
+          "16px",
+          "16px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 275,
+          "tracks": "275px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 275
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 275
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 275
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 275
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 275
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 275,
+          "tracks": "275px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 275
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 275
+            }
+          ]
+        }
+      ]
+    },
+    "target-960": {
+      "mode": "natural via viewport search",
+      "file": "form-target-960.png",
+      "theme": "light",
+      "viewport": [
+        1296,
+        1100
+      ],
+      "form": {
+        "borderBox": 960,
+        "contentBox": 918,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 892,
+          "tracks": "286.656px 286.672px 286.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 286.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 286.671875
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 286.65625
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 286.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 286.671875
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 892,
+          "tracks": "286.656px 286.672px 286.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 286.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 286.671875
+            }
+          ]
+        }
+      ]
+    },
+    "target-901": {
+      "mode": "natural via viewport search",
+      "file": "form-target-901.png",
+      "theme": "light",
+      "viewport": [
+        1237,
+        1100
+      ],
+      "form": {
+        "borderBox": 901,
+        "contentBox": 859,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 833,
+          "tracks": "267px 267px 267px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 267
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 267
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 267
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 267
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 267
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 833,
+          "tracks": "267px 267px 267px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 267
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 267
+            }
+          ]
+        }
+      ]
+    },
+    "target-900": {
+      "mode": "natural via viewport search",
+      "file": "form-target-900.png",
+      "theme": "light",
+      "viewport": [
+        1236,
+        1100
+      ],
+      "form": {
+        "borderBox": 900,
+        "contentBox": 858,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 832,
+          "tracks": "266.656px 266.672px 266.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 266.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 266.671875
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 266.65625
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 266.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 266.671875
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 832,
+          "tracks": "266.656px 266.672px 266.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 266.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 266.671875
+            }
+          ]
+        }
+      ]
+    },
+    "target-899": {
+      "mode": "natural via viewport search",
+      "file": "form-target-899.png",
+      "theme": "light",
+      "viewport": [
+        1235,
+        1100
+      ],
+      "form": {
+        "borderBox": 899,
+        "contentBox": 857,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 831,
+          "tracks": "266.328px 266.328px 266.344px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 266.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 266.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 266.34375
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 266.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 266.328125
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 831,
+          "tracks": "266.328px 266.328px 266.344px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 266.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 266.328125
+            }
+          ]
+        }
+      ]
+    },
+    "target-640": {
+      "mode": "natural via viewport search",
+      "file": "form-target-640.png",
+      "theme": "light",
+      "viewport": [
+        976,
+        1100
+      ],
+      "form": {
+        "borderBox": 640,
+        "contentBox": 598,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "border-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 572,
+          "tracks": "278px 278px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 278
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 278
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 278
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 278
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 278
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 572,
+          "tracks": "278px 278px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 278
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 278
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-960": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 1002,
+        "contentBox": 960,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 934,
+          "tracks": "300.656px 300.672px 300.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 300.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 300.671875
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 300.65625
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 300.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 300.671875
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 934,
+          "tracks": "300.656px 300.672px 300.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 300.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 300.671875
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-928": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 970,
+        "contentBox": 928,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 902,
+          "tracks": "290px 290px 290px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 290
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 290
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 290
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 290
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 290
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 902,
+          "tracks": "290px 290px 290px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 290
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 290
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-902": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 944,
+        "contentBox": 902,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 876,
+          "tracks": "281.328px 281.328px 281.344px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 281.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 281.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 281.34375
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 281.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 281.328125
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 876,
+          "tracks": "281.328px 281.328px 281.344px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 281.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 281.328125
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-901": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 943,
+        "contentBox": 901,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 875,
+          "tracks": "281px 281px 281px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 281
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 281
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 281
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 281
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 281
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 875,
+          "tracks": "281px 281px 281px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 281
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 281
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-900": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 942,
+        "contentBox": 900,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 874,
+          "tracks": "280.656px 280.672px 280.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 280.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 280.671875
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 280.65625
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 280.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 280.671875
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 874,
+          "tracks": "280.656px 280.672px 280.656px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 280.65625
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 280.671875
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-899": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 941,
+        "contentBox": 899,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 873,
+          "tracks": "280.328px 280.328px 280.344px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 280.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 280.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 280.34375
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 280.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 280.328125
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 873,
+          "tracks": "280.328px 280.328px 280.344px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 280.328125
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 280.328125
+            }
+          ]
+        }
+      ]
+    },
+    "query-content-640": {
+      "mode": "diagnostic: width override only; unchanged CSS grid rules",
+      "file": null,
+      "theme": "light",
+      "viewport": [
+        1440,
+        1100
+      ],
+      "form": {
+        "borderBox": 682,
+        "contentBox": 640,
+        "padding": [
+          "20px",
+          "20px"
+        ],
+        "border": [
+          "1px",
+          "1px"
+        ],
+        "boxSizing": "content-box",
+        "containerType": "normal"
+      },
+      "grids": [
+        {
+          "classes": "ui-form-grid",
+          "width": 614,
+          "tracks": "194px 194px 194px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-team",
+              "gridColumn": "auto",
+              "width": 194
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-main-kpi",
+              "gridColumn": "auto",
+              "width": 194
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-sub-kpi",
+              "gridColumn": "auto",
+              "width": 194
+            },
+            {
+              "tag": "INPUT",
+              "classes": "",
+              "id": null,
+              "gridColumn": "auto",
+              "width": 0
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-type",
+              "gridColumn": "auto",
+              "width": 194
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-contractor-name",
+              "gridColumn": "auto",
+              "width": 194
+            }
+          ]
+        },
+        {
+          "classes": "ui-form-grid",
+          "width": 614,
+          "tracks": "194px 194px 194px",
+          "columnGap": "16px",
+          "children": [
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-jobs",
+              "gridColumn": "auto",
+              "width": 194
+            },
+            {
+              "tag": "LABEL",
+              "classes": "ui-field",
+              "id": "work-notes",
+              "gridColumn": "auto",
+              "width": 194
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "browser": "158.0.8127.108",
+  "cssList": {
+    "sheets": [
+      {
+        "file": "/_next/static/chunks/0-ikb8hlo1yxg.css",
+        "read": true,
+        "rules": 892,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/42rcy4zs3ykjl.css",
+        "read": true,
+        "rules": 538,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/12vd9tsi80xz-.css",
+        "read": true,
+        "rules": 39,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/3vly9kyiwfku-.css",
+        "read": true,
+        "rules": 107,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/0s2gmvr7hgr4e.css",
+        "read": true,
+        "rules": 143,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      }
+    ],
+    "totals": {
+      "checkboxFix": 0,
+      "railFix": 0,
+      "formFixWidth": 0,
+      "formFixContainer": 0
+    }
+  },
+  "documents": [
+    "/po-tracking",
+    "/po-tracking",
+    "/po-tracking",
+    "/po-tracking"
+  ],
+  "cssForm": {
+    "sheets": [
+      {
+        "file": "/_next/static/chunks/0-ikb8hlo1yxg.css",
+        "read": true,
+        "rules": 892,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/42rcy4zs3ykjl.css",
+        "read": true,
+        "rules": 538,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/12vd9tsi80xz-.css",
+        "read": true,
+        "rules": 39,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/3vly9kyiwfku-.css",
+        "read": true,
+        "rules": 107,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      },
+      {
+        "file": "/_next/static/chunks/0s2gmvr7hgr4e.css",
+        "read": true,
+        "rules": 143,
+        "found": {
+          "checkboxFix": 0,
+          "railFix": 0,
+          "formFixWidth": 0,
+          "formFixContainer": 0
+        }
+      }
+    ],
+    "totals": {
+      "checkboxFix": 0,
+      "railFix": 0,
+      "formFixWidth": 0,
+      "formFixContainer": 0
+    }
+  }
+}

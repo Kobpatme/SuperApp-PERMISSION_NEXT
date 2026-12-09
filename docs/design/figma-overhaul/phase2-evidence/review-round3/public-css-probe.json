@@ -1,0 +1,89 @@
+{
+  "origin": "http://127.0.0.1:3419",
+  "capturedAt": "2026-12-08T10:11:22.699Z",
+  "diskBuildId": "iv8Y6UB3sXU4CACV_2qmm",
+  "method": "Synthetic document fulfilled in Chrome. Only public CSS requests reach the server. Not route HTML or candidate CSSOM.",
+  "assets": [
+    {
+      "path": "/_next/static/chunks/1ty-2srz3c60i.css",
+      "http": 200,
+      "networkSha256": "5a7801005b076a54d32363022b474051e8f8d70260f050f6352261848aff53b3",
+      "diskSha256": "5a7801005b076a54d32363022b474051e8f8d70260f050f6352261848aff53b3",
+      "match": true
+    },
+    {
+      "path": "/_next/static/chunks/01alcqzwu-0b3.css",
+      "http": 200,
+      "networkSha256": "b320ae8e0719beb844e56788a902dab2cd781e98d1b3d94a8cbd75d6ee3a63f1",
+      "diskSha256": "b320ae8e0719beb844e56788a902dab2cd781e98d1b3d94a8cbd75d6ee3a63f1",
+      "match": true
+    },
+    {
+      "path": "/_next/static/chunks/01ymu9381fko3.css",
+      "http": 200,
+      "networkSha256": "3cd766586e10897a18b0390b5bae7b584ee5b84d83490de6f2c8de460b49b318",
+      "diskSha256": "3cd766586e10897a18b0390b5bae7b584ee5b84d83490de6f2c8de460b49b318",
+      "match": true
+    }
+  ],
+  "cssom": {
+    "checkbox44": [
+      {
+        "href": "/_next/static/chunks/1ty-2srz3c60i.css",
+        "contexts": [],
+        "selector": "[data-work-mine-prototype][data-work-appearance=\"workspace\"] .lhJ7hG_table td:first-child input[type=\"checkbox\"]",
+        "rule": "[data-work-mine-prototype][data-work-appearance=\"workspace\"] .lhJ7hG_table td:first-child input[type=\"checkbox\"] { box-sizing: border-box; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: 0px; padding: 12px; }"
+      },
+      {
+        "href": "/_next/static/chunks/1ty-2srz3c60i.css",
+        "contexts": [],
+        "selector": "[data-work-mine-prototype][data-work-appearance=\"workspace\"] .lhJ7hG_table th input[type=\"checkbox\"]",
+        "rule": "[data-work-mine-prototype][data-work-appearance=\"workspace\"] .lhJ7hG_table th input[type=\"checkbox\"] { box-sizing: border-box; width: 44px; min-width: 44px; height: 44px; min-height: 44px; margin: 0px; padding: 12px; }"
+      }
+    ],
+    "shellTouch": [
+      {
+        "href": "/_next/static/chunks/01alcqzwu-0b3.css",
+        "contexts": [],
+        "selector": "[data-shell-sidebar] :is(a, button)",
+        "rule": "[data-shell-sidebar] :is(a, button) { box-sizing: border-box; min-width: var(--size-control-touch); min-height: var(--size-control-touch); }"
+      }
+    ],
+    "touchToken": [
+      {
+        "href": "/_next/static/chunks/01ymu9381fko3.css",
+        "selector": ":root",
+        "value": "44px"
+      }
+    ],
+    "rail": [
+      {
+        "href": "/_next/static/chunks/01alcqzwu-0b3.css",
+        "contexts": [
+          "@media (min-width: 900px) and (max-width: 1439px)"
+        ],
+        "selector": "[data-app-shell]:not(.collapsed)",
+        "rule": "[data-app-shell]:not(.collapsed) { --app-sidebar-width: var(--size-shell-sidebar-collapsed); }"
+      }
+    ],
+    "formCap": [
+      {
+        "href": "/_next/static/chunks/01alcqzwu-0b3.css",
+        "contexts": [],
+        "selector": ".work-create-page-form",
+        "rule": ".work-create-page-form { width: min(100%, 960px); margin-inline: auto; container-type: inline-size; }"
+      }
+    ],
+    "formContainer900": [],
+    "actualGridContainer901": [
+      {
+        "href": "/_next/static/chunks/01alcqzwu-0b3.css",
+        "contexts": [
+          "@container (max-width: 901px)"
+        ],
+        "selector": ".work-create-page-form .ui-form-grid",
+        "rule": ".work-create-page-form .ui-form-grid { grid-template-columns: minmax(0px, 1fr); }"
+      }
+    ]
+  }
+}

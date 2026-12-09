@@ -1,0 +1,35 @@
+{
+  "round": "fix-round (G1-G3 after FG-2a-FIX)",
+  "capturedBy": "hermes-joy (operator)",
+  "capturedAt": "2026-12-08T16:05+07:00",
+  "origin": "http://127.0.0.1:3406 (worktree build, port-env loaded, health productionReady=true)",
+  "build": { "branch": "wt/t_28b631ac", "builtAtLocal": "2026-12-08 ~15:34" },
+  "captureMethod": "client-side navigation from /po-tracking -> click a[href=/work/mine] (RSC path). Direct-URL document SSR hits known Next streamed-Suspense anomaly (S:1) recorded in t_85c50ea4.",
+  "workMine1440x1324": {
+    "bodyTextLength": 1627,
+    "tables": 2,
+    "theadRowHeightPx": 44,
+    "dataRowHeightsPx": [109, 109, 109, 108],
+    "g1TargetRowsPx": "64-96",
+    "g1Note": "rows measured 108-109px; above target range — verify against FG-2b methodology whether two-line Thai rows are an allowed exception per phase1-target §3 (spec allows growth with documented reason, but FG-2b flagged G1 explicitly).",
+    "checkboxInputRects": [ { "w": 13, "h": 13, "ariaLabel": "เลือกงานทุกแถวในหน้า" } ],
+    "g2Note": "input element is 13x13; hit area must be measured on the wrapping label/row control — reviewer to run container-rect check (>=44x44) before verdict.",
+    "interactiveCountInMain": 19
+  },
+  "workNew": {
+    "note": "form page reached via client nav; grid selector .work-create-col-2 not present in this build state (formWidth 0 on first probe, body 477 chars) — reviewer to re-check with fresh client-nav and longer settle, or measure .work-create-page-form width at 1440."
+  },
+  "screenshots": [
+    "work-mine-1440x1324-light.png (205653B)",
+    "work-mine-1440x1324-dark.png (206198B)",
+    "work-mine-375x812-dark.png (49137B)",
+    "work-mine-375x812-light.png (48237B)",
+    "work-new-1440x900-light.png (125129B)",
+    "work-new-375x812-light.png (40787B)"
+  ],
+  "loginForReviewer": {
+    "cookieName": "pn_session",
+    "originForCookie": "http://127.0.0.1:3406",
+    "note": "ask Joy for a fresh token (idle timeout 30 min, single-active-session). Do not login via form. Prefer client-nav capture path."
+  }
+}
