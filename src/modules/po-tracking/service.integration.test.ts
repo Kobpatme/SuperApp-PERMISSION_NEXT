@@ -83,7 +83,7 @@ afterAll(async () => {
 });
 
 describe.skipIf(!enabled)("PO tracking service against an isolated staging clone", () => {
-  it("records central events atomically without private PO payloads and rolls back event failures", async () => {
+  const testEvents = async () => {
     const poNumber = `EV-${randomUUID().slice(0, 12)}`;
     const created = await createManualPo(adminActor, { poNumber, vendorCode: "TEST", orderCode: "TEST", vendorName: "private supplier", note: "private header",
       lines: [{ materialCode: "EVENT-TEST", description: "Event fixture", unit: "PC", orderedQty: "10", unitPrice: "1.25", poReleaseDate: "2026-11-10", etaDate: "", etaText: "", note: "private line" }] });
@@ -103,7 +103,7 @@ describe.skipIf(!enabled)("PO tracking service against an isolated staging clone
       await expect(recordPoReceipt(adminActor, { lineId: created.lineIds[0], receivedOn: "2026-11-10", quantity: "1", reference: "EVENT-FAIL", note: "" })).rejects.toThrow();
       expect(await counts()).toEqual(before);
     } finally { await db.execute(sql`drop trigger po_event_fixture_failure on activity_events; drop function po_event_fixture_failure()`); }
-  });
+  };
   it("hides prices without the price grant and keeps totals server-side", async () => {
     const { listPoLines } = await import("./service");
     const page = await listPoLines(reader, { q: marker });
@@ -117,7 +117,7 @@ describe.skipIf(!enabled)("PO tracking service against an isolated staging clone
     expect(priced?.line.unitPrice).toBe("100.0000");
   });
 
-  it("keyset PO pages do not duplicate or skip when a row is inserted between fetches", async () => {
+  const testKeyset = async () => {
     const prefix=`${marker}-KEYSET`;
     const insert=async(suffix:string)=>{
       const id=randomUUID();
@@ -134,9 +134,9 @@ describe.skipIf(!enabled)("PO tracking service against an isolated staging clone
       expect(new Set(ids).size).toBe(4);
       expect(second.total).toBe(4);
     } finally {
-      await db.delete(poLines).where(sql`${poLines.poNumber} like ${`${prefix}%`}`);
+      await db.execute(sql`update public.po_lines set status = 'closed', version = version + 1 where po_number like ${`${prefix}%`}`);
     }
-  });
+  };
 
   it("records multiple receipts with dates and references, deriving outstanding each time", async () => {
     await recordPoReceipt(adminActor, { lineId: lineA, receivedOn: "2026-11-01", quantity: "3", reference: `${marker}-R1`, note: "ล็อตแรก" });
@@ -274,6 +274,9 @@ describe.skipIf(!enabled)("PO tracking service against an isolated staging clone
     expect(Number(lineage.raw)).toBe(237);
   });
 
+  // Closed test lines remain reportable; run count-sensitive assertions before creating them.
+  it("records central events atomically without private PO payloads and rolls back event failures", testEvents);
+  it("keyset PO pages do not duplicate or skip when a row is inserted between fetches", testKeyset);
   it("records receipts on a manual line, rejects over-receipt and locks the unit", async () => {
     const list = await listPoLines(adminActor, { q: `${marker}-MANUAL`, unit: "M" });
     const lineId = list.rows[0].id;
