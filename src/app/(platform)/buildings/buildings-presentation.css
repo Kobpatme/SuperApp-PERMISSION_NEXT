@@ -63,7 +63,7 @@
 .permission-drawer.ui-dialog .permission-drawer-head > button { display:none; }
 .permission-drawer.ui-dialog .permission-drawer-head h2 { font-size:var(--text-h2); }
 .permission-drawer.ui-dialog .permission-drawer-tabs { position:sticky; top:0; z-index:1; padding:0; overflow-x:auto; background:var(--color-surface); }
-.permission-drawer.ui-dialog .permission-drawer-tabs button { flex:1 0 auto; }
+.permission-drawer.ui-dialog .permission-drawer-tabs button { flex:0 1 auto; min-width:0; padding-inline:var(--space-3); white-space:nowrap; }
 .permission-drawer.ui-dialog .permission-drawer-content { overflow:visible; padding:var(--space-4); }
 .permission-drawer.ui-dialog :is(.permission-contact > div,.permission-fee-group,.permission-doc-group) { border-inline:0; border-radius:0; box-shadow:none; }
 .permission-drawer.ui-dialog .permission-contact > div { flex-wrap:wrap; }
@@ -106,9 +106,9 @@
 }
 
 .building-detail-page,
-.building-form-page { min-width:0; max-width:1280px; margin:0 auto; padding:var(--space-5); color:var(--color-text); }
-/* The shared map form class is also used by edit; keep its cap after that rule. */
-.building-form-page.building-create-page { max-width:1280px; margin:0 auto; }
+.building-form-page { min-width:0; max-width:none; margin:0; padding:var(--space-5); color:var(--color-text); }
+/* Desktop uses the full workspace width; the mobile-era 1280/1200 caps are gone. */
+.building-form-page.building-create-page,
 .building-form-page.building-create-page[data-ui-screen="building-create"] { max-width:none; margin-inline:0; }
 .building-detail-page > .page-heading,
 .building-form-page > .page-heading { margin-bottom:var(--space-4); }
@@ -151,9 +151,10 @@
   .permission-workspace .permission-overview-card > input[type="checkbox"] { min-width:var(--size-control-touch); min-height:var(--size-control-touch); }
 .permission-workspace .permission-overview-list-head label { display:inline-flex; align-items:center; min-height:var(--size-control-touch); cursor:pointer; }
 .permission-drawer.ui-dialog { width:min(480px,100vw); }
-  .building-form-page { max-inline-size:min(100%,1200px); }
+@media(min-width:1280px) { .permission-drawer.ui-dialog { width:min(640px,calc(100vw - var(--space-10))); } }
+  .building-form-page { max-inline-size:none; }
   .building-form-page.building-create-page,
-  .building-form-page.building-create-page[data-ui-screen="building-create"] { max-inline-size:min(100%,1200px); margin-inline:auto; }
+  .building-form-page.building-create-page[data-ui-screen="building-create"] { max-inline-size:none; margin-inline:0; }
   .building-detail-page .ui-table-scroll { max-block-size:min(60dvh,528px); overflow:auto; }
   .building-detail-page .ui-table-scroll th { position:sticky; top:0; z-index:1; background:var(--color-surface-subtle); font-size:var(--text-body); font-weight:700; }
   .building-detail-page .ui-table-scroll td { font-size:var(--text-body-strong); }

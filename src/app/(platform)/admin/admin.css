@@ -211,6 +211,7 @@
 /* Phase 3: admin-only density and touch contract; keep permission behavior unchanged. */
 .admin-page { container-type:inline-size; }
 .admin-page :is(.admin-form,.admin-team-form,.admin-role-meta,.admin-card-edit-form,.admin-manual-access-fields) { max-width:960px; }
+@media(min-width:1280px) { .admin-page :is(.admin-form,.admin-team-form,.admin-role-meta,.admin-card-edit-form,.admin-manual-access-fields) { max-width:none; } }
 .admin-page :is(button,.admin-section-nav a,.admin-primary-menu a,.admin-tabs a,.admin-module-card-roles,.admin-capability-scopes > summary,.admin-request-history > summary,.access-request-form > summary) { min-height:var(--size-control-touch); }
 .admin-page :is(.admin-team-picker label,.admin-capability-matrix label,.admin-manual-role-groups label,.admin-inline-list label:has(> input[type="checkbox"])) { min-height:var(--size-control-touch); align-items:center; }
 .admin-page .admin-inline-list label:has(> input[type="checkbox"]) { display:flex; gap:var(--space-2); cursor:pointer; }
