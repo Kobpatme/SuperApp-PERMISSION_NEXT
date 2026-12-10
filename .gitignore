@@ -102,3 +102,14 @@ docs/metrix-integration/99-final-report.md
 
 # kanban worker worktrees (local only)
 .worktrees/
+
+# Local-only scratch: ad-hoc probes, screenshots, archived strays and retired
+# files moved out of the repo root. Never part of the shipped tree.
+/scratch/
+/gu-*.mjs
+
+# Path-accident artefacts (a write that used a drive-relative "c:"/fullwidth
+# colon path inside the repo). Keep them out; they are not source.
+c：/
+c:/
+
