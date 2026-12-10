@@ -26,9 +26,13 @@ vi.mock("@/lib/material-change", () => ({
   runMaterialChange: async (_change: unknown, mutate: (tx: unknown) => Promise<unknown>) => mutate({
     execute: async (statement: unknown) => {
       const query = new PgDialect().sqlToQuery(statement as never);
-      expect(query.sql).toContain("set_config('app.user_id'");
-      expect(query.params).toContain("user-id");
-      mocks.order.push("guc");
+      if (query.sql.includes("set_config('app.user_id'")) {
+        expect(query.params).toContain("user-id");
+        mocks.order.push("guc");
+        return [];
+      }
+      mocks.order.push("credential");
+      return [{ user_id: "user-id", password_hash: "current-hash" }];
     },
     select: () => ({ from: () => ({ where: async () => { mocks.order.push("history"); return []; } }) }),
     update: () => ({ set: () => ({ where: async () => undefined }) }),
@@ -57,7 +61,7 @@ describe("change password history RLS", () => {
 
     await expect(changePasswordAction({}, form)).rejects.toThrow("REDIRECT:/");
 
-    expect(mocks.order).toEqual(["guc", "history"]);
+    expect(mocks.order).toEqual(["guc", "credential", "history"]);
     expect(mocks.createSession).toHaveBeenCalledWith("user-id");
   });
 });

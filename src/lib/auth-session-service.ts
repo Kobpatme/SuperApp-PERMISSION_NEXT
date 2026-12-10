@@ -1,4 +1,4 @@
-import { and, eq, gt, isNull, lt, lte, or } from "drizzle-orm";
+import { and, eq, gt, isNull, lt, lte, or, sql } from "drizzle-orm";
 import { getDb, type DatabaseTransaction } from "@/db";
 import { authSessions, profiles } from "@/db/schema";
 import { getServerEnv } from "@/lib/env";
@@ -13,6 +13,7 @@ export async function lockSessionUser(tx: DatabaseTransaction, userId: string) {
 }
 /** Call in the same transaction as the account mutation. All issuers share the profile lock. */
 export async function revokeUserSessions(tx: DatabaseTransaction, userId: string, reason: SessionRevocationReason) {
+  await tx.execute(sql`select set_config('app.user_id', ${userId}, true)`);
   await lockSessionUser(tx, userId);
   return tx.update(authSessions).set({ revokedAt: new Date(), revokedReason: reason })
     .where(and(eq(authSessions.userId, userId), isNull(authSessions.revokedAt))).returning({ id: authSessions.id });
@@ -20,6 +21,7 @@ export async function revokeUserSessions(tx: DatabaseTransaction, userId: string
 export async function persistSession(userId: string, tokenHash: string, expiresAt: Date, metadata?: { ipAddress?: string; userAgent?: string }) {
   const single = getServerEnv().AUTH_SINGLE_SESSION;
   await getDb().transaction(async tx => {
+    await tx.execute(sql`select set_config('app.user_id', ${userId}, true)`);
     const profile = await lockSessionUser(tx, userId);
     if (profile.status !== "active") throw new Error("SESSION_USER_INACTIVE");
     const now = new Date();

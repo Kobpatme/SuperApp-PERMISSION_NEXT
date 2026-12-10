@@ -7,10 +7,19 @@ vi.mock("@node-rs/argon2", () => ({ verify: mocks.verify, hash: vi.fn() }));
 vi.mock("@/lib/auth", () => ({ createSession: mocks.session, destroySession: vi.fn(), getCurrentUser: vi.fn() }));
 vi.mock("@/lib/auth-rate-limit", () => ({ getLoginRateLimit: mocks.limit, recordLoginFailure: mocks.failure, clearLoginRateLimit: mocks.clear, getTrustedClientIp: () => undefined }));
 vi.mock("@/lib/audit-log", () => ({ writeAuditLogDurably: mocks.audit }));
-vi.mock("@/db", () => ({ getDb: () => ({
-  select: () => ({ from: () => ({ innerJoin: () => ({ where: () => ({ limit: async () => mocks.account ? [mocks.account] : [] }) }) }) }),
-  update: () => ({ set: (values: unknown) => { mocks.update(values); return { where: async () => undefined }; } }),
-}) }));
+vi.mock("@/db", () => ({
+  getDb: () => {
+    const base = {
+      select: () => ({ from: () => ({ innerJoin: () => ({ where: () => ({ limit: async () => mocks.account ? [mocks.account] : [] }) }) }) }),
+      execute: async () => (mocks.account ? [mocks.account] : []),
+      update: () => ({ set: (values: unknown) => { mocks.update(values); return { where: async () => undefined }; } }),
+    };
+    return {
+      ...base,
+      transaction: async (run: (tx: unknown) => Promise<unknown>) => run(base),
+    };
+  },
+}));
 import { loginAction } from "./actions";
 import { changePasswordAction } from "./actions";
 
@@ -36,7 +45,7 @@ describe("login security branches", () => {
     expect(JSON.stringify(result)).not.toContain("FixtureWrong123!"); expect(result).not.toHaveProperty("password");
   });
   it.each(["suspended", "locked", "wrong-password"])("keeps generic errors and audit for %s", async (scenario) => {
-    mocks.account = { id: "fixture-id", status: scenario === "suspended" ? "suspended" : "active", passwordHash: "fixture-hash", failedAttempts: 0, lockedUntil: scenario === "locked" ? new Date(Date.now() + 60000) : null };
+    mocks.account = { user_id: "fixture-id", status: scenario === "suspended" ? "suspended" : "active", password_hash: "fixture-hash", failed_attempts: 0, locked_until: scenario === "locked" ? new Date(Date.now() + 60000) : null };
     if (scenario === "locked") {
       const result = await loginAction({}, form());
       expect(result.error).toBe("บัญชีถูกล็อกชั่วคราวจากการพยายามเข้าสู่ระบบผิดพลาดหลายครั้ง กรุณาติดต่อผู้ดูแลระบบเพื่อปลดล็อก หรือรอให้การล็อกหมดอายุ");
@@ -46,14 +55,14 @@ describe("login security branches", () => {
     expect(mocks.verify).toHaveBeenCalledOnce(); expect(mocks.audit).toHaveBeenCalledOnce(); expect(mocks.session).not.toHaveBeenCalled();
   });
   it("resets an expired lock before counting the new failure", async () => {
-    mocks.account = { id: "fixture-id", status: "active", passwordHash: "fixture-hash", failedAttempts: 5, lockedUntil: new Date(Date.now() - 1000) };
+    mocks.account = { user_id: "fixture-id", status: "active", password_hash: "fixture-hash", failed_attempts: 5, locked_until: new Date(Date.now() - 1000) };
     await loginAction({}, form()); expect(mocks.update.mock.calls[0][0]).toMatchObject({ failedAttempts: 0, lockedUntil: null });
     expect(mocks.audit.mock.calls[0][0].action).toBe("auth.login.failure");
   });
   it("returns identical limiter feedback for known and unknown emails without looking up accounts", async () => {
     mocks.limit.mockResolvedValue({ blocked: true, retryAfterSeconds: 61 });
     const unknown = await loginAction({}, form());
-    mocks.account = { id: "fixture-id", status: "active" };
+    mocks.account = { user_id: "fixture-id", status: "active" };
     const known = await loginAction({}, form());
     expect(known).toEqual(unknown); expect(known.error).toContain("2 นาที");
     expect(known.email).toBe("fixture@example.test"); expect(mocks.verify).not.toHaveBeenCalled(); expect(mocks.audit).toHaveBeenCalledTimes(2);
@@ -69,7 +78,7 @@ describe("login security branches", () => {
     expect(mocks.verify).toHaveBeenCalledOnce();
   });
   it("audits and creates a session before safe redirect", async () => {
-    mocks.account = { id: "fixture-id", status: "active", passwordHash: "fixture-hash", failedAttempts: 0, lockedUntil: null };
+    mocks.account = { user_id: "fixture-id", status: "active", password_hash: "fixture-hash", failed_attempts: 0, locked_until: null };
     mocks.verify.mockResolvedValue(true);
     await expect(loginAction({}, form())).rejects.toThrow("REDIRECT:/work");
     expect(mocks.audit.mock.calls[0][0]).toMatchObject({ action: "auth.login.success", actorId: "fixture-id", metadata: { email: "fixture@example.test", reason: "authenticated", userAgent: "x".repeat(200) } });
@@ -77,7 +86,7 @@ describe("login security branches", () => {
     expect(mocks.session).toHaveBeenCalledOnce();
   });
   it.each([false,true])("returns a safe destination after authentication for concurrent animation; password change=%s",async(mustChangePassword)=>{
-    mocks.account={id:"fixture-id",status:"active",passwordHash:"fixture-hash",failedAttempts:0,lockedUntil:null,mustChangePassword};
+    mocks.account={user_id:"fixture-id",status:"active",password_hash:"fixture-hash",failed_attempts:0,locked_until:null,must_change_password:mustChangePassword};
     mocks.verify.mockResolvedValue(true);
     const data=form();data.set("navigation","client");data.set("next","//evil.example");
     expect(await loginAction({},data)).toEqual({destination:mustChangePassword?"/change-password":"/"});

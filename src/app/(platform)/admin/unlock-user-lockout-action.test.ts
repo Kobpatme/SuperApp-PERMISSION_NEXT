@@ -76,6 +76,21 @@ function install(steps: Step[]) {
     select: () => new Query("select"),
     update: (table: Table) => new Query("update", table),
     execute: () => new Query("execute"),
+    transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn({
+      execute: async (query: unknown) => {
+        // The action reads local_credentials through a raw SQL select inside the
+        // transaction; route it to the next staged step when the SQL names it.
+        const sqlText = JSON.stringify((query as { queryChunks?: unknown })?.queryChunks ?? "");
+        const step = state.steps[state.cursor];
+        if (step && step.table === "local_credentials" && sqlText.includes("local_credentials")) {
+          state.cursor += 1;
+          return step.rows;
+        }
+        return [];
+      },
+      select: () => new Query("select"),
+      update: (table: Table) => new Query("update", table),
+    }),
   };
 }
 

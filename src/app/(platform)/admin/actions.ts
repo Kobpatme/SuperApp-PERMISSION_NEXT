@@ -1508,7 +1508,8 @@ export async function resetPasswordAction(_state: AdminActionState, form: FormDa
   await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.password.reset", entityType: "profile",
     entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true,
       ...(targetPrivileges.isPlatformAdmin && privilegedReason ? { privilegedReason } : {}) } } }, async (tx) => {
-    await tx.update(localCredentials).set({ passwordHash, failedAttempts: 0, lockedUntil: null, mustChangePassword: true, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, userId));
+  await tx.execute(sql`select set_config('app.user_id', ${userId}, true)`);
+  await tx.update(localCredentials).set({ passwordHash, failedAttempts: 0, lockedUntil: null, mustChangePassword: true, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, userId));
     await revokeUserSessions(tx, userId, "password_changed");
   });
   revalidatePath("/admin");
@@ -1560,11 +1561,14 @@ export async function unlockUserLockoutAction(_state: AdminActionState, form: Fo
       targetScopes: targetAssignments.scopesByCapability, missingCapabilities: currentMissing });
   }
 
-  const [cred] = await getDb().select({ failedAttempts: localCredentials.failedAttempts, lockedUntil: localCredentials.lockedUntil }).from(localCredentials).where(eq(localCredentials.userId, userId)).limit(1);
+  const [cred] = await getDb().transaction(async (tx) => {
+    await tx.execute(sql`select set_config('app.user_id', ${userId}, true)`);
+    return tx.execute(sql`select failed_attempts as "failedAttempts", locked_until as "lockedUntil" from public.local_credentials where user_id = ${userId} limit 1`) as Promise<Array<{ failedAttempts: number; lockedUntil: Date | null }>>;
+  });
   if (!cred?.lockedUntil || cred.lockedUntil <= new Date()) return reject("ACCOUNT_NOT_LOCKED", "บัญชีนี้ไม่ได้ถูกล็อก");
   const privilegedReason = reason.slice(0, 500);
   await runMaterialChange({ audit: { actorId: access.userId, moduleId: "core", action: "user.lockout.unlock", entityType: "profile", entityId: userId, requestId: crypto.randomUUID(), metadata: { sessionsRevoked: true, previousFailedAttempts: cred.failedAttempts, previousLockedUntil: cred.lockedUntil.toISOString(), privilegedReason, targetIsPlatformAdmin: targetPrivileges.isPlatformAdmin } } }, async (tx) => {
-    await tx.execute(sql`select set_config('app.user_id', ${access.userId}, true)`);
+    await tx.execute(sql`select set_config('app.user_id', ${userId}, true)`);
     await tx.update(localCredentials).set({ failedAttempts: 0, lockedUntil: null, passwordChangedAt: new Date(), updatedAt: new Date() }).where(eq(localCredentials.userId, userId));
     await revokeUserSessions(tx, userId, "admin_revoked");
   });
