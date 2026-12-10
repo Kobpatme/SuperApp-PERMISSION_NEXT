@@ -39,7 +39,8 @@ describe("full-width create form presentation contracts", () => {
     expect(html).toContain('data-ui-screen="building-create"');
     expect(html).toContain('data-testid="building-create-form"');
     expect(buildingsCss).toContain('.building-form-page.building-create-page[data-ui-screen="building-create"] { max-width:none; margin-inline:0; }');
-    expect(buildingsCss).toContain(".building-form-page { min-width:0; max-width:1280px");
+    // Desktop forms span the full workspace after owner sign-off; no 1280px cap.
+    expect(buildingsCss).toContain(".building-form-page { min-width:0; max-width:none; margin:0;");
   });
 
   it("renders Create Deposit as one grid track while Edit Deposit keeps the side track", () => {

@@ -1,0 +1,7362 @@
+{
+  "timestamp": "2026-12-10T04:15:19.003Z",
+  "url": "http://127.0.0.1:3000/",
+  "title": "🐴 ภาพรวม | Permission Next",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "mode": "light"
+  },
+  "interactive": [
+    {
+      "tag": "a",
+      "id": "",
+      "class": "skip-link",
+      "text": "ข้ามไปยังเนื้อหาหลัก",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "#workspace-content",
+      "type": null,
+      "rect": {
+        "x": 16,
+        "y": -69,
+        "width": 126,
+        "height": 45
+      },
+      "visible": true,
+      "inViewport": false
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "app-shell-module__YkrCmq__mobileToggle transition-colors hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)]",
+      "text": "",
+      "ariaLabel": "เปิดเมนูนำทาง",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "app-shell-module__YkrCmq__brand transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-ring)] focus-visible:ring-offset-2",
+      "text": "Permission Next",
+      "ariaLabel": "Permission Next — ภาพรวม",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "workspace-search-trigger",
+      "text": "",
+      "ariaLabel": "เปิดค้นหาส่วนกลาง",
+      "ariaExpanded": "false",
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "workspace-search-input",
+      "class": "",
+      "text": "",
+      "ariaLabel": "ค้นหาเมนูและรายการติดตาม",
+      "ariaExpanded": "false",
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": "combobox",
+      "href": null,
+      "type": null,
+      "rect": {
+        "x": 298,
+        "y": 27,
+        "width": 518,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "workspace-search-close",
+      "text": "×",
+      "ariaLabel": "ปิดการค้นหา",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "round-btn notification-trigger",
+      "text": "",
+      "ariaLabel": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 1154,
+        "y": 27,
+        "width": 44,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "ui-button ui-button-ghost",
+      "text": "ปิดหน้าต่าง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "notification-all-link secondary-action",
+      "text": "ดูการแจ้งเตือนทั้งหมด",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/notifications",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "round-btn workspace-theme-toggle",
+      "text": "",
+      "ariaLabel": "เปลี่ยนเป็นโหมดมืด",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 1206,
+        "y": 27,
+        "width": 44,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "account-trigger",
+      "text": "ADAdmin UIH",
+      "ariaLabel": "บัญชีผู้ใช้ Admin UIH",
+      "ariaExpanded": "false",
+      "ariaControls": "_R_saitulb_",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 1258,
+        "y": 27,
+        "width": 149,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "hidden",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "btn-logout",
+      "text": "ออกจากระบบ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "submit",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "app-shell-module__YkrCmq__collapse",
+      "text": "",
+      "ariaLabel": "ยุบเมนูด้านข้าง",
+      "ariaExpanded": "true",
+      "ariaControls": "workspace-navigation",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 29,
+        "y": 29,
+        "width": 222,
+        "height": 74
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-link active",
+      "text": "ภาพรวม",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/",
+      "type": null,
+      "rect": {
+        "x": 31,
+        "y": 154,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ข้อมูลอาคาร",
+      "ariaLabel": "ขยายเมนูข้อมูลอาคาร",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-buildings",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 240,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ข้อมูลอาคาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/buildings",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 290,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "เพิ่มอาคาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/buildings/new",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 338,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "เงินประกัน",
+      "ariaLabel": "ขยายเมนูเงินประกัน",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-guarantees",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 300,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ภาพรวมเงินประกัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/guarantees",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 351,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ทีมติดตั้ง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/guarantees?view=installation-team",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 399,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ระบบจองรถ",
+      "ariaLabel": "ขยายเมนูระบบจองรถ",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-car-booking",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 361,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ระบบจองรถ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/car-booking",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 411,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "เช่าท่อและพาดสาย",
+      "ariaLabel": "ขยายเมนูเช่าท่อและพาดสาย",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-duct-rental",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 421,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "เช่าท่อร้อยสาย",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 471,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "พาดสายสื่อสาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental/communication-cable",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 519,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental/tracking",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 567,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ศูนย์ดาวน์โหลด",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental/downloads",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 615,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ใบสั่งซื้อ",
+      "ariaLabel": "ขยายเมนูติดตามใบสั่งซื้อ",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-po-tracking",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 481,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ติดตามใบสั่งซื้อ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/po-tracking",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 532,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "สต็อกวัสดุ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/po-tracking/stock",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 580,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "ariaLabel": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-permission-out",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 542,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "วิเคราะห์เส้นทาง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 592,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "โครงการวิเคราะห์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/projects",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 640,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "รายงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/reports",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 688,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ชุดข้อมูลกลาง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/datasets",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 736,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "สูตรค่าพาดสาย",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/settings",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 784,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ข้อมูลสถานที่",
+      "ariaLabel": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-site-facility",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 602,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "แผนที่ไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 653,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "รายงานไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility/reports",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 701,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ชุดข้อมูลไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility/datasets",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 749,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "งานและ KPI",
+      "ariaLabel": "ขยายเมนูงานและ KPI",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-work",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 31,
+        "y": 700,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ภาพรวมองค์กร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 750,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "งานของฉัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/mine",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 798,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "เพิ่มงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/new",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 846,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ภาพรวมทีม",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/team",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 894,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "มอบหมายงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/assign",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 942,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "บุคลากร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/people",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 990,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ติดตามรหัสงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/tracker",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 1038,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ผลการทำงานของฉัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/kpi",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 1086,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "รายงานงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/reports",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 1134,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "กิจกรรมงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work?view=activity",
+      "type": null,
+      "rect": {
+        "x": 60,
+        "y": 1182,
+        "width": 179,
+        "height": 44
+      },
+      "visible": false,
+      "inViewport": false
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-link ",
+      "text": "ผู้ดูแลระบบ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/admin",
+      "type": null,
+      "rect": {
+        "x": 31,
+        "y": 760,
+        "width": 208,
+        "height": 44
+      },
+      "visible": true,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "ui-button ui-button-ghost",
+      "text": "ปิดหน้าต่าง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-link active",
+      "text": "ภาพรวม",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ข้อมูลอาคาร",
+      "ariaLabel": "ขยายเมนูข้อมูลอาคาร",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-buildings",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ข้อมูลอาคาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/buildings",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "เพิ่มอาคาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/buildings/new",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "เงินประกัน",
+      "ariaLabel": "ขยายเมนูเงินประกัน",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-guarantees",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ภาพรวมเงินประกัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/guarantees",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ทีมติดตั้ง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/guarantees?view=installation-team",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ระบบจองรถ",
+      "ariaLabel": "ขยายเมนูระบบจองรถ",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-car-booking",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ระบบจองรถ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/car-booking",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "เช่าท่อและพาดสาย",
+      "ariaLabel": "ขยายเมนูเช่าท่อและพาดสาย",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-duct-rental",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "เช่าท่อร้อยสาย",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "พาดสายสื่อสาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental/communication-cable",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental/tracking",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ศูนย์ดาวน์โหลด",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental/downloads",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ใบสั่งซื้อ",
+      "ariaLabel": "ขยายเมนูติดตามใบสั่งซื้อ",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-po-tracking",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ติดตามใบสั่งซื้อ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/po-tracking",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "สต็อกวัสดุ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/po-tracking/stock",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "ariaLabel": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-permission-out",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "วิเคราะห์เส้นทาง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "โครงการวิเคราะห์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/projects",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "รายงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/reports",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ชุดข้อมูลกลาง",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/datasets",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "สูตรค่าพาดสาย",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out/settings",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "ข้อมูลสถานที่",
+      "ariaLabel": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-site-facility",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "แผนที่ไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "รายงานไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility/reports",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ชุดข้อมูลไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility/datasets",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "sidebar-link sidebar-section-heading ",
+      "text": "งานและ KPI",
+      "ariaLabel": "ขยายเมนูงานและ KPI",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-work",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ภาพรวมองค์กร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "งานของฉัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/mine",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "เพิ่มงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/new",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ภาพรวมทีม",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/team",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "มอบหมายงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/assign",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "บุคลากร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/people",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ติดตามรหัสงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/tracker",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "ผลการทำงานของฉัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/kpi",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "รายงานงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work/reports",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-child-link ",
+      "text": "กิจกรรมงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work?view=activity",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "sidebar-link ",
+      "text": "ผู้ดูแลระบบ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/admin",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "secondary-action",
+      "text": "อัปเดตข้อมูล",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "ui-metric  is-active",
+      "text": "รายการที่ต้องติดตาม36รายการ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "ui-metric ui-metric-danger ",
+      "text": "เร่งด่วน11รายการ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "ui-metric ui-metric-warning ",
+      "text": "ครบกำหนดวันนี้0รายการ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "ui-metric ui-metric-info ",
+      "text": "งานของฉัน5รายการ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "ค้นหาในรายการ",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "search",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "secondary-action ",
+      "text": "ตัวกรอง",
+      "ariaLabel": null,
+      "ariaExpanded": "false",
+      "ariaControls": "queue-filters",
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "saved-view-name",
+      "class": "ui-building-field",
+      "text": "",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "primary",
+      "text": "บันทึกมุมมองปัจจุบัน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "submit",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "div",
+      "id": "",
+      "class": "ui-table-scroll",
+      "text": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอียดด้วยปุ่มชื่อรายการรายการ / อาคารผู้รั",
+      "ariaLabel": "ตารางรายการติดตาม เลื่อนแนวนอนได้",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": "region",
+      "href": null,
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือกทุกรายการในหน้านี้",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "",
+      "text": "รายการ / อาคาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "",
+      "text": "กำหนด",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 9264120-210263201",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "เซ็นทรัลเวิลด์ พลาซา",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 9265505-250296501",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "โรบินสัน สาขาสมุทรปราการ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 312604168-587327",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "อาคารจามจุรี สแควร์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 91260737",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "อาคารยูเอ็ม ทาวเวอร์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 312602994-260448502",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "อาคาร เสริมมิตร ทาวเวอร์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 312603358-260488501",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "อาคารอาร์เอส ทาวเวอร์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 312602153-260328601",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "class": "",
+      "text": "",
+      "ariaLabel": "เลือก 312602045-260319601",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "checkbox",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "record-title",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "secondary-action",
+      "text": "ก่อนหน้า",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "class": "secondary-action",
+      "text": "ถัดไป",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": null,
+      "type": "button",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "งานและ KPIงานและผลการดำเนินงาน",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/work",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "ข้อมูลอาคารอาคารและเอกสาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/buildings",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "เงินประกันเงินประกันและการติดตาม",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/guarantees",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "ระบบจองรถการใช้รถของทีม",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/car-booking",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "เช่าท่อและพาดสายการเช่าท่อและพาดสายสื่อสาร",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/duct-rental",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "ติดตามใบสั่งซื้อติดตามการจัดซื้อและรับของ",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/po-tracking",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "วิเคราะห์เส้นทาง PEA / UFMวิเคราะห์เส้นทาง PEA / UFM",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/permission-out",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "class": "overview-module__athhjq__moduleLink",
+      "text": "ข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)ข้อมูลโครงสร้างพื้นฐานไซต์",
+      "ariaLabel": null,
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "role": null,
+      "href": "/site-facility",
+      "type": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "visible": false,
+      "inViewport": true
+    }
+  ],
+  "focusVisible": [
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้ามไปยังเนื้อหาหลัก",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "Permission Next",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "workspace-search-input",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "×",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ดูการแจ้งเตือนทั้งหมด",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ADAdmin UIH",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ออกจากระบบ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อัปเดตข้อมูล",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการที่ต้องติดตาม36รายการ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เร่งด่วน11รายการ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ครบกำหนดวันนี้0รายการ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานของฉัน5รายการ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ตัวกรอง",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "saved-view-name",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "บันทึกมุมมองปัจจุบัน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "div",
+      "id": "",
+      "text": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการ / อาคาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "กำหนด",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เซ็นทรัลเวิลด์ พลาซา",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "โรบินสัน สาขาสมุทรปราการ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารจามจุรี สแควร์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารยูเอ็ม ทาวเวอร์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคาร เสริมมิตร ทาวเวอร์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารอาร์เอส ทาวเวอร์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ก่อนหน้า",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ถัดไป",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานและ KPIงานและผลการดำเนินงาน",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคารอาคารและเอกสาร",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เงินประกันเงินประกันและการติดตาม",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถการใช้รถของทีม",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อและพาดสายการเช่าท่อและพาดสายสื่อส",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อติดตามการจัดซื้อและรับขอ",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFMวิเคราะห์เส้นท",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลสถานที่และงานออกแบบ (Site Facility",
+      "hasFocusVisible": true,
+      "focusOutline": "",
+      "focusBoxShadow": ""
+    }
+  ],
+  "targetSize": [
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้ามไปยังเนื้อหาหลัก",
+      "width": 126,
+      "height": 45,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "Permission Next",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "workspace-search-input",
+      "text": "",
+      "width": 518,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "×",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "width": 44,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ดูการแจ้งเตือนทั้งหมด",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "width": 44,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ADAdmin UIH",
+      "width": 149,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ออกจากระบบ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "width": 222,
+      "height": 74,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "width": 179,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "width": 208,
+      "height": 44,
+      "pass": true,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อัปเดตข้อมูล",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการที่ต้องติดตาม36รายการ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เร่งด่วน11รายการ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ครบกำหนดวันนี้0รายการ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานของฉัน5รายการ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ตัวกรอง",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "saved-view-name",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "บันทึกมุมมองปัจจุบัน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "div",
+      "id": "",
+      "text": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการ / อาคาร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "กำหนด",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เซ็นทรัลเวิลด์ พลาซา",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "โรบินสัน สาขาสมุทรปราการ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารจามจุรี สแควร์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารยูเอ็ม ทาวเวอร์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคาร เสริมมิตร ทาวเวอร์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารอาร์เอส ทาวเวอร์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ก่อนหน้า",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ถัดไป",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานและ KPIงานและผลการดำเนินงาน",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคารอาคารและเอกสาร",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เงินประกันเงินประกันและการติดตาม",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถการใช้รถของทีม",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อและพาดสายการเช่าท่อและพาดสายสื่อส",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อติดตามการจัดซื้อและรับขอ",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFMวิเคราะห์เส้นท",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลสถานที่และงานออกแบบ (Site Facility",
+      "width": 0,
+      "height": 0,
+      "pass": false,
+      "minRequired": 24
+    }
+  ],
+  "contrast": [
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้ามไปยังเนื้อหาหลัก",
+      "color": "rgb(248, 250, 252)",
+      "backgroundColor": "color(srgb 0.938431 0.961569 0.990588)",
+      "fontSize": "12px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "Permission Next",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "×",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ดูการแจ้งเตือนทั้งหมด",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ADAdmin UIH",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ออกจากระบบ",
+      "color": "rgb(185, 28, 28)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "color": "rgb(36, 79, 184)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "color": "rgb(36, 79, 184)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อัปเดตข้อมูล",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการที่ต้องติดตาม36รายการ",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เร่งด่วน11รายการ",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ครบกำหนดวันนี้0รายการ",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานของฉัน5รายการ",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ตัวกรอง",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "บันทึกมุมมองปัจจุบัน",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "13px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "div",
+      "id": "",
+      "text": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอียดด้วยปุ่มชื่อรายกา",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการ / อาคาร",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgb(241, 245, 249)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "กำหนด",
+      "color": "rgb(71, 85, 105)",
+      "backgroundColor": "rgb(241, 245, 249)",
+      "fontSize": "13px",
+      "fontWeight": "700"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เซ็นทรัลเวิลด์ พลาซา",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "โรบินสัน สาขาสมุทรปราการ",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารจามจุรี สแควร์",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารยูเอ็ม ทาวเวอร์",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคาร เสริมมิตร ทาวเวอร์",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารอาร์เอส ทาวเวอร์",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "750"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ก่อนหน้า",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "12px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ถัดไป",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "12px",
+      "fontWeight": "600"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานและ KPIงานและผลการดำเนินงาน",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคารอาคารและเอกสาร",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เงินประกันเงินประกันและการติดตาม",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถการใช้รถของทีม",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อและพาดสายการเช่าท่อและพาดสายสื่อสาร",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อติดตามการจัดซื้อและรับของ",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFMวิเคราะห์เส้นทาง PEA / UFM",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)ข้อมูลโครง",
+      "color": "rgb(15, 23, 42)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "thaiText": [
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้ามไปยังเนื้อหาหลัก",
+      "fontSize": "12px",
+      "lineHeight": "19.2px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ดูการแจ้งเตือนทั้งหมด",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ออกจากระบบ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ปิดหน้าต่าง",
+      "fontSize": "14px",
+      "lineHeight": "21px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวม",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มอาคาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมเงินประกัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ทีมติดตั้ง",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อร้อยสาย",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "พาดสายสื่อสาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามงานต่อสัญญาและยกเลิก",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ศูนย์ดาวน์โหลด",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สต็อกวัสดุ",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "โครงการวิเคราะห์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลกลาง",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "สูตรค่าพาดสาย",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "แผนที่ไซต์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานไซต์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ชุดข้อมูลไซต์",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมองค์กร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานของฉัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เพิ่มงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ภาพรวมทีม",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "มอบหมายงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "บุคลากร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามรหัสงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผลการทำงานของฉัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "รายงานงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "กิจกรรมงาน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ผู้ดูแลระบบ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อัปเดตข้อมูล",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการที่ต้องติดตาม36รายการ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เร่งด่วน11รายการ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ครบกำหนดวันนี้0รายการ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานของฉัน5รายการ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ตัวกรอง",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "บันทึกมุมมองปัจจุบัน",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "div",
+      "id": "",
+      "text": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอียดด้วยปุ่มชื่อรายการรายการ / อาคารผู้รั",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "รายการ / อาคาร",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "กำหนด",
+      "fontSize": "13px",
+      "lineHeight": "20.8px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เซ็นทรัลเวิลด์ พลาซา",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "โรบินสัน สาขาสมุทรปราการ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารจามจุรี สแควร์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารยูเอ็ม ทาวเวอร์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคาร เสริมมิตร ทาวเวอร์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารอาร์เอส ทาวเวอร์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "อาคารเอ็กเชน ทาวเวอร์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ก่อนหน้า",
+      "fontSize": "12px",
+      "lineHeight": "19.2px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ถัดไป",
+      "fontSize": "12px",
+      "lineHeight": "19.2px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "งานและ KPIงานและผลการดำเนินงาน",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลอาคารอาคารและเอกสาร",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เงินประกันเงินประกันและการติดตาม",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ระบบจองรถการใช้รถของทีม",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "เช่าท่อและพาดสายการเช่าท่อและพาดสายสื่อสาร",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ติดตามใบสั่งซื้อติดตามการจัดซื้อและรับของ",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFMวิเคราะห์เส้นทาง PEA / UFM",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "ข้อมูลสถานที่และงานออกแบบ (Site Facility & Design)ข้อมูลโครงสร้างพื้นฐานไซต์",
+      "fontSize": "14px",
+      "lineHeight": "22.4px",
+      "fontFamily": "nunito, \"nunito Fallback\", thai, \"thai Fallback\", sans-serif"
+    }
+  ],
+  "aria": [
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เปิดเมนูนำทาง",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "a",
+      "id": "",
+      "text": "Permission Next",
+      "ariaLabel": "Permission Next — ภาพรวม",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เปิดค้นหาส่วนกลาง",
+      "ariaExpanded": "false",
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "workspace-search-input",
+      "text": "",
+      "ariaLabel": "ค้นหาเมนูและรายการติดตาม",
+      "ariaExpanded": "false",
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": "combobox"
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "×",
+      "ariaLabel": "ปิดการค้นหา",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "ariaLabel": "การแจ้งเตือน ยังไม่อ่าน 0 รายการ",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เปลี่ยนเป็นโหมดมืด",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ADAdmin UIH",
+      "ariaLabel": "บัญชีผู้ใช้ Admin UIH",
+      "ariaExpanded": "false",
+      "ariaControls": "_R_saitulb_",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "",
+      "ariaLabel": "ยุบเมนูด้านข้าง",
+      "ariaExpanded": "true",
+      "ariaControls": "workspace-navigation",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "ariaLabel": "ขยายเมนูข้อมูลอาคาร",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-buildings",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "ariaLabel": "ขยายเมนูเงินประกัน",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-guarantees",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "ariaLabel": "ขยายเมนูระบบจองรถ",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-car-booking",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "ariaLabel": "ขยายเมนูเช่าท่อและพาดสาย",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-duct-rental",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "ariaLabel": "ขยายเมนูติดตามใบสั่งซื้อ",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-po-tracking",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "ariaLabel": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-permission-out",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "ariaLabel": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-site-facility",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "ariaLabel": "ขยายเมนูงานและ KPI",
+      "ariaExpanded": "false",
+      "ariaControls": "sidebar-section-work",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลอาคาร",
+      "ariaLabel": "ขยายเมนูข้อมูลอาคาร",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-buildings",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เงินประกัน",
+      "ariaLabel": "ขยายเมนูเงินประกัน",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-guarantees",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ระบบจองรถ",
+      "ariaLabel": "ขยายเมนูระบบจองรถ",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-car-booking",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "เช่าท่อและพาดสาย",
+      "ariaLabel": "ขยายเมนูเช่าท่อและพาดสาย",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-duct-rental",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ใบสั่งซื้อ",
+      "ariaLabel": "ขยายเมนูติดตามใบสั่งซื้อ",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-po-tracking",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "ariaLabel": "ขยายเมนูวิเคราะห์เส้นทาง PEA / UFM",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-permission-out",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ข้อมูลสถานที่",
+      "ariaLabel": "ขยายเมนูข้อมูลสถานที่และงานออกแบบ",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-site-facility",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "งานและ KPI",
+      "ariaLabel": "ขยายเมนูงานและ KPI",
+      "ariaExpanded": "false",
+      "ariaControls": "mobile-sidebar-section-work",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "ค้นหาในรายการ",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "button",
+      "id": "",
+      "text": "ตัวกรอง",
+      "ariaLabel": null,
+      "ariaExpanded": "false",
+      "ariaControls": "queue-filters",
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "div",
+      "id": "",
+      "text": "รายการติดตามที่คุณมีสิทธิ์ดู เปิดรายละเอ",
+      "ariaLabel": "ตารางรายการติดตาม เลื่อนแนวนอนได้",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": "region"
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือกทุกรายการในหน้านี้",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 9264120-210263201",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 9265505-250296501",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 312604168-587327",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 91260737",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 312602994-260448502",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 312603358-260488501",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 312602153-260328601",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    },
+    {
+      "tag": "input",
+      "id": "",
+      "text": "",
+      "ariaLabel": "เลือก 312602045-260319601",
+      "ariaExpanded": null,
+      "ariaControls": null,
+      "ariaDescribedBy": null,
+      "ariaLabelledBy": null,
+      "role": null
+    }
+  ],
+  "reducedMotion": {
+    "matches": true
+  }
+}

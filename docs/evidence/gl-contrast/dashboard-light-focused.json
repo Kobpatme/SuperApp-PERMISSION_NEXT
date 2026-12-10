@@ -1,0 +1,400 @@
+{
+  "url": "/",
+  "theme": "light",
+  "checked": 75,
+  "failures": [],
+  "samples": [
+    {
+      "tag": "a",
+      "selector": ".skip-link",
+      "text": "ข้ามไปยังเนื้อหาหลัก",
+      "color": "rgb(248, 250, 252)",
+      "background": [
+        15,
+        23,
+        42
+      ],
+      "chain": [
+        {
+          "node": "a.skip-link",
+          "color": "rgb(15, 23, 42)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "12px",
+      "ratio": 17.063,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".avatar-name",
+      "text": "Admin UIH",
+      "color": "rgb(15, 23, 42)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.account-trigger",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app-shell-module__YkrCmq__header.border-b",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "12px",
+      "ratio": 17.853,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "ภาพรวม",
+      "color": "rgb(36, 79, 184)",
+      "background": [
+        219,
+        234,
+        254
+      ],
+      "chain": [
+        {
+          "node": "a.sidebar-link.active",
+          "color": "rgb(219, 234, 254)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 5.965,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "ข้อมูลอาคาร",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "เงินประกัน",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "ระบบจองรถ",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "เช่าท่อและพาดสาย",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "ใบสั่งซื้อ",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "วิเคราะห์เส้นทาง PEA / UFM",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "ข้อมูลสถานที่",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "งานและ KPI",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "button.sidebar-link.sidebar-section-heading",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    },
+    {
+      "tag": "span",
+      "selector": ".sidebar-link-label",
+      "text": "ผู้ดูแลระบบ",
+      "color": "rgb(71, 85, 105)",
+      "background": [
+        255,
+        255,
+        255
+      ],
+      "chain": [
+        {
+          "node": "a.sidebar-link",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "aside.app-shell-module__YkrCmq__sidebar.border-r",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "node": "div.app.app-shell-module__YkrCmq__shell",
+          "color": "color(srgb 0.938431 0.961569 0.990588)"
+        },
+        {
+          "node": "body",
+          "color": "rgb(248, 250, 252)"
+        }
+      ],
+      "fontSize": "14px",
+      "ratio": 7.578,
+      "required": 4.5,
+      "fail": false
+    }
+  ]
+}

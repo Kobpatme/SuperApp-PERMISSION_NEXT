@@ -101,6 +101,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
   const [selection, setSelection] = useState<Set<string>>(new Set());
   const [bulkResult, setBulkResult] = useState<BulkOperationResult | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const filterTriggerRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const dismiss = () => setSelectedId(null);
   const selected = buildings.find((item) => item.id === selectedId) ?? null;
@@ -258,7 +259,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
             {searchOpen && <div id={SEARCH_LISTBOX_ID} className="permission-autocomplete" role="listbox" aria-label="ผลการค้นหาอาคาร">{suggestions.length ? suggestions.map((item, index) => <button id={searchOptionId(item.id)} type="button" role="option" aria-selected={suggestionIndex === index} key={item.id} onMouseDown={(event) => event.preventDefault()} onClick={() => openBuilding(item)}><i className={`permission-status-dot ${statusClass(item.status)}`} /><span className="permission-autocomplete-copy"><TruncatedText text={item.nameTh} lines={1}/><TruncatedText text={[item.nameEn, item.area, item.status].filter(Boolean).join(" · ")} lines={1}/></span></button>) : <p>ไม่พบอาคารที่ตรงกับคำค้นหา</p>}</div>}
           </div>
         </div>
-        <button type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
+        <button ref={filterTriggerRef} type="button" className="permission-filter-toggle" aria-expanded={filtersOpen} aria-haspopup="dialog" aria-controls="permission-filters" onClick={() => setFiltersOpen((open) => !open)}>ตัวกรอง{activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}<span aria-hidden="true">{filtersOpen ? "⌃" : "⌄"}</span></button>
         <div className="permission-view-toggle" role="group" aria-label="สลับมุมมอง"><button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>รายการ</button><button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>แผนที่</button></div>
         {canCreate && <Link className="btn-primary permission-create-action" href="/buildings/new">เพิ่มอาคาร</Link>}
         </div>
@@ -276,7 +277,8 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
       </div>
     </details>
 
-    {filtersOpen && <div id="permission-filters" className="permission-filterbar ui-form-controls">
+    <Dialog open={filtersOpen} onOpenChange={setFiltersOpen} returnFocusRef={filterTriggerRef} title="ตัวกรองอาคาร" size="wide">
+    {filtersOpen && <div id="permission-filters" className="permission-filterbar ui-form-controls" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", maxHeight: "60vh", overflowY: "auto" }}>
       {(Object.keys(fieldLabels) as FilterKey[]).map((key) => <label className="ui-field" key={key}>
         <span className="permission-filter-label ui-field-label">{fieldLabels[key]}</span>
         <select className="ui-building-field" value={filters[key]} onChange={(event) => setFilter(key, event.target.value)} aria-label={`กรองตาม${fieldLabels[key]}`}>
@@ -293,6 +295,7 @@ export function BuildingsWorkspace({ buildings, total, aggregates, canCreate = f
       <button type="button" className="permission-reset" onClick={reset} disabled={!query && activeFilterCount === 0}>รีเซ็ต</button>
       <div className="permission-saved-views-section"><SavedViews storageKey="permission-next:views:buildings:live" settings={{ query, ...filters }} isValidSettings={isBuildingSavedSettings} inputId="buildings-saved-view-name" apply={(next) => { const { query: nextQuery, ...nextFilters } = next; setQuery(nextQuery); setFilters(nextFilters); setView("list"); setSelection(new Set()); }}/></div>
     </div>}
+    </Dialog>
     {selectedDetailFilters.length > 0 && <div className="permission-filter-chips" aria-label="ตัวกรองที่เลือก">
        {selectedDetailFilters.map((key) => <button type="button" key={key} onClick={() => setFilter(key, "")}>{fieldLabels[key]}: <TruncatedText text={filters[key]} lines={1}/> ×</button>)}
     </div>}
