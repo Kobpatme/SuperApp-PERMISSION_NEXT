@@ -16,6 +16,22 @@ export async function createPoTestClone(name: string, operatorUrl: URL, sourceUr
       const target = new URL(operatorUrl); target.pathname = `/${name}`;
       const fixture = postgres(target.href, { max: 1, prepare: false, onnotice: () => {} });
       try {
+        // Fresh CI cluster has no provisioned login/runtime roles. Production and
+        // staging get them from ops provisioning; the disposable fixture must
+        // create the two roles that migrations grant to (0092/0101) before the
+        // migration loop runs.
+        await fixture.unsafe(`
+          do $$
+          begin
+            if not exists (select 1 from pg_roles where rolname = 'permission_core_app') then
+              create role permission_core_app login nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+            end if;
+            if not exists (select 1 from pg_roles where rolname = 'permission_car_booking_runtime') then
+              create role permission_car_booking_runtime nologin noinherit nosuperuser nocreatedb nocreaterole nobypassrls;
+            end if;
+          end
+          $$;
+        `);
         await fixture`create table schema_migrations(name text primary key, applied_at timestamptz not null default now())`;
         for (const migration of (await readdir("supabase/migrations")).filter(file => /^\d.*\.sql$/.test(file)).sort()) await fixture.begin(async tx => { await tx.unsafe(await readFile(`supabase/migrations/${migration}`, "utf8")); await tx`insert into schema_migrations(name) values(${migration})`; });
         await fixture`insert into profiles(id,email,display_name) values('00000000-0000-4000-8000-000000000001','po-fixture@example.test','PO fixture')`;

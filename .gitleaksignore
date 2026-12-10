@@ -5,3 +5,7 @@
 # only; new credentials and other files remain scanned. Key not copied to image.
 6ccef5b40fc5a9c006d02e58860897142d50ce52:mods/permission-next/Permission_Next.html:gcp-api-key:2610
 mods/permission-next/Permission_Next.html:gcp-api-key:2610
+# 2026-12-10: false positive, Thai handoff prose "login/change-password
+# presentation,403/404/global/route errors..." matched generic-api-key.
+# No credential; documentation text only.
+43fb10424d65a6f4f27f3a1fcd993489a98c5c67:docs/IMPLEMENTATION_HANDOFF.md:generic-api-key:44
