@@ -1,0 +1,60 @@
+[
+  {
+    "viewport": {
+      "w": 1440,
+      "h": 900
+    },
+    "dialogClass": "ui-dialog permission-drawer",
+    "actions": [
+      {
+        "text": "รายละเอียดอาคาร",
+        "x": 816,
+        "y": 254,
+        "w": 127,
+        "h": 44,
+        "marginInlineEnd": "8px"
+      },
+      {
+        "text": "แก้ไขข้อมูลอาคาร",
+        "x": 951,
+        "y": 254,
+        "w": 125,
+        "h": 44,
+        "marginInlineEnd": "0px"
+      }
+    ],
+    "gap_px": 8,
+    "minControlHeight": 0,
+    "overflowX": 0,
+    "errors": []
+  },
+  {
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "dialogClass": "ui-dialog permission-drawer",
+    "actions": [
+      {
+        "text": "รายละเอียดอาคาร",
+        "x": 16,
+        "y": 254,
+        "w": 127,
+        "h": 44,
+        "marginInlineEnd": "8px"
+      },
+      {
+        "text": "แก้ไขข้อมูลอาคาร",
+        "x": 151,
+        "y": 254,
+        "w": 125,
+        "h": 44,
+        "marginInlineEnd": "0px"
+      }
+    ],
+    "gap_px": 8,
+    "minControlHeight": 0,
+    "overflowX": 0,
+    "errors": []
+  }
+]

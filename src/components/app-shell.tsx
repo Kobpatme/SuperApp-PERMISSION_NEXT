@@ -53,7 +53,7 @@ export function AppShell({ children, displayName = "ผู้ใช้งาน"
     <aside className={`${styles.sidebar} border-r border-[var(--color-nav-border)] shadow-sm`} data-shell-sidebar aria-label="เมนูหลัก">
       <div className={styles.sidebarHeading}>
         <button className={styles.collapse} type="button" aria-label={collapsed ? "ขยายเมนูด้านข้าง" : "ยุบเมนูด้านข้าง"} aria-expanded={!collapsed} aria-controls="workspace-navigation" onClick={toggleCollapsed} title={collapsed ? "ขยายเมนูด้านข้าง" : "ยุบเมนูด้านข้าง"}>
-          <Image src={collapsed ? "/icon.png" : "/logo.png"} alt="" width={collapsed ? 40 : 204} height={collapsed ? 40 : 68} />
+          <Image src={collapsed ? "/icon.png" : "/logo.png"} alt="" width={collapsed ? 40 : 168} height={collapsed ? 40 : 56} />
         </button>
       </div>
       <ModuleNav allowedModuleIds={allowedModuleIds} collapsed={collapsed} canAdmin={canAdmin} workNavigation={workNavigation} />
