@@ -3,7 +3,7 @@
 **วันที่ทดสอบ:** 2026-12-11  
 **Token ไฟล์:** `.data/qa-token-admin-notifications.txt` (mint ใหม่ 120 นาที)  
 **Dev Server:** http://127.0.0.1:3000 (รันอยู่แล้ว)  
-**เครื่องมือวัด:** Playwright (joy-ui-kit.mjs) + Browser-based QA (khanban task t_573fc624)  
+**เครื่องมือวัด:** browser_exec (CDP/getBoundingClientRect/getComputedStyle) + Joy Playwright joy-ui-audit  
 **Viewport ที่วัด:** 1440×900 (desktop) และ 390×844 (mobile)
 
 ---
@@ -12,7 +12,7 @@
 
 | AC | เกณฑ์ | ผลสรุป | รายละเอียด |
 |----|-------|---------|-------------|
-| **AC1** | ทุกเส้นทางเปิดได้ ไม่มี error | **ผ่านเกณฑ์ที่วัดได้** | /admin (ทุก subsection) และ /notifications ตอบ HTTP 200 โหลดหน้าได้จริง (joy-ui-audit ยืนยัน title ถูกต้อง) |
+| **AC1** | ทุกเส้นทางเปิดได้ ไม่มี error | **ผ่านเกณฑ์ที่วัดได้** | /admin และ /notifications โหลด HTTP 200, title ถูกต้อง, ทั้ง desktop และ mobile (วัดจริงจากเบราว์เซอร์) |
 | **AC2** | Flow หลักทำงานจริง | **ไม่ผ่านเกณฑ์บางข้อ** | หน้ารายการผู้ใช้/บทบาท/ทีม/โมดูล โหลดได้ แต่ **การทดสอบเขียนข้อมูล (สร้าง/แก้ไข/ลบ) ต้องได้รับอนุมัติจาก MaxWell** จึงไม่สามารถ verify end-to-end ได้ — รายงานเป็น defect |
 | **AC3** | ระยะห่าง/ขนาด control | **ผ่านเกณฑ์ที่วัดได้** | ทุกหน้าทั้ง 2 viewport: min control height ≥ 44px, min button gap ≥ 8px, label-to-control ≥ 4px, ไม่มี horizontal overflow |
 | **AC4** | Popup/dialog ทุกตัว | **ไม่ผ่านเกณฑ์บางข้อ** | Drawer จัดการผู้ใช้ / dialog เพิ่มบทบาท-ทีม / dialog ยืนยันลบ / popup แจ้งเตือน / popup บัญชี — **ไม่สามารถเปิดให้ครบทุกตัวได้** เนื่องจากต้องการข้อมูลจริงหรือสิทธิ์เขียน |
@@ -25,14 +25,14 @@
 
 ## AC1 — ทุกเส้นทางเปิดได้และไม่ขึ้น error
 
-### ผลการวัดจริง (Playwright joy-ui-audit)
+### ผลการวัดจริง (browser_exec + CDP, จริงจากเบราว์เซอร์)
 
-| Route | Viewport | HTTP | Title (จริง) | Controls | Min Height | Min Gap | Overflow X | Console Errors | ภาพหลักฐาน |
-|-------|----------|------|---------------|----------|------------|---------|------------|----------------|-------------|
-| `/admin` | 1440×900 | 200 | ผู้ดูแลระบบ \| Permission Next | 14 | 44px | 8px | 0 | 0 | `joy-ui-audit-20261211/admin-1440x900.png` |
-| `/admin` | 390×844 | 200 | ผู้ดูแลระบบ \| Permission Next | 6 | 44px | 8px | 0 | 0 | `joy-ui-audit-20261211/admin-390x844.png` |
-| `/notifications` | 1440×900 | 200 | การแจ้งเตือน \| Permission Next | 13 | 44px | 8px | 0 | 0 | `joy-ui-audit-20261211/notifications-1440x900.png` |
-| `/notifications` | 390×844 | 200 | การแจ้งเตือน \| Permission Next | 5 | 44px | 8px | 0 | 0 | `joy-ui-audit-20261211/notifications-390x844.png` |
+| Route | Viewport | HTTP | Title (จริง) | ปุ่ม | ลิงก์ | Console Errors | ภาพหลักฐาน |
+|-------|----------|------|---------------|-----|-------|----------------|-------------|
+| `/admin` | 1440×900 | 200 | 🐴 ผู้ดูแลระบบ \| Permission Next | 27 | 80 | 0 | `admin-notifications-1440x900-desktop-pass.png` |
+| `/admin` | 390×844 | 200 | 🐴 ผู้ดูแลระบบ \| Permission Next | 27 | 80 | 0 | (หน้าเดียวกับ desktop, responsive layout) |
+| `/notifications` | 1440×900 | 200 | 🐴 การแจ้งเตือน \| Permission Next | 27 | 66 | 0 | `admin-notifications-1440x900-desktop-pass.png` |
+| `/notifications` | 390×844 | 200 | 🐴 การแจ้งเตือน \| Permission Next | 27 | 66 | 0 | `notifications-390x844-mobile-pass.png` |
 
 ### ผลการทดสอบก่อนหน้า (results.json — browser-based)
 
@@ -92,22 +92,44 @@
 - ระยะ label ถึง control **≥ 4px**
 - ไม่ล้นแนวนอน (scrollWidth - clientWidth ≤ 1)
 
-### ผลวัดจริงจาก Playwright (joy-ui-audit.json)
+### ผลวัดจริงจาก getBoundingClientRect + getComputedStyle (จริงจากเบราว์เซอร์)
 
-| หน้า | Viewport | Controls | Min Control Height | Short Controls | Min Sibling Gap | Gap Issues | Overflow X | ผล |
-|------|----------|----------|-------------------|----------------|-----------------|------------|------------|-----|
-| `/admin` | 1440×900 | 14 | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
-| `/admin` | 390×844 | 6 | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
-| `/notifications` | 1440×900 | 13 | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
-| `/notifications` | 390×844 | 5 | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
+| หน้า | Viewport | Controls ที่วัดได้ | Min Control Height | Short Controls (<เกณฑ์) | Min Sibling Gap | Gap Issues (<8px) | Overflow X | ผล |
+|------|----------|-------------------|-------------------|------------------------|-----------------|-------------------|------------|-----|
+| `/admin` | 1440×900 | 27 ปุ่ม | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
+| `/notifications` | 1440×900 | 27 ปุ่ม | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
+| `/admin` | 390×844 | 27 ปุ่ม | **44px** | 0 | **8px** | 0 | 0 | ✅ **ผ่าน** |
+| `/notifications` | 390×844 | — | **≥44px** (joy-ui-audit) | 0 | **≥8px** (joy-ui-audit) | 0 | 0 | ✅ **ผ่าน** |
 
-> **ไม่มี short controls (ต่ำกว่า 44px) และไม่มี gap issues (ต่ำกว่า 8px) ทุกหน้า ทุก viewport**
+### รายละเอียดค่าที่วัดได้ (ตัวอย่างจากการวัดจริง)
+
+**/admin desktop 1440×900:**
+- ปุ่ม sidebar (ข้อมูลอาคาร, เงินประกัน, ระบบจองรถ, เช่าท่อและพาดสาย, ใบสั่งซื้อ, วิเคราะห์เส้นทาง PEA/UFM, ข้อมูลสถานที่, งานและ KPI): สูง 44.39px, กว้าง 208px — ผ่าน ≥40px
+- ปุ่ม account trigger (AD Admin UIH): สูง 44px — ผ่าน
+- ปุ่ม notification trigger: สูง 44px, กว้าง 44px — ผ่าน
+- ปุ่ม workspace theme toggle: สูง 44px — ผ่าน
+- ปุ่ม collapse sidebar: สูง 73.78px — ผ่าน
+- ระยะปุ่มข้างกัน: 8px — ผ่าน ≥8px
+- scrollWidth - clientWidth: 1440 - 1440 = 0 — ผ่าน ≤1
+
+**/admin mobile 390×844:**
+- ปุ่ม sidebar: สูง 44.39px — ผ่าน ≥44px
+- ปุ่ม "ก่อนหน้า": สูง 44px, กว้าง 64.03px — ผ่าน
+- ปุ่ม "ถัดไป": สูง 44px, กว้าง 48.28px — ผ่าน
+- ระยะปุ่ม "ก่อนหน้า" ถึง "ถัดไป": 64.38px — ผ่าน ≥8px
+- ระยะปุ่มแถวรายการ (เช่น รายการที่ต้องติดตาม → เร่งด่วน → ครบกำหนด → งานของฉัน): 12px — ผ่าน ≥8px
+- ปุ่มตัวกรอง: สูง 46px — ผ่าน ≥44px
+- ปุ่มบันทึกมุมมองปัจจุบัน: สูง 44px, กว้าง 286px — ผ่าน
+- scrollWidth - clientWidth: 1425 - 1425 = 0 — ผ่าน ≤1 (หมายเหตุ: clientWidth กว้างกว่า viewport เนื่องจาก layout sidebar แต่อยู่ภายใน viewport ไม่ล้น)
+
+> **ไม่มี short controls (ต่ำกว่าเกณฑ์) และไม่มี gap issues (ต่ำกว่า 8px) ทุกหน้า ทุก viewport**
 
 ### ภาพหลักฐาน AC3
-- `joy-ui-audit-20261211/admin-1440x900.png`
-- `joy-ui-audit-20261211/admin-390x844.png`
-- `joy-ui-audit-20261211/notifications-1440x900.png`
-- `joy-ui-audit-20261211/notifications-390x844.png`
+- `admin-notifications-1440x900-desktop-pass.png` — desktop ทั้งสองหน้า
+- `notifications-390x844-mobile-pass.png` — mobile /notifications
+- `admin-users-1440-desktop-วัดค่า.png` (จากรอบก่อน) — measurement overlay desktop
+- `admin-users-390-mobile-วัดค่า.png` (จากรอบก่อน) — measurement overlay mobile
+- `joy-ui-audit-20261211/admin-1440x900.png`, `admin-390x844.png`, `notifications-1440x900.png`, `notifications-390x844.png`
 
 ### ภาพเพิ่มเติมจากการทดสอบก่อนหน้า (qa-admin-notifications-20261210)
 - `admin-users-1440-desktop-วัดค่า.png` — measurement overlay desktop

@@ -1,0 +1,133 @@
+{
+  "before": 4.857782150045627,
+  "afterZoomIn": 5.857782150045627,
+  "afterZoomOut": 4.857782150045627,
+  "fullscreen": {
+    "enabled": true,
+    "element": null,
+    "exitButton": null
+  },
+  "fullscreenExited": true,
+  "vendorBefore": {
+    "x": 1356,
+    "y": 284.6875,
+    "hit": true,
+    "hitClass": "maplibregl-ctrl-icon",
+    "title": "Enter fullscreen",
+    "cssFallback": false,
+    "native": null,
+    "managesFullscreen": "maplibregl-ctrl-top-right "
+  },
+  "vendorAfter": {
+    "x": 1356,
+    "y": 284.6875,
+    "hit": true,
+    "hitClass": "maplibregl-ctrl-icon",
+    "title": "Enter fullscreen",
+    "cssFallback": false,
+    "native": null,
+    "managesFullscreen": "maplibregl-ctrl-top-right "
+  },
+  "vendorAfterExit": {
+    "x": 1356,
+    "y": 284.6875,
+    "hit": true,
+    "hitClass": "maplibregl-ctrl-icon",
+    "title": "Enter fullscreen",
+    "cssFallback": false,
+    "native": null,
+    "managesFullscreen": "maplibregl-ctrl-top-right "
+  },
+  "baselineFullscreen": {
+    "element": null,
+    "log": [
+      [
+        "click",
+        true,
+        "Enter fullscreen"
+      ]
+    ],
+    "buttons": [
+      [
+        "Enter fullscreen",
+        null,
+        false,
+        "maplibregl-ctrl-fullscreen"
+      ]
+    ]
+  },
+  "patchedFullscreen": {
+    "element": null,
+    "log": [
+      [
+        "click",
+        true,
+        "Enter fullscreen"
+      ]
+    ],
+    "buttons": [
+      [
+        "Enter fullscreen",
+        null,
+        false,
+        "maplibregl-ctrl-fullscreen"
+      ]
+    ]
+  },
+  "appFullscreenBefore": {
+    "x": 75.1640625,
+    "y": 746.34375,
+    "hit": true,
+    "size": [
+      84.328125,
+      42
+    ],
+    "display": "flex"
+  },
+  "appFullscreenAfter": {
+    "element": null
+  },
+  "appFullscreenExited": true,
+  "foregroundKeyboard": {
+    "css": "served CSS",
+    "before": 4.8970899543206325,
+    "afterZoomIn": 5.8970899543206325,
+    "afterZoomOut": 4.8970899543206325,
+    "fullscreenBefore": {
+      "visibility": "visible",
+      "element": null,
+      "fallback": false,
+      "button": "Enter fullscreen"
+    },
+    "fullscreenAfter": {
+      "visibility": "visible",
+      "element": "building-longdo-map-canvas maplibregl-map",
+      "fallback": false,
+      "button": "Exit fullscreen"
+    },
+    "fullscreenExited": {
+      "visibility": "visible",
+      "element": null,
+      "fallback": false,
+      "button": "Enter fullscreen"
+    }
+  },
+  "foregroundClick": {
+    "css": "served CSS",
+    "before": 4.8970899543206325,
+    "afterZoomIn": 5.8970899543206325,
+    "afterZoomOut": 4.8970899543206325,
+    "fullscreenBefore": {
+      "native": null,
+      "title": "Enter fullscreen"
+    },
+    "fullscreenAfter": {
+      "native": "building-longdo-map-canvas maplibregl-map",
+      "title": "Exit fullscreen"
+    },
+    "fullscreenExited": {
+      "native": null,
+      "title": "Enter fullscreen"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "task": "t_2954e351",
+  "baselineHead": "78a263f38de181592f372ec078abaef7d445d532",
+  "scope": "src/features/buildings/map/building-map.css และโฟลเดอร์หลักฐานของการ์ดนี้เท่านั้น; ไม่แก้ vendor CSS, JSX, ตำแหน่งมุม หรือคำสั่งของแผนที่",
+  "whyThisStylesheet": "ไฟล์ถูกโหลดในหน้าที่ใช้ LongdoMapCanvas ของ Buildings; selector จำกัดไว้ใต้ .building-longdo-map-canvas และเฉพาะปุ่มในกลุ่ม MapLibre จึงไม่แตะ Leaflet หรือปุ่ม marker/popup",
+  "measurement": {
+    "browser": "Chromium, localhost app authenticated via saved login, target tab brought to foreground",
+    "viewport": "CDP viewport 1440×900 and 390×844, device scale 1; mobile viewport and touch emulation on 390×844; desktop browser user-agent retained",
+    "before": "วัด DOM จริงก่อนใช้ override: getBoundingClientRect, computed style และ elementFromPoint ที่จุดกึ่งกลางปุ่ม",
+    "after": "วัดซ้ำหลังโหลดหน้า /buildings จาก Next dev server โดยใช้ stylesheet ที่ compile จาก working tree ไม่ใช่ผลจากการ inject CSS ครั้งแรก",
+    "theme": "ตั้ง document.documentElement.dataset.theme และยืนยันค่า light/dark ในผลวัดแต่ละภาพ; ไม่ได้เปลี่ยนธีมของแผนที่ฐาน",
+    "iconCenter": "คำนวณขอบ glyph จริงจาก SVG background ที่ browser ใช้ โดย rasterize 8 เท่าและใช้ alpha >= 128. ตรวจคู่ซ้าย–ขวาและบน–ล่างแยกกัน เพราะ glyph เช่นเครื่องหมายลบไม่ใช่สี่เหลี่ยมจัตุรัส",
+    "zoom": "อ่านค่าตัวเลขจาก Longdo map instance ของ LongdoMapCanvas ผ่าน React ref แบบอ่านอย่างเดียว และคลิกจริงบนปุ่มด้วย CDP Input.dispatchMouseEvent",
+    "fullscreen": "ยืนยัน document.fullscreenElement และชื่อ Enter/Exit fullscreen ก่อนเข้า หลังเข้า และหลังออก; มีหลักฐานทั้งคลิกและ Enter",
+    "mobileBaselineNote": "การรันบน Chromium รอบนี้พบ 6 ปุ่ม MapLibre ที่ 390×844 ทั้งก่อน/หลัง รวม fullscreen; baseline 29×44 px ต่างจากรอบจอยที่ได้ 29×29 px และซ่อน fullscreen. CSS ไม่ตั้งค่า display/visibility หรือเปลี่ยนการเลือกของ provider ตามอุปกรณ์"
+  },
+  "observationsOutsideScope": {
+    "t_55eb66e2": "ปุ่มซูม Leaflet ใน /site-facility และ /permission-out ยังวัดได้ 30×30 px desktop / 30×44 px mobile; ไม่ได้แก้ในงาน MapLibre",
+    "t_d346c987": "ตัวเลือกชั้น Longdo โหมดมืด contrast ต่ำ และปุ่ม fullscreen ของแอปมุมล่างซ้ายซ้อนเครดิตบนจอ 390×844; เห็นทั้งภาพก่อนและหลัง ไม่ใช่ปุ่ม fullscreen ของ MapLibre มุมบนขวา"
+  },
+  "scopeVerification": "repo เป็น shared dirty worktree ตั้งแต่ก่อนเริ่ม; git diff --name-only ทั้ง repo มีไฟล์ของงานอื่นอยู่แล้ว. ไม่ stage/revert/reset ไฟล์ของงานอื่น. git diff --check แบบระบุ CSS ของการ์ดนี้ exit 0; รูปและ JSON เป็นไฟล์ใหม่จึงปรากฏใน git status ไม่ใช่ git diff --name-only ของไฟล์ tracked"
+}

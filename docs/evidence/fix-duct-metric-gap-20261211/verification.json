@@ -1,0 +1,45 @@
+{
+  "head": "78a263f",
+  "route": "/duct-rental",
+  "surface": "RequestListWorkspace → ui-request/MetricStrip",
+  "scope": {
+    "implementation": ["src/modules/duct-rental/ui-request/ui-request.module.css"],
+    "evidence": "docs/evidence/fix-duct-metric-gap-20261211/",
+    "rawDiffNote": "The shared checkout already contained tracked QA evidence changes before this task. A permission-out CSS change appeared during the run. The whole-tree git diff --name-only therefore does not literally list only task paths; the scoped diff/status contains only this task's CSS and evidence. No staging, commit, or cleanup of unrelated files was performed."
+  },
+  "measurements": {
+    "1440x900": {"horizontalBefore": [0, 0, 0], "horizontalAfter": [8, 8, 8], "rowLengths": [4], "afterDocumentOverflow": 0},
+    "390x844": {"horizontalBefore": [0, 0], "horizontalAfter": [8, 8], "verticalBefore": [0, 0], "verticalAfter": [8, 8], "rowLengths": [2, 2], "afterDocumentOverflow": 0},
+    "browserMethod": "Authenticated local page. getBoundingClientRect() on adjacent border boxes; scrollWidth minus clientWidth on the page, strip, grid, tiles and text. Four real zeros were loaded from a 200 GET. Images are KPI crops from the named viewports. Before images replay the git HEAD KPI rules in the live DOM after hydration, with direct pre-patch measurements preserved in each before JSON. Long-number tests are DOM-only substitutions."
+  },
+  "commands": [
+    {"command": "git status --short && git branch --show-current && git rev-parse --short HEAD", "note": "Initial shared-worktree inventory; branch codex/system-improvements-round-1 and HEAD 78a263f."},
+    {"command": "curl -s -o /dev/null -w '%{http_code}\\n' http://127.0.0.1:3000/duct-rental", "note": "307 before browser authentication."},
+    {"command": "git show HEAD:src/modules/duct-rental/ui-request/ui-request.module.css", "note": "Exact original stylesheet used to reapply only baseline KPI rules via browser CSSOM; not applied to the checkout."},
+    {"command": "git grep -n -E '(<MetricStrip[[:space:]]|<RequestListWorkspace[[:space:]]|styles\\.ductMetricStrip)' -- src ':!src/modules/duct-rental/tests'", "note": "Only production call chain found: /duct-rental → RequestListWorkspace → MetricStrip."},
+    {"command": "npm run verify", "session": "proc_fe7052d6a609", "exit": 0, "note": "First run began before the edit."},
+    {"command": "npm run verify", "session": "proc_b395c0d1911f", "exit": 1, "note": "Overlapped first run. Admin unlock test timed out (5000 ms), then the next case observed an extra audit entry. No admin code or tests were edited."},
+    {"command": "npm run verify", "session": "proc_df5b2ab2a96a", "exit": 0, "note": "Final repeat without another author verify run in parallel: 249 test files passed, 1 skipped; 7650 tests passed, 5 skipped; existing ESLint warnings 2, errors 0.", "last20NonblankLines": [
+      "ℹ duration_ms 348.0649",
+      "> permission-next-super-app@0.1.0 check:css",
+      "> node scripts/check-css-quality.mjs",
+      "559 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)",
+      "> permission-next-super-app@0.1.0 check:imports",
+      "> node scripts/check-import-closure.mjs",
+      "import closure OK: 783 files checked",
+      "✔ healthy committed imports exit zero (2470.8012ms)",
+      "✔ an imported file left untracked is reported with importer and target (2248.8073ms)",
+      "✔ an imported file deleted before the check is reported (2217.8454ms)",
+      "✔ alias and relative specifiers resolve while bare packages are ignored (2332.0491ms)",
+      "✔ generated JSON and Next dev type imports are ignored (2190.2485ms)",
+      "✔ --json emits the same violations as the text report (2864.7139ms)",
+      "ℹ tests 6", "ℹ suites 0", "ℹ pass 6", "ℹ fail 0", "ℹ cancelled 0", "ℹ skipped 0", "ℹ todo 0", "ℹ duration_ms 14510.2578"
+    ]},
+    {"command": "npm run check:css", "exit": 0, "output": "559 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)"},
+    {"command": "git diff --check -- src/modules/duct-rental/ui-request/ui-request.module.css", "exit": 0, "output": ""},
+    {"command": "git diff --check", "exit": 2, "output": "Pre-existing trailing whitespace in docs/evidence/qa-admin-notifications-20261210/report.md:6"},
+    {"command": "git -c core.quotepath=false diff --name-only", "exit": 0, "note": "Outputs task CSS plus seven pre-existing QA paths and one concurrent permission-out CSS path. Untracked evidence is enumerated via git status."},
+    {"command": "git status --short --untracked-files=all -- src/modules/duct-rental/ui-request docs/evidence/fix-duct-metric-gap-20261211", "exit": 0, "note": "Only task CSS and in-scope evidence listed."}
+  ],
+  "qaVerdict": "Not assessed by implementer. Send to hermes-joy."
+}

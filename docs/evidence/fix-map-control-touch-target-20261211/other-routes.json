@@ -1,0 +1,210 @@
+{
+  "1440x900/site-facility": {
+    "path": "/site-facility",
+    "viewport": [
+      1440,
+      900
+    ],
+    "mapLibre": 0,
+    "leaflet": true,
+    "mapVisible": true,
+    "controls": [
+      {
+        "label": "แผนที่พื้นหลัง",
+        "size": [
+          137,
+          44
+        ],
+        "display": "block"
+      },
+      {
+        "label": "พอดีจอ",
+        "size": [
+          73.828125,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ขยายแผนที่",
+        "size": [
+          96,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ซูมเข้า",
+        "size": [
+          30,
+          30
+        ],
+        "display": "block"
+      },
+      {
+        "label": "ซูมออก",
+        "size": [
+          30,
+          30
+        ],
+        "display": "block"
+      }
+    ]
+  },
+  "390x844/site-facility": {
+    "path": "/site-facility",
+    "viewport": [
+      390,
+      844
+    ],
+    "mapLibre": 0,
+    "leaflet": true,
+    "mapVisible": true,
+    "controls": [
+      {
+        "label": "แผนที่พื้นหลัง",
+        "size": [
+          374,
+          44
+        ],
+        "display": "block"
+      },
+      {
+        "label": "พอดีจอ",
+        "size": [
+          183,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ขยายแผนที่",
+        "size": [
+          183,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ซูมเข้า",
+        "size": [
+          30,
+          44
+        ],
+        "display": "block"
+      },
+      {
+        "label": "ซูมออก",
+        "size": [
+          30,
+          44
+        ],
+        "display": "block"
+      }
+    ]
+  },
+  "1440x900/permission-out": {
+    "path": "/permission-out",
+    "viewport": [
+      1440,
+      900
+    ],
+    "mapLibre": 0,
+    "leaflet": true,
+    "mapVisible": true,
+    "controls": [
+      {
+        "label": "แผนที่พื้นหลัง",
+        "size": [
+          137,
+          44
+        ],
+        "display": "block"
+      },
+      {
+        "label": "พอดีจอ",
+        "size": [
+          73.828125,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ขยายแผนที่",
+        "size": [
+          96,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ซูมเข้า",
+        "size": [
+          30,
+          30
+        ],
+        "display": "block"
+      },
+      {
+        "label": "ซูมออก",
+        "size": [
+          30,
+          30
+        ],
+        "display": "block"
+      }
+    ]
+  },
+  "390x844/permission-out": {
+    "path": "/permission-out",
+    "viewport": [
+      390,
+      844
+    ],
+    "mapLibre": 0,
+    "leaflet": true,
+    "mapVisible": true,
+    "controls": [
+      {
+        "label": "แผนที่พื้นหลัง",
+        "size": [
+          374,
+          44
+        ],
+        "display": "block"
+      },
+      {
+        "label": "พอดีจอ",
+        "size": [
+          183,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ขยายแผนที่",
+        "size": [
+          183,
+          44
+        ],
+        "display": "flex"
+      },
+      {
+        "label": "ซูมเข้า",
+        "size": [
+          30,
+          44
+        ],
+        "display": "block"
+      },
+      {
+        "label": "ซูมออก",
+        "size": [
+          30,
+          44
+        ],
+        "display": "block"
+      }
+    ]
+  }
+}

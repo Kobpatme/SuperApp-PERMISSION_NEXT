@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-11T00:53:28.188Z",
+  "findings": [
+    {
+      "ac": "AC5",
+      "check": "ทรัพยากรที่ตอบ >=400 ตอนโหลด /car-booking",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "[]",
+      "shot": "r2-1.png"
+    },
+    {
+      "ac": "AC5",
+      "check": "console error ตอนโหลด /car-booking",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "[]",
+      "shot": "r2-2.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "ระยะ label ถึง control (desktop, computed gap on label wrappers)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minLabelGap=8px",
+      "shot": "r2-3.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "สถานะแรกเริ่มรายการในเดือน (คาด 0 รายการ)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "แถว=0 ข้อความว่าง=true",
+      "shot": "r2-4.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "ตรวจรถว่าง พบรถให้เลือก",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ตัวเลือกใน select=5",
+      "shot": "r2-car-booking-1440x900-available-5.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "สร้างการจองแล้วได้ข้อความสำเร็จ",
+      "viewport": "1440x900",
+      "result": "ไม่ผ่านเกณฑ์",
+      "detail": "submitDisabledก่อนคลิก=false ข้อผิดพลาด=คำขอไม่ถูกต้อง แถวหลังสร้าง=0",
+      "shot": "r2-6.png"
+    }
+  ],
+  "badResponses": [
+    {
+      "url": "http://127.0.0.1:3000/api/car-booking/bookings",
+      "status": 403
+    }
+  ],
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    }
+  ]
+}

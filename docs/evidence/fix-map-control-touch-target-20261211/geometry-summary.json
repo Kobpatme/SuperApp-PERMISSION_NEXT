@@ -1,0 +1,533 @@
+{
+  "1440x900-dark": {
+    "beforeSizes": {
+      "Find my location": [
+        29,
+        29
+      ],
+      "Zoom in": [
+        29,
+        29
+      ],
+      "Zoom out": [
+        29,
+        29
+      ],
+      "Reset bearing to north": [
+        29,
+        29
+      ],
+      "Enable terrain": [
+        29,
+        29
+      ],
+      "Enter fullscreen": [
+        29,
+        29
+      ]
+    },
+    "afterSizes": {
+      "Find my location": [
+        44,
+        44
+      ],
+      "Zoom in": [
+        44,
+        44
+      ],
+      "Zoom out": [
+        44,
+        44
+      ],
+      "Reset bearing to north": [
+        44,
+        44
+      ],
+      "Enable terrain": [
+        44,
+        44
+      ],
+      "Enter fullscreen": [
+        44,
+        44
+      ]
+    },
+    "sameColumnGaps": [
+      {
+        "pair": [
+          "Find my location",
+          "Zoom in"
+        ],
+        "px": 10.0
+      },
+      {
+        "pair": [
+          "Zoom in",
+          "Zoom out"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Zoom out",
+          "Reset bearing to north"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Reset bearing to north",
+          "Enable terrain"
+        ],
+        "px": 10.0
+      }
+    ],
+    "iconInsets": {
+      "Find my location": {
+        "left": 13.25,
+        "right": 13.25,
+        "top": 13.25,
+        "bottom": 13.25
+      },
+      "Zoom in": {
+        "left": 16,
+        "right": 16,
+        "top": 16,
+        "bottom": 16
+      },
+      "Zoom out": {
+        "left": 16,
+        "right": 16,
+        "top": 20.5,
+        "bottom": 20.5
+      },
+      "Reset bearing to north": {
+        "left": 18,
+        "right": 18,
+        "top": 13.5,
+        "bottom": 12.5
+      },
+      "Enable terrain": {
+        "left": 11.625,
+        "right": 11.625,
+        "top": 15.5,
+        "bottom": 14.75
+      },
+      "Enter fullscreen": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 12.5,
+        "bottom": 12.5
+      }
+    },
+    "otherMapControlOverlapsByBounds": [],
+    "centerHitCount": 6,
+    "groupBackgrounds": [
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  "1440x900-light": {
+    "beforeSizes": {
+      "Find my location": [
+        29,
+        29
+      ],
+      "Zoom in": [
+        29,
+        29
+      ],
+      "Zoom out": [
+        29,
+        29
+      ],
+      "Reset bearing to north": [
+        29,
+        29
+      ],
+      "Enable terrain": [
+        29,
+        29
+      ],
+      "Enter fullscreen": [
+        29,
+        29
+      ]
+    },
+    "afterSizes": {
+      "Find my location": [
+        44,
+        44
+      ],
+      "Zoom in": [
+        44,
+        44
+      ],
+      "Zoom out": [
+        44,
+        44
+      ],
+      "Reset bearing to north": [
+        44,
+        44
+      ],
+      "Enable terrain": [
+        44,
+        44
+      ],
+      "Enter fullscreen": [
+        44,
+        44
+      ]
+    },
+    "sameColumnGaps": [
+      {
+        "pair": [
+          "Find my location",
+          "Zoom in"
+        ],
+        "px": 10.0
+      },
+      {
+        "pair": [
+          "Zoom in",
+          "Zoom out"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Zoom out",
+          "Reset bearing to north"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Reset bearing to north",
+          "Enable terrain"
+        ],
+        "px": 10.0
+      }
+    ],
+    "iconInsets": {
+      "Find my location": {
+        "left": 13.25,
+        "right": 13.25,
+        "top": 13.25,
+        "bottom": 13.25
+      },
+      "Zoom in": {
+        "left": 16,
+        "right": 16,
+        "top": 16,
+        "bottom": 16
+      },
+      "Zoom out": {
+        "left": 16,
+        "right": 16,
+        "top": 20.5,
+        "bottom": 20.5
+      },
+      "Reset bearing to north": {
+        "left": 18,
+        "right": 18,
+        "top": 13.5,
+        "bottom": 12.5
+      },
+      "Enable terrain": {
+        "left": 11.625,
+        "right": 11.625,
+        "top": 15.5,
+        "bottom": 14.75
+      },
+      "Enter fullscreen": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 12.5,
+        "bottom": 12.5
+      }
+    },
+    "otherMapControlOverlapsByBounds": [],
+    "centerHitCount": 6,
+    "groupBackgrounds": [
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  "390x844-dark": {
+    "beforeSizes": {
+      "Find my location": [
+        29,
+        44
+      ],
+      "Zoom in": [
+        29,
+        44
+      ],
+      "Zoom out": [
+        29,
+        44
+      ],
+      "Reset bearing to north": [
+        29,
+        44
+      ],
+      "Enable terrain": [
+        29,
+        44
+      ],
+      "Enter fullscreen": [
+        29,
+        44
+      ]
+    },
+    "afterSizes": {
+      "Find my location": [
+        44,
+        44
+      ],
+      "Zoom in": [
+        44,
+        44
+      ],
+      "Zoom out": [
+        44,
+        44
+      ],
+      "Reset bearing to north": [
+        44,
+        44
+      ],
+      "Enable terrain": [
+        44,
+        44
+      ],
+      "Enter fullscreen": [
+        44,
+        44
+      ]
+    },
+    "sameColumnGaps": [
+      {
+        "pair": [
+          "Find my location",
+          "Zoom in"
+        ],
+        "px": 10.0
+      },
+      {
+        "pair": [
+          "Zoom in",
+          "Zoom out"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Zoom out",
+          "Reset bearing to north"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Reset bearing to north",
+          "Enable terrain"
+        ],
+        "px": 10.0
+      }
+    ],
+    "iconInsets": {
+      "Find my location": {
+        "left": 13.25,
+        "right": 13.25,
+        "top": 13.25,
+        "bottom": 13.25
+      },
+      "Zoom in": {
+        "left": 16,
+        "right": 16,
+        "top": 16,
+        "bottom": 16
+      },
+      "Zoom out": {
+        "left": 16,
+        "right": 16,
+        "top": 20.5,
+        "bottom": 20.5
+      },
+      "Reset bearing to north": {
+        "left": 18,
+        "right": 18,
+        "top": 13.5,
+        "bottom": 12.5
+      },
+      "Enable terrain": {
+        "left": 11.625,
+        "right": 11.625,
+        "top": 15.5,
+        "bottom": 14.75
+      },
+      "Enter fullscreen": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 12.5,
+        "bottom": 12.5
+      }
+    },
+    "otherMapControlOverlapsByBounds": [],
+    "centerHitCount": 6,
+    "groupBackgrounds": [
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  "390x844-light": {
+    "beforeSizes": {
+      "Find my location": [
+        29,
+        44
+      ],
+      "Zoom in": [
+        29,
+        44
+      ],
+      "Zoom out": [
+        29,
+        44
+      ],
+      "Reset bearing to north": [
+        29,
+        44
+      ],
+      "Enable terrain": [
+        29,
+        44
+      ],
+      "Enter fullscreen": [
+        29,
+        44
+      ]
+    },
+    "afterSizes": {
+      "Find my location": [
+        44,
+        44
+      ],
+      "Zoom in": [
+        44,
+        44
+      ],
+      "Zoom out": [
+        44,
+        44
+      ],
+      "Reset bearing to north": [
+        44,
+        44
+      ],
+      "Enable terrain": [
+        44,
+        44
+      ],
+      "Enter fullscreen": [
+        44,
+        44
+      ]
+    },
+    "sameColumnGaps": [
+      {
+        "pair": [
+          "Find my location",
+          "Zoom in"
+        ],
+        "px": 10.0
+      },
+      {
+        "pair": [
+          "Zoom in",
+          "Zoom out"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Zoom out",
+          "Reset bearing to north"
+        ],
+        "px": 4.0
+      },
+      {
+        "pair": [
+          "Reset bearing to north",
+          "Enable terrain"
+        ],
+        "px": 10.0
+      }
+    ],
+    "iconInsets": {
+      "Find my location": {
+        "left": 13.25,
+        "right": 13.25,
+        "top": 13.25,
+        "bottom": 13.25
+      },
+      "Zoom in": {
+        "left": 16,
+        "right": 16,
+        "top": 16,
+        "bottom": 16
+      },
+      "Zoom out": {
+        "left": 16,
+        "right": 16,
+        "top": 20.5,
+        "bottom": 20.5
+      },
+      "Reset bearing to north": {
+        "left": 18,
+        "right": 18,
+        "top": 13.5,
+        "bottom": 12.5
+      },
+      "Enable terrain": {
+        "left": 11.625,
+        "right": 11.625,
+        "top": 15.5,
+        "bottom": 14.75
+      },
+      "Enter fullscreen": {
+        "left": 12.5,
+        "right": 12.5,
+        "top": 12.5,
+        "bottom": 12.5
+      }
+    },
+    "otherMapControlOverlapsByBounds": [],
+    "centerHitCount": 6,
+    "groupBackgrounds": [
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)",
+      "rgb(255, 255, 255)"
+    ]
+  },
+  "swatchContrast": {
+    "MapLibre blue #288fde on white": 3.46
+  }
+}

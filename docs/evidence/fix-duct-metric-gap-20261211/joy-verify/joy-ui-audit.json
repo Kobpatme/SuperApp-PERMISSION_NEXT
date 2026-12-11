@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-11T03:33:57.822Z",
+  "base": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental",
+      "url": "/duct-rental?offset=0",
+      "title": "เช่าท่อร้อยสาย | Permission Next",
+      "controls": 23,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental",
+      "url": "/duct-rental?offset=0",
+      "title": "เช่าท่อร้อยสาย | Permission Next",
+      "controls": 17,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "shot": "duct_rental-390x844.png"
+    }
+  ]
+}

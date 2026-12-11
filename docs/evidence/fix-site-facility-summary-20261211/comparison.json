@@ -1,0 +1,36 @@
+{
+  "environment": "http://127.0.0.1:3000; Chromium via Playwright; deviceScaleFactor=1",
+  "fixture": "The live local dataset does not render the conditional OPEX report. For the OPEX screenshots and measurements only, the sites GET response is intercepted with a synthetic empty result with yearly/monthly 0.00. No application database rows are changed by this fixture.",
+  "selector": ".workspace[data-ui-screen=site-facility] .ui-map-stack > details > summary",
+  "results": {
+    "1440x900": {
+      "horizontalOverflowBefore": 0,
+      "horizontalOverflowAfter": 0,
+      "summaries": [
+        {"text": "ค้นหาและกรองไซต์ย่อ / ขยาย", "beforeHeight": 46.390625, "afterHeight": 46.390625, "beforeSiblingOffsetTop": 59, "afterSiblingOffsetTop": 59, "afterSiblingGap": 0},
+        {"text": "ความคิดเห็นใหม่ 0", "beforeHeight": 22.390625, "afterHeight": 44.390625, "beforeSiblingOffsetTop": 1264, "afterSiblingOffsetTop": 1286, "afterSiblingGap": 14},
+        {"text": "รายงาน OPEX ตามกลุ่ม", "beforeHeight": 22.390625, "afterHeight": 44.390625, "beforeSiblingOffsetTop": 1284, "afterSiblingOffsetTop": 1328, "afterSiblingGap": 0}
+      ]
+    },
+    "390x844": {
+      "horizontalOverflowBefore": 0,
+      "horizontalOverflowAfter": 0,
+      "summaries": [
+        {"text": "ค้นหาและกรองไซต์ย่อ / ขยาย", "beforeHeight": 46.390625, "afterHeight": 46.390625, "beforeSiblingOffsetTop": 59, "afterSiblingOffsetTop": 59, "afterSiblingGap": 0},
+        {"text": "ความคิดเห็นใหม่ 0", "beforeHeight": 22.390625, "afterHeight": 44.390625, "beforeSiblingOffsetTop": 1498, "afterSiblingOffsetTop": 1520, "afterSiblingGap": 14},
+        {"text": "รายงาน OPEX ตามกลุ่ม", "beforeHeight": 22.390625, "afterHeight": 44.390625, "beforeSiblingOffsetTop": 1519, "afterSiblingOffsetTop": 1563, "afterSiblingGap": 0}
+      ]
+    }
+  },
+  "detailDialog": {
+    "fixture": "Synthetic GET-only sites list row with one property because local live site list has zero rows; database unchanged. Dialog is opened via the table button.",
+    "selector": ".workspace[data-ui-screen=site-facility] .ui-dialog form > details > summary",
+    "1440x900": {"heightBefore": 22.390625, "heightAfter": 44.390625, "closedSiblingOffsetTopBefore": 1396, "closedSiblingOffsetTopAfter": 1418, "openSiblingOffsetTopBefore": 1396, "openSiblingOffsetTopAfter": 1480, "openSiblingGapAfter": 14, "documentOverflowAfter": 0, "dialogOverflowAfter": 0},
+    "390x844": {"heightBefore": 22.390625, "heightAfter": 44.390625, "closedSiblingOffsetTopBefore": 1476, "closedSiblingOffsetTopAfter": 1498, "openSiblingOffsetTopBefore": 1476, "openSiblingOffsetTopAfter": 1581, "openSiblingGapAfter": 14, "documentOverflowAfter": 0, "dialogOverflowAfter": 0},
+    "evidence": "before-detail-fixture-*.png/.json and after-detail-fixture-*.png/.json"
+  },
+  "expandedAfter": "See after-opex-fixture-expanded-*.json for open details geometry; all first-sibling gaps are nonnegative, horizontal overflow is 0.",
+  "permissionOutAfter": "permission-out-after-1440x900.png and .json; 6 summaries measured at 46.390625 or 44 px, overflow 0.",
+  "gates": {"npm run check:css": "exit 0; 559 files; 0 violations", "npm run verify": "exit 0; 249 test files passed, 1 skipped; 7650 tests passed, 5 skipped; lint 2 pre-existing warnings"},
+  "scopeNote": "Repository-wide git diff --name-only contains pre-existing and concurrently modified QA evidence plus duct-rental CSS outside this task. This task changed only rollout.module.css and created this evidence folder; no unrelated files were reset."
+}

@@ -1,0 +1,3898 @@
+{
+  "1440x900-light": {
+    "theme": "light",
+    "viewport": [
+      1440,
+      900
+    ],
+    "map": {
+      "x": 301,
+      "y": 252.6875,
+      "width": 1087,
+      "height": 583,
+      "top": 252.6875,
+      "right": 1388,
+      "bottom": 835.6875,
+      "left": 301
+    },
+    "controls": [
+      {
+        "name": "Find my location",
+        "rect": {
+          "x": 311,
+          "y": 309.6875,
+          "width": 29,
+          "height": 29,
+          "top": 309.6875,
+          "right": 340,
+          "bottom": 338.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 309.6875,
+          "width": 29,
+          "height": 29,
+          "top": 309.6875,
+          "right": 340,
+          "bottom": 338.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 20 20\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7z\\\"/><circle cx=\\\"10\\\" cy=\\\"10\\\" r=\\\"2\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom in",
+        "rect": {
+          "x": 311,
+          "y": 348.6875,
+          "width": 29,
+          "height": 29,
+          "top": 348.6875,
+          "right": 340,
+          "bottom": 377.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 348.6875,
+          "width": 29,
+          "height": 29,
+          "top": 348.6875,
+          "right": 340,
+          "bottom": 377.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom out",
+        "rect": {
+          "x": 311,
+          "y": 377.6875,
+          "width": 29,
+          "height": 29,
+          "top": 377.6875,
+          "right": 340,
+          "bottom": 406.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 378.6875,
+          "width": 29,
+          "height": 28,
+          "top": 378.6875,
+          "right": 340,
+          "bottom": 406.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-9z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Reset bearing to north",
+        "rect": {
+          "x": 311,
+          "y": 406.6875,
+          "width": 29,
+          "height": 29,
+          "top": 406.6875,
+          "right": 340,
+          "bottom": 435.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 407.6875,
+          "width": 29,
+          "height": 28,
+          "top": 407.6875,
+          "right": 340,
+          "bottom": 435.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10.5 14l4-8 4 8h-8z\\\"/><path d=\\\"M10.5 16l4 8 4-8h-8z\\\" fill=\\\"%23ccc\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "hit": true
+      },
+      {
+        "name": "Enable terrain",
+        "rect": {
+          "x": 311,
+          "y": 445.6875,
+          "width": 29,
+          "height": 29,
+          "top": 445.6875,
+          "right": 340,
+          "bottom": 474.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 445.6875,
+          "width": 29,
+          "height": 29,
+          "top": 445.6875,
+          "right": 340,
+          "bottom": 474.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%23333' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E\")",
+        "backgroundSize": "auto",
+        "position": "50% 50%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Enter fullscreen",
+        "rect": {
+          "x": 1349,
+          "y": 262.6875,
+          "width": 29,
+          "height": 29,
+          "top": 262.6875,
+          "right": 1378,
+          "bottom": 291.6875,
+          "left": 1349
+        },
+        "icon": {
+          "x": 1349,
+          "y": 262.6875,
+          "width": 29,
+          "height": 29,
+          "top": 262.6875,
+          "right": 1378,
+          "bottom": 291.6875,
+          "left": 1349
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3h1zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16h1zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5H13zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1V7.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-right ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      }
+    ],
+    "other": [
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 703,
+          "y": 776.6875,
+          "width": 44,
+          "height": 44,
+          "top": 776.6875,
+          "right": 747,
+          "bottom": 820.6875,
+          "left": 703
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 828,
+          "y": 541.6875,
+          "width": 44,
+          "height": 44,
+          "top": 541.6875,
+          "right": 872,
+          "bottom": 585.6875,
+          "left": 828
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 813,
+          "y": 443.6875,
+          "width": 44,
+          "height": 44,
+          "top": 443.6875,
+          "right": 857,
+          "bottom": 487.6875,
+          "left": 813
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 826,
+          "y": 556.6875,
+          "width": 44,
+          "height": 44,
+          "top": 556.6875,
+          "right": 870,
+          "bottom": 600.6875,
+          "left": 826
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 849,
+          "y": 525.6875,
+          "width": 44,
+          "height": 44,
+          "top": 525.6875,
+          "right": 893,
+          "bottom": 569.6875,
+          "left": 849
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 797,
+          "y": 537.6875,
+          "width": 44,
+          "height": 44,
+          "top": 537.6875,
+          "right": 841,
+          "bottom": 581.6875,
+          "left": 797
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 814,
+          "y": 547.6875,
+          "width": 44,
+          "height": 44,
+          "top": 547.6875,
+          "right": 858,
+          "bottom": 591.6875,
+          "left": 814
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 794,
+          "y": 533.6875,
+          "width": 44,
+          "height": 44,
+          "top": 533.6875,
+          "right": 838,
+          "bottom": 577.6875,
+          "left": 794
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 793,
+          "y": 815.6875,
+          "width": 44,
+          "height": 44,
+          "top": 815.6875,
+          "right": 837,
+          "bottom": 859.6875,
+          "left": 793
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 815,
+          "y": 497.6875,
+          "width": 44,
+          "height": 44,
+          "top": 497.6875,
+          "right": 859,
+          "bottom": 541.6875,
+          "left": 815
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 819,
+          "y": 576.6875,
+          "width": 44,
+          "height": 44,
+          "top": 576.6875,
+          "right": 863,
+          "bottom": 620.6875,
+          "left": 819
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 732,
+          "y": 327.6875,
+          "width": 44,
+          "height": 44,
+          "top": 327.6875,
+          "right": 776,
+          "bottom": 371.6875,
+          "left": 732
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 767,
+          "y": 266.6875,
+          "width": 44,
+          "height": 44,
+          "top": 266.6875,
+          "right": 811,
+          "bottom": 310.6875,
+          "left": 767
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 822,
+          "y": 566.6875,
+          "width": 44,
+          "height": 44,
+          "top": 566.6875,
+          "right": 866,
+          "bottom": 610.6875,
+          "left": 822
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 887,
+          "y": 377.6875,
+          "width": 44,
+          "height": 44,
+          "top": 377.6875,
+          "right": 931,
+          "bottom": 421.6875,
+          "left": 887
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 888,
+          "y": 419.6875,
+          "width": 44,
+          "height": 44,
+          "top": 419.6875,
+          "right": 932,
+          "bottom": 463.6875,
+          "left": 888
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 775,
+          "y": 710.6875,
+          "width": 44,
+          "height": 44,
+          "top": 710.6875,
+          "right": 819,
+          "bottom": 754.6875,
+          "left": 775
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 737,
+          "y": 728.6875,
+          "width": 44,
+          "height": 44,
+          "top": 728.6875,
+          "right": 781,
+          "bottom": 772.6875,
+          "left": 737
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 784,
+          "y": 404.6875,
+          "width": 44,
+          "height": 44,
+          "top": 404.6875,
+          "right": 828,
+          "bottom": 448.6875,
+          "left": 784
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 729,
+          "y": 318.6875,
+          "width": 44,
+          "height": 44,
+          "top": 318.6875,
+          "right": 773,
+          "bottom": 362.6875,
+          "left": 729
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 775,
+          "y": 252.6875,
+          "width": 44,
+          "height": 44,
+          "top": 252.6875,
+          "right": 819,
+          "bottom": 296.6875,
+          "left": 775
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 842,
+          "y": 522.6875,
+          "width": 44,
+          "height": 44,
+          "top": 522.6875,
+          "right": 886,
+          "bottom": 566.6875,
+          "left": 842
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 791,
+          "y": 493.6875,
+          "width": 44,
+          "height": 44,
+          "top": 493.6875,
+          "right": 835,
+          "bottom": 537.6875,
+          "left": 791
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 766,
+          "y": 538.6875,
+          "width": 44,
+          "height": 44,
+          "top": 538.6875,
+          "right": 810,
+          "bottom": 582.6875,
+          "left": 766
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 850,
+          "y": 485.6875,
+          "width": 44,
+          "height": 44,
+          "top": 485.6875,
+          "right": 894,
+          "bottom": 529.6875,
+          "left": 850
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 803,
+          "y": 317.6875,
+          "width": 44,
+          "height": 44,
+          "top": 317.6875,
+          "right": 847,
+          "bottom": 361.6875,
+          "left": 803
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 899,
+          "y": 482.6875,
+          "width": 44,
+          "height": 44,
+          "top": 482.6875,
+          "right": 943,
+          "bottom": 526.6875,
+          "left": 899
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 770,
+          "y": 584.6875,
+          "width": 44,
+          "height": 44,
+          "top": 584.6875,
+          "right": 814,
+          "bottom": 628.6875,
+          "left": 770
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 777,
+          "y": 451.6875,
+          "width": 44,
+          "height": 44,
+          "top": 451.6875,
+          "right": 821,
+          "bottom": 495.6875,
+          "left": 777
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 885,
+          "y": 357.6875,
+          "width": 44,
+          "height": 44,
+          "top": 357.6875,
+          "right": 929,
+          "bottom": 401.6875,
+          "left": 885
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 824,
+          "y": 579.6875,
+          "width": 44,
+          "height": 44,
+          "top": 579.6875,
+          "right": 868,
+          "bottom": 623.6875,
+          "left": 824
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 730,
+          "y": 771.6875,
+          "width": 44,
+          "height": 44,
+          "top": 771.6875,
+          "right": 774,
+          "bottom": 815.6875,
+          "left": 730
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 917,
+          "y": 419.6875,
+          "width": 44,
+          "height": 44,
+          "top": 419.6875,
+          "right": 961,
+          "bottom": 463.6875,
+          "left": 917
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 778,
+          "y": 475.6875,
+          "width": 44,
+          "height": 44,
+          "top": 475.6875,
+          "right": 822,
+          "bottom": 519.6875,
+          "left": 778
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 950,
+          "y": 476.6875,
+          "width": 44,
+          "height": 44,
+          "top": 476.6875,
+          "right": 994,
+          "bottom": 520.6875,
+          "left": 950
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 770,
+          "y": 757.6875,
+          "width": 44,
+          "height": 44,
+          "top": 757.6875,
+          "right": 814,
+          "bottom": 801.6875,
+          "left": 770
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 972,
+          "y": 469.6875,
+          "width": 44,
+          "height": 44,
+          "top": 469.6875,
+          "right": 1016,
+          "bottom": 513.6875,
+          "left": 972
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 825,
+          "y": 835.6875,
+          "width": 44,
+          "height": 44,
+          "top": 835.6875,
+          "right": 869,
+          "bottom": 879.6875,
+          "left": 825
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 738,
+          "y": 671.6875,
+          "width": 44,
+          "height": 44,
+          "top": 671.6875,
+          "right": 782,
+          "bottom": 715.6875,
+          "left": 738
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 745,
+          "y": 728.6875,
+          "width": 44,
+          "height": 44,
+          "top": 728.6875,
+          "right": 789,
+          "bottom": 772.6875,
+          "left": 745
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 987,
+          "y": 477.6875,
+          "width": 44,
+          "height": 44,
+          "top": 477.6875,
+          "right": 1031,
+          "bottom": 521.6875,
+          "left": 987
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 717,
+          "y": 752.6875,
+          "width": 44,
+          "height": 44,
+          "top": 752.6875,
+          "right": 761,
+          "bottom": 796.6875,
+          "left": 717
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 751,
+          "y": 339.6875,
+          "width": 44,
+          "height": 44,
+          "top": 339.6875,
+          "right": 795,
+          "bottom": 383.6875,
+          "left": 751
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 774,
+          "y": 531.6875,
+          "width": 44,
+          "height": 44,
+          "top": 531.6875,
+          "right": 818,
+          "bottom": 575.6875,
+          "left": 774
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 860,
+          "y": 582.6875,
+          "width": 44,
+          "height": 44,
+          "top": 582.6875,
+          "right": 904,
+          "bottom": 626.6875,
+          "left": 860
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 896,
+          "y": 390.6875,
+          "width": 44,
+          "height": 44,
+          "top": 390.6875,
+          "right": 940,
+          "bottom": 434.6875,
+          "left": 896
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 908,
+          "y": 430.6875,
+          "width": 44,
+          "height": 44,
+          "top": 430.6875,
+          "right": 952,
+          "bottom": 474.6875,
+          "left": 908
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 805,
+          "y": 533.6875,
+          "width": 44,
+          "height": 44,
+          "top": 533.6875,
+          "right": 849,
+          "bottom": 577.6875,
+          "left": 805
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 754,
+          "y": 522.6875,
+          "width": 44,
+          "height": 44,
+          "top": 522.6875,
+          "right": 798,
+          "bottom": 566.6875,
+          "left": 754
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 777,
+          "y": 503.6875,
+          "width": 44,
+          "height": 44,
+          "top": 503.6875,
+          "right": 821,
+          "bottom": 547.6875,
+          "left": 777
+        }
+      },
+      {
+        "className": "maplibregl-ctrl maplibregl-ctrl-scale",
+        "rect": {
+          "x": 311,
+          "y": 803.6875,
+          "width": 76.28125,
+          "height": 22,
+          "top": 803.6875,
+          "right": 387.28125,
+          "bottom": 825.6875,
+          "left": 311
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 935.75,
+          "y": 806.6875,
+          "width": 50.03125,
+          "height": 14,
+          "top": 806.6875,
+          "right": 985.78125,
+          "bottom": 820.6875,
+          "left": 935.75
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 995.578125,
+          "y": 806.6875,
+          "width": 38.703125,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1034.28125,
+          "bottom": 820.6875,
+          "left": 995.578125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1040.953125,
+          "y": 806.6875,
+          "width": 46.6875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1087.640625,
+          "bottom": 820.6875,
+          "left": 1040.953125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1097.4375,
+          "y": 806.6875,
+          "width": 66.734375,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1164.171875,
+          "bottom": 820.6875,
+          "left": 1097.4375
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1179.6875,
+          "y": 806.6875,
+          "width": 39.796875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1219.484375,
+          "bottom": 820.6875,
+          "left": 1179.6875
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1226.15625,
+          "y": 806.6875,
+          "width": 84.71875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1310.875,
+          "bottom": 820.6875,
+          "left": 1226.15625
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1317.328125,
+          "y": 806.6875,
+          "width": 32.671875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1350,
+          "bottom": 820.6875,
+          "left": 1317.328125
+        }
+      },
+      {
+        "className": "ui-button ui-button-secondary building-longdo-fullscreen",
+        "rect": {
+          "x": 313,
+          "y": 761.6875,
+          "width": 84.328125,
+          "height": 42,
+          "top": 761.6875,
+          "right": 397.328125,
+          "bottom": 803.6875,
+          "left": 313
+        }
+      }
+    ]
+  },
+  "1440x900-dark": {
+    "theme": "dark",
+    "viewport": [
+      1440,
+      900
+    ],
+    "map": {
+      "x": 301,
+      "y": 252.6875,
+      "width": 1087,
+      "height": 583,
+      "top": 252.6875,
+      "right": 1388,
+      "bottom": 835.6875,
+      "left": 301
+    },
+    "controls": [
+      {
+        "name": "Find my location",
+        "rect": {
+          "x": 311,
+          "y": 309.6875,
+          "width": 29,
+          "height": 29,
+          "top": 309.6875,
+          "right": 340,
+          "bottom": 338.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 309.6875,
+          "width": 29,
+          "height": 29,
+          "top": 309.6875,
+          "right": 340,
+          "bottom": 338.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 20 20\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7z\\\"/><circle cx=\\\"10\\\" cy=\\\"10\\\" r=\\\"2\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom in",
+        "rect": {
+          "x": 311,
+          "y": 348.6875,
+          "width": 29,
+          "height": 29,
+          "top": 348.6875,
+          "right": 340,
+          "bottom": 377.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 348.6875,
+          "width": 29,
+          "height": 29,
+          "top": 348.6875,
+          "right": 340,
+          "bottom": 377.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom out",
+        "rect": {
+          "x": 311,
+          "y": 377.6875,
+          "width": 29,
+          "height": 29,
+          "top": 377.6875,
+          "right": 340,
+          "bottom": 406.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 378.6875,
+          "width": 29,
+          "height": 28,
+          "top": 378.6875,
+          "right": 340,
+          "bottom": 406.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-9z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Reset bearing to north",
+        "rect": {
+          "x": 311,
+          "y": 406.6875,
+          "width": 29,
+          "height": 29,
+          "top": 406.6875,
+          "right": 340,
+          "bottom": 435.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 407.6875,
+          "width": 29,
+          "height": 28,
+          "top": 407.6875,
+          "right": 340,
+          "bottom": 435.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10.5 14l4-8 4 8h-8z\\\"/><path d=\\\"M10.5 16l4 8 4-8h-8z\\\" fill=\\\"%23ccc\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "hit": true
+      },
+      {
+        "name": "Enable terrain",
+        "rect": {
+          "x": 311,
+          "y": 445.6875,
+          "width": 29,
+          "height": 29,
+          "top": 445.6875,
+          "right": 340,
+          "bottom": 474.6875,
+          "left": 311
+        },
+        "icon": {
+          "x": 311,
+          "y": 445.6875,
+          "width": 29,
+          "height": 29,
+          "top": 445.6875,
+          "right": 340,
+          "bottom": 474.6875,
+          "left": 311
+        },
+        "image": "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%23333' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E\")",
+        "backgroundSize": "auto",
+        "position": "50% 50%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Enter fullscreen",
+        "rect": {
+          "x": 1349,
+          "y": 262.6875,
+          "width": 29,
+          "height": 29,
+          "top": 262.6875,
+          "right": 1378,
+          "bottom": 291.6875,
+          "left": 1349
+        },
+        "icon": {
+          "x": 1349,
+          "y": 262.6875,
+          "width": 29,
+          "height": 29,
+          "top": 262.6875,
+          "right": 1378,
+          "bottom": 291.6875,
+          "left": 1349
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3h1zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16h1zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5H13zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1V7.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-right ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      }
+    ],
+    "other": [
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 703,
+          "y": 776.6875,
+          "width": 44,
+          "height": 44,
+          "top": 776.6875,
+          "right": 747,
+          "bottom": 820.6875,
+          "left": 703
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 828,
+          "y": 541.6875,
+          "width": 44,
+          "height": 44,
+          "top": 541.6875,
+          "right": 872,
+          "bottom": 585.6875,
+          "left": 828
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 813,
+          "y": 443.6875,
+          "width": 44,
+          "height": 44,
+          "top": 443.6875,
+          "right": 857,
+          "bottom": 487.6875,
+          "left": 813
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 826,
+          "y": 556.6875,
+          "width": 44,
+          "height": 44,
+          "top": 556.6875,
+          "right": 870,
+          "bottom": 600.6875,
+          "left": 826
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 849,
+          "y": 525.6875,
+          "width": 44,
+          "height": 44,
+          "top": 525.6875,
+          "right": 893,
+          "bottom": 569.6875,
+          "left": 849
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 797,
+          "y": 537.6875,
+          "width": 44,
+          "height": 44,
+          "top": 537.6875,
+          "right": 841,
+          "bottom": 581.6875,
+          "left": 797
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 814,
+          "y": 547.6875,
+          "width": 44,
+          "height": 44,
+          "top": 547.6875,
+          "right": 858,
+          "bottom": 591.6875,
+          "left": 814
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 794,
+          "y": 533.6875,
+          "width": 44,
+          "height": 44,
+          "top": 533.6875,
+          "right": 838,
+          "bottom": 577.6875,
+          "left": 794
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 793,
+          "y": 815.6875,
+          "width": 44,
+          "height": 44,
+          "top": 815.6875,
+          "right": 837,
+          "bottom": 859.6875,
+          "left": 793
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 815,
+          "y": 497.6875,
+          "width": 44,
+          "height": 44,
+          "top": 497.6875,
+          "right": 859,
+          "bottom": 541.6875,
+          "left": 815
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 819,
+          "y": 576.6875,
+          "width": 44,
+          "height": 44,
+          "top": 576.6875,
+          "right": 863,
+          "bottom": 620.6875,
+          "left": 819
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 732,
+          "y": 327.6875,
+          "width": 44,
+          "height": 44,
+          "top": 327.6875,
+          "right": 776,
+          "bottom": 371.6875,
+          "left": 732
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 767,
+          "y": 266.6875,
+          "width": 44,
+          "height": 44,
+          "top": 266.6875,
+          "right": 811,
+          "bottom": 310.6875,
+          "left": 767
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 822,
+          "y": 566.6875,
+          "width": 44,
+          "height": 44,
+          "top": 566.6875,
+          "right": 866,
+          "bottom": 610.6875,
+          "left": 822
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 887,
+          "y": 377.6875,
+          "width": 44,
+          "height": 44,
+          "top": 377.6875,
+          "right": 931,
+          "bottom": 421.6875,
+          "left": 887
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 888,
+          "y": 419.6875,
+          "width": 44,
+          "height": 44,
+          "top": 419.6875,
+          "right": 932,
+          "bottom": 463.6875,
+          "left": 888
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 775,
+          "y": 710.6875,
+          "width": 44,
+          "height": 44,
+          "top": 710.6875,
+          "right": 819,
+          "bottom": 754.6875,
+          "left": 775
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 737,
+          "y": 728.6875,
+          "width": 44,
+          "height": 44,
+          "top": 728.6875,
+          "right": 781,
+          "bottom": 772.6875,
+          "left": 737
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 784,
+          "y": 404.6875,
+          "width": 44,
+          "height": 44,
+          "top": 404.6875,
+          "right": 828,
+          "bottom": 448.6875,
+          "left": 784
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 729,
+          "y": 318.6875,
+          "width": 44,
+          "height": 44,
+          "top": 318.6875,
+          "right": 773,
+          "bottom": 362.6875,
+          "left": 729
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 775,
+          "y": 252.6875,
+          "width": 44,
+          "height": 44,
+          "top": 252.6875,
+          "right": 819,
+          "bottom": 296.6875,
+          "left": 775
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 842,
+          "y": 522.6875,
+          "width": 44,
+          "height": 44,
+          "top": 522.6875,
+          "right": 886,
+          "bottom": 566.6875,
+          "left": 842
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 791,
+          "y": 493.6875,
+          "width": 44,
+          "height": 44,
+          "top": 493.6875,
+          "right": 835,
+          "bottom": 537.6875,
+          "left": 791
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 766,
+          "y": 538.6875,
+          "width": 44,
+          "height": 44,
+          "top": 538.6875,
+          "right": 810,
+          "bottom": 582.6875,
+          "left": 766
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 850,
+          "y": 485.6875,
+          "width": 44,
+          "height": 44,
+          "top": 485.6875,
+          "right": 894,
+          "bottom": 529.6875,
+          "left": 850
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 803,
+          "y": 317.6875,
+          "width": 44,
+          "height": 44,
+          "top": 317.6875,
+          "right": 847,
+          "bottom": 361.6875,
+          "left": 803
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 899,
+          "y": 482.6875,
+          "width": 44,
+          "height": 44,
+          "top": 482.6875,
+          "right": 943,
+          "bottom": 526.6875,
+          "left": 899
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 770,
+          "y": 584.6875,
+          "width": 44,
+          "height": 44,
+          "top": 584.6875,
+          "right": 814,
+          "bottom": 628.6875,
+          "left": 770
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 777,
+          "y": 451.6875,
+          "width": 44,
+          "height": 44,
+          "top": 451.6875,
+          "right": 821,
+          "bottom": 495.6875,
+          "left": 777
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 885,
+          "y": 357.6875,
+          "width": 44,
+          "height": 44,
+          "top": 357.6875,
+          "right": 929,
+          "bottom": 401.6875,
+          "left": 885
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 824,
+          "y": 579.6875,
+          "width": 44,
+          "height": 44,
+          "top": 579.6875,
+          "right": 868,
+          "bottom": 623.6875,
+          "left": 824
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 730,
+          "y": 771.6875,
+          "width": 44,
+          "height": 44,
+          "top": 771.6875,
+          "right": 774,
+          "bottom": 815.6875,
+          "left": 730
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 917,
+          "y": 419.6875,
+          "width": 44,
+          "height": 44,
+          "top": 419.6875,
+          "right": 961,
+          "bottom": 463.6875,
+          "left": 917
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 778,
+          "y": 475.6875,
+          "width": 44,
+          "height": 44,
+          "top": 475.6875,
+          "right": 822,
+          "bottom": 519.6875,
+          "left": 778
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 950,
+          "y": 476.6875,
+          "width": 44,
+          "height": 44,
+          "top": 476.6875,
+          "right": 994,
+          "bottom": 520.6875,
+          "left": 950
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 770,
+          "y": 757.6875,
+          "width": 44,
+          "height": 44,
+          "top": 757.6875,
+          "right": 814,
+          "bottom": 801.6875,
+          "left": 770
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 972,
+          "y": 469.6875,
+          "width": 44,
+          "height": 44,
+          "top": 469.6875,
+          "right": 1016,
+          "bottom": 513.6875,
+          "left": 972
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 825,
+          "y": 835.6875,
+          "width": 44,
+          "height": 44,
+          "top": 835.6875,
+          "right": 869,
+          "bottom": 879.6875,
+          "left": 825
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 738,
+          "y": 671.6875,
+          "width": 44,
+          "height": 44,
+          "top": 671.6875,
+          "right": 782,
+          "bottom": 715.6875,
+          "left": 738
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 745,
+          "y": 728.6875,
+          "width": 44,
+          "height": 44,
+          "top": 728.6875,
+          "right": 789,
+          "bottom": 772.6875,
+          "left": 745
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 987,
+          "y": 477.6875,
+          "width": 44,
+          "height": 44,
+          "top": 477.6875,
+          "right": 1031,
+          "bottom": 521.6875,
+          "left": 987
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 717,
+          "y": 752.6875,
+          "width": 44,
+          "height": 44,
+          "top": 752.6875,
+          "right": 761,
+          "bottom": 796.6875,
+          "left": 717
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 751,
+          "y": 339.6875,
+          "width": 44,
+          "height": 44,
+          "top": 339.6875,
+          "right": 795,
+          "bottom": 383.6875,
+          "left": 751
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 774,
+          "y": 531.6875,
+          "width": 44,
+          "height": 44,
+          "top": 531.6875,
+          "right": 818,
+          "bottom": 575.6875,
+          "left": 774
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 860,
+          "y": 582.6875,
+          "width": 44,
+          "height": 44,
+          "top": 582.6875,
+          "right": 904,
+          "bottom": 626.6875,
+          "left": 860
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 896,
+          "y": 390.6875,
+          "width": 44,
+          "height": 44,
+          "top": 390.6875,
+          "right": 940,
+          "bottom": 434.6875,
+          "left": 896
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 908,
+          "y": 430.6875,
+          "width": 44,
+          "height": 44,
+          "top": 430.6875,
+          "right": 952,
+          "bottom": 474.6875,
+          "left": 908
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 805,
+          "y": 533.6875,
+          "width": 44,
+          "height": 44,
+          "top": 533.6875,
+          "right": 849,
+          "bottom": 577.6875,
+          "left": 805
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 754,
+          "y": 522.6875,
+          "width": 44,
+          "height": 44,
+          "top": 522.6875,
+          "right": 798,
+          "bottom": 566.6875,
+          "left": 754
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 777,
+          "y": 503.6875,
+          "width": 44,
+          "height": 44,
+          "top": 503.6875,
+          "right": 821,
+          "bottom": 547.6875,
+          "left": 777
+        }
+      },
+      {
+        "className": "maplibregl-ctrl maplibregl-ctrl-scale",
+        "rect": {
+          "x": 311,
+          "y": 803.6875,
+          "width": 76.28125,
+          "height": 22,
+          "top": 803.6875,
+          "right": 387.28125,
+          "bottom": 825.6875,
+          "left": 311
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 935.75,
+          "y": 806.6875,
+          "width": 50.03125,
+          "height": 14,
+          "top": 806.6875,
+          "right": 985.78125,
+          "bottom": 820.6875,
+          "left": 935.75
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 995.578125,
+          "y": 806.6875,
+          "width": 38.703125,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1034.28125,
+          "bottom": 820.6875,
+          "left": 995.578125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1040.953125,
+          "y": 806.6875,
+          "width": 46.6875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1087.640625,
+          "bottom": 820.6875,
+          "left": 1040.953125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1097.4375,
+          "y": 806.6875,
+          "width": 66.734375,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1164.171875,
+          "bottom": 820.6875,
+          "left": 1097.4375
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1179.6875,
+          "y": 806.6875,
+          "width": 39.796875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1219.484375,
+          "bottom": 820.6875,
+          "left": 1179.6875
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1226.15625,
+          "y": 806.6875,
+          "width": 84.71875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1310.875,
+          "bottom": 820.6875,
+          "left": 1226.15625
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 1317.328125,
+          "y": 806.6875,
+          "width": 32.671875,
+          "height": 14,
+          "top": 806.6875,
+          "right": 1350,
+          "bottom": 820.6875,
+          "left": 1317.328125
+        }
+      },
+      {
+        "className": "ui-button ui-button-secondary building-longdo-fullscreen",
+        "rect": {
+          "x": 313,
+          "y": 761.6875,
+          "width": 84.328125,
+          "height": 42,
+          "top": 761.6875,
+          "right": 397.328125,
+          "bottom": 803.6875,
+          "left": 313
+        }
+      }
+    ]
+  },
+  "390x844-light": {
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "map": {
+      "x": 21,
+      "y": 294.953125,
+      "width": 348,
+      "height": 504.390625,
+      "top": 294.953125,
+      "right": 369,
+      "bottom": 799.34375,
+      "left": 21
+    },
+    "controls": [
+      {
+        "name": "Find my location",
+        "rect": {
+          "x": 31,
+          "y": 351.953125,
+          "width": 29,
+          "height": 44,
+          "top": 351.953125,
+          "right": 60,
+          "bottom": 395.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 351.953125,
+          "width": 29,
+          "height": 44,
+          "top": 351.953125,
+          "right": 60,
+          "bottom": 395.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 20 20\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7z\\\"/><circle cx=\\\"10\\\" cy=\\\"10\\\" r=\\\"2\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom in",
+        "rect": {
+          "x": 31,
+          "y": 405.953125,
+          "width": 29,
+          "height": 44,
+          "top": 405.953125,
+          "right": 60,
+          "bottom": 449.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 405.953125,
+          "width": 29,
+          "height": 44,
+          "top": 405.953125,
+          "right": 60,
+          "bottom": 449.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom out",
+        "rect": {
+          "x": 31,
+          "y": 449.953125,
+          "width": 29,
+          "height": 44,
+          "top": 449.953125,
+          "right": 60,
+          "bottom": 493.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 450.953125,
+          "width": 29,
+          "height": 43,
+          "top": 450.953125,
+          "right": 60,
+          "bottom": 493.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-9z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Reset bearing to north",
+        "rect": {
+          "x": 31,
+          "y": 493.953125,
+          "width": 29,
+          "height": 44,
+          "top": 493.953125,
+          "right": 60,
+          "bottom": 537.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 494.953125,
+          "width": 29,
+          "height": 43,
+          "top": 494.953125,
+          "right": 60,
+          "bottom": 537.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10.5 14l4-8 4 8h-8z\\\"/><path d=\\\"M10.5 16l4 8 4-8h-8z\\\" fill=\\\"%23ccc\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "hit": true
+      },
+      {
+        "name": "Enable terrain",
+        "rect": {
+          "x": 31,
+          "y": 547.953125,
+          "width": 29,
+          "height": 44,
+          "top": 547.953125,
+          "right": 60,
+          "bottom": 591.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 547.953125,
+          "width": 29,
+          "height": 44,
+          "top": 547.953125,
+          "right": 60,
+          "bottom": 591.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%23333' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E\")",
+        "backgroundSize": "auto",
+        "position": "50% 50%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Enter fullscreen",
+        "rect": {
+          "x": 330,
+          "y": 304.953125,
+          "width": 29,
+          "height": 44,
+          "top": 304.953125,
+          "right": 359,
+          "bottom": 348.953125,
+          "left": 330
+        },
+        "icon": {
+          "x": 330,
+          "y": 304.953125,
+          "width": 29,
+          "height": 44,
+          "top": 304.953125,
+          "right": 359,
+          "bottom": 348.953125,
+          "left": 330
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3h1zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16h1zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5H13zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1V7.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-right ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      }
+    ],
+    "other": [
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 423,
+          "y": 818.953125,
+          "width": 44,
+          "height": 44,
+          "top": 818.953125,
+          "right": 467,
+          "bottom": 862.953125,
+          "left": 423
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 548,
+          "y": 583.953125,
+          "width": 44,
+          "height": 44,
+          "top": 583.953125,
+          "right": 592,
+          "bottom": 627.953125,
+          "left": 548
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 533,
+          "y": 485.953125,
+          "width": 44,
+          "height": 44,
+          "top": 485.953125,
+          "right": 577,
+          "bottom": 529.953125,
+          "left": 533
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 546,
+          "y": 598.953125,
+          "width": 44,
+          "height": 44,
+          "top": 598.953125,
+          "right": 590,
+          "bottom": 642.953125,
+          "left": 546
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 569,
+          "y": 567.953125,
+          "width": 44,
+          "height": 44,
+          "top": 567.953125,
+          "right": 613,
+          "bottom": 611.953125,
+          "left": 569
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 517,
+          "y": 579.953125,
+          "width": 44,
+          "height": 44,
+          "top": 579.953125,
+          "right": 561,
+          "bottom": 623.953125,
+          "left": 517
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 534,
+          "y": 589.953125,
+          "width": 44,
+          "height": 44,
+          "top": 589.953125,
+          "right": 578,
+          "bottom": 633.953125,
+          "left": 534
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 514,
+          "y": 575.953125,
+          "width": 44,
+          "height": 44,
+          "top": 575.953125,
+          "right": 558,
+          "bottom": 619.953125,
+          "left": 514
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 513,
+          "y": 857.953125,
+          "width": 44,
+          "height": 44,
+          "top": 857.953125,
+          "right": 557,
+          "bottom": 901.953125,
+          "left": 513
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 535,
+          "y": 539.953125,
+          "width": 44,
+          "height": 44,
+          "top": 539.953125,
+          "right": 579,
+          "bottom": 583.953125,
+          "left": 535
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 539,
+          "y": 618.953125,
+          "width": 44,
+          "height": 44,
+          "top": 618.953125,
+          "right": 583,
+          "bottom": 662.953125,
+          "left": 539
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 452,
+          "y": 369.953125,
+          "width": 44,
+          "height": 44,
+          "top": 369.953125,
+          "right": 496,
+          "bottom": 413.953125,
+          "left": 452
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 487,
+          "y": 308.953125,
+          "width": 44,
+          "height": 44,
+          "top": 308.953125,
+          "right": 531,
+          "bottom": 352.953125,
+          "left": 487
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 542,
+          "y": 608.953125,
+          "width": 44,
+          "height": 44,
+          "top": 608.953125,
+          "right": 586,
+          "bottom": 652.953125,
+          "left": 542
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 607,
+          "y": 419.953125,
+          "width": 44,
+          "height": 44,
+          "top": 419.953125,
+          "right": 651,
+          "bottom": 463.953125,
+          "left": 607
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 608,
+          "y": 461.953125,
+          "width": 44,
+          "height": 44,
+          "top": 461.953125,
+          "right": 652,
+          "bottom": 505.953125,
+          "left": 608
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 495,
+          "y": 752.953125,
+          "width": 44,
+          "height": 44,
+          "top": 752.953125,
+          "right": 539,
+          "bottom": 796.953125,
+          "left": 495
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 457,
+          "y": 770.953125,
+          "width": 44,
+          "height": 44,
+          "top": 770.953125,
+          "right": 501,
+          "bottom": 814.953125,
+          "left": 457
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 504,
+          "y": 446.953125,
+          "width": 44,
+          "height": 44,
+          "top": 446.953125,
+          "right": 548,
+          "bottom": 490.953125,
+          "left": 504
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 449,
+          "y": 360.953125,
+          "width": 44,
+          "height": 44,
+          "top": 360.953125,
+          "right": 493,
+          "bottom": 404.953125,
+          "left": 449
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 495,
+          "y": 294.953125,
+          "width": 44,
+          "height": 44,
+          "top": 294.953125,
+          "right": 539,
+          "bottom": 338.953125,
+          "left": 495
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 562,
+          "y": 564.953125,
+          "width": 44,
+          "height": 44,
+          "top": 564.953125,
+          "right": 606,
+          "bottom": 608.953125,
+          "left": 562
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 511,
+          "y": 535.953125,
+          "width": 44,
+          "height": 44,
+          "top": 535.953125,
+          "right": 555,
+          "bottom": 579.953125,
+          "left": 511
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 486,
+          "y": 580.953125,
+          "width": 44,
+          "height": 44,
+          "top": 580.953125,
+          "right": 530,
+          "bottom": 624.953125,
+          "left": 486
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 570,
+          "y": 527.953125,
+          "width": 44,
+          "height": 44,
+          "top": 527.953125,
+          "right": 614,
+          "bottom": 571.953125,
+          "left": 570
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 523,
+          "y": 359.953125,
+          "width": 44,
+          "height": 44,
+          "top": 359.953125,
+          "right": 567,
+          "bottom": 403.953125,
+          "left": 523
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 619,
+          "y": 524.953125,
+          "width": 44,
+          "height": 44,
+          "top": 524.953125,
+          "right": 663,
+          "bottom": 568.953125,
+          "left": 619
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 490,
+          "y": 626.953125,
+          "width": 44,
+          "height": 44,
+          "top": 626.953125,
+          "right": 534,
+          "bottom": 670.953125,
+          "left": 490
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 497,
+          "y": 493.953125,
+          "width": 44,
+          "height": 44,
+          "top": 493.953125,
+          "right": 541,
+          "bottom": 537.953125,
+          "left": 497
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 605,
+          "y": 399.953125,
+          "width": 44,
+          "height": 44,
+          "top": 399.953125,
+          "right": 649,
+          "bottom": 443.953125,
+          "left": 605
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 544,
+          "y": 621.953125,
+          "width": 44,
+          "height": 44,
+          "top": 621.953125,
+          "right": 588,
+          "bottom": 665.953125,
+          "left": 544
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 450,
+          "y": 813.953125,
+          "width": 44,
+          "height": 44,
+          "top": 813.953125,
+          "right": 494,
+          "bottom": 857.953125,
+          "left": 450
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 637,
+          "y": 461.953125,
+          "width": 44,
+          "height": 44,
+          "top": 461.953125,
+          "right": 681,
+          "bottom": 505.953125,
+          "left": 637
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 498,
+          "y": 517.953125,
+          "width": 44,
+          "height": 44,
+          "top": 517.953125,
+          "right": 542,
+          "bottom": 561.953125,
+          "left": 498
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 670,
+          "y": 518.953125,
+          "width": 44,
+          "height": 44,
+          "top": 518.953125,
+          "right": 714,
+          "bottom": 562.953125,
+          "left": 670
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 490,
+          "y": 799.953125,
+          "width": 44,
+          "height": 44,
+          "top": 799.953125,
+          "right": 534,
+          "bottom": 843.953125,
+          "left": 490
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 692,
+          "y": 511.953125,
+          "width": 44,
+          "height": 44,
+          "top": 511.953125,
+          "right": 736,
+          "bottom": 555.953125,
+          "left": 692
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 545,
+          "y": 877.953125,
+          "width": 44,
+          "height": 44,
+          "top": 877.953125,
+          "right": 589,
+          "bottom": 921.953125,
+          "left": 545
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 458,
+          "y": 713.953125,
+          "width": 44,
+          "height": 44,
+          "top": 713.953125,
+          "right": 502,
+          "bottom": 757.953125,
+          "left": 458
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 465,
+          "y": 770.953125,
+          "width": 44,
+          "height": 44,
+          "top": 770.953125,
+          "right": 509,
+          "bottom": 814.953125,
+          "left": 465
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 707,
+          "y": 519.953125,
+          "width": 44,
+          "height": 44,
+          "top": 519.953125,
+          "right": 751,
+          "bottom": 563.953125,
+          "left": 707
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 437,
+          "y": 794.953125,
+          "width": 44,
+          "height": 44,
+          "top": 794.953125,
+          "right": 481,
+          "bottom": 838.953125,
+          "left": 437
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 471,
+          "y": 381.953125,
+          "width": 44,
+          "height": 44,
+          "top": 381.953125,
+          "right": 515,
+          "bottom": 425.953125,
+          "left": 471
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 494,
+          "y": 573.953125,
+          "width": 44,
+          "height": 44,
+          "top": 573.953125,
+          "right": 538,
+          "bottom": 617.953125,
+          "left": 494
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 580,
+          "y": 624.953125,
+          "width": 44,
+          "height": 44,
+          "top": 624.953125,
+          "right": 624,
+          "bottom": 668.953125,
+          "left": 580
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 616,
+          "y": 432.953125,
+          "width": 44,
+          "height": 44,
+          "top": 432.953125,
+          "right": 660,
+          "bottom": 476.953125,
+          "left": 616
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 628,
+          "y": 472.953125,
+          "width": 44,
+          "height": 44,
+          "top": 472.953125,
+          "right": 672,
+          "bottom": 516.953125,
+          "left": 628
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 525,
+          "y": 575.953125,
+          "width": 44,
+          "height": 44,
+          "top": 575.953125,
+          "right": 569,
+          "bottom": 619.953125,
+          "left": 525
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 474,
+          "y": 564.953125,
+          "width": 44,
+          "height": 44,
+          "top": 564.953125,
+          "right": 518,
+          "bottom": 608.953125,
+          "left": 474
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 497,
+          "y": 545.953125,
+          "width": 44,
+          "height": 44,
+          "top": 545.953125,
+          "right": 541,
+          "bottom": 589.953125,
+          "left": 497
+        }
+      },
+      {
+        "className": "maplibregl-ctrl maplibregl-ctrl-scale",
+        "rect": {
+          "x": 31,
+          "y": 767.34375,
+          "width": 76.28125,
+          "height": 22,
+          "top": 767.34375,
+          "right": 107.28125,
+          "bottom": 789.34375,
+          "left": 31
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 39,
+          "y": 750.34375,
+          "width": 50.03125,
+          "height": 14,
+          "top": 750.34375,
+          "right": 89.03125,
+          "bottom": 764.34375,
+          "left": 39
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 98.828125,
+          "y": 750.34375,
+          "width": 38.703125,
+          "height": 14,
+          "top": 750.34375,
+          "right": 137.53125,
+          "bottom": 764.34375,
+          "left": 98.828125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 144.203125,
+          "y": 750.34375,
+          "width": 46.6875,
+          "height": 14,
+          "top": 750.34375,
+          "right": 190.890625,
+          "bottom": 764.34375,
+          "left": 144.203125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 200.6875,
+          "y": 750.34375,
+          "width": 66.734375,
+          "height": 14,
+          "top": 750.34375,
+          "right": 267.421875,
+          "bottom": 764.34375,
+          "left": 200.6875
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 282.9375,
+          "y": 750.34375,
+          "width": 39.796875,
+          "height": 14,
+          "top": 750.34375,
+          "right": 322.734375,
+          "bottom": 764.34375,
+          "left": 282.9375
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 39,
+          "y": 770.34375,
+          "width": 84.71875,
+          "height": 14,
+          "top": 770.34375,
+          "right": 123.71875,
+          "bottom": 784.34375,
+          "left": 39
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 130.171875,
+          "y": 770.34375,
+          "width": 32.671875,
+          "height": 14,
+          "top": 770.34375,
+          "right": 162.84375,
+          "bottom": 784.34375,
+          "left": 130.171875
+        }
+      },
+      {
+        "className": "ui-button ui-button-secondary building-longdo-fullscreen",
+        "rect": {
+          "x": 33,
+          "y": 725.34375,
+          "width": 84.328125,
+          "height": 42,
+          "top": 725.34375,
+          "right": 117.328125,
+          "bottom": 767.34375,
+          "left": 33
+        }
+      }
+    ]
+  },
+  "390x844-dark": {
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "map": {
+      "x": 21,
+      "y": 294.953125,
+      "width": 348,
+      "height": 504.390625,
+      "top": 294.953125,
+      "right": 369,
+      "bottom": 799.34375,
+      "left": 21
+    },
+    "controls": [
+      {
+        "name": "Find my location",
+        "rect": {
+          "x": 31,
+          "y": 351.953125,
+          "width": 29,
+          "height": 44,
+          "top": 351.953125,
+          "right": 60,
+          "bottom": 395.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 351.953125,
+          "width": 29,
+          "height": 44,
+          "top": 351.953125,
+          "right": 60,
+          "bottom": 395.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 20 20\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 4C9 4 9 5 9 5v.1A5 5 0 0 0 5.1 9H5s-1 0-1 1 1 1 1 1h.1A5 5 0 0 0 9 14.9v.1s0 1 1 1 1-1 1-1v-.1a5 5 0 0 0 3.9-3.9h.1s1 0 1-1-1-1-1-1h-.1A5 5 0 0 0 11 5.1V5s0-1-1-1zm0 2.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 1 1 0-7z\\\"/><circle cx=\\\"10\\\" cy=\\\"10\\\" r=\\\"2\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom in",
+        "rect": {
+          "x": 31,
+          "y": 405.953125,
+          "width": 29,
+          "height": 44,
+          "top": 405.953125,
+          "right": 60,
+          "bottom": 449.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 405.953125,
+          "width": 29,
+          "height": 44,
+          "top": 405.953125,
+          "right": 60,
+          "bottom": 449.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Zoom out",
+        "rect": {
+          "x": 31,
+          "y": 449.953125,
+          "width": 29,
+          "height": 44,
+          "top": 449.953125,
+          "right": 60,
+          "bottom": 493.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 450.953125,
+          "width": 29,
+          "height": 43,
+          "top": 450.953125,
+          "right": 60,
+          "bottom": 493.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-9z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Reset bearing to north",
+        "rect": {
+          "x": 31,
+          "y": 493.953125,
+          "width": 29,
+          "height": 44,
+          "top": 493.953125,
+          "right": 60,
+          "bottom": 537.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 494.953125,
+          "width": 29,
+          "height": 43,
+          "top": 494.953125,
+          "right": 60,
+          "bottom": 537.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M10.5 14l4-8 4 8h-8z\\\"/><path d=\\\"M10.5 16l4 8 4-8h-8z\\\" fill=\\\"%23ccc\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "hit": true
+      },
+      {
+        "name": "Enable terrain",
+        "rect": {
+          "x": 31,
+          "y": 547.953125,
+          "width": 29,
+          "height": 44,
+          "top": 547.953125,
+          "right": 60,
+          "bottom": 591.953125,
+          "left": 31
+        },
+        "icon": {
+          "x": 31,
+          "y": 547.953125,
+          "width": 29,
+          "height": 44,
+          "top": 547.953125,
+          "right": 60,
+          "bottom": 591.953125,
+          "left": 31
+        },
+        "image": "url(\"data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='%23333' viewBox='0 0 22 22'%3E%3Cpath d='m1.754 13.406 4.453-4.851 3.09 3.09 3.281 3.277.969-.969-3.309-3.312 3.844-4.121 6.148 6.886h1.082v-.855l-7.207-8.07-4.84 5.187L6.169 6.57l-5.48 5.965v.871ZM.688 16.844h20.625v1.375H.688Zm0 0'/%3E%3C/svg%3E\")",
+        "backgroundSize": "auto",
+        "position": "50% 50%",
+        "group": "maplibregl-ctrl-top-left ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      },
+      {
+        "name": "Enter fullscreen",
+        "rect": {
+          "x": 330,
+          "y": 304.953125,
+          "width": 29,
+          "height": 44,
+          "top": 304.953125,
+          "right": 359,
+          "bottom": 348.953125,
+          "left": 330
+        },
+        "icon": {
+          "x": 330,
+          "y": 304.953125,
+          "width": 29,
+          "height": 44,
+          "top": 304.953125,
+          "right": 359,
+          "bottom": 348.953125,
+          "left": 330
+        },
+        "image": "url(\"data:image/svg+xml,<svg width=\\\"29\\\" height=\\\"29\\\" viewBox=\\\"0 0 29 29\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"%23288fde\\\"><path d=\\\"M24 16v5.5c0 1.75-.75 2.5-2.5 2.5H16v-1l3-1.5-4-5.5 1-1 5.5 4 1.5-3h1zM6 16l1.5 3 5.5-4 1 1-4 5.5 3 1.5v1H7.5C5.75 24 5 23.25 5 21.5V16h1zm7-11v1l-3 1.5 4 5.5-1 1-5.5-4L6 13H5V7.5C5 5.75 5.75 5 7.5 5H13zm11 2.5c0-1.75-.75-2.5-2.5-2.5H16v1l3 1.5-4 5.5 1 1 5.5-4 1.5 3h1V7.5z\\\"/></svg>\")",
+        "backgroundSize": "auto",
+        "position": "0% 0%",
+        "group": "maplibregl-ctrl-top-right ",
+        "groupBackground": "rgb(255, 255, 255)",
+        "buttonBackground": "rgba(0, 0, 0, 0)",
+        "transform": "none",
+        "hit": true
+      }
+    ],
+    "other": [
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 54,
+          "y": 778.953125,
+          "width": 44,
+          "height": 44,
+          "top": 778.953125,
+          "right": 98,
+          "bottom": 822.953125,
+          "left": 54
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 178,
+          "y": 543.953125,
+          "width": 44,
+          "height": 44,
+          "top": 543.953125,
+          "right": 222,
+          "bottom": 587.953125,
+          "left": 178
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 163,
+          "y": 446.953125,
+          "width": 44,
+          "height": 44,
+          "top": 446.953125,
+          "right": 207,
+          "bottom": 490.953125,
+          "left": 163
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 177,
+          "y": 558.953125,
+          "width": 44,
+          "height": 44,
+          "top": 558.953125,
+          "right": 221,
+          "bottom": 602.953125,
+          "left": 177
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 200,
+          "y": 527.953125,
+          "width": 44,
+          "height": 44,
+          "top": 527.953125,
+          "right": 244,
+          "bottom": 571.953125,
+          "left": 200
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 147,
+          "y": 540.953125,
+          "width": 44,
+          "height": 44,
+          "top": 540.953125,
+          "right": 191,
+          "bottom": 584.953125,
+          "left": 147
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 165,
+          "y": 549.953125,
+          "width": 44,
+          "height": 44,
+          "top": 549.953125,
+          "right": 209,
+          "bottom": 593.953125,
+          "left": 165
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 145,
+          "y": 535.953125,
+          "width": 44,
+          "height": 44,
+          "top": 535.953125,
+          "right": 189,
+          "bottom": 579.953125,
+          "left": 145
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 143,
+          "y": 818.953125,
+          "width": 44,
+          "height": 44,
+          "top": 818.953125,
+          "right": 187,
+          "bottom": 862.953125,
+          "left": 143
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 166,
+          "y": 499.953125,
+          "width": 44,
+          "height": 44,
+          "top": 499.953125,
+          "right": 210,
+          "bottom": 543.953125,
+          "left": 166
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 170,
+          "y": 579.953125,
+          "width": 44,
+          "height": 44,
+          "top": 579.953125,
+          "right": 214,
+          "bottom": 623.953125,
+          "left": 170
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 83,
+          "y": 330.953125,
+          "width": 44,
+          "height": 44,
+          "top": 330.953125,
+          "right": 127,
+          "bottom": 374.953125,
+          "left": 83
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 117,
+          "y": 269.953125,
+          "width": 44,
+          "height": 44,
+          "top": 269.953125,
+          "right": 161,
+          "bottom": 313.953125,
+          "left": 117
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 172,
+          "y": 569.953125,
+          "width": 44,
+          "height": 44,
+          "top": 569.953125,
+          "right": 216,
+          "bottom": 613.953125,
+          "left": 172
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 238,
+          "y": 379.953125,
+          "width": 44,
+          "height": 44,
+          "top": 379.953125,
+          "right": 282,
+          "bottom": 423.953125,
+          "left": 238
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 239,
+          "y": 421.953125,
+          "width": 44,
+          "height": 44,
+          "top": 421.953125,
+          "right": 283,
+          "bottom": 465.953125,
+          "left": 239
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 125,
+          "y": 713.953125,
+          "width": 44,
+          "height": 44,
+          "top": 713.953125,
+          "right": 169,
+          "bottom": 757.953125,
+          "left": 125
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 87,
+          "y": 730.953125,
+          "width": 44,
+          "height": 44,
+          "top": 730.953125,
+          "right": 131,
+          "bottom": 774.953125,
+          "left": 87
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 134,
+          "y": 407.953125,
+          "width": 44,
+          "height": 44,
+          "top": 407.953125,
+          "right": 178,
+          "bottom": 451.953125,
+          "left": 134
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 80,
+          "y": 320.953125,
+          "width": 44,
+          "height": 44,
+          "top": 320.953125,
+          "right": 124,
+          "bottom": 364.953125,
+          "left": 80
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 126,
+          "y": 255.953125,
+          "width": 44,
+          "height": 44,
+          "top": 255.953125,
+          "right": 170,
+          "bottom": 299.953125,
+          "left": 126
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 193,
+          "y": 525.953125,
+          "width": 44,
+          "height": 44,
+          "top": 525.953125,
+          "right": 237,
+          "bottom": 569.953125,
+          "left": 193
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 141,
+          "y": 496.953125,
+          "width": 44,
+          "height": 44,
+          "top": 496.953125,
+          "right": 185,
+          "bottom": 540.953125,
+          "left": 141
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 116,
+          "y": 541.953125,
+          "width": 44,
+          "height": 44,
+          "top": 541.953125,
+          "right": 160,
+          "bottom": 585.953125,
+          "left": 116
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 201,
+          "y": 487.953125,
+          "width": 44,
+          "height": 44,
+          "top": 487.953125,
+          "right": 245,
+          "bottom": 531.953125,
+          "left": 201
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 154,
+          "y": 320.953125,
+          "width": 44,
+          "height": 44,
+          "top": 320.953125,
+          "right": 198,
+          "bottom": 364.953125,
+          "left": 154
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 250,
+          "y": 484.953125,
+          "width": 44,
+          "height": 44,
+          "top": 484.953125,
+          "right": 294,
+          "bottom": 528.953125,
+          "left": 250
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 121,
+          "y": 587.953125,
+          "width": 44,
+          "height": 44,
+          "top": 587.953125,
+          "right": 165,
+          "bottom": 631.953125,
+          "left": 121
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 128,
+          "y": 453.953125,
+          "width": 44,
+          "height": 44,
+          "top": 453.953125,
+          "right": 172,
+          "bottom": 497.953125,
+          "left": 128
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 236,
+          "y": 359.953125,
+          "width": 44,
+          "height": 44,
+          "top": 359.953125,
+          "right": 280,
+          "bottom": 403.953125,
+          "left": 236
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 175,
+          "y": 581.953125,
+          "width": 44,
+          "height": 44,
+          "top": 581.953125,
+          "right": 219,
+          "bottom": 625.953125,
+          "left": 175
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 81,
+          "y": 773.953125,
+          "width": 44,
+          "height": 44,
+          "top": 773.953125,
+          "right": 125,
+          "bottom": 817.953125,
+          "left": 81
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 267,
+          "y": 421.953125,
+          "width": 44,
+          "height": 44,
+          "top": 421.953125,
+          "right": 311,
+          "bottom": 465.953125,
+          "left": 267
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 128,
+          "y": 477.953125,
+          "width": 44,
+          "height": 44,
+          "top": 477.953125,
+          "right": 172,
+          "bottom": 521.953125,
+          "left": 128
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 301,
+          "y": 478.953125,
+          "width": 44,
+          "height": 44,
+          "top": 478.953125,
+          "right": 345,
+          "bottom": 522.953125,
+          "left": 301
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 121,
+          "y": 759.953125,
+          "width": 44,
+          "height": 44,
+          "top": 759.953125,
+          "right": 165,
+          "bottom": 803.953125,
+          "left": 121
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 322,
+          "y": 471.953125,
+          "width": 44,
+          "height": 44,
+          "top": 471.953125,
+          "right": 366,
+          "bottom": 515.953125,
+          "left": 322
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 176,
+          "y": 838.953125,
+          "width": 44,
+          "height": 44,
+          "top": 838.953125,
+          "right": 220,
+          "bottom": 882.953125,
+          "left": 176
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 89,
+          "y": 673.953125,
+          "width": 44,
+          "height": 44,
+          "top": 673.953125,
+          "right": 133,
+          "bottom": 717.953125,
+          "left": 89
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 95,
+          "y": 731.953125,
+          "width": 44,
+          "height": 44,
+          "top": 731.953125,
+          "right": 139,
+          "bottom": 775.953125,
+          "left": 95
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 338,
+          "y": 480.953125,
+          "width": 44,
+          "height": 44,
+          "top": 480.953125,
+          "right": 382,
+          "bottom": 524.953125,
+          "left": 338
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 68,
+          "y": 754.953125,
+          "width": 44,
+          "height": 44,
+          "top": 754.953125,
+          "right": 112,
+          "bottom": 798.953125,
+          "left": 68
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 102,
+          "y": 342.953125,
+          "width": 44,
+          "height": 44,
+          "top": 342.953125,
+          "right": 146,
+          "bottom": 386.953125,
+          "left": 102
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 124,
+          "y": 534.953125,
+          "width": 44,
+          "height": 44,
+          "top": 534.953125,
+          "right": 168,
+          "bottom": 578.953125,
+          "left": 124
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 210,
+          "y": 585.953125,
+          "width": 44,
+          "height": 44,
+          "top": 585.953125,
+          "right": 254,
+          "bottom": 629.953125,
+          "left": 210
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-pending",
+        "rect": {
+          "x": 246,
+          "y": 392.953125,
+          "width": 44,
+          "height": 44,
+          "top": 392.953125,
+          "right": 290,
+          "bottom": 436.953125,
+          "left": 246
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-confirmed",
+        "rect": {
+          "x": 259,
+          "y": 432.953125,
+          "width": 44,
+          "height": 44,
+          "top": 432.953125,
+          "right": 303,
+          "bottom": 476.953125,
+          "left": 259
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 155,
+          "y": 536.953125,
+          "width": 44,
+          "height": 44,
+          "top": 536.953125,
+          "right": 199,
+          "bottom": 580.953125,
+          "left": 155
+        }
+      },
+      {
+        "className": "building-map-marker",
+        "rect": {
+          "x": 104,
+          "y": 524.953125,
+          "width": 44,
+          "height": 44,
+          "top": 524.953125,
+          "right": 148,
+          "bottom": 568.953125,
+          "left": 104
+        }
+      },
+      {
+        "className": "building-map-marker building-map-marker-mou",
+        "rect": {
+          "x": 128,
+          "y": 506.953125,
+          "width": 44,
+          "height": 44,
+          "top": 506.953125,
+          "right": 172,
+          "bottom": 550.953125,
+          "left": 128
+        }
+      },
+      {
+        "className": "maplibregl-ctrl maplibregl-ctrl-scale",
+        "rect": {
+          "x": 31,
+          "y": 767.34375,
+          "width": 76.28125,
+          "height": 22,
+          "top": 767.34375,
+          "right": 107.28125,
+          "bottom": 789.34375,
+          "left": 31
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 39,
+          "y": 750.34375,
+          "width": 50.03125,
+          "height": 14,
+          "top": 750.34375,
+          "right": 89.03125,
+          "bottom": 764.34375,
+          "left": 39
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 98.828125,
+          "y": 750.34375,
+          "width": 38.703125,
+          "height": 14,
+          "top": 750.34375,
+          "right": 137.53125,
+          "bottom": 764.34375,
+          "left": 98.828125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 144.203125,
+          "y": 750.34375,
+          "width": 46.6875,
+          "height": 14,
+          "top": 750.34375,
+          "right": 190.890625,
+          "bottom": 764.34375,
+          "left": 144.203125
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 200.6875,
+          "y": 750.34375,
+          "width": 66.734375,
+          "height": 14,
+          "top": 750.34375,
+          "right": 267.421875,
+          "bottom": 764.34375,
+          "left": 200.6875
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 282.9375,
+          "y": 750.34375,
+          "width": 39.796875,
+          "height": 14,
+          "top": 750.34375,
+          "right": 322.734375,
+          "bottom": 764.34375,
+          "left": 282.9375
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 39,
+          "y": 770.34375,
+          "width": 84.71875,
+          "height": 14,
+          "top": 770.34375,
+          "right": 123.71875,
+          "bottom": 784.34375,
+          "left": 39
+        }
+      },
+      {
+        "className": "",
+        "rect": {
+          "x": 130.171875,
+          "y": 770.34375,
+          "width": 32.671875,
+          "height": 14,
+          "top": 770.34375,
+          "right": 162.84375,
+          "bottom": 784.34375,
+          "left": 130.171875
+        }
+      },
+      {
+        "className": "ui-button ui-button-secondary building-longdo-fullscreen",
+        "rect": {
+          "x": 33,
+          "y": 725.34375,
+          "width": 84.328125,
+          "height": 42,
+          "top": 725.34375,
+          "right": 117.328125,
+          "bottom": 767.34375,
+          "left": 33
+        }
+      }
+    ]
+  }
+}

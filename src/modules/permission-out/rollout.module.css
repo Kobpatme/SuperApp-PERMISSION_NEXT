@@ -1,5 +1,7 @@
 .workspace :global(.ui-button-primary) { font-size: 14px; font-weight: 700; }
 .workspace :global(.ui-button-secondary) { font-size: 13px; font-weight: 600; }
+.workspace:global([data-ui-screen="site-facility"]) :global(.ui-map-stack > details > summary),
+.workspace:global([data-ui-screen="site-facility"]) :global(.ui-dialog form > details > summary) { min-height: 44px; padding-block: 11px; cursor: pointer; }
 .workspace :global(.ui-map-table .ui-table) { border-collapse: separate; border-spacing: 0; }
 .workspace :global(.ui-map-table .ui-table thead th) { font-size: 13px; font-weight: 700; }
 .workspace :global(.ui-map-table .ui-table tbody :is(th, td)) { height: 64px; font-size: 14px; line-height: 1.5; vertical-align: middle; }

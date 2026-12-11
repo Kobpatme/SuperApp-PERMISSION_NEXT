@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-11T01:03:21.608Z",
+  "findings": [
+    {
+      "ac": "AC3",
+      "check": "ระยะ label ถึง control desktop (computed gap)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minLabelGap=8px",
+      "shot": "p3-1.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "ระยะ label ถึง control mobile (computed gap)",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minLabelGap=8px",
+      "shot": "p3-2.png"
+    }
+  ],
+  "consoleErrors": []
+}

@@ -1,0 +1,58 @@
+{
+  "commandsExecuted": [
+    "git status --short",
+    "git branch --show-current",
+    "git rev-parse HEAD",
+    "git diff --name-only",
+    "curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:3000/buildings",
+    "curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:3001/buildings",
+    "git diff --check",
+    "git -c core.quotepath=false diff --name-only",
+    "git diff --check -- 'src/features/buildings/map/building-map.css'",
+    "git diff --numstat -- 'src/features/buildings/map/building-map.css'",
+    "git diff --name-only -- 'src/features/buildings/map/building-map.css' 'docs/evidence/fix-map-control-touch-target-20261211/'",
+    "git status --short --untracked-files=all -- 'src/features/buildings/map/building-map.css' 'docs/evidence/fix-map-control-touch-target-20261211/'",
+    "npm run check:css",
+    "npm run verify (2 runs, 1200 s timeout each)"
+  ],
+  "browserChecks": "Chromium CDP: authenticated /buildings before and after, four size/theme combinations, actual zoom and fullscreen clicks, Leaflet route checks; supporting details in method.json.",
+  "checkCss": {
+    "exit": 0,
+    "output": "> permission-next-super-app@0.1.0 check:css\n> node scripts/check-css-quality.mjs\n\n559 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)"
+  },
+  "verify": {
+    "run1": {"exit": 1, "process": "proc_1efab2b19edc", "vitestStart": "09:22:05", "vitestDurationSeconds": 125.70, "files": {"failed": 1, "passed": 248, "skipped": 1}, "tests": {"failed": 2, "passed": 7648, "skipped": 5}},
+    "run2": {"exit": 1, "process": "proc_b8b48b1c3500", "vitestStart": "09:32:55", "vitestDurationSeconds": 196.87, "files": {"failed": 1, "passed": 248, "skipped": 1}, "tests": {"failed": 2, "passed": 7648, "skipped": 5}},
+    "sharedFailures": "src/app/(platform)/admin/unlock-user-lockout-action.test.ts: self-unlock timed out; the next TEAM→ALL rejection case saw an unexpected SELF_UNLOCK_FORBIDDEN audit item in the array before the expected rejection. No admin files changed by this task.",
+    "trackedIn": "t_7311cce8",
+    "last20LinesRun2": [
+      " ❯ src/app/(platform)/admin/unlock-user-lockout-action.test.ts:152:26",
+      "    150|     expect(result.message).toContain(\"ขอบเขตข้อมูล\");",
+      "    151|     expect(result.message).toContain(\"ALL\");",
+      "    152|     expect(state.audits).toEqual([expect.objectContaining({",
+      "       |                          ^",
+      "    153|       action: \"user.lockout.unlock.rejected\",",
+      "    154|       metadata: expect.objectContaining({ rejected: true, reasonCode: …",
+      "",
+      "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯",
+      "",
+      "",
+      " Test Files  1 failed | 248 passed | 1 skipped (250)",
+      "      Tests  2 failed | 7648 passed | 5 skipped (7655)",
+      "   Start at  09:32:55",
+      "   Duration  196.87s (import 47%, environment 25%, transform 15%, tests 12%, worker 1%)",
+      "",
+      "     Import  644 modules were evaluated 1593 times · 476.65s total, 47% of tracked time",
+      "             ~14.75s faster with isolate: false — shared modules are evaluated once per file",
+      "             learn more: https://vitest.dev/guide/improving-performance#test-isolation",
+      ""
+    ]
+  },
+  "scopeCheck": {
+    "trackedChangeFromThisTask": "src/features/buildings/map/building-map.css",
+    "untrackedArtifactsFromThisTask": "docs/evidence/fix-map-control-touch-target-20261211/",
+    "scopedDiffCheckExit": 0,
+    "globalDiffCheckExit": 2,
+    "globalDiffCaveat": "Unrelated dirty files already existed at intake. Full diff --check flagged trailing whitespace in existing QA report changes; the task did not alter those files."
+  }
+}

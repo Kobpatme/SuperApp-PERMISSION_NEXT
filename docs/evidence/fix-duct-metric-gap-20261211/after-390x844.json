@@ -1,0 +1,252 @@
+{
+  "path": "/duct-rental",
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 1,
+  "theme": "light",
+  "section": "สรุปจำนวนคำขอตามตัวกรอง",
+  "sectionRect": {
+    "x": 9,
+    "y": 468.171875,
+    "width": 357,
+    "height": 140,
+    "top": 468.171875,
+    "right": 366,
+    "bottom": 608.171875,
+    "left": 9
+  },
+  "sectionBordersTRBL": [
+    "0px",
+    "0px",
+    "0px",
+    "0px"
+  ],
+  "sectionWidths": {
+    "clientWidth": 357,
+    "scrollWidth": 357,
+    "overflowX": 0
+  },
+  "gridWidths": {
+    "clientWidth": 357,
+    "scrollWidth": 357,
+    "overflowX": 0
+  },
+  "documentWidths": {
+    "clientWidth": 375,
+    "scrollWidth": 375,
+    "overflowX": 0
+  },
+  "gridClass": "ui-request-module__Km9rJa__metricGrid",
+  "gridTemplateColumns": "174.5px 174.5px",
+  "computedGap": [
+    "8px",
+    "8px"
+  ],
+  "rowLengths": [
+    2,
+    2
+  ],
+  "horizontalGaps": [
+    8,
+    8
+  ],
+  "verticalGaps": [
+    8,
+    8
+  ],
+  "cards": [
+    {
+      "rect": {
+        "x": 9,
+        "y": 468.171875,
+        "width": 174.5,
+        "height": 66,
+        "top": 468.171875,
+        "right": 183.5,
+        "bottom": 534.171875,
+        "left": 9
+      },
+      "clientWidth": 173,
+      "scrollWidth": 173,
+      "overflowX": 0,
+      "bordersTRBL": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "label": "รายการที่ตรงตัวกรอง",
+      "value": "0",
+      "labelOverflow": 0,
+      "valueOverflow": 0,
+      "pressed": "false"
+    },
+    {
+      "rect": {
+        "x": 191.5,
+        "y": 468.171875,
+        "width": 174.5,
+        "height": 66,
+        "top": 468.171875,
+        "right": 366,
+        "bottom": 534.171875,
+        "left": 191.5
+      },
+      "clientWidth": 173,
+      "scrollWidth": 173,
+      "overflowX": 0,
+      "bordersTRBL": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "label": "คิวรอรับงาน",
+      "value": "0",
+      "labelOverflow": 0,
+      "valueOverflow": 0,
+      "pressed": "false"
+    },
+    {
+      "rect": {
+        "x": 9,
+        "y": 542.171875,
+        "width": 174.5,
+        "height": 66,
+        "top": 542.171875,
+        "right": 183.5,
+        "bottom": 608.171875,
+        "left": 9
+      },
+      "clientWidth": 173,
+      "scrollWidth": 173,
+      "overflowX": 0,
+      "bordersTRBL": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "label": "เอกสารค้าง",
+      "value": "0",
+      "labelOverflow": 0,
+      "valueOverflow": 0,
+      "pressed": "false"
+    },
+    {
+      "rect": {
+        "x": 191.5,
+        "y": 542.171875,
+        "width": 174.5,
+        "height": 66,
+        "top": 542.171875,
+        "right": 366,
+        "bottom": 608.171875,
+        "left": 191.5
+      },
+      "clientWidth": 173,
+      "scrollWidth": 173,
+      "overflowX": 0,
+      "bordersTRBL": [
+        "1px",
+        "1px",
+        "1px",
+        "1px"
+      ],
+      "label": "ใช้งานอยู่ในตัวกรอง",
+      "value": "0",
+      "labelOverflow": 0,
+      "valueOverflow": 0,
+      "pressed": "false"
+    }
+  ],
+  "screenshotClip": {
+    "x": 1,
+    "y": 460,
+    "width": 374,
+    "height": 157,
+    "scale": 1
+  },
+  "numericStress": {
+    "mode": "Synthetic numeric text substituted and restored synchronously in the real DOM; no mock API response or database record.",
+    "documentWidths": {
+      "clientWidth": 375,
+      "scrollWidth": 375,
+      "overflowX": 0
+    },
+    "gridWidths": {
+      "clientWidth": 357,
+      "scrollWidth": 357,
+      "overflowX": 0
+    },
+    "cards": [
+      {
+        "clientWidth": 173,
+        "scrollWidth": 173,
+        "overflowX": 0,
+        "bordersTRBL": [
+          "1px",
+          "1px",
+          "1px",
+          "1px"
+        ],
+        "label": "รายการที่ตรงตัวกรอง",
+        "value": "123456",
+        "labelOverflow": 0,
+        "valueOverflow": 0,
+        "pressed": "false"
+      },
+      {
+        "clientWidth": 173,
+        "scrollWidth": 173,
+        "overflowX": 0,
+        "bordersTRBL": [
+          "1px",
+          "1px",
+          "1px",
+          "1px"
+        ],
+        "label": "คิวรอรับงาน",
+        "value": "987654",
+        "labelOverflow": 0,
+        "valueOverflow": 0,
+        "pressed": "false"
+      },
+      {
+        "clientWidth": 173,
+        "scrollWidth": 173,
+        "overflowX": 0,
+        "bordersTRBL": [
+          "1px",
+          "1px",
+          "1px",
+          "1px"
+        ],
+        "label": "เอกสารค้าง",
+        "value": "100000",
+        "labelOverflow": 0,
+        "valueOverflow": 0,
+        "pressed": "false"
+      },
+      {
+        "clientWidth": 173,
+        "scrollWidth": 173,
+        "overflowX": 0,
+        "bordersTRBL": [
+          "1px",
+          "1px",
+          "1px",
+          "1px"
+        ],
+        "label": "ใช้งานอยู่ในตัวกรอง",
+        "value": "1234567",
+        "labelOverflow": 0,
+        "valueOverflow": 0,
+        "pressed": "false"
+      }
+    ]
+  },
+  "screenshotMethod": "Cropped to KPI area from a viewport-sized PNG; no visual markup altered."
+}

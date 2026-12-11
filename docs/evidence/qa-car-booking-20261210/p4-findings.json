@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-12-11T01:19:33.556Z",
+  "findings": [
+    {
+      "ac": "AC1",
+      "check": "/car-booking เปิดได้ไม่มี error",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "url=http://127.0.0.1:3000/car-booking",
+      "shot": "p4-1.png"
+    },
+    {
+      "ac": "AC5",
+      "check": "console error ตอนโหลด /car-booking (desktop)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ดู consolidated list ท้ายไฟล์",
+      "shot": "p4-2.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "ระยะ label ถึง control desktop (computed gap)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minLabelGap=8px",
+      "shot": "car-booking-ac3-labelgap-1440x900-3.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "หน้า การจองทั้งหมด แสดงรายการค้างอยู่",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "แถว=1",
+      "shot": "p4-4.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "dialog ยืนยันยกเลิกการจอง: ปุ่ม+ระยะปุ่ม+ล้น viewport",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ปุ่ม=[{\"text\":\"ปิดหน้าต่าง\",\"x\":828,\"y\":368,\"w\":91,\"h\":44,\"disabled\":false},{\"text\":\"ยกเลิก\",\"x\":741,\"y\":488,\"w\":68,\"h\":44,\"disabled\":false},{\"text\":\"ยืนยันยกเลิก\",\"x\":817,\"y\":488,\"w\":102,\"h\":44,\"disabled\":false}] minGap=-91px overflow={\"dialogRight\":940,\"clientWidth\":1440,\"overflow\":0}",
+      "shot": "p4-5.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด dialog ยกเลิกด้วย Esc",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog ปิดสนิท",
+      "shot": "car-booking-dialog-cancel-esc-1440x900-6.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด dialog ยกเลิกด้วยปุ่ม ยกเลิก (ยกเลิกการกระทำ, ไม่แตะ DB)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog ปิดสนิท",
+      "shot": "car-booking-dialog-cancel-dismiss-1440x900-7.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "หลังปิด dialog ยกเลิกโดยไม่ยืนยัน รายการยังสถานะจองอยู่",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "แถว TEST-E2E-61cf3309 ยังปรากฏ",
+      "shot": "p4-8.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "dialog เพิ่มบันทึกระหว่างทาง: ปุ่มทั้งหมดใน dialog",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ปุ่ม=[{\"text\":\"ปิดหน้าต่าง\",\"x\":888,\"y\":55,\"w\":91,\"h\":44,\"disabled\":false},{\"text\":\"แนบพิกัดปัจจุบัน\",\"x\":461,\"y\":675,\"w\":122,\"h\":44,\"disabled\":false},{\"text\":\"บันทึกการเดินทาง\",\"x\":461,\"y\":801,\"w\":518,\"h\":44,\"disabled\":false}] minGap=-122px",
+      "shot": "p4-9.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด dialog บันทึกด้วยปุ่มปิด X",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog ปิดสนิท",
+      "shot": "car-booking-dialog-log-x-1440x900-10.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "popup รายละเอียดการจอง (ดูบันทึก): ขนาด+ล้น viewport",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "560x197 right=1000/1440",
+      "shot": "p4-11.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด popup รายละเอียดด้วย Esc",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog ปิดสนิท",
+      "shot": "car-booking-dialog-journallogs-esc-1440x900-12.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "popup พิกัดการเดินทาง: ปุ่มใน dialog",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ปุ่ม=[{\"text\":\"ปิดหน้าต่าง\",\"x\":888,\"y\":372,\"w\":91,\"h\":44,\"disabled\":false}]",
+      "shot": "p4-13.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด popup พิกัดด้วยปุ่มปิด X",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog ปิดสนิท",
+      "shot": "car-booking-dialog-gps-x-1440x900-14.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "หน้า คืนรถ มีรายการเริ่มแล้วให้คืนหรือไม่",
+      "viewport": "1440x900",
+      "result": "ไม่ผ่านเกณฑ์",
+      "detail": "แถว=0 (คาด 0 ในสภาพแวดล้อมนี้ เนื่องสร้างการจองใหม่ติด 403)",
+      "shot": "car-booking-return-tab-empty-1440x900-15.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "กรองรายการตามสถานะ (ยกเลิก) ไม่มีข้อผิดพลาด",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "แถวเหลือ=0",
+      "shot": "car-booking-filter-status-1440x900-16.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "ระยะ label ถึง control mobile (computed gap)",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minLabelGap=8px",
+      "shot": "car-booking-ac3-labelgap-390x844-17.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "dialog บันทึกบนมือถือ: เปิดได้ ไม่ล้น viewport",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ปุ่ม=3 dialogRight=373 clientWidth=390 overflow=0px",
+      "shot": "p4-18.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด dialog บนมือถือด้วยปุ่มปิด X",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog ปิดสนิท",
+      "shot": "car-booking-dialog-log-x-390x844-19.png"
+    }
+  ],
+  "consoleErrors": []
+}

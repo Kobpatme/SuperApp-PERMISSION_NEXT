@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:3000/site-facility",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "overflow": 0,
+  "summaries": [
+    {
+      "text": "ค้นหาและกรองไซต์ย่อ / ขยาย",
+      "height": 46.390625,
+      "top": 301.3125,
+      "bottom": 347.703125,
+      "sibling": "DIV",
+      "siblingOffsetTop": 59,
+      "siblingTop": 347.703125,
+      "gap": 0,
+      "className": "ui-map-filter-card",
+      "display": "flex",
+      "minHeight": "44px"
+    },
+    {
+      "text": "ความคิดเห็นใหม่ 0",
+      "height": 44.390625,
+      "top": 1109.90625,
+      "bottom": 1154.296875,
+      "sibling": "UL",
+      "siblingOffsetTop": 1168,
+      "siblingTop": 1168.296875,
+      "gap": 14,
+      "className": "",
+      "display": "list-item",
+      "minHeight": "44px"
+    }
+  ],
+  "fixture": null
+}

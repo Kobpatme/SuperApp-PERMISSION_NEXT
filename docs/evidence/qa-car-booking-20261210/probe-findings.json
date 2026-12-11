@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-11T00:50:35.520Z",
+  "base": "http://127.0.0.1:3000",
+  "tokenFile": ".data/qa-token-car-booking.txt",
+  "findings": [
+    {
+      "ac": "AC1",
+      "check": "หน้า /car-booking เปิดได้ไม่มี error",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "url=http://127.0.0.1:3000/car-booking title=ระบบจองรถ | Permission Next",
+      "shot": "car-booking-main-1440x900-initial-1.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "control desktop min height >= 40px",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minControlHeight=44px controls=26",
+      "shot": "probe-2.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "ปุ่มข้างกัน desktop >= 8px",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minSiblingGap=8px",
+      "shot": "probe-3.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "label ถึง control desktop >= 4px",
+      "viewport": "1440x900",
+      "result": "ไม่ผ่านเกณฑ์",
+      "detail": "minLabelGap=0px",
+      "shot": "probe-4.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "overflow แนวนอน desktop <= 1px",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "overflowX=0",
+      "shot": "probe-5.png"
+    },
+    {
+      "ac": "AC5",
+      "check": "console error หลังโหลดหน้าหลัก",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "errors=0",
+      "shot": "probe-6.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "สลับเดือนปฏิทิน (ถัดไป x2 แล้วก่อนหน้า x1)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "เดือน: ธันวาคม 2569 -> มกราคม 2570 -> กุมภาพันธ์ 2570 ->(ก่อนหน้า) มกราคม 2570",
+      "shot": "car-booking-calendar-1440x900-nav-7.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "ปฏิทินไม่มีปุ่มถูกปิดที่ขอบเขต (กดถัดไปซ้ำได้เรื่อย ๆ)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "กดถัดไป 2 ครั้งแล้วยังเปลี่ยนเดือนได้ (ไม่มี disabled boundary)",
+      "shot": "probe-8.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "สร้างการจอง (รายการแรก, 對مستقبل)",
+      "viewport": "1440x900",
+      "result": "ไม่ผ่านเกณฑ์",
+      "detail": "มีข้อความสำเร็จ=false",
+      "shot": "car-booking-book-1440x900-success-9.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "รายการในเดือนปัจจุบัน = 0 แรกเริ่ม แล้วมี 1 รายการหลังจอง",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "แถวรายการ=2 ข้อความว่าง=false",
+      "shot": "probe-10.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "สร้างการจองที่คืนได้ทันที (startTime <= ปัจจุบัน)",
+      "viewport": "1440x900",
+      "result": "ไม่ผ่านเกณฑ์",
+      "detail": "สร้างสำเร็จ พร้อมเข้าขั้นตอนคืนรถ",
+      "shot": "probe-11.png"
+    },
+    {
+      "ac": "AC2",
+      "check": "คืนรถ: ไม่มีรายการที่เริ่มแล้วให้คืนบนหน้า คืนรถ",
+      "viewport": "1440x900",
+      "result": "ไม่ผ่านเกณฑ์",
+      "detail": "แถวบนหน้าคืนรถ=0",
+      "shot": "probe-12.png"
+    },
+    {
+      "ac": "AC4",
+      "check": "ปิด popup รายละเอียดการจอง (ดูบันทึก) ด้วย Esc",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "dialog เหลืออยู่=0",
+      "shot": "car-booking-dialog-journallogs-1440x900-esc-13.png"
+    },
+    {
+      "ac": "AC1",
+      "check": "หน้า admin/รายงานของโมดูล (สังเกตแท็บผู้ดูแลใน /car-booking)",
+      "viewport": "1440x900",
+      "result": "ผ่านเกณฑ์",
+      "detail": "ข้อความในหน้า: แดชบอร์ด=true รายงาน OSP=true งานผู้ดูแล=true",
+      "shot": "probe-14.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "control mobile min height >= 44px",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minControlHeight=44px",
+      "shot": "probe-15.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "ปุ่มข้างกัน mobile >= 8px",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "minSiblingGap=8px",
+      "shot": "probe-16.png"
+    },
+    {
+      "ac": "AC3",
+      "check": "overflow แนวนอน mobile <= 1px",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "overflowX=0 offenders=[{\"tag\":\"BUTTON\",\"text\":\"ข้อมูลรถ\",\"cls\":\"ui-button ui-button-ghost\"}]",
+      "shot": "car-booking-main-390x844-overflow-17.png"
+    },
+    {
+      "ac": "AC5",
+      "check": "console error mobile",
+      "viewport": "390x844",
+      "result": "ผ่านเกณฑ์",
+      "detail": "errors=0",
+      "shot": "probe-18.png"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "vp": "1440x900",
+      "url": "http://127.0.0.1:3000/car-booking",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    },
+    {
+      "vp": "1440x900",
+      "url": "http://127.0.0.1:3000/car-booking",
+      "text": "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+    }
+  ]
+}

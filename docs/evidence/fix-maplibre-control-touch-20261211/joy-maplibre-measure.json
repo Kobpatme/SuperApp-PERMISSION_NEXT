@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-11T06:48:16.650Z",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "url": "/buildings",
+      "controlCount": 0,
+      "buttons": [],
+      "groupRects": [],
+      "overlaps": [],
+      "docOverflowX": 0,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "%c%s%c {\"timestamp\":\"2026-12-11T06:48:18.124Z\",\"level\":\"error\",\"event\":\"auth.session.validation_failed\",\"requestId\":\"7c7",
+        "Encountered a script tag while rendering React component. Scripts inside React components are never executed when render",
+        "pageerror: SessionUnavailableError: ไม่สามารถตรวจสอบการเข้าสู่ระบบได้ชั่วคราว กรุณาลองใหม่"
+      ],
+      "shot": "maplibre-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "url": "/buildings",
+      "controlCount": 0,
+      "buttons": [],
+      "groupRects": [],
+      "overlaps": [],
+      "docOverflowX": 0,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "%c%s%c {\"timestamp\":\"2026-12-11T06:48:38.799Z\",\"level\":\"error\",\"event\":\"auth.session.validation_failed\",\"requestId\":\"2f4",
+        "Encountered a script tag while rendering React component. Scripts inside React components are never executed when render",
+        "pageerror: SessionUnavailableError: ไม่สามารถตรวจสอบการเข้าสู่ระบบได้ชั่วคราว กรุณาลองใหม่"
+      ],
+      "shot": "maplibre-390x844.png"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "url": "http://127.0.0.1:3000/site-facility",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "fixture": "Synthetic GET-only sites list because local live rows=0; no database rows modified",
+  "closed": {
+    "summaryHeight": 44.390625,
+    "summaryTop": 423.484375,
+    "summaryBottom": 467.875,
+    "siblingOffsetTop": 1498,
+    "siblingTop": 481.875,
+    "siblingGap": 14,
+    "summaryMinHeight": "44px",
+    "documentOverflow": 0,
+    "dialogOverflow": 0,
+    "dialogWidth": 356,
+    "dialogClientWidth": 354
+  },
+  "open": {
+    "summaryHeight": 44.390625,
+    "summaryTop": 424.078125,
+    "summaryBottom": 468.46875,
+    "siblingOffsetTop": 1581,
+    "siblingTop": 482.46875,
+    "siblingGap": 14,
+    "summaryMinHeight": "44px",
+    "documentOverflow": 0,
+    "dialogOverflow": 0,
+    "dialogWidth": 356,
+    "dialogClientWidth": 354
+  }
+}

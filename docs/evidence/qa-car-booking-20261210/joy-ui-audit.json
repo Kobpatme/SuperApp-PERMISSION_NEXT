@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-11T00:36:24.705Z",
+  "base": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/car-booking",
+      "url": "/car-booking",
+      "title": "ระบบจองรถ | Permission Next",
+      "controls": 26,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "car_booking-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/admin/car-booking",
+      "url": "/admin/car-booking",
+      "title": "สิทธิ์ระบบจองรถ | Permission Next",
+      "controls": 30,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "admin_car_booking-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/car-booking",
+      "url": "/car-booking",
+      "title": "ระบบจองรถ | Permission Next",
+      "controls": 18,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "ui-button ui-button-ghost"
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "car_booking-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/admin/car-booking",
+      "url": "/admin/car-booking",
+      "title": "สิทธิ์ระบบจองรถ | Permission Next",
+      "controls": 22,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "admin_car_booking-390x844.png"
+    }
+  ]
+}

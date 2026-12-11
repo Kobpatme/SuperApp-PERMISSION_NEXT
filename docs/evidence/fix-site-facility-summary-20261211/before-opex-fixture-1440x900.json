@@ -1,0 +1,50 @@
+{
+  "url": "http://127.0.0.1:3000/site-facility",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "overflow": 0,
+  "summaries": [
+    {
+      "text": "ค้นหาและกรองไซต์ย่อ / ขยาย",
+      "height": 46.390625,
+      "top": 301.3125,
+      "bottom": 347.703125,
+      "sibling": "DIV",
+      "siblingOffsetTop": 59,
+      "siblingTop": 347.703125,
+      "gap": 0,
+      "className": "ui-map-filter-card",
+      "display": "flex",
+      "minHeight": "44px"
+    },
+    {
+      "text": "ความคิดเห็นใหม่ 0",
+      "height": 22.390625,
+      "top": 1227.5,
+      "bottom": 1249.890625,
+      "sibling": "UL",
+      "siblingOffsetTop": 1264,
+      "siblingTop": 1263.890625,
+      "gap": 14,
+      "className": "",
+      "display": "list-item",
+      "minHeight": "0px"
+    },
+    {
+      "text": "รายงาน OPEX ตามกลุ่ม",
+      "height": 22.390625,
+      "top": 1261.890625,
+      "bottom": 1284.28125,
+      "sibling": "LABEL",
+      "siblingOffsetTop": 1284,
+      "siblingTop": 1284.28125,
+      "gap": 0,
+      "className": "",
+      "display": "list-item",
+      "minHeight": "0px"
+    }
+  ],
+  "fixture": "Synthetic API sites payload: 0 rows, yearly/monthly 0.00, empty groups (only to reveal conditional report)"
+}
