@@ -1,0 +1,1567 @@
+{
+  "generatedAt": "2026-12-10T18:11:31.382Z",
+  "server": "http://127.0.0.1:3000/car-booking",
+  "browser": "151.0.7922.34",
+  "rounds": [
+    {
+      "viewport": "1440x900",
+      "index": 1,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:33.112Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:33.188Z"
+        },
+        {
+          "type": "warning",
+          "text": "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:33.330Z"
+        }
+      ],
+      "actions": [
+        "initial hard navigation (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95031
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 49,
+        "scrollHeight": 949,
+        "viewportHeight": 900,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "1440x900",
+      "index": 2,
+      "console": [
+        {
+          "type": "log",
+          "text": "[Fast Refresh] rebuilding",
+          "stage": "hard reload (cache disabled)",
+          "at": "2026-12-10T18:11:36.452Z"
+        },
+        {
+          "type": "log",
+          "text": "[Fast Refresh] done in 342ms",
+          "stage": "hard reload (cache disabled)",
+          "at": "2026-12-10T18:11:36.685Z"
+        },
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:37.462Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:37.488Z"
+        },
+        {
+          "type": "warning",
+          "text": "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:37.764Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 49,
+        "scrollHeight": 949,
+        "viewportHeight": 900,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "1440x900",
+      "index": 3,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:40.961Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:40.996Z"
+        },
+        {
+          "type": "warning",
+          "text": "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:41.240Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 49,
+        "scrollHeight": 949,
+        "viewportHeight": 900,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "1440x900",
+      "index": 4,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:44.661Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:44.704Z"
+        },
+        {
+          "type": "warning",
+          "text": "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:44.951Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 49,
+        "scrollHeight": 949,
+        "viewportHeight": 900,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "1440x900",
+      "index": 5,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:48.222Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:48.257Z"
+        },
+        {
+          "type": "warning",
+          "text": "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:48.521Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 49,
+        "scrollHeight": 949,
+        "viewportHeight": 900,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "1440x900",
+      "index": 6,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:51.817Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:51.848Z"
+        },
+        {
+          "type": "warning",
+          "text": "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: \"auto\"' or 'height: \"auto\"' to maintain the aspect ratio.",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:52.141Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 49,
+        "scrollHeight": 949,
+        "viewportHeight": 900,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "390x844",
+      "index": 1,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:55.838Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:55.922Z"
+        }
+      ],
+      "actions": [
+        "initial hard navigation (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 354,
+        "scrollHeight": 1198,
+        "viewportHeight": 844,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "390x844",
+      "index": 2,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:59.530Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:11:59.566Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11"
+            }
+          ],
+          "length": 95031
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:11",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 354,
+        "scrollHeight": 1198,
+        "viewportHeight": 844,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "390x844",
+      "index": 3,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:03.207Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:03.246Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12"
+            }
+          ],
+          "length": 95034
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 354,
+        "scrollHeight": 1198,
+        "viewportHeight": 844,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "390x844",
+      "index": 4,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:06.778Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:06.814Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12"
+            }
+          ],
+          "length": 95031
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 354,
+        "scrollHeight": 1198,
+        "viewportHeight": 844,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "390x844",
+      "index": 5,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:10.274Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:10.305Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12"
+            }
+          ],
+          "length": 95031
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 354,
+        "scrollHeight": 1198,
+        "viewportHeight": 844,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    },
+    {
+      "viewport": "390x844",
+      "index": 6,
+      "console": [
+        {
+          "type": "info",
+          "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:13.928Z"
+        },
+        {
+          "type": "log",
+          "text": "[HMR] connected",
+          "stage": "settle initial hydrate 1500ms",
+          "at": "2026-12-10T18:12:13.971Z"
+        }
+      ],
+      "actions": [
+        "hard reload (cache disabled)",
+        "settle initial hydrate 1500ms",
+        "click tab mine",
+        "click tab return",
+        "click tab book",
+        "scroll bottom"
+      ],
+      "snapshots": {
+        "server": {
+          "datetimeAndMonthInputs": [
+            {
+              "type": "month",
+              "value": "2026-12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12"
+            }
+          ],
+          "length": 95031
+        },
+        "afterHydrate": {
+          "path": "/car-booking",
+          "inputValues": [
+            {
+              "type": "month",
+              "value": "2026-12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"month\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T01:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            },
+            {
+              "type": "datetime-local",
+              "value": "2026-12-11T02:12",
+              "outerHTML": "<input class=\"ui-building-field\" type=\"datetime-local\" required=\"\" value=\"***\">"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "car-booking-tab-book",
+              "selected": "true",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-mine",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-return",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-calendar",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-vehicles",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-admin",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-all",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-parking",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-reports",
+              "selected": "false",
+              "disabled": false
+            },
+            {
+              "id": "car-booking-tab-dashboard",
+              "selected": "false",
+              "disabled": false
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "tabCount": 10,
+      "end": {
+        "y": 354,
+        "scrollHeight": 1198,
+        "viewportHeight": 844,
+        "selected": "car-booking-tab-book"
+      },
+      "hydrationMessages": []
+    }
+  ]
+}

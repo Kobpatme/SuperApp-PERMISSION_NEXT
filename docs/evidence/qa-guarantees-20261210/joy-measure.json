@@ -1,0 +1,90 @@
+{
+  "base": "http://127.0.0.1:3000",
+  "generatedAt": "2026-12-10T17:11:37.893Z",
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "pages": [
+        {
+          "name": "list",
+          "url": "/guarantees?view=dashboard&sort=default&page=1",
+          "docTitle": "เงินประกันอาคาร | Permission Next",
+          "overflowX": 0,
+          "controlCount": 23,
+          "minControlHeightPx": 44,
+          "shortControls": [],
+          "minSiblingGapPx": 8,
+          "gapIssues": []
+        },
+        {
+          "name": "detail",
+          "skipped": "no detail link found on list"
+        },
+        {
+          "name": "new",
+          "url": "/guarantees/new",
+          "docTitle": "เพิ่มรายการเงินประกัน | Permission Next",
+          "overflowX": 0,
+          "controlCount": 48,
+          "minControlHeightPx": 44,
+          "shortControls": [],
+          "minSiblingGapPx": 8,
+          "gapIssues": []
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "saved-views-popup",
+          "skipped": "not present for this role/view"
+        }
+      ],
+      "consoleErrors": [],
+      "shots": [
+        "joy-list-1440x900.png",
+        "joy-new-1440x900.png"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "pages": [
+        {
+          "name": "list",
+          "url": "/guarantees?view=dashboard&sort=default&page=1",
+          "docTitle": "เงินประกันอาคาร | Permission Next",
+          "overflowX": 0,
+          "controlCount": 15,
+          "minControlHeightPx": 44,
+          "shortControls": [],
+          "minSiblingGapPx": 8,
+          "gapIssues": []
+        },
+        {
+          "name": "detail",
+          "skipped": "no detail link found on list"
+        },
+        {
+          "name": "new",
+          "url": "/guarantees/new",
+          "docTitle": "เพิ่มรายการเงินประกัน | Permission Next",
+          "overflowX": 0,
+          "controlCount": 40,
+          "minControlHeightPx": 44,
+          "shortControls": [],
+          "minSiblingGapPx": 8,
+          "gapIssues": []
+        }
+      ],
+      "dialogs": [
+        {
+          "name": "saved-views-popup",
+          "skipped": "not present for this role/view"
+        }
+      ],
+      "consoleErrors": [],
+      "shots": [
+        "joy-list-390x844.png",
+        "joy-new-390x844.png"
+      ]
+    }
+  ]
+}

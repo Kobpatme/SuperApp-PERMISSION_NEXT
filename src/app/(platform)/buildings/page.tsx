@@ -41,11 +41,11 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
   return <div data-ui-screen="buildings">
     <BuildingsProgressiveWorkspace key={buildingQueryParams(query).toString() + String(mapFirst)} nextCursor={mapFirst ? data.nextCursor : null} queryParams={buildingQueryParams(query).toString()} buildings={data.items} total={data.total} aggregates={data.aggregates} canCreate={canCreate} canBulkUpdate={canBulkUpdate} bulkAction={markBuildingsForPermissionCheck} initialQuery={query.query} initialFilters={query} apiKey={process.env.LONGDO_MAP_API_KEY ?? ""} initialView={mapFirst ? "map" : "list"} initialSelectedId={scalar(params, "buildingId")} initialProvince={scalar(params, "province")} initialMode={scalar(params, "mode")} initialCategory={scalar(params, "category")} initialHeatMetric={scalar(params, "heatMetric")} initialFromDate={scalar(params, "from")} initialToDate={scalar(params, "to")} truncated={truncated} loadedCount={data.items.length} scopeCap={scopeCap} />
     {!mapFirst && <nav className="permission-pagination" aria-label="หน้าผลลัพธ์">
-      {data.previousCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: Math.max(1, data.page - 1), before: data.previousCursor, after: "" })}`}>หน้าก่อนหน้า</Link> : <span/>}
+      {data.previousCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: Math.max(1, data.page - 1), before: data.previousCursor, after: "", view: "list" })}`}>หน้าก่อนหน้า</Link> : <span/>}
       <span>{data.items.length === data.total && !data.previousCursor && !data.nextCursor
         ? `แสดง ${data.total.toLocaleString("th-TH")} จาก ${data.total.toLocaleString("th-TH")} อาคาร`
         : `หน้า ${data.page.toLocaleString("th-TH")} · แสดงสูงสุด ${data.pageSize.toLocaleString("th-TH")} จาก ${data.total.toLocaleString("th-TH")} อาคาร`}</span>
-      {data.nextCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: data.page + 1, after: data.nextCursor, before: "" })}`}>หน้าถัดไป</Link> : <span/>}
+      {data.nextCursor ? <Link href={`/buildings?${buildingQueryParams(query, { page: data.page + 1, after: data.nextCursor, before: "", view: "list" })}`}>หน้าถัดไป</Link> : <span/>}
     </nav>}
   </div>;
   }

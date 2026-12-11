@@ -14,6 +14,12 @@ describe("building query", () => {
     expect(decodeBuildingCursor(encodeBuildingCursor(value))).toEqual(value);
     expect(decodeBuildingCursor("invalid")).toBeNull();
   });
+  it("preserves list view only when explicitly requested for pagination", () => {
+    const query = parseBuildingQuery({});
+    expect(buildingQueryParams(query, { page: 2, view: "list" }).get("view")).toBe("list");
+    expect(buildingQueryParams(query, { page: 2, view: "" }).has("view")).toBe(false);
+    expect(buildingQueryParams(query, { page: 2 }).has("view")).toBe(false);
+  });
   it("keeps only one cursor direction in generated links", () => {
     const query = parseBuildingQuery({ after: encodeBuildingCursor({ nameTh: "A", id: "11111111-1111-4111-8111-111111111111" }) });
     const previous = buildingQueryParams(query, { page: 1, before: "previous", after: "" });

@@ -1,0 +1,654 @@
+[
+  {
+    "route": "/guarantees",
+    "viewport": "1440x900",
+    "overflow": 0,
+    "header": {
+      "computedGap": "8px",
+      "gaps": [
+        8,
+        8
+      ],
+      "actions": [
+        {
+          "group": "actions",
+          "index": 0,
+          "left": 1153.53125,
+          "right": 1197.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 1,
+          "left": 1205.53125,
+          "right": 1249.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 2,
+          "left": 1257.53125,
+          "right": 1407,
+          "top": 27,
+          "bottom": 71,
+          "width": 149.46875,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "search": [
+        {
+          "group": "search",
+          "index": 0,
+          "left": 298,
+          "right": 816,
+          "top": 27,
+          "bottom": 71,
+          "width": 518,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "allControls": [
+        {
+          "group": "topbar",
+          "index": 0,
+          "left": 298,
+          "right": 816,
+          "top": 27,
+          "bottom": 71,
+          "width": 518,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 1,
+          "left": 1153.53125,
+          "right": 1197.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 2,
+          "left": 1205.53125,
+          "right": 1249.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 3,
+          "left": 1257.53125,
+          "right": 1407,
+          "top": 27,
+          "bottom": 71,
+          "width": 149.46875,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ]
+    },
+    "nav": {
+      "computedGap": "4px",
+      "gaps": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "buttons": [
+        {
+          "group": "module-nav",
+          "index": 0,
+          "left": 285,
+          "right": 390.140625,
+          "top": 231.671875,
+          "bottom": 276.859375,
+          "width": 105.140625,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "module-nav",
+          "index": 1,
+          "left": 394.140625,
+          "right": 545.28125,
+          "top": 231.671875,
+          "bottom": 276.859375,
+          "width": 151.140625,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "module-nav",
+          "index": 2,
+          "left": 549.28125,
+          "right": 666.40625,
+          "top": 231.671875,
+          "bottom": 276.859375,
+          "width": 117.125,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "module-nav",
+          "index": 3,
+          "left": 670.40625,
+          "right": 880.171875,
+          "top": 231.671875,
+          "bottom": 276.859375,
+          "width": 209.765625,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "module-nav",
+          "index": 4,
+          "left": 884.171875,
+          "right": 998.734375,
+          "top": 231.671875,
+          "bottom": 276.859375,
+          "width": 114.5625,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "scrollWidth": 1142,
+      "clientWidth": 1142
+    },
+    "errors": []
+  },
+  {
+    "route": "/buildings",
+    "viewport": "1440x900",
+    "overflow": 0,
+    "header": {
+      "computedGap": "8px",
+      "gaps": [
+        8,
+        8
+      ],
+      "actions": [
+        {
+          "group": "actions",
+          "index": 0,
+          "left": 1153.53125,
+          "right": 1197.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 1,
+          "left": 1205.53125,
+          "right": 1249.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 2,
+          "left": 1257.53125,
+          "right": 1407,
+          "top": 27,
+          "bottom": 71,
+          "width": 149.46875,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "search": [
+        {
+          "group": "search",
+          "index": 0,
+          "left": 298,
+          "right": 816,
+          "top": 27,
+          "bottom": 71,
+          "width": 518,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "allControls": [
+        {
+          "group": "topbar",
+          "index": 0,
+          "left": 298,
+          "right": 816,
+          "top": 27,
+          "bottom": 71,
+          "width": 518,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 1,
+          "left": 1153.53125,
+          "right": 1197.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 2,
+          "left": 1205.53125,
+          "right": 1249.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 3,
+          "left": 1257.53125,
+          "right": 1407,
+          "top": 27,
+          "bottom": 71,
+          "width": 149.46875,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "/work",
+    "viewport": "1440x900",
+    "overflow": 0,
+    "header": {
+      "computedGap": "8px",
+      "gaps": [
+        8,
+        8
+      ],
+      "actions": [
+        {
+          "group": "actions",
+          "index": 0,
+          "left": 1153.53125,
+          "right": 1197.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 1,
+          "left": 1205.53125,
+          "right": 1249.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 2,
+          "left": 1257.53125,
+          "right": 1407,
+          "top": 27,
+          "bottom": 71,
+          "width": 149.46875,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "search": [
+        {
+          "group": "search",
+          "index": 0,
+          "left": 298,
+          "right": 816,
+          "top": 27,
+          "bottom": 71,
+          "width": 518,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "allControls": [
+        {
+          "group": "topbar",
+          "index": 0,
+          "left": 298,
+          "right": 816,
+          "top": 27,
+          "bottom": 71,
+          "width": 518,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 1,
+          "left": 1153.53125,
+          "right": 1197.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 2,
+          "left": 1205.53125,
+          "right": 1249.53125,
+          "top": 27,
+          "bottom": 71,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 3,
+          "left": 1257.53125,
+          "right": 1407,
+          "top": 27,
+          "bottom": 71,
+          "width": 149.46875,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ]
+    },
+    "errors": []
+  },
+  {
+    "route": "/guarantees",
+    "viewport": "390x844",
+    "overflow": 0,
+    "header": {
+      "computedGap": "4px",
+      "gaps": [
+        4,
+        4
+      ],
+      "actions": [
+        {
+          "group": "actions",
+          "index": 0,
+          "left": 233,
+          "right": 277,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 1,
+          "left": 281,
+          "right": 325,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "actions",
+          "index": 2,
+          "left": 329,
+          "right": 373,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "search": [
+        {
+          "group": "search",
+          "index": 0,
+          "left": 113,
+          "right": 157,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ],
+      "allControls": [
+        {
+          "group": "topbar",
+          "index": 0,
+          "left": 17,
+          "right": 61,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 1,
+          "left": 65,
+          "right": 109,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 2,
+          "left": 113,
+          "right": 157,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 3,
+          "left": 233,
+          "right": 277,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 4,
+          "left": 281,
+          "right": 325,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "topbar",
+          "index": 5,
+          "left": 329,
+          "right": 373,
+          "top": 23,
+          "bottom": 67,
+          "width": 44,
+          "height": 44,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        }
+      ]
+    },
+    "nav": {
+      "computedGap": "4px",
+      "gaps": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "buttons": [
+        {
+          "group": "module-nav",
+          "index": 0,
+          "left": 13,
+          "right": 118.140625,
+          "top": 349.984375,
+          "bottom": 395.171875,
+          "width": 105.140625,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "module-nav",
+          "index": 1,
+          "left": 122.140625,
+          "right": 273.28125,
+          "top": 349.984375,
+          "bottom": 395.171875,
+          "width": 151.140625,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": true
+        },
+        {
+          "group": "module-nav",
+          "index": 2,
+          "left": 277.28125,
+          "right": 394.40625,
+          "top": 349.984375,
+          "bottom": 395.171875,
+          "width": 117.125,
+          "height": 45.1875,
+          "centerReceivesPointer": true,
+          "inViewport": false
+        },
+        {
+          "group": "module-nav",
+          "index": 3,
+          "left": 398.40625,
+          "right": 608.171875,
+          "top": 349.984375,
+          "bottom": 395.171875,
+          "width": 209.765625,
+          "height": 45.1875,
+          "centerReceivesPointer": false,
+          "inViewport": false
+        },
+        {
+          "group": "module-nav",
+          "index": 4,
+          "left": 612.171875,
+          "right": 726.734375,
+          "top": 349.984375,
+          "bottom": 395.171875,
+          "width": 114.5625,
+          "height": 45.1875,
+          "centerReceivesPointer": false,
+          "inViewport": false
+        }
+      ],
+      "scrollWidth": 722,
+      "clientWidth": 372
+    },
+    "mobileTrialClicks": [
+      {
+        "group": "search",
+        "index": 0,
+        "actionable": true
+      },
+      {
+        "group": "actions",
+        "index": 0,
+        "actionable": true
+      },
+      {
+        "group": "actions",
+        "index": 1,
+        "actionable": true
+      },
+      {
+        "group": "actions",
+        "index": 2,
+        "actionable": true
+      }
+    ],
+    "errors": []
+  }
+]

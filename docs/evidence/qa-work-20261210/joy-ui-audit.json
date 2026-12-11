@@ -1,0 +1,228 @@
+{
+  "generatedAt": "2026-12-10T17:45:22.460Z",
+  "base": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/work/mine",
+      "url": "/work/mine",
+      "title": "งานของฉัน | Permission Next",
+      "controls": 39,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "work-list-module__lhJ7hG__tabl"
+        },
+        {
+          "tag": "COLGROUP",
+          "cls": ""
+        },
+        {
+          "tag": "COL",
+          "cls": "work-list-module__lhJ7hG__colu"
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "work_mine-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/work/team",
+      "url": "/work/team",
+      "title": "ภาพรวมทีม | Permission Next",
+      "controls": 36,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "work-list-module__lhJ7hG__tabl"
+        },
+        {
+          "tag": "COLGROUP",
+          "cls": ""
+        },
+        {
+          "tag": "COL",
+          "cls": "work-list-module__lhJ7hG__colu"
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "work_team-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/work/assign",
+      "url": "/work/assign",
+      "title": "มอบหมายงาน | Permission Next",
+      "controls": 33,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_assign-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/work/people",
+      "url": "/work/people",
+      "title": "บุคลากร | Permission Next",
+      "controls": 21,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_people-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/work/tracker",
+      "url": "/work/tracker",
+      "title": "ติดตามงาน | Permission Next",
+      "controls": 26,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_tracker-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/work/reports",
+      "url": "/work/reports",
+      "title": "รายงานงาน | Permission Next",
+      "controls": 22,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_reports-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/work/mine",
+      "url": "/work/mine",
+      "title": "งานของฉัน | Permission Next",
+      "controls": 31,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_mine-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/work/team",
+      "url": "/work/team",
+      "title": "ภาพรวมทีม | Permission Next",
+      "controls": 28,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_team-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/work/assign",
+      "url": "/work/assign",
+      "title": "มอบหมายงาน | Permission Next",
+      "controls": 25,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_assign-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/work/people",
+      "url": "/work/people",
+      "title": "บุคลากร | Permission Next",
+      "controls": 13,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_people-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/work/tracker",
+      "url": "/work/tracker",
+      "title": "ติดตามงาน | Permission Next",
+      "controls": 18,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_tracker-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/work/reports",
+      "url": "/work/reports",
+      "title": "รายงานงาน | Permission Next",
+      "controls": 14,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "work_reports-390x844.png"
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "1440x900": {
+    "roundsWithHydration": 0,
+    "total": 6,
+    "details": [
+      {
+        "round": 1,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log",
+          "warning"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": [
+          "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of "
+        ]
+      },
+      {
+        "round": 2,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log",
+          "warning"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": [
+          "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of "
+        ]
+      },
+      {
+        "round": 3,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log",
+          "warning"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": [
+          "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of "
+        ]
+      },
+      {
+        "round": 4,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log",
+          "warning"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": [
+          "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of "
+        ]
+      },
+      {
+        "round": 5,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log",
+          "warning"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": [
+          "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of "
+        ]
+      },
+      {
+        "round": 6,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log",
+          "warning"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": [
+          "Image with src \"/logo.png\" has either width or height modified, but not the other. If you use CSS to change the size of "
+        ]
+      }
+    ]
+  },
+  "390x844": {
+    "roundsWithHydration": 0,
+    "total": 6,
+    "details": [
+      {
+        "round": 1,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": []
+      },
+      {
+        "round": 2,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": []
+      },
+      {
+        "round": 3,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": []
+      },
+      {
+        "round": 4,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": []
+      },
+      {
+        "round": 5,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": []
+      },
+      {
+        "round": 6,
+        "http": 200,
+        "tabCount": 10,
+        "hydrationHits": 0,
+        "levels": [
+          "info",
+          "log"
+        ],
+        "hydrationTexts": [],
+        "otherWarnings": []
+      }
+    ]
+  }
+}

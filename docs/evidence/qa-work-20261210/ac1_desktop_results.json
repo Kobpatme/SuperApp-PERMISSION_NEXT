@@ -1,0 +1,138 @@
+[
+  {
+    "path": "/work",
+    "name": "ภาพรวมองค์กร",
+    "title": "ภาพรวมองค์กร | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work",
+      "title": "ภาพรวมองค์กร | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/mine",
+    "name": "งานของฉัน",
+    "title": "งานของฉัน | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/mine",
+      "title": "งานของฉัน | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/team",
+    "name": "ภาพรวมทีม",
+    "title": "ภาพรวมทีม | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/team",
+      "title": "ภาพรวมทีม | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/assign",
+    "name": "มอบหมายงาน",
+    "title": "มอบหมายงาน | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/assign",
+      "title": "มอบหมายงาน | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/people",
+    "name": "บุคลากร",
+    "title": "บุคลากร | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/people",
+      "title": "บุคลากร | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/tracker",
+    "name": "ติดตามงาน",
+    "title": "ติดตามงาน | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/tracker",
+      "title": "ติดตามงาน | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/reports",
+    "name": "รายงานงาน",
+    "title": "รายงานงาน | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/reports",
+      "title": "รายงานงาน | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  },
+  {
+    "path": "/work/kpi",
+    "name": "KPI ของฉัน",
+    "title": "ผลการทำงานของฉัน | Permission Next",
+    "errors": [],
+    "info": {
+      "url": "http://127.0.0.1:3000/work/kpi",
+      "title": "ผลการทำงานของฉัน | Permission Next",
+      "w": 764,
+      "h": 429,
+      "sx": 0,
+      "sy": 0,
+      "pw": 749,
+      "ph": 517
+    },
+    "screenshot": "C:\\Users\\kobpat_m\\.config\\browser-harness\\tmp\\p-f3b87ed2e826\\shot.png"
+  }
+]

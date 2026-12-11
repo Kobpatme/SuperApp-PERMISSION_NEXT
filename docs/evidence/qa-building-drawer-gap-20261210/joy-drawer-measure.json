@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-10T16:58:14.879Z",
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "steps": [
+        "switched to list view",
+        "clicked .permission-overview-card button"
+      ],
+      "listView": {
+        "url": "/buildings?mode=buildings&category=CAPEX&heatMetric=building_count&view=list",
+        "cards": 100,
+        "controls": 302,
+        "minControlHeight": 44,
+        "docOverflowX": 0,
+        "firstCardText": "AOT ภูเก็ต PN-99A0B871C9047C4F ! รอตรวจสอบ ยังไม่มีค่าใช้จ่าย เปิดข้อมูล แก้ไข",
+        "cardButtons": [
+          "AOT ภูเก็ตPN-99A0B871C",
+          "เปิดข้อมูล",
+          "แก้ไข"
+        ]
+      },
+      "drawer": {
+        "found": true,
+        "headDisplay": "flex",
+        "headGap": "16px",
+        "headClass": "permission-drawer-head",
+        "rects": [
+          {
+            "label": "รายละเอียดอาคาร",
+            "left": 816,
+            "right": 943,
+            "top": 254,
+            "bottom": 298,
+            "h": 44
+          },
+          {
+            "label": "แก้ไขข้อมูลอาคาร",
+            "left": 951,
+            "right": 1076,
+            "top": 254,
+            "bottom": 298,
+            "h": 44
+          }
+        ],
+        "gaps": [
+          {
+            "pair": "รายละเอียดอาคาร → แก้ไขข้อมูลอาคาร",
+            "horizontalGapPx": 8
+          }
+        ],
+        "drawerMinButtonHeight": 44,
+        "drawerButtons": 9,
+        "drawerOverflowX": 0,
+        "docOverflowX": 0
+      },
+      "shot": "joy-drawer-after-1440x900.png",
+      "closedByEscape": true,
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "steps": [
+        "switched to list view",
+        "clicked .permission-overview-card button"
+      ],
+      "listView": {
+        "url": "/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+        "cards": 925,
+        "controls": 2777,
+        "minControlHeight": 44,
+        "docOverflowX": 0,
+        "firstCardText": "AOT ภูเก็ต PN-99A0B871C9047C4F ! รอตรวจสอบ ยังไม่มีค่าใช้จ่าย เปิดข้อมูล แก้ไข",
+        "cardButtons": [
+          "AOT ภูเก็ตPN-99A0B871C",
+          "เปิดข้อมูล",
+          "แก้ไข"
+        ]
+      },
+      "drawer": {
+        "found": true,
+        "headDisplay": "flex",
+        "headGap": "16px",
+        "headClass": "permission-drawer-head",
+        "rects": [
+          {
+            "label": "รายละเอียดอาคาร",
+            "left": 16,
+            "right": 143,
+            "top": 254,
+            "bottom": 298,
+            "h": 44
+          },
+          {
+            "label": "แก้ไขข้อมูลอาคาร",
+            "left": 151,
+            "right": 276,
+            "top": 254,
+            "bottom": 298,
+            "h": 44
+          }
+        ],
+        "gaps": [
+          {
+            "pair": "รายละเอียดอาคาร → แก้ไขข้อมูลอาคาร",
+            "horizontalGapPx": 8
+          }
+        ],
+        "drawerMinButtonHeight": 44,
+        "drawerButtons": 9,
+        "drawerOverflowX": 0,
+        "docOverflowX": 0
+      },
+      "shot": "joy-drawer-after-390x844.png",
+      "closedByEscape": true,
+      "consoleErrors": []
+    }
+  ]
+}

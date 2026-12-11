@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-10T17:45:38.470Z",
+  "base": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/car-booking",
+      "url": "/car-booking",
+      "title": "ระบบจองรถ | Permission Next",
+      "controls": 26,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 4,
+      "gapIssues": [
+        {
+          "container": "cb-tablist",
+          "a": "จองรถ",
+          "b": "รายการของฉัน",
+          "gapPx": 4
+        },
+        {
+          "container": "cb-tablist",
+          "a": "รายการของฉัน",
+          "b": "คืนรถ",
+          "gapPx": 4
+        },
+        {
+          "container": "cb-tablist",
+          "a": "คืนรถ",
+          "b": "ปฏิทิน",
+          "gapPx": 4
+        },
+        {
+          "container": "cb-tablist",
+          "a": "ปฏิทิน",
+          "b": "ข้อมูลรถ",
+          "gapPx": 4
+        }
+      ],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "car_booking-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/car-booking",
+      "url": "/car-booking",
+      "title": "ระบบจองรถ | Permission Next",
+      "controls": 18,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 4,
+      "gapIssues": [
+        {
+          "container": "cb-tablist",
+          "a": "จองรถ",
+          "b": "รายการของฉัน",
+          "gapPx": 4
+        },
+        {
+          "container": "cb-tablist",
+          "a": "รายการของฉัน",
+          "b": "คืนรถ",
+          "gapPx": 4
+        },
+        {
+          "container": "cb-tablist",
+          "a": "คืนรถ",
+          "b": "ปฏิทิน",
+          "gapPx": 4
+        },
+        {
+          "container": "cb-tablist",
+          "a": "ปฏิทิน",
+          "b": "ข้อมูลรถ",
+          "gapPx": 4
+        }
+      ],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "ui-button ui-button-ghost"
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "car_booking-390x844.png"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-10T17:00:12.133Z",
+  "viewports": [
+    {
+      "viewport": "1440x900",
+      "steps": [
+        "dark toggle clicked",
+        "drawer opened"
+      ],
+      "theme": {
+        "dataTheme": "dark",
+        "colorScheme": "dark"
+      },
+      "drawer": {
+        "found": true,
+        "headGap": "16px",
+        "rects": [
+          {
+            "label": "รายละเอียดอาคาร",
+            "left": 816,
+            "right": 943,
+            "top": 254,
+            "h": 44,
+            "borderColor": "rgb(248, 250, 252)",
+            "borderWidth": "1px"
+          },
+          {
+            "label": "แก้ไขข้อมูลอาคาร",
+            "left": 951,
+            "right": 1076,
+            "top": 254,
+            "h": 44,
+            "borderColor": "rgb(248, 250, 252)",
+            "borderWidth": "1px"
+          }
+        ],
+        "gaps": [
+          {
+            "pair": "รายละเอียดอาคาร → แก้ไขข้อมูลอาคาร",
+            "horizontalGapPx": 8
+          }
+        ],
+        "drawerBg": "rgb(30, 41, 59)",
+        "docOverflowX": 0
+      },
+      "shot": "joy-drawer-dark-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "steps": [
+        "dark toggle clicked",
+        "drawer opened"
+      ],
+      "theme": {
+        "dataTheme": "dark",
+        "colorScheme": "dark"
+      },
+      "drawer": {
+        "found": true,
+        "headGap": "16px",
+        "rects": [
+          {
+            "label": "รายละเอียดอาคาร",
+            "left": 16,
+            "right": 143,
+            "top": 254,
+            "h": 44,
+            "borderColor": "rgb(248, 250, 252)",
+            "borderWidth": "1px"
+          },
+          {
+            "label": "แก้ไขข้อมูลอาคาร",
+            "left": 151,
+            "right": 276,
+            "top": 254,
+            "h": 44,
+            "borderColor": "rgb(248, 250, 252)",
+            "borderWidth": "1px"
+          }
+        ],
+        "gaps": [
+          {
+            "pair": "รายละเอียดอาคาร → แก้ไขข้อมูลอาคาร",
+            "horizontalGapPx": 8
+          }
+        ],
+        "drawerBg": "rgb(30, 41, 59)",
+        "docOverflowX": 0
+      },
+      "shot": "joy-drawer-dark-390x844.png"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+
+> permission-next-super-app@0.1.0 verify
+> npm run lint && npm run typecheck && npm test -- --exclude "**/*.integration.test.ts" && npm run test:db:privilege-inventory && npm run check:css && npm run check:imports && node --test scripts/check-import-closure.test.mjs
+
+
+> permission-next-super-app@0.1.0 lint
+> eslint .
+
+
+D:\WebApp\SuperApp PERMISSION_NEXT\src\lib\auth-session-rls.integration.test.ts
+   57:47  warning  Unused eslint-disable directive (no problems were reported from 'no-restricted-syntax')
+  129:7   warning  Unused eslint-disable directive (no problems were reported from 'no-console')
+
+✖ 2 problems (0 errors, 2 warnings)
+  0 errors and 2 warnings potentially fixable with the `--fix` option.
+
+
+> permission-next-super-app@0.1.0 pretypecheck
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 typecheck
+> tsc --noEmit
+
+
+> permission-next-super-app@0.1.0 pretest
+> node scripts/write-build-info.mjs --ensure
+
+
+> permission-next-super-app@0.1.0 test
+> vitest run --exclude **/*.integration.test.ts
+
+
+ RUN  v5.0.0 D:/WebApp/SuperApp PERMISSION_NEXT
+
+
+ Test Files  249 passed | 1 skipped (250)
+      Tests  7649 passed | 5 skipped (7654)
+   Start at  00:08:43
+   Duration  93.81s (import 50%, environment 19%, transform 16%, tests 14%, worker 1%)
+
+     Import  644 modules were evaluated 1544 times · 234.56s total, 50% of tracked time
+             ~7.16s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+
+> permission-next-super-app@0.1.0 test:db:privilege-inventory
+> node --test scripts/check-db-privilege-inventory.test.mjs
+
+✔ accepts expected privilege inventory (4.0406ms)
+✔ reports unexpected membership drift and fails closed (2.5852ms)
+✔ rejects Duct role membership and preserves restrictive audit boundary (0.5356ms)
+✔ rejects Duct DELETE, schema CREATE, worker membership and ownership (0.4207ms)
+✔ pins denied functions by name rather than count alone (0.4342ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 419.8036
+
+> permission-next-super-app@0.1.0 check:css
+> node scripts/check-css-quality.mjs
+
+559 files checked; 0 CSS quality violations; development-only legacy routes excluded (production 404)
+
+> permission-next-super-app@0.1.0 check:imports
+> node scripts/check-import-closure.mjs
+
+import closure OK: 783 files checked
+✔ healthy committed imports exit zero (2824.2334ms)
+✔ an imported file left untracked is reported with importer and target (3187.441ms)
+✔ an imported file deleted before the check is reported (3709.7359ms)
+✔ alias and relative specifiers resolve while bare packages are ignored (3104.3738ms)
+✔ generated JSON and Next dev type imports are ignored (2057.7161ms)
+✔ --json emits the same violations as the text report (3923.4616ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19107.4153

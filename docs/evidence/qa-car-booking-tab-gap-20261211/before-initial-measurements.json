@@ -1,0 +1,181 @@
+{
+  "stage": "before",
+  "route": "/car-booking",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "status": 200,
+      "tabs": [
+        {
+          "label": "จองรถ",
+          "left": 293,
+          "right": 367.125,
+          "top": 214.703125,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "รายการของฉัน",
+          "left": 371.125,
+          "right": 481.875,
+          "top": 214.703125,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "คืนรถ",
+          "left": 485.875,
+          "right": 548.96875,
+          "top": 214.703125,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "ปฏิทิน",
+          "left": 552.96875,
+          "right": 617.640625,
+          "top": 214.703125,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "ข้อมูลรถ",
+          "left": 621.640625,
+          "right": 699.21875,
+          "top": 214.703125,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "minHeight": 44,
+      "columnGap": "4px",
+      "flexWrap": "nowrap",
+      "scrollWidth": 1012,
+      "clientWidth": 1012,
+      "overflowX": "auto",
+      "pageOverflow": 0,
+      "scroll": {
+        "initial": 0,
+        "end": 0
+      },
+      "countAfterReload": 5,
+      "beforeClick": [
+        "true",
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "afterClick": [
+        "false",
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "errors": [],
+      "shot": "before-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "status": 200,
+      "tabs": [
+        {
+          "label": "จองรถ",
+          "left": 17,
+          "right": 91.125,
+          "top": 263.984375,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "รายการของฉัน",
+          "left": 95.125,
+          "right": 205.875,
+          "top": 263.984375,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "คืนรถ",
+          "left": 209.875,
+          "right": 272.96875,
+          "top": 263.984375,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "ปฏิทิน",
+          "left": 276.96875,
+          "right": 341.640625,
+          "top": 263.984375,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        },
+        {
+          "label": "ข้อมูลรถ",
+          "left": 345.640625,
+          "right": 423.21875,
+          "top": 263.984375,
+          "height": 44,
+          "whiteSpace": "nowrap",
+          "textOverflow": 0
+        }
+      ],
+      "gaps": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "minHeight": 44,
+      "columnGap": "4px",
+      "flexWrap": "nowrap",
+      "scrollWidth": 406,
+      "clientWidth": 341,
+      "overflowX": "auto",
+      "pageOverflow": 0,
+      "scroll": {
+        "initial": 0,
+        "end": 50
+      },
+      "countAfterReload": 5,
+      "beforeClick": [
+        "true",
+        "false",
+        "false",
+        "false",
+        "false"
+      ],
+      "afterClick": [
+        "false",
+        "true",
+        "false",
+        "false",
+        "false"
+      ],
+      "errors": [
+        "console"
+      ],
+      "shot": "before-390x844.png"
+    }
+  ],
+  "failures": [
+    "390x844: tab height / errors"
+  ]
+}

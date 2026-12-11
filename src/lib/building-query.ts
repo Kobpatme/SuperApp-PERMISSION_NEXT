@@ -24,9 +24,9 @@ export function parseBuildingQuery(params: Record<string, string | string[] | un
   return parsed;
 }
 
-export function buildingQueryParams(query: BuildingQuery, navigation: { page?: number; after?: string; before?: string } = {}) {
+export function buildingQueryParams(query: BuildingQuery, navigation: { page?: number; after?: string; before?: string; view?: "list" | "" } = {}) {
   return new URLSearchParams(Object.entries({ q: query.query, status: query.status, group: query.group, type: query.type,
-    installType: query.installType, surveyType: query.surveyType, area: query.area, page: String(navigation.page ?? query.page),
+    installType: query.installType, surveyType: query.surveyType, area: query.area, view: navigation.view ?? "", page: String(navigation.page ?? query.page),
     after: navigation.after ?? query.after, before: navigation.before ?? query.before }).filter(([, value]) => value));
 }
 

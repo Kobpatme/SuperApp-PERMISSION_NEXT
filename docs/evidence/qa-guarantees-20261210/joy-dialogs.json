@@ -1,0 +1,97 @@
+{
+  "detailPath": "/guarantees/733a0306-9c6d-4a59-a848-24f1b7013bb5",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "opened": [
+        {
+          "clicked": "ยกเลิกรายการ",
+          "dialog": {
+            "open": true,
+            "box": {
+              "w": 560,
+              "h": 220,
+              "left": 440,
+              "top": 340
+            },
+            "viewport": {
+              "w": 1440,
+              "h": 900
+            },
+            "overflowsViewport": false,
+            "docOverflowX": 0,
+            "buttons": [
+              {
+                "label": "ปิดหน้าต่าง",
+                "h": 44
+              },
+              {
+                "label": "ยกเลิก",
+                "h": 44
+              },
+              {
+                "label": "ยืนยันขั้นตอน",
+                "h": 44
+              }
+            ],
+            "minButtonGap": 8,
+            "title": "ยืนยันขั้นตอนเงินประกัน"
+          },
+          "closedByEscape": true,
+          "shot": "joy-dialog-1440x900-ยกเลิกรายการ.png"
+        }
+      ],
+      "note": null,
+      "candidates": [
+        "ยกเลิกรายการ"
+      ],
+      "consoleErrors": []
+    },
+    {
+      "viewport": "390x844",
+      "opened": [
+        {
+          "clicked": "ยกเลิกรายการ",
+          "dialog": {
+            "open": true,
+            "box": {
+              "w": 358,
+              "h": 296,
+              "left": 16,
+              "top": 274
+            },
+            "viewport": {
+              "w": 390,
+              "h": 844
+            },
+            "overflowsViewport": false,
+            "docOverflowX": 0,
+            "buttons": [
+              {
+                "label": "ปิดหน้าต่าง",
+                "h": 44
+              },
+              {
+                "label": "ยกเลิก",
+                "h": 44
+              },
+              {
+                "label": "ยืนยันขั้นตอน",
+                "h": 44
+              }
+            ],
+            "minButtonGap": 8,
+            "title": "ยืนยันขั้นตอนเงินประกัน"
+          },
+          "closedByEscape": true,
+          "shot": "joy-dialog-390x844-ยกเลิกรายการ.png"
+        }
+      ],
+      "note": null,
+      "candidates": [
+        "ยกเลิกรายการ"
+      ],
+      "consoleErrors": []
+    }
+  ]
+}

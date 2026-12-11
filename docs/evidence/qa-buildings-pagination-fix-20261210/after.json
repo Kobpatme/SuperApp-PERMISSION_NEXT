@@ -1,0 +1,42 @@
+{
+  "page1": {
+    "url": "/buildings?view=list",
+    "status": 200,
+    "cards": 100,
+    "pagination_hrefs": [
+      "/buildings?view=list&page=2&after=eyJuYW1lVGgiOiLguJnguLTguITguKHguKvguJnguK3guIfguYHguIQiLCJpZCI6IjZmMjczZjBjLWQ4ZTctNDU4Mi1iN2I1LWZlNmZiZmI3YjMxZCJ9"
+    ],
+    "view_toggle_markers": 1
+  },
+  "page2": {
+    "url": "/buildings?view=list&page=2&after=eyJuYW1lVGgiOiLguJnguLTguITguKHguKvguJnguK3guIfguYHguIQiLCJpZCI6IjZmMjczZjBjLWQ4ZTctNDU4Mi1iN2I1LWZlNmZiZmI3YjMxZCJ9",
+    "status": 200,
+    "cards": 100,
+    "pagination_hrefs": [
+      "/buildings?view=list&page=1&before=eyJuYW1lVGgiOiLguJnguLTguITguKHguK3guLHguI3guJjguLLguJnguLUiLCJpZCI6IjE2ODg4ZjBmLWYyNGItNGYxNy05ZGMwLTFiNDIzMjg4YWY5YSJ9",
+      "/buildings?view=list&page=3&after=eyJuYW1lVGgiOiLguKjguLnguJnguKLguYzguJvguKPguLDguIrguLjguKHguYHguKXguLDguYHguKrguJTguIfguKrguLTguJnguITguYnguLLguJnguLLguJnguLLguIrguLLguJXguLQg4LiC4Lit4LiZ4LmB4LiB4LmI4LiZIiwiaWQiOiI0YTY1MTAxMC1lYTg3LTQyMDMtYjI2Mi1iOTYxMjNjZTExOTEifQ"
+    ],
+    "view_toggle_markers": 1
+  },
+  "page2_without_view": {
+    "url": "/buildings?page=2&after=eyJuYW1lVGgiOiLguJnguLTguITguKHguKvguJnguK3guIfguYHguIQiLCJpZCI6IjZmMjczZjBjLWQ4ZTctNDU4Mi1iN2I1LWZlNmZiZmI3YjMxZCJ9",
+    "status": 200,
+    "cards": 0,
+    "pagination_hrefs": [],
+    "view_toggle_markers": 1
+  },
+  "default_map": {
+    "url": "/buildings",
+    "status": 200,
+    "cards": 0,
+    "pagination_hrefs": [],
+    "view_toggle_markers": 1
+  },
+  "detail": {
+    "url": "/buildings/bcc25ff5-bd9a-4a83-8b6b-ab96763b6c47",
+    "status": 200,
+    "cards": 0,
+    "pagination_hrefs": [],
+    "view_toggle_markers": 0
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "tokenFile": "qa-token-admin-notifications.txt",
+  "viewport": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "ac1": [
+    {
+      "label": "หน้าหลัก (ภาพรวม)",
+      "url": "/",
+      "status": 200,
+      "title": "เข้าสู่ระบบ | Permission Next",
+      "ok": true
+    },
+    {
+      "label": "ผู้ดูแลระบบ /admin",
+      "url": "/admin",
+      "status": 200,
+      "title": "เข้าสู่ระบบ | Permission Next",
+      "ok": true
+    },
+    {
+      "label": "ผู้ดูแลระบบ /admin/users",
+      "url": "/admin/users",
+      "status": 200,
+      "title": "เข้าสู่ระบบ | Permission Next",
+      "ok": true
+    },
+    {
+      "label": "ผู้ดูแลระบบ /admin/positions-teams",
+      "url": "/admin/positions-teams",
+      "status": 200,
+      "title": "เข้าสู่ระบบ | Permission Next",
+      "ok": true
+    },
+    {
+      "label": "ผู้ดูแลระบบ /admin/modules",
+      "url": "/admin/modules",
+      "status": 200,
+      "title": "เข้าสู่ระบบ | Permission Next",
+      "ok": true
+    },
+    {
+      "label": "การแจ้งเตือน /notifications",
+      "url": "/notifications",
+      "status": 200,
+      "title": "เข้าสู่ระบบ | Permission Next",
+      "ok": true
+    }
+  ],
+  "ac2": [
+    {
+      "flow": "ค้นหาผู้ใช้",
+      "step": "เปิดรายการผู้ใช้",
+      "measured": "-",
+      "ok": false,
+      "error": "page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#users, [data-admin-surface=\"users\"], .admin-users') to be visible\u001b[22m\n"
+    },
+    {
+      "flow": "เปิด drawer จัดการผู้ใช้",
+      "step": "หาปุ่ม จัดการ",
+      "measured": "ไม่พบปุ่ม",
+      "ok": false
+    },
+    {
+      "flow": "สร้าง/แก้ไขบทบาท",
+      "step": "เปิดหน้าบทบาทและดูปุ่มสร้าง",
+      "measured": "section roles เปิด=false ปุ่มสร้างบทบาท=0 ปุ่ม",
+      "ok": false
+    },
+    {
+      "flow": "สร้าง/แก้ไขทีม",
+      "step": "เปิดหน้าทีมและดูปุ่มสร้าง",
+      "measured": "section teams เปิด=false ปุ่มเพิ่มทีม=0 ปุ่ม",
+      "ok": false
+    },
+    {
+      "flow": "เปิด-ปิดโมดูล",
+      "step": "เปิดหน้าโมดูลนับปุ่มสลับสถานะ",
+      "measured": "หน้าโมดูลเปิด=false ปุ่มสลับ=0 ปุ่ม",
+      "ok": false
+    },
+    {
+      "flow": "ดูรายการแจ้งเตือนและกดอ่าน",
+      "step": "เปิดหน้าแจ้งเตือนนับรายการอ่าน",
+      "measured": "หน้าแจ้งเตือนเปิด=false รายการยังไม่อ่าน=0 ปุ่มกดอ่าน=0 ปุ่ม",
+      "ok": false
+    },
+    {
+      "flow": "deep link จากแจ้งเตือน",
+      "step": "ตรวจลิงก์ ดูการแจ้งเตือนทั้งหมด",
+      "measured": "พบลิงก์ 0 ลิงก์",
+      "ok": false
+    },
+    {
+      "flow": "กรณีรายการ 0 รายการ",
+      "step": "ตรวจสถานะว่างเปล่าของแจ้งเตือน",
+      "measured": "สถานะว่างเปล่าแสดง=false",
+      "ok": true
+    }
+  ],
+  "ac3": [],
+  "ac4": [
+    {
+      "popup": "หน้าหลัก /admin/users desktop",
+      "check": "scrollWidth-clientWidth <= 1",
+      "measured": "scrollWidth=1440 clientWidth=1440 diff=0",
+      "pass": true
+    },
+    {
+      "popup": "หน้าหลัก /admin/users mobile",
+      "check": "scrollWidth-clientWidth <= 1",
+      "measured": "scrollWidth=390 clientWidth=390 diff=0",
+      "pass": true
+    },
+    {
+      "popup": "popup การแจ้งเตือน (dialog)",
+      "name": "การแจ้งเตือน",
+      "buttonsMeasured": 0,
+      "inViewport": null,
+      "escClose": null,
+      "closeBtnClose": null,
+      "note": "ไม่พบปุ่มกระตุ้นการแจ้งเตือน (อาจต้อง login context ที่แตกต่าง)"
+    },
+    {
+      "popup": "popup บัญชีผู้ใช้ (dialog)",
+      "name": "บัญชีผู้ใช้",
+      "buttonsMeasured": 0,
+      "inViewport": null,
+      "escClose": null,
+      "closeBtnClose": null,
+      "note": "ไม่พบปุ่มบัญชีผู้ใช้"
+    },
+    {
+      "popup": "dialog ยืนยันลบถาวร",
+      "name": "ลบบัญชีถาวร",
+      "buttonsMeasured": 0,
+      "inViewport": null,
+      "escClose": null,
+      "closeBtnClose": null,
+      "note": "ข้อผิดพลาด: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:has-text(\"จัดการ\")').first()\u001b[22m\n"
+    }
+  ],
+  "ac5": [
+    {
+      "text": "(ไม่มี console error ที่จับได้ตลอดการทดสอบ)",
+      "url": "-",
+      "line": null,
+      "column": null
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "สูง",
+      "ac": "AC2",
+      "module": "ผู้ดูแลระบบ",
+      "page": "/admin/users",
+      "step": "ค้นหาและกรองผู้ใช้",
+      "selector": "",
+      "measured": "-",
+      "expected": "เปิดรายการผู้ใช้ได้",
+      "evidence": "",
+      "note": "page.waitForSelector: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#users, [data-admin-surface=\"users\"], .admin-users') to be visible\u001b[22m\n"
+    },
+    {
+      "id": "D2",
+      "severity": "สูง",
+      "ac": "AC2",
+      "module": "ผู้ดูแลระบบ",
+      "page": "/admin/users",
+      "step": "เปิด drawer จัดการผู้ใช้",
+      "selector": "button:has-text(\"จัดการ\")",
+      "measured": "ไม่พบปุ่ม จัดการ",
+      "expected": "มีปุ่ม จัดการ ในแถวผู้ใช้",
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "D3",
+      "severity": "สูง",
+      "ac": "AC2",
+      "module": "ผู้ดูแลระบบ",
+      "page": "/admin?section=roles",
+      "step": "เปิดหน้าบทบาท",
+      "selector": "#roles",
+      "measured": "ไม่พบ section บทบาท",
+      "expected": "เปิดหน้าบทบาทได้",
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "D4",
+      "severity": "สูง",
+      "ac": "AC2",
+      "module": "ผู้ดูแลระบบ",
+      "page": "/admin?section=teams",
+      "step": "เปิดหน้าทีม",
+      "selector": "#teams",
+      "measured": "ไม่พบ section ทีม",
+      "expected": "เปิดหน้าทีมได้",
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "D5",
+      "severity": "สูง",
+      "ac": "AC2",
+      "module": "ผู้ดูแลระบบ",
+      "page": "/admin/modules",
+      "step": "เปิดหน้าโมดูล",
+      "selector": ".admin-module-settings",
+      "measured": "ไม่พบหน้าตั้งค่าโมดูล",
+      "expected": "เปิดหน้าโมดูลได้",
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "D6",
+      "severity": "สูง",
+      "ac": "AC2",
+      "module": "การแจ้งเตือน",
+      "page": "/notifications",
+      "step": "เปิดหน้าแจ้งเตือน",
+      "selector": ".notification-page",
+      "measured": "ไม่พบหน้าแจ้งเตือน",
+      "expected": "เปิดหน้าแจ้งเตือนได้",
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "D7",
+      "severity": "กลาง",
+      "ac": "AC2",
+      "module": "การแจ้งเตือน",
+      "page": "/notifications",
+      "step": "deep link จากแจ้งเตือน",
+      "selector": ".notification-all-link",
+      "measured": "ไม่พบลิงก์ ดูทั้งหมด",
+      "expected": "มีลิงก์ deep link ไปยังรายการแจ้งเตือน",
+      "evidence": "",
+      "note": ""
+    },
+    {
+      "id": "D8",
+      "severity": "กลาง",
+      "ac": "AC4",
+      "module": "ผู้ดูแลระบบ",
+      "page": "/admin/users",
+      "step": "เปิด dialog ยืนยันลบถาวร",
+      "selector": "button:has-text(\"ลบบัญชีถาวร\")",
+      "measured": "-",
+      "expected": "เปิด dialog ได้",
+      "evidence": "",
+      "note": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('button:has-text(\"จัดการ\")').first()\u001b[22m\n"
+    }
+  ]
+}

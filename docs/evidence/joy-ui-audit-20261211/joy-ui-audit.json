@@ -1,0 +1,565 @@
+{
+  "generatedAt": "2026-12-10T17:48:09.104Z",
+  "base": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental",
+      "url": "/duct-rental?offset=0",
+      "title": "เช่าท่อร้อยสาย | Permission Next",
+      "controls": 23,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 0,
+      "gapIssues": [
+        {
+          "container": "ui-request-module__Km9rJa__metricG",
+          "a": "รายการที่ตรงตัวกรอง: 0",
+          "b": "คิวรอรับงาน: 0",
+          "gapPx": 0
+        },
+        {
+          "container": "ui-request-module__Km9rJa__metricG",
+          "a": "คิวรอรับงาน: 0",
+          "b": "เอกสารค้าง: 0",
+          "gapPx": 0
+        },
+        {
+          "container": "ui-request-module__Km9rJa__metricG",
+          "a": "เอกสารค้าง: 0",
+          "b": "ใช้งานอยู่ในตัวกรอง: 0",
+          "gapPx": 0
+        }
+      ],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/new",
+      "url": "/duct-rental/new",
+      "title": "Permission Next",
+      "controls": 59,
+      "minControlHeight": 1,
+      "shortControls": [
+        {
+          "label": "ข้อมูลโครงการและประเภทคำขอ",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "รายละเอียดสายและพิกัด",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "ผู้ประสานงานออกแบบ",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "ผู้ประสานหน้างาน",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "บันทึกข้อความ (ถ้ามี)",
+          "h": 1,
+          "cls": "ui-shared-module__m-atJW__pickerIn"
+        },
+        {
+          "label": "แบบท่อจากทีมออกแบบ (ถ้ามี)",
+          "h": 1,
+          "cls": "ui-shared-module__m-atJW__pickerIn"
+        }
+      ],
+      "minSiblingGap": 4,
+      "gapIssues": [
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "ข้อมูลออกแบบ",
+          "b": "เอกสาร",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "เอกสาร",
+          "b": "ตรวจทาน",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "ตรวจทาน",
+          "b": "NT Form",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "NT Form",
+          "b": "ลงนาม",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "ลงนาม",
+          "b": "เสร็จสิ้น",
+          "gapPx": 4
+        }
+      ],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_new-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/downloads",
+      "url": "/duct-rental/downloads",
+      "title": "ศูนย์ดาวน์โหลด | Permission Next",
+      "controls": 13,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_downloads-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/tracking",
+      "url": "/duct-rental/tracking",
+      "title": "Permission Next",
+      "controls": 21,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_tracking-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/communication-cable",
+      "url": "/duct-rental/communication-cable",
+      "title": "พาดสายสื่อสาร · ทดสอบใช้งาน | Permission Next",
+      "controls": 20,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+      ],
+      "shot": "duct_rental_communication_cable-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/tasks",
+      "url": "/duct-rental/tasks",
+      "title": "Permission Next",
+      "controls": 17,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_tasks-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/cancellation",
+      "url": "/duct-rental/cancellation",
+      "title": "Permission Next",
+      "controls": 19,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_cancellation-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/cancellation/new",
+      "url": "/duct-rental/cancellation/new",
+      "title": "Permission Next",
+      "controls": 19,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_cancellation_new-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/renewal",
+      "url": "/duct-rental/renewal",
+      "title": "Permission Next",
+      "controls": 20,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_renewal-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/duct-rental/settings",
+      "url": "/duct-rental/settings",
+      "title": "Permission Next",
+      "controls": 31,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_settings-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental",
+      "url": "/duct-rental?offset=0",
+      "title": "เช่าท่อร้อยสาย | Permission Next",
+      "controls": 15,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/new",
+      "url": "/duct-rental/new",
+      "title": "Permission Next",
+      "controls": 51,
+      "minControlHeight": 1,
+      "shortControls": [
+        {
+          "label": "ข้อมูลโครงการและประเภทคำขอ",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "รายละเอียดสายและพิกัด",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "ผู้ประสานงานออกแบบ",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "ผู้ประสานหน้างาน",
+          "h": 26,
+          "cls": ""
+        },
+        {
+          "label": "บันทึกข้อความ (ถ้ามี)",
+          "h": 1,
+          "cls": "ui-shared-module__m-atJW__pickerIn"
+        },
+        {
+          "label": "แบบท่อจากทีมออกแบบ (ถ้ามี)",
+          "h": 1,
+          "cls": "ui-shared-module__m-atJW__pickerIn"
+        }
+      ],
+      "minSiblingGap": 4,
+      "gapIssues": [
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "ข้อมูลออกแบบ",
+          "b": "เอกสาร",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "เอกสาร",
+          "b": "ตรวจทาน",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "ตรวจทาน",
+          "b": "NT Form",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "NT Form",
+          "b": "ลงนาม",
+          "gapPx": 4
+        },
+        {
+          "container": "ui-request-module__Km9rJa__request",
+          "a": "ลงนาม",
+          "b": "เสร็จสิ้น",
+          "gapPx": 4
+        }
+      ],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "ui-request-module__Km9rJa__req"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ui-request-module__Km9rJa__req"
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "duct_rental_new-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/downloads",
+      "url": "/duct-rental/downloads",
+      "title": "ศูนย์ดาวน์โหลด | Permission Next",
+      "controls": 5,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_downloads-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/tracking",
+      "url": "/duct-rental/tracking",
+      "title": "Permission Next",
+      "controls": 13,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "ui-shared-module__m-atJW__tabl"
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "duct_rental_tracking-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/communication-cable",
+      "url": "/duct-rental/communication-cable",
+      "title": "พาดสายสื่อสาร · ทดสอบใช้งาน | Permission Next",
+      "controls": 11,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "ui-shared-module__m-atJW__tabl"
+        },
+        {
+          "tag": "CAPTION",
+          "cls": ""
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "duct_rental_communication_cable-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/tasks",
+      "url": "/duct-rental/tasks",
+      "title": "Permission Next",
+      "controls": 9,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "ui-shared-module__m-atJW__tabl"
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "duct_rental_tasks-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/cancellation",
+      "url": "/duct-rental/cancellation",
+      "title": "Permission Next",
+      "controls": 11,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "ui-shared-module__m-atJW__tabl"
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "duct_rental_cancellation-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/cancellation/new",
+      "url": "/duct-rental/cancellation/new",
+      "title": "Permission Next",
+      "controls": 11,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_cancellation_new-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/renewal",
+      "url": "/duct-rental/renewal",
+      "title": "Permission Next",
+      "controls": 12,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [
+        {
+          "tag": "TABLE",
+          "cls": "ui-shared-module__m-atJW__tabl"
+        },
+        {
+          "tag": "THEAD",
+          "cls": ""
+        },
+        {
+          "tag": "TR",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        },
+        {
+          "tag": "TH",
+          "cls": ""
+        }
+      ],
+      "consoleErrors": [],
+      "shot": "duct_rental_renewal-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/duct-rental/settings",
+      "url": "/duct-rental/settings",
+      "title": "Permission Next",
+      "controls": 23,
+      "minControlHeight": 44,
+      "shortControls": [],
+      "minSiblingGap": 8,
+      "gapIssues": [],
+      "overflowX": 0,
+      "overflowOffenders": [],
+      "consoleErrors": [],
+      "shot": "duct_rental_settings-390x844.png"
+    }
+  ]
+}

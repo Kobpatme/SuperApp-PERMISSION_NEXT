@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-10T16:31:52.145Z",
+  "scan": [
+    {
+      "url": "/guarantees?view=dashboard&sort=default&page=1",
+      "rows": 0,
+      "detailLinks": [],
+      "empty": []
+    },
+    {
+      "url": "/guarantees?view=dashboard&sort=default&page=1",
+      "rows": 0,
+      "detailLinks": [],
+      "empty": []
+    },
+    {
+      "url": "/guarantees?view=queue&sort=default&page=1",
+      "rows": 0,
+      "detailLinks": [
+        "/guarantees/733a0306-9c6d-4a59-a848-24f1b7013bb5",
+        "/guarantees/9a3f8a41-7a0f-4a0b-8677-d6da6988655e",
+        "/guarantees/f315954a-6ffb-453f-90ff-fb48418eb016",
+        "/guarantees/44a07c0c-78fc-4b8d-b12b-54623213e17f",
+        "/guarantees/35170a10-6f37-4b73-a922-7c74cf00e3fa"
+      ],
+      "empty": []
+    },
+    {
+      "url": "/guarantees?view=list&sort=default&page=1",
+      "rows": 0,
+      "detailLinks": [],
+      "empty": []
+    },
+    {
+      "url": "/guarantees?view=on_service",
+      "rows": 0,
+      "detailLinks": [],
+      "empty": []
+    },
+    {
+      "url": "/guarantees?view=done&sort=default&page=1",
+      "rows": 20,
+      "detailLinks": [
+        "/guarantees/faca4b44-68c4-4fdf-9d71-867a2cafe9f6?view=done&sort=default&page=1&returnTo=%2Fguarantees%3Fview%3Ddone%26sort%3Ddefault%26page%3D1",
+        "/guarantees/f8f7a04a-770f-4827-a8f1-700c4524259a?view=done&sort=default&page=1&returnTo=%2Fguarantees%3Fview%3Ddone%26sort%3Ddefault%26page%3D1",
+        "/guarantees/f2c10515-124c-4270-a43a-8d650b31304a?view=done&sort=default&page=1&returnTo=%2Fguarantees%3Fview%3Ddone%26sort%3Ddefault%26page%3D1",
+        "/guarantees/ee13dbce-e82a-4455-97ab-3ea1ef894e20?view=done&sort=default&page=1&returnTo=%2Fguarantees%3Fview%3Ddone%26sort%3Ddefault%26page%3D1",
+        "/guarantees/edc91436-8176-4ec3-af7c-a94f6ed9bda3?view=done&sort=default&page=1&returnTo=%2Fguarantees%3Fview%3Ddone%26sort%3Ddefault%26page%3D1"
+      ],
+      "empty": []
+    }
+  ],
+  "detail": {
+    "url": "/guarantees/733a0306-9c6d-4a59-a848-24f1b7013bb5",
+    "docTitle": "รายละเอียดเงินประกัน | Permission Next",
+    "controls": 64,
+    "minHeight": 44,
+    "overflowX": 0,
+    "openDialogs": 0,
+    "bodyStart": "ข้ามไปยังเนื้อหาหลัก Ctrl K AD Admin UIH ภาพรวม ภาพรวม งานปฏิบัติการ ข้อมูลอาคาร เงินประกัน ภาพรวมเงินประกัน ทีมติดตั้ง ระบบจองรถ เช่าท่อและพาดสาย ใบสั่งซื้อ วิ"
+  },
+  "consoleErrors": []
+}

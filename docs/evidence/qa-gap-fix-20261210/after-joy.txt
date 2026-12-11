@@ -1,0 +1,150 @@
+1440x900 [
+ {
+  "what": "module-nav",
+  "parent": {
+   "tag": "NAV",
+   "cls": "legacy-module-nav",
+   "gap": "8px",
+   "colGap": "8px",
+   "childCount": 5
+  },
+  "btns": [
+   {
+    "label": "ภาพรวมของฉัน",
+    "x": 285,
+    "right": 390,
+    "h": 45
+   },
+   {
+    "label": "งานที่ต้องติดตาม11",
+    "x": 398,
+    "right": 549,
+    "h": 45
+   },
+   {
+    "label": "รายการเงินประกัน",
+    "x": 557,
+    "right": 674,
+    "h": 45
+   }
+  ]
+ },
+ {
+  "what": "header-actions",
+  "parent": {
+   "tag": "DIV",
+   "cls": "app-shell-module__YkrCmq__actions flex items-center gap-2",
+   "gap": "8px",
+   "colGap": "8px",
+   "childCount": 4
+  },
+  "parentParent": {
+   "tag": "HEADER",
+   "cls": "app-shell-module__YkrCmq__topbar flex items-center gap-4",
+   "gap": "16px",
+   "colGap": "16px",
+   "childCount": 4
+  },
+  "kids": [
+   {
+    "label": "การแจ้งเตือน ยังไม่อ่า",
+    "x": 1154,
+    "right": 1198,
+    "h": 44
+   },
+   {
+    "label": "การแจ้งเตือนรายการล่าส",
+    "x": 0,
+    "right": 0,
+    "h": 0
+   },
+   {
+    "label": "เปลี่ยนเป็นโหมดมืด",
+    "x": 1206,
+    "right": 1250,
+    "h": 44
+   },
+   {
+    "label": "ADAdmin UIHบัญชีผู้ใช้",
+    "x": 1258,
+    "right": 1407,
+    "h": 44
+   }
+  ]
+ }
+]
+390x844 [
+ {
+  "what": "module-nav",
+  "parent": {
+   "tag": "NAV",
+   "cls": "legacy-module-nav",
+   "gap": "8px",
+   "colGap": "8px",
+   "childCount": 5
+  },
+  "btns": [
+   {
+    "label": "ภาพรวมของฉัน",
+    "x": 13,
+    "right": 118,
+    "h": 45
+   },
+   {
+    "label": "งานที่ต้องติดตาม11",
+    "x": 126,
+    "right": 277,
+    "h": 45
+   },
+   {
+    "label": "รายการเงินประกัน",
+    "x": 285,
+    "right": 402,
+    "h": 45
+   }
+  ]
+ },
+ {
+  "what": "header-actions",
+  "parent": {
+   "tag": "DIV",
+   "cls": "app-shell-module__YkrCmq__actions flex items-center gap-2",
+   "gap": "8px",
+   "colGap": "8px",
+   "childCount": 4
+  },
+  "parentParent": {
+   "tag": "HEADER",
+   "cls": "app-shell-module__YkrCmq__topbar flex items-center gap-4",
+   "gap": "4px",
+   "colGap": "4px",
+   "childCount": 4
+  },
+  "kids": [
+   {
+    "label": "การแจ้งเตือน ยังไม่อ่า",
+    "x": 225,
+    "right": 269,
+    "h": 44
+   },
+   {
+    "label": "การแจ้งเตือนรายการล่าส",
+    "x": 0,
+    "right": 0,
+    "h": 0
+   },
+   {
+    "label": "เปลี่ยนเป็นโหมดมืด",
+    "x": 277,
+    "right": 321,
+    "h": 44
+   },
+   {
+    "label": "ADAdmin UIHบัญชีผู้ใช้",
+    "x": 329,
+    "right": 373,
+    "h": 44
+   }
+  ]
+ }
+]
