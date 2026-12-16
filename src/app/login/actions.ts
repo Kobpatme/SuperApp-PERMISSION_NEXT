@@ -106,7 +106,7 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
     }
     if (account.locked_until && account.locked_until > now) {
       await auditLogin({ action: "auth.login.failure", actorId: account.user_id, requestId, reason: "account_locked", email, ipAddress, userAgent });
-      return { email, error: "บัญชีถูกล็อกชั่วคราวจากการพยายามเข้าสู่ระบบผิดพลาดหลายครั้ง กรุณาติดต่อผู้ดูแลระบบเพื่อปลดล็อก หรือรอให้การล็อกหมดอายุ" };
+      return { email, error: genericLoginError };
     }
     if (!valid) {
       await getDb().transaction(async (tx) => {

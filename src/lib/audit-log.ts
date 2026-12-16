@@ -31,8 +31,17 @@ export class AuditChainIntegrityError extends Error {
   }
 }
 
+export class AuditDevelopmentActorError extends Error {
+  readonly code = "AUDIT_DEVELOPMENT_ACTOR_FORBIDDEN";
+  constructor() {
+    super("development-session audit actors are forbidden in production");
+    this.name = "AuditDevelopmentActorError";
+  }
+}
+
 function normalizeAuditEvent(event: AuditEvent): AuditHashEvent {
   const isDevelopmentActor = event.actorId === "development-session";
+  if (isDevelopmentActor && process.env.NODE_ENV === "production") throw new AuditDevelopmentActorError();
   return {
     actorId: isDevelopmentActor ? null : event.actorId || null,
     moduleId: event.moduleId,

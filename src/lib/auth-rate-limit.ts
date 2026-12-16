@@ -1,5 +1,6 @@
 import { and, eq, or } from "drizzle-orm";
 import { sql } from "drizzle-orm";
+import { isIP } from "node:net";
 import { getDb } from "@/db";
 import { authRateLimits } from "@/db/schema";
 import { logEvent } from "@/lib/logger";
@@ -36,6 +37,7 @@ function cleanKeys(keys: LoginRateLimitKey[]) {
 export function normalizeLoginRateLimitKeys(keys: LoginRateLimitKey[]) {
   const normalized = cleanKeys(keys);
   if (normalized.some((key) => key.kind === "ip")) return normalized;
+  if (process.env.NODE_ENV === "production") return normalized;
   warnIfGlobalFallbackActive();
   return [...normalized, globalLoginKey];
 }
@@ -95,10 +97,10 @@ export async function clearLoginRateLimit(keys: LoginRateLimitKey[]) {
 }
 
 export function getTrustedClientIp(requestHeaders: Headers) {
-  const trustedProxyCount = Number.parseInt(process.env.TRUSTED_PROXY_COUNT || "0", 10);
+  const trustedProxyCount = Number(process.env.TRUSTED_PROXY_COUNT || "0");
   if (!Number.isInteger(trustedProxyCount) || trustedProxyCount < 1) return undefined;
   const forwarded = requestHeaders.get("x-forwarded-for")?.split(",").map((value) => value.trim()).filter(Boolean) || [];
   const candidate = forwarded.length > trustedProxyCount ? forwarded[forwarded.length - trustedProxyCount - 1] : requestHeaders.get("x-real-ip")?.trim();
-  if (!candidate || candidate.length > 64 || !/^[0-9a-f:.]+$/i.test(candidate)) return undefined;
+  if (!candidate || candidate.length > 64 || isIP(candidate) === 0) return undefined;
   return candidate;
 }

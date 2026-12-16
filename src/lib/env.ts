@@ -11,7 +11,10 @@ const serverEnvSchema = z.object({
   PERMISSION_NAS_BRIDGE_URL: z.string().url().optional().or(z.literal("")),
   PERMISSION_NAS_BRIDGE_SECRET: z.string().trim().refine((value) => value === "" || !/^replace-with-|^changeme$|^your[-_]/i.test(value), "must not be a placeholder").min(32).optional().or(z.literal("")),
   AUDIT_HASH_SECRET: z.string().trim().optional().or(z.literal("")),
-  TRUSTED_PROXY_COUNT: z.coerce.number().int().min(0).default(0),
+  TRUSTED_PROXY_COUNT: z.preprocess((value) => {
+    const parsed = Number(value ?? 0);
+    return Number.isInteger(parsed) && parsed >= 0 ? parsed : 0;
+  }, z.number().int().min(0).default(0)),
   AUTH_IDLE_TIMEOUT_MINUTES: z.coerce.number().int().min(5).max(720).default(30),
   AUTH_ABSOLUTE_TIMEOUT_HOURS: z.coerce.number().int().min(1).max(72).default(12),
   AUTH_SINGLE_SESSION: z.enum(["true", "false"]).default("true").transform(value => value === "true"),
@@ -61,12 +64,18 @@ export function getServerEnv() {
 
 export function getEnvironmentReadiness() {
   const serverEnv = getServerEnv();
+  const trustedProxyRaw = process.env.TRUSTED_PROXY_COUNT;
+  const trustedProxyConfigured = typeof trustedProxyRaw === "string" && /^\d+$/.test(trustedProxyRaw) && Number(trustedProxyRaw) >= 1;
+  const trustedProxyReason = typeof trustedProxyRaw !== "string" || trustedProxyRaw.trim() === ""
+    ? "trusted_proxy_not_configured"
+    : trustedProxyConfigured ? undefined : "trusted_proxy_invalid";
   const ductCredentialConfigured = serverEnv.DUCT_RENTAL_READ_SOURCE === "main" ? Boolean(serverEnv.DATABASE_URL) : Boolean(serverEnv.DUCT_RENTAL_READ_SOURCE === "shadow" ? serverEnv.DUCT_RENTAL_SHADOW_DATABASE_URL : serverEnv.DUCT_RENTAL_DATABASE_URL);
   const productionReadinessReasons = serverEnv.NODE_ENV === "production" ? [
     ...(!serverEnv.DATABASE_URL ? ["database_not_configured"] : []),
     ...(!serverEnv.GUARANTEE_STORAGE_DIR ? ["guarantee_storage_not_configured"] : []),
     ...(!serverEnv.APP_ORIGIN ? ["app_origin_not_configured"] : []),
     ...(!(serverEnv.AUDIT_HASH_SECRET && serverEnv.AUDIT_HASH_SECRET.length >= 32) ? ["audit_hash_secret_not_configured"] : []),
+    ...(trustedProxyReason ? [trustedProxyReason] : []),
   ] : [];
   return {
     identity: Boolean(serverEnv.DATABASE_URL),
@@ -79,6 +88,7 @@ export function getEnvironmentReadiness() {
     productionReady: serverEnv.NODE_ENV !== "production" || Boolean(
       serverEnv.DATABASE_URL && serverEnv.GUARANTEE_STORAGE_DIR && serverEnv.APP_ORIGIN &&
       serverEnv.AUDIT_HASH_SECRET && serverEnv.AUDIT_HASH_SECRET.length >= 32 &&
+      trustedProxyConfigured &&
       (!serverEnv.PERMISSION_NAS_BRIDGE_SECRET || serverEnv.PERMISSION_NAS_BRIDGE_SECRET.length >= 32),
     ),
   };

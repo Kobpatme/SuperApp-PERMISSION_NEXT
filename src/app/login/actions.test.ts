@@ -48,7 +48,7 @@ describe("login security branches", () => {
     mocks.account = { user_id: "fixture-id", status: scenario === "suspended" ? "suspended" : "active", password_hash: "fixture-hash", failed_attempts: 0, locked_until: scenario === "locked" ? new Date(Date.now() + 60000) : null };
     if (scenario === "locked") {
       const result = await loginAction({}, form());
-      expect(result.error).toBe("บัญชีถูกล็อกชั่วคราวจากการพยายามเข้าสู่ระบบผิดพลาดหลายครั้ง กรุณาติดต่อผู้ดูแลระบบเพื่อปลดล็อก หรือรอให้การล็อกหมดอายุ");
+      expect(result.error).toBe("อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน");
     } else {
       expect((await loginAction({}, form())).error).toBe("อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน");
     }

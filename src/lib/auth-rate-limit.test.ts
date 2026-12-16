@@ -39,6 +39,7 @@ const originalProxyCount = process.env.TRUSTED_PROXY_COUNT;
 beforeEach(() => {
   state.rows.clear();
   process.env.DATABASE_URL = "postgres://test";
+  vi.stubEnv("NODE_ENV", "test");
 });
 
 afterEach(() => {
@@ -63,6 +64,13 @@ describe("trusted client IP", () => {
   it("rejects malformed addresses", () => {
     process.env.TRUSTED_PROXY_COUNT = "1";
     expect(getTrustedClientIp(new Headers({ "x-forwarded-for": "not-an-ip, 10.0.0.5" }))).toBeUndefined();
+    expect(getTrustedClientIp(new Headers({ "x-forwarded-for": "999.999.999.999, 10.0.0.5" }))).toBeUndefined();
+  });
+
+  it("does not add a shared fallback bucket in production when the proxy is unconfigured", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    delete process.env.TRUSTED_PROXY_COUNT;
+    expect(normalizeLoginRateLimitKeys([{ kind: "email", value: "user@example.test" }])).toEqual([{ kind: "email", value: "user@example.test" }]);
   });
 });
 

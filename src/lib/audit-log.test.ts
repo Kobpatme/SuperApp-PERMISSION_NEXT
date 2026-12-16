@@ -4,7 +4,7 @@ import { auditLogs, pendingAuditLogs } from "@/db/schema";
 const mocks = vi.hoisted(() => ({ insert: vi.fn(), values: vi.fn(), onConflictDoNothing: vi.fn() }));
 vi.mock("@/db", () => ({ getDb: () => ({ insert: mocks.insert }) }));
 
-import { queuePendingAuditLog, writeAuditLog, writeAuditLogDurably, writeExternalSideEffectAuditLogDurably, insertAuditLogInTransaction, AuditTransactionCapabilityError, AuditChainIntegrityError } from "@/lib/audit-log";
+import { queuePendingAuditLog, writeAuditLog, writeAuditLogDurably, writeExternalSideEffectAuditLogDurably, insertAuditLogInTransaction, AuditTransactionCapabilityError, AuditChainIntegrityError, AuditDevelopmentActorError } from "@/lib/audit-log";
 
 const event = { moduleId: "core", action: "auth.login.failure", entityType: "authentication", requestId: "request-1", metadata: { reason: "invalid_credentials" } };
 
@@ -22,6 +22,10 @@ beforeEach(() => {
 });
 
 describe("durable audit fallback", () => {
+  it("rejects development-session actors explicitly in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    await expect(writeAuditLog({ ...event, actorId: "development-session" })).rejects.toBeInstanceOf(AuditDevelopmentActorError);
+  });
   it("fails closed when a transaction cannot execute the chain lock", async () => {
     const tx = { insert: mocks.insert } as never;
     await expect(insertAuditLogInTransaction(tx, event)).rejects.toMatchObject({ name: "AuditTransactionCapabilityError", code: "AUDIT_TRANSACTION_REQUIRED" });
