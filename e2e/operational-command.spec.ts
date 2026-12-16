@@ -39,6 +39,8 @@ test.beforeAll(async () => {
       <><h1>สถานะและองค์ประกอบกลาง</h1><div style={{width:180}}><TruncatedText text={EXTREME_THAI_NAME} lines={1}/></div><div className="ui-toolbar"><button className="primary" disabled>บันทึก</button><button className="secondary-action">ยกเลิก</button></div><StatusBadge label="สำเร็จ" tone="success"/><EmptyState title="ยังไม่มีรายการ" description="ลองเพิ่มรายการแรกได้เลย"/><ErrorState reset={()=>{window.fixtureReset=true}} embedded/><PageSkeleton shape="table"/></>;
     createRoot(document.getElementById('root')).render(<AppShell displayName="ผู้ใช้ทดสอบ" allowedModuleIds={['work','buildings','duct-rental']} workNavigation={[{href:'/work/mine',label:'งานของฉัน',icon:'check'}]} scopeLabel="ทีมของตน">{content}</AppShell>);
   ` }, bundle: true, write: false, outdir: "fixture-output", platform: "browser", jsx: "automatic", define: { "process.env.NODE_ENV": '"development"' }, plugins: [{ name: "isolated-presentation", setup(builder) {
+     builder.onResolve({ filter: /^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/ }, () => ({ path: "empty", namespace: "TEST-empty" }));
+     builder.onLoad({ filter: /.*/, namespace: "TEST-empty" }, () => ({ loader: "js", contents: "" }));
     builder.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'TEST-image'}));
     builder.onLoad({filter:/.*/,namespace:'TEST-image'},()=>({loader:'tsx',resolveDir:process.cwd(),contents:`import React from'react';export default function Image({priority,unoptimized,fill,...props}){return <img {...props}/>}`}));
     builder.onResolve({filter: /^next\/(link|navigation)$/}, args => ({path:args.path, namespace:"fixture"}));

@@ -33,6 +33,7 @@ const root=createRoot(document.getElementById('root')); const pages={'/work':Mai
 async function render(){const page=pages[location.pathname]||Main;let content=await page({searchParams:Promise.resolve(Object.fromEntries(new URLSearchParams(location.search)))});if(content.type===WorkRoutePage) content=await WorkRoutePage(content.props);root.render(<AppShell displayName="TEST ผู้ใช้ทดสอบ" allowedModuleIds={['work']} workNavigation={${JSON.stringify(routes.map((href,i)=>({href,label:titles[i],icon:'work'})))}}>{content}</AppShell>);}
 window.TESTrender=render;render();
 ` }, plugins: [{ name: "work-test-boundaries", setup(builder) {
+   builder.onResolve({filter:/^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/},()=>({path:'empty',namespace:'TEST-empty'}));builder.onLoad({filter:/.*/,namespace:'TEST-empty'},()=>({loader:'js',contents:''}));
     builder.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'TEST-image'}));
     builder.onLoad({filter:/.*/,namespace:'TEST-image'},()=>({loader:'tsx',resolveDir:process.cwd(),contents:`import React from'react';export default function Image({priority,unoptimized,fill,...props}){return <img {...props}/>}`}));
     builder.onResolve({ filter: /^next\/(link|navigation)$/ }, args => ({ path: args.path, namespace: "TEST" }));

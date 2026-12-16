@@ -162,17 +162,21 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
       const destination = `${item.href}${params.get("preview") === "1" ? "?preview=1" : ""}`;
       const label = moduleNavLabel(item);
       const moduleTitle = item.name.replace(/\s*\([^)]*\)\s*$/, "");
-      const parentControl = sectionId && !collapsed ? <button
-        className={`sidebar-link sidebar-section-heading ${active ? "active" : ""}`}
-        type="button"
-        aria-current={parentCurrent ? "page" : undefined}
-        aria-expanded={expanded}
-        aria-controls={sectionId}
-        aria-label={`${expanded ? "ยุบ" : "ขยาย"}เมนู${moduleTitle}`}
-        onClick={() => toggleSection(item.id)}
-      >
-        <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label" title={moduleTitle}>{label}</span><WorkspaceIcon name="chevron" size={18}/>
-      </button> : <Link
+      const parentControl = sectionId && !collapsed ? <>
+        <Link className={`sidebar-link ${active ? "active" : ""}`} href={destination} aria-current={parentCurrent ? "page" : undefined} aria-label={label} onClick={onNavigate}>
+          <WorkspaceIcon name={item.icon} size={20}/><span className="sidebar-link-label" title={moduleTitle}>{label}</span>
+        </Link>
+        <button
+          className="sidebar-section-toggle"
+          type="button"
+          data-module-id={item.id}
+          aria-current={parentCurrent ? "page" : undefined}
+          aria-expanded={expanded}
+          aria-controls={sectionId}
+          aria-label={`${expanded ? "ยุบ" : "ขยาย"}เมนู${moduleTitle}`}
+          onClick={() => toggleSection(item.id)}
+        ><WorkspaceIcon name="chevron" size={18}/></button>
+      </> : <Link
         className={`sidebar-link ${active ? "active" : ""}`}
         href={destination}
         aria-current={parentCurrent ? "page" : undefined}
