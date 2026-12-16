@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { parse } from "dotenv";
 import postgres from "postgres";
-const env = parse(readFileSync(".env.local", "utf8")), target = new URL(env.DATABASE_URL);
+const env = parse(readFileSync(".env.local", "utf8")), target = new URL(env.DATABASE_URL_MIGRATE || env.DATABASE_URL);
 if (!["localhost", "127.0.0.1", "[::1]"].includes(target.hostname)) throw new Error("Loopback fixture required");
 target.pathname = "/permission_next_sync_session_test";
 const db = postgres(target.href, { max: 1, prepare: false });

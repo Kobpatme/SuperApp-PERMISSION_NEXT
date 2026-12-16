@@ -2,7 +2,7 @@ import {config} from "dotenv";
 import postgres from "postgres";
 import {hash} from "@node-rs/argon2";
 config({path:".env.local",quiet:true});
-const original=new URL(process.env.UX_TEST_DATABASE_URL||process.env.DATABASE_URL||"");
+const original=new URL(process.env.UX_TEST_DATABASE_URL||process.env.DATABASE_URL_MIGRATE||process.env.DATABASE_URL||"");
 if(!["localhost","127.0.0.1","[::1]"].includes(original.hostname))throw Error("Fixture writes require loopback PostgreSQL");
 original.pathname="/permission_next_ux_test";
 // Each spec owns its pool: Playwright can reuse a worker after another spec's afterAll.

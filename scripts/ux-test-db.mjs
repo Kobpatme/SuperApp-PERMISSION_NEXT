@@ -5,13 +5,15 @@ import fs from 'node:fs/promises';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 config({ path: '.env.local', quiet: true });
 const original = new URL(process.env.UX_TEST_DATABASE_URL || process.env.DATABASE_URL);
-if (!['localhost','127.0.0.1','[::1]'].includes(original.hostname)) throw new Error('UX tests require loopback PostgreSQL');
+const migrationSource = new URL(process.env.DATABASE_URL_MIGRATE || original.href);
+if (!['localhost','127.0.0.1','[::1]'].includes(original.hostname) || !['localhost','127.0.0.1','[::1]'].includes(migrationSource.hostname)) throw new Error('UX tests require loopback PostgreSQL');
 const testName='permission_next_ux_test';
 const target=new URL(original); target.pathname=`/${testName}`;
+const migrationTarget=new URL(migrationSource); migrationTarget.pathname=`/${testName}`;
 process.env.DATABASE_URL=target.href;
 const stateDirectory='.data/e2e-auth';
 async function writeAuthStates() {
-  const sql=postgres(target.href,{max:1});
+  const sql=postgres(migrationTarget.href,{max:1});
   const users=[
     ['admin@example.test','00000000-0000-4000-8000-000000000103'],
     ['staff@example.test','00000000-0000-4000-8000-000000000101'],
@@ -30,10 +32,10 @@ async function writeAuthStates() {
   console.log('Test-only Playwright storage states generated');
 }
 if (process.argv[2]==='init') {
-  const adminUrl=new URL(original); adminUrl.pathname='/postgres';
+  const adminUrl=new URL(migrationSource); adminUrl.pathname='/postgres';
   const admin=postgres(adminUrl.href,{max:1});
   try { if (!(await admin`select 1 from pg_database where datname=${testName}`).length) await admin.unsafe(`create database ${testName}`); } finally { await admin.end(); }
-  const sql=postgres(target.href,{max:1,prepare:false,onnotice:()=>{}});
+  const sql=postgres(migrationTarget.href,{max:1,prepare:false,onnotice:()=>{}});
   try {
     await sql`create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())`;
     for (const file of (await fs.readdir('supabase/migrations')).filter(x=>/^\d.*\.sql$/.test(x)).sort()) {
@@ -44,7 +46,7 @@ if (process.argv[2]==='init') {
     console.log('Isolated UX fixture database migrated (no existing application database writes)');
   } finally { await sql.end(); }
 } else if (process.argv[2]==='seed') {
-  const sql=postgres(target.href,{max:1});
+  const sql=postgres(migrationTarget.href,{max:1});
   const passwordHash=await hash('FixturePassword123!',{memoryCost:19456,timeCost:2,parallelism:1,outputLen:32});
   try {
     await sql.begin(async tx=>{
@@ -63,6 +65,7 @@ if (process.argv[2]==='init') {
         if (a) await tx`insert into data_scope_grants(assignment_id,scope_type) values(${a.id},'ALL')`;
       }
       await tx`delete from auth_rate_limits`;
+      await tx`truncate table audit_logs restart identity cascade`;
       const buildingId='00000000-0000-4000-8000-000000000201';
       const name='อาคารศูนย์ปฏิบัติการและประสานงานโครงสร้างพื้นฐานดิจิทัลส่วนกลางกรุงเทพมหานครและปริมณฑลยาวพิเศษสำหรับทีมบริการและบริหารงานอาคารพร้อมระบบติดตามเอกสารและการดำเนินงานประจำวัน';
       await tx`insert into buildings(id,code,name_th,search_text) values(${buildingId},'UX-FIXTURE-001',${name},${name}) on conflict(id) do nothing`;

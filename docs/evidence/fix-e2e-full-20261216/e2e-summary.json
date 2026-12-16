@@ -1,0 +1,448 @@
+{
+  "counts": {
+    "failed": 42,
+    "skipped": 607,
+    "timedOut": 28,
+    "passed": 88
+  },
+  "files": 27,
+  "specs": [
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/admin-auth-unified-composition.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 67
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/admin.spec.ts",
+      {
+        "passed": 4,
+        "timedOut": 2
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/auth.spec.ts",
+      {
+        "failed": 1,
+        "timedOut": 6
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/building-editor.spec.ts",
+      {
+        "timedOut": 1,
+        "failed": 4,
+        "passed": 4
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/buildings-unified-composition.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 100
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/car-booking-unified-composition.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 110
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/car-booking.isolated.spec.ts",
+      {
+        "timedOut": 2
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/duct-rental-unified-composition.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 104
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/error-presentation.spec.tsx",
+      {
+        "passed": 6
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/fonts.spec.ts",
+      {
+        "passed": 1
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/guarantees-unified-composition.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 73
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/layout-consistency.spec.ts",
+      {
+        "passed": 24
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/login-transition.spec.ts",
+      {
+        "passed": 10
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/motion.spec.ts",
+      {
+        "failed": 1,
+        "timedOut": 1
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      {
+        "passed": 11,
+        "failed": 12,
+        "timedOut": 5
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/operational-command.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 43
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/overview-redesign.spec.ts",
+      {
+        "passed": 7
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/permission-ux-motion.spec.ts",
+      {
+        "failed": 2
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/security.spec.ts",
+      {
+        "failed": 3,
+        "timedOut": 3
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-create-dialog-regression.spec.ts",
+      {
+        "passed": 15,
+        "failed": 2
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-mine-prototype.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 5
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch1.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 13
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch2.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 11
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch3.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 11
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      {
+        "passed": 6,
+        "failed": 6
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/work-unified-composition.spec.ts",
+      {
+        "failed": 1,
+        "skipped": 70
+      }
+    ],
+    [
+      "../../SuperApp PERMISSION_NEXT/e2e/workspace.spec.ts",
+      {
+        "timedOut": 8
+      }
+    ]
+  ],
+  "fails": [
+    [
+      "computed light: Admin and auth hover/focus/status contrast",
+      "../../SuperApp PERMISSION_NEXT/e2e/admin-auth-unified-composition.spec.ts",
+      93,
+      "Error: Build failed with 11 errors:"
+    ],
+    [
+      "duplicate names and stale concurrent edits never overwrite another save",
+      "../../SuperApp PERMISSION_NEXT/e2e/building-editor.spec.ts",
+      63,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+    ],
+    [
+      "read-only and temporary accounts cannot edit records through UI or API",
+      "../../SuperApp PERMISSION_NEXT/e2e/building-editor.spec.ts",
+      77,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "an audit failure rolls back the record, condition version, fees and events together",
+      "../../SuperApp PERMISSION_NEXT/e2e/building-editor.spec.ts",
+      86,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+    ],
+    [
+      "team scopes permit own-team operations and reject cross-team writes",
+      "../../SuperApp PERMISSION_NEXT/e2e/building-editor.spec.ts",
+      103,
+      "PostgresError: permission denied for table data_scope_grants"
+    ],
+    [
+      "layout regression: create fills main, edit stays capped, and both fit narrow viewports",
+      "../../SuperApp PERMISSION_NEXT/e2e/buildings-unified-composition.spec.ts",
+      81,
+      "Error: Build failed with 4 errors:"
+    ],
+    [
+      "book light 1440: actual route view, controls, reflow",
+      "../../SuperApp PERMISSION_NEXT/e2e/car-booking-unified-composition.spec.ts",
+      102,
+      "Error: Build failed with 2 errors:"
+    ],
+    [
+      "route /duct-rental light: real route/client four widths",
+      "../../SuperApp PERMISSION_NEXT/e2e/duct-rental-unified-composition.spec.ts",
+      99,
+      "Error: Build failed with 9 errors:"
+    ],
+    [
+      "layout regression: deposit create is one track, edit keeps side panel, and both fit narrow viewports",
+      "../../SuperApp PERMISSION_NEXT/e2e/guarantees-unified-composition.spec.ts",
+      84,
+      "Error: Build failed with 17 errors:"
+    ],
+    [
+      "opens only the current route section by default",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      91,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "removes the requested sidebar labels without removing /work/mine",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      142,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m"
+    ],
+    [
+      "selects one detail destination and keeps its section active: /work/team/member",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      182,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "selects one detail destination and keeps its section active: /duct-rental/renewal/example",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      182,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "selects one detail destination and keeps its section active: /duct-rental/12345678-1234-1234-1234-123456789abc/edit",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      182,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "selects one detail destination and keeps its section active: /guarantees",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      182,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "marks only the query-specific destination current while retaining its active section",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      198,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "minimal shell copy preserves responsive controls and drawer semantics: light",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      303,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "minimal shell copy preserves responsive controls and drawer semantics: dark",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      303,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "desktop sidebar spans viewport and topbar adjoins it in both states",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      431,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m"
+    ],
+    [
+      "desktop sidebar and topbar remain aligned during rapid toggles",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      451,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+    ],
+    [
+      "native Dialog preserves the interior boundary and drawer geometry",
+      "../../SuperApp PERMISSION_NEXT/e2e/navigation-theme-focus.spec.ts",
+      547,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "Direction A and responsive light 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/operational-command.spec.ts",
+      72,
+      "Error: Build failed with 1 error:"
+    ],
+    [
+      "resets controlled assignment team and KPI state after a successful save",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-create-dialog-regression.spec.ts",
+      195,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "preserves an assignment draft on failure and resets it only after retry succeeds",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-create-dialog-regression.spec.ts",
+      216,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "mine light 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-mine-prototype.spec.ts",
+      34,
+      "Error: Build failed with 1 error:"
+    ],
+    [
+      "/work light 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch1.spec.ts",
+      60,
+      "Error: Build failed with 1 error:"
+    ],
+    [
+      "/work/team light 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch2.spec.ts",
+      39,
+      "Error: Build failed with 1 error:"
+    ],
+    [
+      "/work/people light 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch3.spec.ts",
+      19,
+      "Error: Build failed with 1 error:"
+    ],
+    [
+      "/work/new light 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "/work/new light 768",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "/work/new light 1440",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "/work/new dark 375",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "/work/new dark 768",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "/work/new dark 1440",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-rollout-batch4.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "/work light 1440: actual route controls, reflow, axe",
+      "../../SuperApp PERMISSION_NEXT/e2e/work-unified-composition.spec.ts",
+      67,
+      "Error: Build failed with 2 errors:"
+    ],
+    [
+      "login retains email, focuses password, allows visibility and safe reasons",
+      "../../SuperApp PERMISSION_NEXT/e2e/auth.spec.ts",
+      5,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "motion respects preference normal",
+      "../../SuperApp PERMISSION_NEXT/e2e/motion.spec.ts",
+      13,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m"
+    ],
+    [
+      "loading skeleton uses a calm cadence and keeps Thai feedback",
+      "../../SuperApp PERMISSION_NEXT/e2e/permission-ux-motion.spec.ts",
+      29,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "loading skeleton stops for reduced motion while feedback remains",
+      "../../SuperApp PERMISSION_NEXT/e2e/permission-ux-motion.spec.ts",
+      40,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "first sign-in forces password change, revokes sessions, audits, enters modules and logs out",
+      "../../SuperApp PERMISSION_NEXT/e2e/security.spec.ts",
+      17,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "five incorrect attempts retain lockout, rate limit and audit without account enumeration",
+      "../../SuperApp PERMISSION_NEXT/e2e/security.spec.ts",
+      59,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ],
+    [
+      "inactive and locked accounts return the same generic feedback; unknown next stays internal",
+      "../../SuperApp PERMISSION_NEXT/e2e/security.spec.ts",
+      70,
+      "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed"
+    ]
+  ]
+}

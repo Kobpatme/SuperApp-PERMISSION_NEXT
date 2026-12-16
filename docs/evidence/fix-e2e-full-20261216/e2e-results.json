@@ -1,0 +1,1306 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\WebApp\\SuperApp PERMISSION_NEXT\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/auth.spec.ts",
+      "e2e/security.spec.ts",
+      "e2e/workspace.spec.ts"
+    ],
+    "configFile": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\playwright.config.ts",
+    "rootDir": "D:/WebApp/SuperApp PERMISSION_NEXT/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/WebApp/SuperApp PERMISSION_NEXT/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "authenticated",
+        "name": "authenticated",
+        "testDir": "D:/WebApp/SuperApp PERMISSION_NEXT/e2e",
+        "testIgnore": [
+          "/(admin|car-booking|sync-session|duct-rental|cable-trial|admin-layout|work-parity|auth|login-transition|error-presentation|fonts|motion|security)\\.spec\\.(ts|tsx)$/"
+        ],
+        "testMatch": [
+          "/.*\\.spec\\.tsx?$/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/WebApp/SuperApp PERMISSION_NEXT/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "anonymous-auth",
+        "name": "anonymous-auth",
+        "testDir": "D:/WebApp/SuperApp PERMISSION_NEXT/e2e",
+        "testIgnore": [
+          "/(admin-auth-unified-composition)\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "/(?:auth|login-transition|error-presentation|fonts|motion|security)\\.spec\\.tsx?$/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "D:/WebApp/SuperApp PERMISSION_NEXT/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "admin-authenticated",
+        "name": "admin-authenticated",
+        "testDir": "D:/WebApp/SuperApp PERMISSION_NEXT/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/admin\\.spec\\.ts$/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/quality/ux-login-evidence/e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node scripts/ux-test-db.mjs e2e-server",
+      "url": "http://localhost:3100/login",
+      "reuseExistingServer": false,
+      "timeout": 60000,
+      "gracefulShutdown": {
+        "signal": "SIGTERM",
+        "timeout": 3000
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "workspace.spec.ts",
+      "file": "workspace.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "staff modules light 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61539,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:38:35.541Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-1440-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-1440-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-1d25a0c7abec0df123ad",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules light 1024",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61535,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:39:41.260Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-1024-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-1024-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-24b7ffadc71fec7e542b",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules light 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61350,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:40:46.990Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-390-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-390-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-0bbc69de205b7ad66617",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules light 320",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61305,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:41:52.337Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-320-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-light-320-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-8e89ebdec55e68f7ad24",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules dark 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61512,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:42:57.509Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-1440-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-1440-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-b17c793adba1a9557572",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules dark 1024",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61562,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:44:03.099Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-1024-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-1024-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-1756b583f52523cc1912",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules dark 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61486,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:45:08.856Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-390-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-390-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-36f7a4a4dd2b918f6783",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "staff modules dark 320",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "authenticated",
+              "projectName": "authenticated",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61347,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts",
+                        "column": 72,
+                        "line": 44
+                      },
+                      "message": "Error: locator.fill: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('textbox', { name: 'ค้นหาอาคาร', exact: true })\u001b[22m\n\n\n  42 |       }\n  43 |       if(name === \"buildings\") {\n> 44 |         await page.getByRole(\"textbox\",{name:\"ค้นหาอาคาร\",exact:true}).fill(\"อาคารศูนย์ปฏิบัติการ\");\n     |                                                                        ^\n  45 |         await page.getByRole(\"option\").first().click();\n  46 |         await expect(page.getByRole(\"dialog\")).toBeVisible();\n  47 |         expect(await page.getByRole(\"dialog\").innerText()).not.toMatch(forbidden);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\workspace.spec.ts:44:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:46:14.197Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-320-authenticated\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\workspace-staff-modules-dark-320-authenticated\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "b163ed09f68681248ada-2ab4873c73f86ce0ffa1",
+          "file": "workspace.spec.ts",
+          "line": 7,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "auth.spec.ts",
+      "file": "auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "login retains email, focuses password, allows visibility and safe reasons",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7515,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-notice')\nExpected substring: \u001b[32m\"อัตโนมัติ\"\u001b[39m\nReceived string:    \u001b[31m\"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-notice')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"auth-notice\">ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอด…</p>\u001b[22m\n\u001b[2m       - unexpected value \"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-notice')\nExpected substring: \u001b[32m\"อัตโนมัติ\"\u001b[39m\nReceived string:    \u001b[31m\"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-notice')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"auth-notice\">ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอด…</p>\u001b[22m\n\u001b[2m       - unexpected value \"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[22m\n\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\auth.spec.ts:18:88",
+                    "location": {
+                      "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\auth.spec.ts",
+                      "column": 88,
+                      "line": 18
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 16 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[name=password]\"\u001b[39m))\u001b[33m.\u001b[39mtoHaveValue(\u001b[32m\"\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m   expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"main\"\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(forbidden)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 18 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/login?reason=expired\"\u001b[39m)\u001b[33m;\u001b[39m \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\".auth-notice\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"อัตโนมัติ\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 19 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 20 |\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m theme \u001b[36mof\u001b[39m [\u001b[32m\"light\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"dark\"\u001b[39m] \u001b[36mas\u001b[39m \u001b[36mconst\u001b[39m) \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m width \u001b[36mof\u001b[39m [\u001b[35m1440\u001b[39m\u001b[33m,\u001b[39m \u001b[35m1024\u001b[39m\u001b[33m,\u001b[39m \u001b[35m390\u001b[39m]) {\n \u001b[90m 21 |\u001b[39m   test(\u001b[32m`auth a11y ${theme} ${width}`\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\auth.spec.ts",
+                        "column": 88,
+                        "line": 18
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-notice')\nExpected substring: \u001b[32m\"อัตโนมัติ\"\u001b[39m\nReceived string:    \u001b[31m\"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-notice')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"auth-notice\">ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอด…</p>\u001b[22m\n\u001b[2m       - unexpected value \"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[22m\n\n\n  16 |   await expect(page.locator(\"input[name=password]\")).toHaveValue(\"\");\n  17 |   expect(await page.locator(\"main\").innerText()).not.toMatch(forbidden);\n> 18 |   await page.goto(\"/login?reason=expired\"); await expect(page.locator(\".auth-notice\")).toContainText(\"อัตโนมัติ\");\n     |                                                                                        ^\n  19 | });\n  20 | for (const theme of [\"light\", \"dark\"] as const) for (const width of [1440, 1024, 390]) {\n  21 |   test(`auth a11y ${theme} ${width}`, async ({ page }) => {\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\auth.spec.ts:18:88"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:47:19.429Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\auth-login-retains-email-f-df519-visibility-and-safe-reasons-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\auth-login-retains-email-f-df519-visibility-and-safe-reasons-anonymous-auth\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\auth.spec.ts",
+                    "column": 88,
+                    "line": 18
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-34071dcf85697f1e3654",
+          "file": "auth.spec.ts",
+          "line": 5,
+          "column": 5
+        },
+        {
+          "title": "auth a11y light 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6925,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:47:28.455Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-1c601182577e43662d40",
+          "file": "auth.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "auth a11y light 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6747,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:47:35.539Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-820eafe31bf0d936bd70",
+          "file": "auth.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "auth a11y light 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4952,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:47:42.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-d2b38d93267a67fb1365",
+          "file": "auth.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "auth a11y dark 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6838,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:47:47.263Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-fefdef02b1ce1f941821",
+          "file": "auth.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "auth a11y dark 1024",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6769,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:47:54.112Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-1fd6b42727e8b26d348a",
+          "file": "auth.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "auth a11y dark 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5060,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:48:00.890Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d748ac400d08b85935ef-0b71a5823d27ede905eb",
+          "file": "auth.spec.ts",
+          "line": 21,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "security.spec.ts",
+      "file": "security.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "first sign-in forces password change, revokes sessions, audits, enters modules and logs out",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 61237,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                        "column": 240,
+                        "line": 25
+                      },
+                      "message": "Error: page.waitForURL: Test timeout of 60000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"http://localhost:3100/\" until \"load\"\n============================================================\n\n  23 |   expect((await page.request.post(\"/api/buildings\",{data:{}})).status()).toBe(403);\n  24 |   const otherHash=digest(\"additional-synthetic-session\");await sql`insert into auth_sessions(user_id,token_hash,expires_at) values(${fixtureIds.temporary},${otherHash},now()+interval '1 hour')`;\n> 25 |   await page.locator(\"input[name=password]\").fill(\"NewFixturePassword456!\");await page.locator(\"input[name=confirm]\").fill(\"NewFixturePassword456!\");await page.getByRole(\"button\",{name:\"บันทึกและเข้าใช้งาน\",exact:true}).click();await page.waitForURL(\"http://localhost:3100/\");\n     |                                                                                                                                                                                                                                                ^\n  26 |   const fresh=await session(page);expect(fresh.tokenHash).not.toBe(initial.tokenHash);\n  27 |   const sessions=await sql`select token_hash from auth_sessions where user_id=${fixtureIds.temporary} and revoked_at is null`;expect(sessions.map(s=>s.token_hash)).toEqual([fresh.tokenHash]);\n  28 |   const revoked=await sql`select revoked_at,revoked_reason from auth_sessions where token_hash in (${initial.tokenHash},${otherHash})`;expect(revoked).toHaveLength(2);for(const old of revoked){expect(old.revoked_at).not.toBeNull();expect(old.revoked_reason).toBe(\"password_changed\");}\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:25:240"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:48:06.069Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-first-sign-in-for-96c8c-enters-modules-and-logs-out-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-first-sign-in-for-96c8c-enters-modules-and-logs-out-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-first-sign-in-for-96c8c-enters-modules-and-logs-out-anonymous-auth\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-5475a591936d28eeefb3",
+          "file": "security.spec.ts",
+          "line": 17,
+          "column": 5
+        },
+        {
+          "title": "control-character return path stays on this site",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1546,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:49:09.881Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-e6a6a23ec6b7f3b887a4",
+          "file": "security.spec.ts",
+          "line": 35,
+          "column": 5
+        },
+        {
+          "title": "idle and absolute expiry reject without touching the timestamp and preserve a safe return path",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6448,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"\u001b[7mกรุณา\u001b[27mเข้าสู่ระบบอีกครั้ง\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย \u001b[27mเข้าสู่ระบบอีกครั้ง\u001b[7mได้เลย\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"auth-notice\">ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอด…</p>\u001b[22m\n\u001b[2m       - unexpected value \"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"\u001b[7mกรุณา\u001b[27mเข้าสู่ระบบอีกครั้ง\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย \u001b[27mเข้าสู่ระบบอีกครั้ง\u001b[7mได้เลย\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"auth-notice\">ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอด…</p>\u001b[22m\n\u001b[2m       - unexpected value \"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[22m\n\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:45:226",
+                    "location": {
+                      "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                      "column": 226,
+                      "line": 45
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 43 |\u001b[39m     \u001b[36mconst\u001b[39m [before]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select last_seen_at from auth_sessions where token_hash=${tokenHash}`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39msetExtraHTTPHeaders({\u001b[32m\"x-pn-request-path\"\u001b[39m\u001b[33m:\u001b[39m\u001b[32m\"//evil.example\"\u001b[39m})\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/work?view=mine\"\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 45 |\u001b[39m     \u001b[36mconst\u001b[39m url\u001b[33m=\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(page\u001b[33m.\u001b[39murl())\u001b[33m;\u001b[39mexpect(url\u001b[33m.\u001b[39mpathname)\u001b[33m.\u001b[39mtoBe(\u001b[32m\"/login\"\u001b[39m)\u001b[33m;\u001b[39mexpect(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m\"next\"\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m\"/work?view=mine\"\u001b[39m)\u001b[33m;\u001b[39mexpect(url\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m\"reason\"\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[32m\"expired\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"status\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"กรุณาเข้าสู่ระบบอีกครั้ง\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 46 |\u001b[39m     \u001b[36mconst\u001b[39m [after]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select last_seen_at from auth_sessions where token_hash=${tokenHash}`\u001b[39m\u001b[33m;\u001b[39mexpect(after\u001b[33m.\u001b[39mlast_seen_at\u001b[33m.\u001b[39mgetTime())\u001b[33m.\u001b[39mtoBe(before\u001b[33m.\u001b[39mlast_seen_at\u001b[33m.\u001b[39mgetTime())\u001b[33m;\u001b[39m\n \u001b[90m 47 |\u001b[39m     expect((\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mrequest\u001b[33m.\u001b[39m\u001b[36mget\u001b[39m(\u001b[32m\"/api/dashboard\"\u001b[39m))\u001b[33m.\u001b[39mstatus())\u001b[33m.\u001b[39mtoBe(\u001b[35m401\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 48 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[name=email]\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"staff@example.test\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[name=password]\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"FixturePassword123!\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"เข้าสู่ระบบ\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForURL(\u001b[32m\"**/work?view=mine\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                        "column": 226,
+                        "line": 45
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('status')\nExpected substring: \u001b[32m\"\u001b[7mกรุณา\u001b[27mเข้าสู่ระบบอีกครั้ง\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7mไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย \u001b[27mเข้าสู่ระบบอีกครั้ง\u001b[7mได้เลย\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('status')\u001b[22m\n\u001b[2m    14 × locator resolved to <p role=\"status\" class=\"auth-notice\">ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอด…</p>\u001b[22m\n\u001b[2m       - unexpected value \"ไม่ได้ใช้งานสักพัก ระบบออกจากระบบให้เพื่อความปลอดภัย เข้าสู่ระบบอีกครั้งได้เลย\"\u001b[22m\n\n\n  43 |     const [before]=await sql`select last_seen_at from auth_sessions where token_hash=${tokenHash}`;\n  44 |     await page.setExtraHTTPHeaders({\"x-pn-request-path\":\"//evil.example\"});await page.goto(\"/work?view=mine\");\n> 45 |     const url=new URL(page.url());expect(url.pathname).toBe(\"/login\");expect(url.searchParams.get(\"next\")).toBe(\"/work?view=mine\");expect(url.searchParams.get(\"reason\")).toBe(\"expired\");await expect(page.getByRole(\"status\")).toContainText(\"กรุณาเข้าสู่ระบบอีกครั้ง\");\n     |                                                                                                                                                                                                                                  ^\n  46 |     const [after]=await sql`select last_seen_at from auth_sessions where token_hash=${tokenHash}`;expect(after.last_seen_at.getTime()).toBe(before.last_seen_at.getTime());\n  47 |     expect((await page.request.get(\"/api/dashboard\")).status()).toBe(401);\n  48 |     await page.locator(\"input[name=email]\").fill(\"staff@example.test\");await page.locator(\"input[name=password]\").fill(\"FixturePassword123!\");await page.getByRole(\"button\",{name:\"เข้าสู่ระบบ\",exact:true}).click();await page.waitForURL(\"**/work?view=mine\");\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:45:226"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:49:11.602Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-idle-and-absolute-0cf74-preserve-a-safe-return-path-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-idle-and-absolute-0cf74-preserve-a-safe-return-path-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-idle-and-absolute-0cf74-preserve-a-safe-return-path-anonymous-auth\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                    "column": 226,
+                    "line": 45
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-fd57150ea4ed7bffb1b6",
+          "file": "security.spec.ts",
+          "line": 38,
+          "column": 5
+        },
+        {
+          "title": "activity touches only an older valid session and never changes absolute expiry",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1605,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1797403695665\u001b[39m\nReceived:   \u001b[31m1797403695665\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1797403695665\u001b[39m\nReceived:   \u001b[31m1797403695665\u001b[39m\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:56:174",
+                    "location": {
+                      "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                      "column": 174,
+                      "line": 56
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 54 |\u001b[39m   \u001b[36mawait\u001b[39m sql\u001b[32m`update auth_sessions set last_seen_at=now()-interval '65 seconds' where token_hash=${tokenHash}`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 55 |\u001b[39m   \u001b[36mconst\u001b[39m [before]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 56 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/work\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m [touched]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`\u001b[39m\u001b[33m;\u001b[39mexpect(touched\u001b[33m.\u001b[39mlast_seen_at\u001b[33m.\u001b[39mgetTime())\u001b[33m.\u001b[39mtoBeGreaterThan(before\u001b[33m.\u001b[39mlast_seen_at\u001b[33m.\u001b[39mgetTime())\u001b[33m;\u001b[39mexpect(touched\u001b[33m.\u001b[39mexpires_at\u001b[33m.\u001b[39mgetTime())\u001b[33m.\u001b[39mtoBe(before\u001b[33m.\u001b[39mexpires_at\u001b[33m.\u001b[39mgetTime())\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 57 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m route \u001b[36mof\u001b[39m [\u001b[32m\"/\"\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"/buildings\"\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"/guarantees\"\u001b[39m]){\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(route)\u001b[33m;\u001b[39m\u001b[36mconst\u001b[39m [recent]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select last_seen_at from auth_sessions where token_hash=${tokenHash}`\u001b[39m\u001b[33m;\u001b[39mexpect(recent\u001b[33m.\u001b[39mlast_seen_at\u001b[33m.\u001b[39mgetTime())\u001b[33m.\u001b[39mtoBe(touched\u001b[33m.\u001b[39mlast_seen_at\u001b[33m.\u001b[39mgetTime())\u001b[33m;\u001b[39m}\n \u001b[90m 58 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 59 |\u001b[39m test(\u001b[32m\"five incorrect attempts retain lockout, rate limit and audit without account enumeration\"\u001b[39m\u001b[33m,\u001b[39m\u001b[36masync\u001b[39m({page})\u001b[33m=>\u001b[39m{\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                        "column": 174,
+                        "line": 56
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1797403695665\u001b[39m\nReceived:   \u001b[31m1797403695665\u001b[39m\n\n  54 |   await sql`update auth_sessions set last_seen_at=now()-interval '65 seconds' where token_hash=${tokenHash}`;\n  55 |   const [before]=await sql`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`;\n> 56 |   await page.goto(\"/work\");const [touched]=await sql`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`;expect(touched.last_seen_at.getTime()).toBeGreaterThan(before.last_seen_at.getTime());expect(touched.expires_at.getTime()).toBe(before.expires_at.getTime());\n     |                                                                                                                                                                              ^\n  57 |   for(const route of [\"/\",\"/buildings\",\"/guarantees\"]){await page.goto(route);const [recent]=await sql`select last_seen_at from auth_sessions where token_hash=${tokenHash}`;expect(recent.last_seen_at.getTime()).toBe(touched.last_seen_at.getTime());}\n  58 | });\n  59 | test(\"five incorrect attempts retain lockout, rate limit and audit without account enumeration\",async({page})=>{\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:56:174"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:49:19.314Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-activity-touches--525cb-ver-changes-absolute-expiry-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-activity-touches--525cb-ver-changes-absolute-expiry-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-activity-touches--525cb-ver-changes-absolute-expiry-anonymous-auth\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                    "column": 174,
+                    "line": 56
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-49e9334f90fa1e276186",
+          "file": "security.spec.ts",
+          "line": 52,
+          "column": 5
+        },
+        {
+          "title": "five incorrect attempts retain lockout, rate limit and audit without account enumeration",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 56811,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-error[role=alert]')\nExpected substring: \u001b[32m\"กรุณารออีก\"\u001b[39m\nReceived string:    \u001b[31m\"! ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก 15 นาทีแล้วลองใหม่ค่ะ\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-error[role=alert]')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"alert\" class=\"auth-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"! ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก 15 นาทีแล้วลองใหม่ค่ะ\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-error[role=alert]')\nExpected substring: \u001b[32m\"กรุณารออีก\"\u001b[39m\nReceived string:    \u001b[31m\"! ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก 15 นาทีแล้วลองใหม่ค่ะ\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-error[role=alert]')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"alert\" class=\"auth-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"! ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก 15 นาทีแล้วลองใหม่ค่ะ\"\u001b[22m\n\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:65:182",
+                    "location": {
+                      "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                      "column": 182,
+                      "line": 65
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 63 |\u001b[39m   \u001b[36mconst\u001b[39m [credential]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select failed_attempts,locked_until from local_credentials where user_id=${fixtureIds.staff}`\u001b[39m\u001b[33m;\u001b[39mexpect(credential\u001b[33m.\u001b[39mfailed_attempts)\u001b[33m.\u001b[39mtoBe(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39mexpect(credential\u001b[33m.\u001b[39mlocked_until\u001b[33m.\u001b[39mgetTime())\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow())\u001b[33m;\u001b[39m\n \u001b[90m 64 |\u001b[39m   \u001b[36mconst\u001b[39m rates\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select attempts,blocked_until from auth_rate_limits where subject_type='email' and subject_key in ('staff@example.test','unknown.security@example.test')`\u001b[39m\u001b[33m;\u001b[39mexpect(rates)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m2\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m r \u001b[36mof\u001b[39m rates){expect(r\u001b[33m.\u001b[39mattempts)\u001b[33m.\u001b[39mtoBe(\u001b[35m5\u001b[39m)\u001b[33m;\u001b[39mexpect(r\u001b[33m.\u001b[39mblocked_until\u001b[33m.\u001b[39mgetTime())\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow())\u001b[33m;\u001b[39m}\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 65 |\u001b[39m   \u001b[36mconst\u001b[39m errors\u001b[33m:\u001b[39mstring[]\u001b[33m=\u001b[39m[]\u001b[33m;\u001b[39m\u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m email \u001b[36mof\u001b[39m [\u001b[32m\"staff@example.test\"\u001b[39m\u001b[33m,\u001b[39m\u001b[32m\"unknown.security@example.test\"\u001b[39m]){\u001b[36mawait\u001b[39m submit(page\u001b[33m,\u001b[39memail)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\".auth-error[role=alert]\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(\u001b[32m\"กรุณารออีก\"\u001b[39m)\u001b[33m;\u001b[39merrors\u001b[33m.\u001b[39mpush(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\".auth-error[role=alert]\"\u001b[39m)\u001b[33m.\u001b[39minnerText())\u001b[33m;\u001b[39m}expect(errors[\u001b[35m0\u001b[39m])\u001b[33m.\u001b[39mtoBe(errors[\u001b[35m1\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 66 |\u001b[39m   \u001b[36mconst\u001b[39m [total]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select count(*)::int as count from audit_logs where action in ('auth.login.failure','auth.account.locked')`\u001b[39m\u001b[33m;\u001b[39mexpect(total\u001b[33m.\u001b[39mcount\u001b[33m-\u001b[39mbaseline\u001b[33m.\u001b[39mcount)\u001b[33m.\u001b[39mtoBe(\u001b[35m12\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m   \u001b[36mconst\u001b[39m [lockedTotal]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select count(*)::int as count from audit_logs where action='auth.account.locked'`\u001b[39m\u001b[33m;\u001b[39mexpect(lockedTotal\u001b[33m.\u001b[39mcount\u001b[33m-\u001b[39mlockedBaseline\u001b[33m.\u001b[39mcount)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 68 |\u001b[39m   \u001b[36mconst\u001b[39m audit\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select metadata from audit_logs where action in ('auth.login.failure','auth.account.locked') order by created_at desc limit 12`\u001b[39m\u001b[33m;\u001b[39mexpect(\u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify(audit))\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoContain(\u001b[32m\"WrongFixture123!\"\u001b[39m)\u001b[33m;\u001b[39mexpect((\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mcontext()\u001b[33m.\u001b[39mcookies())\u001b[33m.\u001b[39msome(c\u001b[33m=>\u001b[39mc\u001b[33m.\u001b[39mname\u001b[33m===\u001b[39m\u001b[32m\"pn_session\"\u001b[39m))\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                        "column": 182,
+                        "line": 65
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-error[role=alert]')\nExpected substring: \u001b[32m\"กรุณารออีก\"\u001b[39m\nReceived string:    \u001b[31m\"! ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก 15 นาทีแล้วลองใหม่ค่ะ\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-error[role=alert]')\u001b[22m\n\u001b[2m    14 × locator resolved to <div role=\"alert\" class=\"auth-error\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"! ลองเข้าสู่ระบบหลายครั้งเกินไป รออีก 15 นาทีแล้วลองใหม่ค่ะ\"\u001b[22m\n\n\n  63 |   const [credential]=await sql`select failed_attempts,locked_until from local_credentials where user_id=${fixtureIds.staff}`;expect(credential.failed_attempts).toBe(5);expect(credential.locked_until.getTime()).toBeGreaterThan(Date.now());\n  64 |   const rates=await sql`select attempts,blocked_until from auth_rate_limits where subject_type='email' and subject_key in ('staff@example.test','unknown.security@example.test')`;expect(rates).toHaveLength(2);for(const r of rates){expect(r.attempts).toBe(5);expect(r.blocked_until.getTime()).toBeGreaterThan(Date.now());}\n> 65 |   const errors:string[]=[];for(const email of [\"staff@example.test\",\"unknown.security@example.test\"]){await submit(page,email);await expect(page.locator(\".auth-error[role=alert]\")).toContainText(\"กรุณารออีก\");errors.push(await page.locator(\".auth-error[role=alert]\").innerText());}expect(errors[0]).toBe(errors[1]);\n     |                                                                                                                                                                                      ^\n  66 |   const [total]=await sql`select count(*)::int as count from audit_logs where action in ('auth.login.failure','auth.account.locked')`;expect(total.count-baseline.count).toBe(12);\n  67 |   const [lockedTotal]=await sql`select count(*)::int as count from audit_logs where action='auth.account.locked'`;expect(lockedTotal.count-lockedBaseline.count).toBe(1);\n  68 |   const audit=await sql`select metadata from audit_logs where action in ('auth.login.failure','auth.account.locked') order by created_at desc limit 12`;expect(JSON.stringify(audit)).not.toContain(\"WrongFixture123!\");expect((await page.context().cookies()).some(c=>c.name===\"pn_session\")).toBe(false);\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:65:182"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:49:21.945Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-five-incorrect-at-2640c-without-account-enumeration-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-five-incorrect-at-2640c-without-account-enumeration-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-five-incorrect-at-2640c-without-account-enumeration-anonymous-auth\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                    "column": 182,
+                    "line": 65
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-241b7acbe14f4af1eaa6",
+          "file": "security.spec.ts",
+          "line": 59,
+          "column": 5
+        },
+        {
+          "title": "inactive and locked accounts return the same generic feedback; unknown next stays internal",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "anonymous-auth",
+              "projectName": "anonymous-auth",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6760,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-error[role=alert]')\nExpected substring: \u001b[32m\"อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-error[role=alert]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-error[role=alert]')\nExpected substring: \u001b[32m\"อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-error[role=alert]')\u001b[22m\n\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:74:76",
+                    "location": {
+                      "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                      "column": 76,
+                      "line": 74
+                    },
+                    "snippet": "\u001b[0m \u001b[90m 72 |\u001b[39m   \u001b[36mawait\u001b[39m submit(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\".auth-error[role=alert]\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(generic)\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m   \u001b[36mawait\u001b[39m sql\u001b[32m`update profiles set status='active' where id=${fixtureIds.staff}`\u001b[39m\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`update local_credentials set locked_until=now()+interval '15 minutes' where user_id=${fixtureIds.staff}`\u001b[39m\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 74 |\u001b[39m   \u001b[36mawait\u001b[39m submit(page)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m\".auth-error[role=alert]\"\u001b[39m))\u001b[33m.\u001b[39mtoContainText(generic)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 75 |\u001b[39m   \u001b[36mawait\u001b[39m sql\u001b[32m`update local_credentials set locked_until=now()-interval '1 second',failed_attempts=5 where user_id=${fixtureIds.staff}`\u001b[39m\u001b[33m;\u001b[39m\n \u001b[90m 76 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m\"/login?next=%2F%2Fevil.example\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[name=email]\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"staff@example.test\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m\"input[name=password]\"\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m\"FixturePassword123!\"\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m\"button\"\u001b[39m\u001b[33m,\u001b[39m{name\u001b[33m:\u001b[39m\u001b[32m\"เข้าสู่ระบบ\"\u001b[39m\u001b[33m,\u001b[39mexact\u001b[33m:\u001b[39m\u001b[36mtrue\u001b[39m})\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForURL(\u001b[32m\"http://localhost:3100/\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m   \u001b[36mconst\u001b[39m [credential]\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m sql\u001b[32m`select failed_attempts,locked_until from local_credentials where user_id=${fixtureIds.staff}`\u001b[39m\u001b[33m;\u001b[39mexpect(credential\u001b[33m.\u001b[39mfailed_attempts)\u001b[33m.\u001b[39mtoBe(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39mexpect(credential\u001b[33m.\u001b[39mlocked_until)\u001b[33m.\u001b[39mtoBeNull()\u001b[33m;\u001b[39m\u001b[0m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                        "column": 76,
+                        "line": 74
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.auth-error[role=alert]')\nExpected substring: \u001b[32m\"อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.auth-error[role=alert]')\u001b[22m\n\n\n  72 |   await submit(page);await expect(page.locator(\".auth-error[role=alert]\")).toContainText(generic);\n  73 |   await sql`update profiles set status='active' where id=${fixtureIds.staff}`;await sql`update local_credentials set locked_until=now()+interval '15 minutes' where user_id=${fixtureIds.staff}`;\n> 74 |   await submit(page);await expect(page.locator(\".auth-error[role=alert]\")).toContainText(generic);\n     |                                                                            ^\n  75 |   await sql`update local_credentials set locked_until=now()-interval '1 second',failed_attempts=5 where user_id=${fixtureIds.staff}`;\n  76 |   await page.goto(\"/login?next=%2F%2Fevil.example\");await page.locator(\"input[name=email]\").fill(\"staff@example.test\");await page.locator(\"input[name=password]\").fill(\"FixturePassword123!\");await page.getByRole(\"button\",{name:\"เข้าสู่ระบบ\",exact:true}).click();await page.waitForURL(\"http://localhost:3100/\");\n  77 |   const [credential]=await sql`select failed_attempts,locked_until from local_credentials where user_id=${fixtureIds.staff}`;expect(credential.failed_attempts).toBe(0);expect(credential.locked_until).toBeNull();\n    at D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts:74:76"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T06:50:22.394Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-inactive-and-lock-6beac-unknown-next-stays-internal-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-inactive-and-lock-6beac-unknown-next-stays-internal-anonymous-auth\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\test-results\\security-inactive-and-lock-6beac-unknown-next-stays-internal-anonymous-auth\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\WebApp\\SuperApp PERMISSION_NEXT\\e2e\\security.spec.ts",
+                    "column": 76,
+                    "line": 74
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a7e9410bcc1ef00e9656-7f5c2aa85de54ca8dc1f",
+          "file": "security.spec.ts",
+          "line": 70,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T06:38:23.631Z",
+    "duration": 727191.5449999999,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 14,
+    "flaky": 0
+  }
+}
