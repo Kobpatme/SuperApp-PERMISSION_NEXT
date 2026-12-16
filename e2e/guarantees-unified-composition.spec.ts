@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 import { tmpdir } from "node:os";
 import { depositPreviewItems } from "../src/lib/deposit-v2-preview";
 import { availableDepositTransitions, depositStatuses } from "../src/lib/deposit-v2-workflow";
@@ -29,7 +30,8 @@ window.TESTaccess={allowed:state!=='denied',userId:'TEST-user',isDevelopmentSess
 window.TESTpendingFilter=isInstallationTeamPending;
 async function render(){let content=state==='loading'?(location.pathname==='/guarantees'?<Loading/>:<DetailLoading/>):await (location.pathname.endsWith('/new')?New():location.pathname==='/guarantees'?Main({searchParams:Promise.resolve(Object.fromEntries(params))}):Detail({params:Promise.resolve({id:location.pathname.split('/').pop()})}));createRoot(document.getElementById('root')).render(<React.StrictMode><AppShell displayName="TEST ผู้ใช้ทดสอบ" allowedModuleIds={['guarantees']}><div className="deposit-banner">TEST ข้อมูลจำลอง · ไม่เข้าสู่ระบบจริง · ไม่เชื่อมฐานข้อมูล · คำสั่งทั้งหมดจำลองที่ขอบเขต server</div>{content}</AppShell></React.StrictMode>)}render().catch(e=>{document.getElementById('root').textContent=e.message;});
 ` }, plugins: [{ name: "guarantee-test-boundaries", setup(builder) {
-     builder.onResolve({ filter: /^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/ }, () => ({ path: "empty", namespace: "TEST-empty" }));
+     builder.onResolve({filter:/^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/},()=>({path:'empty',namespace:'TEST-empty'}));
+     builder.onResolve({filter:/^@opentelemetry\/api$/},()=>({path:'empty',namespace:'TEST-empty'}));
      builder.onLoad({ filter: /.*/, namespace: "TEST-empty" }, () => ({ loader: "js", contents: "" }));
     builder.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'TEST-image'}));
     builder.onLoad({filter:/.*/,namespace:'TEST-image'},()=>({loader:'tsx',resolveDir:process.cwd(),contents:`import React from'react';export default function Image({priority,unoptimized,fill,...props}){return <img {...props}/>}`}));
@@ -39,7 +41,7 @@ async function render(){let content=state==='loading'?(location.pathname==='/gua
     builder.onLoad({ filter: /.*/, namespace: "TEST" }, args => ({ loader: "tsx", resolveDir: process.cwd(), contents:
       args.path === "data" ? `export function getServerEnv(){return {SUPPORT_CONTACT_TEXT:'TEST ผู้ดูแล'}}export async function getAccessContext(){return window.TESTaccess}export async function getIdentityAccessContext(){return window.TESTaccess}export function canCreateDepositWorkItem(){return !['readonly','tl'].includes(window.TESTstate)}export function canWorkAsAssignedTl(){return window.TESTstate==='tl'}export async function listTlAssignees(){return [{id:'TEST-user',displayName:'TEST ทีมติดตั้ง'}]}export async function listDepositWorkItems(limit,team,tl){window.TESTread={limit,team,tl};return {items:window.TESTstate==='empty'?[]:window.TESTstate==='many'?Array.from({length:25},(_,i)=>({...window.TESTitems[0],id:'TEST-page-'+i,no:String(i+1),cid:'TEST-PAGE-'+i})):tl?window.TESTitems.filter(window.TESTpendingFilter):window.TESTitems,state:['unavailable','not_configured'].includes(window.TESTstate)?window.TESTstate:'ready',truncated:window.TESTstate==='truncated',generatedAt:'2026-09-29T00:00:00Z'}}export async function getDepositWorkItem(){return window.TESTitem}export async function getDepositWorkEvents(){return [{id:'TEST-event',action:'transition',fromStatus:'new',toStatus:'fin',reason:'TEST หมายเหตุ',occurredAt:new Date('2026-09-29T00:00:00Z')}]}` :
       args.path === "actions" ? `async function run(kind,previous,data){const response=await fetch('/TEST-action/'+kind,{method:'POST',body:data});return response.json()}export const saveDepositWorkItem=(p,d)=>run('save',p,d);export const transitionDepositWorkItem=(p,d)=>run('transition',p,d);export async function logoutAction(){throw Error('No auth in TEST fixture')}` :
-      args.path === "next/link" ? `import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>} ` :
+      args.path === "next/link" ? `import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>} ` :
       `import{useSyncExternalStore}from'react';const router={push:url=>{history.pushState({},'',url);dispatchEvent(new PopStateEvent('popstate'))},replace:url=>{history.replaceState({},'',url);dispatchEvent(new PopStateEvent('popstate'))},refresh:()=>{window.TESTrefresh=(window.TESTrefresh||0)+1}};function subscribe(fn){addEventListener('popstate',fn);return()=>removeEventListener('popstate',fn)}export function useRouter(){return router}export function usePathname(){return useSyncExternalStore(subscribe,()=>location.pathname)}export function useSearchParams(){return new URLSearchParams(useSyncExternalStore(subscribe,()=>location.search))}export function notFound(){throw Error('TEST not found')}`
     }));
   }}] });
@@ -47,6 +49,7 @@ async function render(){let content=state==='loading'?(location.pathname==='/gua
   moduleCss = output.outputFiles.find(f => f.path.endsWith(".css"))?.text ?? "";
 });
 async function mount(page: Page, { path = "/guarantees", state = "ready", theme = "light", width = 1440, status = "new", query = "" } = {}) {
+  await installBrowserBuffer(page);
   const guard = { commands: [] as { path: string; body: string }[], unexpected: [] as string[], errors: [] as string[], fail: false, hold: false, release: [] as (() => void)[] };
   await page.setViewportSize({ width, height: 1000 });
   await page.clock.install({ time: new Date("2026-09-29T03:00:00Z") });

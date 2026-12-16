@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 import { buildOspRow, ospColumns } from "../src/lib/car-booking-osp";
 
 // Actual route functions/components/shell. TEST-only server/API boundaries, never live auth or DB.
@@ -41,8 +42,8 @@ async function render(){const content=await (location.pathname==='/admin/car-boo
     builder.onResolve({ filter: /^@\/lib\/(access|env)$/ }, () => ({ path: "data", namespace: "TEST" }));
     builder.onLoad({ filter: /.*/, namespace: "TEST" }, args => ({ loader: "tsx", resolveDir: process.cwd(), contents:
       args.path === "data" ? `export function getServerEnv(){return {SUPPORT_CONTACT_TEXT:'TEST ผู้ดูแล'}}export async function getAccessContext(){return window.TESTaccess}export async function getIdentityAccessContext(){return window.TESTaccess}` :
-      args.path === "actions" ? `export async function logoutAction(){throw Error('No auth in TEST fixture')}` :
-      args.path === "next/link" ? `import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>} ` :
+      args.path === "actions" ? `export async function logoutAction(){throw Error('No auth in TEST fixture')}export const requestModuleAccessAction=logoutAction` :
+      args.path === "next/link" ? `import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>} ` :
       `import {useSyncExternalStore} from'react';function subscribe(fn){addEventListener('popstate',fn);return()=>removeEventListener('popstate',fn)}export function useSearchParams(){return new URLSearchParams(useSyncExternalStore(subscribe,()=>location.search))}export function usePathname(){return location.pathname}export function useRouter(){return {push:url=>{history.pushState({},'',url);dispatchEvent(new PopStateEvent('popstate'))},replace:url=>{history.replaceState({},'',url);dispatchEvent(new PopStateEvent('popstate'))},refresh:()=>{}}}`
     }));
   }}] });
@@ -51,6 +52,7 @@ async function render(){const content=await (location.pathname==='/admin/car-boo
 });
 type Command = { path: string; method: string; body: Record<string, unknown> };
 async function mount(page: Page, { state = "ready", theme = "light", width = 1440, access = false } = {}) {
+await installBrowserBuffer(page);
   const guard = { commands: [] as Command[], unexpected: [] as string[], errors: [] as string[], fail: "", hold: false, getHold: false, getResolvers: [] as (() => void)[], releases: [] as ((ok: boolean) => void)[], emptyLogs: false, emptyAvailable: false };
   await page.setViewportSize({ width, height: 1000 });
   await page.clock.install({ time: new Date("2026-11-01T03:00:00Z") });

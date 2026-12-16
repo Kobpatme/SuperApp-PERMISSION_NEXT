@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 
 // Real route components, real CSS/fonts, explicit TEST models. No auth/server acceptance.
 test.use({ launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {} });
@@ -42,7 +43,7 @@ window.TESTrender=render;render();
     builder.onLoad({ filter: /.*/, namespace: "TEST" }, args => ({ loader: "tsx", resolveDir: process.cwd(), contents:
       args.path === "data" ? `export function getServerEnv(){return {SUPPORT_CONTACT_TEXT:"TEST ผู้ดูแลระบบ"}} export async function getAccessContext(){return window.TESTaccess} export async function getWorkReadModel(){return window.TESTmodel} export async function loadWorkPage(){return window.TESTaccess.allowed?{model:window.TESTmodel,access:window.TESTaccess,filters:{}}:null}` :
       args.path === "actions" ? `async function command(previous,data){window.TESTcommands.push(Object.fromEntries(data));return new Promise(resolve=>window.TESTresolvers.push(resolve))}export const createPersonalTaskAction=command,previewWorkDeadlineAction=command,assignWorkTasksAction=command,addWorkTaskNoteAction=command,transitionWorkTaskAction=command,editWorkTaskAction=command,deleteWorkTaskAction=command;export async function logoutAction(){throw Error('Disabled in TEST fixture')}` :
-      args.path === "next/link" ? `import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>} ` :
+      args.path === "next/link" ? `import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>} ` :
       `import {useSyncExternalStore} from'react';function subscribe(fn){addEventListener('popstate',fn);return()=>removeEventListener('popstate',fn)}export function useSearchParams(){const value=useSyncExternalStore(subscribe,()=>location.search);return new URLSearchParams(value)}export function usePathname(){return location.pathname}export function useRouter(){return {push:url=>{history.pushState({},'',url);dispatchEvent(new PopStateEvent('popstate'));window.TESTrender()},replace:url=>{history.replaceState({},'',url);dispatchEvent(new PopStateEvent('popstate'));window.TESTrender()},refresh:()=>{window.TESTrefreshes=(window.TESTrefreshes||0)+1}}}export function notFound(){throw Error('TEST_NOT_FOUND')}`
     }));
   }}] });
@@ -51,6 +52,7 @@ window.TESTrender=render;render();
 });
 
 async function mount(page: Page, route: string, theme = 'light', width = 1440) {
+  await installBrowserBuffer(page);
   await page.setViewportSize({ width, height: 1000 });
   await page.route('https://work-client.test/**', r => r.fulfill({ contentType: 'text/html', body: `<!doctype html><html lang="th" data-theme="${theme}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEST Work client fixture</title><style>${css}${moduleCss}${fonts}</style></head><body><div id="root"></div></body></html>` }));
   await page.goto('https://work-client.test' + route);

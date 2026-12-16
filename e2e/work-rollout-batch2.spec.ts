@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 
 test.use({ launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {} });
 const globalCss = ["src/styles/tokens.css","src/app/globals.css","src/styles/shell.css","src/styles/components.css","src/styles/ui.css","src/styles/notifications.css","src/styles/work.css","src/styles/auth.css","src/styles/motion.css"].map(file=>readFileSync(resolve(file),"utf8")).join("\n");
@@ -25,12 +26,13 @@ test.beforeAll(async()=>{
  `},bundle:true,write:false,outdir:"fixture-output",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"development"'},plugins:[{name:"batch2-boundaries",setup(builder){
   builder.onResolve({filter:/^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/},()=>({path:'empty',namespace:'TEST-empty'}));builder.onLoad({filter:/.*/,namespace:'TEST-empty'},()=>({loader:'js',contents:''}));
   builder.onResolve({filter:/^next\/(link|navigation)$/},args=>({path:args.path,namespace:"fixture"})); builder.onResolve({filter:/^@\/app\/.*actions$/},()=>({path:"actions",namespace:"fixture"}));
-  builder.onLoad({filter:/.*/,namespace:"fixture"},args=>({loader:"tsx",resolveDir:process.cwd(),contents:args.path==='actions'?`export async function noop(){return {ok:false,message:''}} export const assignWorkTasksAction=noop,previewWorkDeadlineAction=noop,addWorkTaskNoteAction=noop,deleteWorkTaskAction=noop,editWorkTaskAction=noop,transitionWorkTaskAction=noop,createPersonalTaskAction=noop,logoutAction=noop;`:args.path==='next/link'?`import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>} `:`export function usePathname(){return window.fixturePath}export function useSearchParams(){return new URLSearchParams()}export function useRouter(){return {push:()=>{},replace:()=>{},refresh:()=>{}}}`}));
+  builder.onLoad({filter:/.*/,namespace:"fixture"},args=>({loader:"tsx",resolveDir:process.cwd(),contents:args.path==='actions'?`export async function noop(){return {ok:false,message:''}} export const assignWorkTasksAction=noop,previewWorkDeadlineAction=noop,addWorkTaskNoteAction=noop,deleteWorkTaskAction=noop,editWorkTaskAction=noop,transitionWorkTaskAction=noop,createPersonalTaskAction=noop,logoutAction=noop;`:args.path==='next/link'?`import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>} `:`export function usePathname(){return window.fixturePath}export function useSearchParams(){return new URLSearchParams()}export function useRouter(){return {push:()=>{},replace:()=>{},refresh:()=>{}}}`}));
  }}]});
  script=result.outputFiles.find(file=>file.path.endsWith('.js'))!.text; moduleCss=result.outputFiles.find(file=>file.path.endsWith('.css'))?.text??'';
 });
 
 async function mount(page:Page,route:"/work/team"|"/work/assign",theme:"light"|"dark",width:number){
+  await installBrowserBuffer(page);
  await page.setViewportSize({width,height:1000});
  await page.route('**/*',request=>request.request().url()==='https://batch2.test/'?request.fulfill({contentType:'text/html',body:`<!doctype html><html lang="th" data-theme="${theme}"><head><title>Batch 2 fixture</title><style>${globalCss}${moduleCss}${fonts}</style></head><body><div id="root"></div></body></html>`}):request.abort());
  await page.goto('https://batch2.test/'); await page.evaluate(routeName=>{window.fixturePath=routeName},route); await page.addScriptTag({content:script});

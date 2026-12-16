@@ -1,5 +1,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
+test.use({ storageState: ".data/e2e-auth/admin.json" });
+
 const fixtureEmail = "admin@car.example.test";
 const fixturePassword = "FixturePassword123!";
 
@@ -29,6 +31,8 @@ function reservation(id: string, destination: string, startTime: string, endTime
 }
 
 async function login(page: Page) {
+  await page.goto("/car-booking");
+  if (!/\/login/.test(page.url())) return;
   await page.goto("/login");
   await page.locator('input[name="email"]').fill(fixtureEmail);
   await page.locator('input[name="password"]').fill(fixturePassword);

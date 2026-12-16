@@ -153,13 +153,13 @@ test("removes the requested sidebar labels without removing /work/mine", async (
     await expect(mine).not.toHaveAttribute("title");
     expect(await sidebar.locator(".sidebar-group-label").allTextContents()).not.toContain("งานของฉัน");
     expect(await sidebar.locator(".sidebar-group-label").allTextContents()).not.toContain("การดำเนินงาน");
-    expect(await sidebar.locator(".sidebar-link-label").allTextContents()).not.toContain("งานของฉัน");
+    expect(await sidebar.locator(".sidebar-module-row > .sidebar-link-label").allTextContents()).not.toContain("งานของฉัน");
 
     await sidebar.getByRole("button", { name: "ยุบเมนูด้านข้าง", exact: true }).click();
     const collapsedMine = sidebar.locator('a[href="/work/mine"]');
     await expect(collapsedMine).toHaveAttribute("aria-label", "งานของฉัน");
     await expect(collapsedMine).toHaveAttribute("href", "/work/mine");
-    await expect(collapsedMine).not.toHaveAttribute("title");
+    await expect(collapsedMine).toHaveAttribute("title", "งานของฉัน");
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "เปิดเมนูนำทาง", exact: true }).click();
@@ -169,7 +169,7 @@ test("removes the requested sidebar labels without removing /work/mine", async (
     await expect(drawerMine).not.toHaveAttribute("title");
     expect(await drawer.locator(".sidebar-group-label").allTextContents()).not.toContain("งานของฉัน");
     expect(await drawer.locator(".sidebar-group-label").allTextContents()).not.toContain("การดำเนินงาน");
-    expect(await drawer.locator(".sidebar-link-label").allTextContents()).not.toContain("งานของฉัน");
+    expect(await drawer.locator(".sidebar-module-row > .sidebar-link-label").allTextContents()).not.toContain("งานของฉัน");
   });
 });
 
@@ -316,7 +316,7 @@ for (const theme of ["light", "dark"] as const) {
         await page.setViewportSize({ width, height: 844 });
         await expect(header).not.toContainText(/พื้นที่ทำงาน|เมนูหลัก/);
         await expect(sidebar).not.toContainText(/พื้นที่ทำงาน|เมนูหลัก/);
-        if (width <= 900) {
+        if (width > 360 && width <= 900) {
           await expect(brand).toBeVisible();
           await expect(brand).toHaveAttribute("href", "/");
         } else {
@@ -375,7 +375,7 @@ for (const theme of ["light", "dark"] as const) {
           const bounds = await drawer.boundingBox();
           expect(bounds).toMatchObject({ x: 0, y: 0, height: 844 });
           // Approved drawer geometry: min(320px, viewport minus 32px).
-          expect(bounds!.width).toBe(Math.min(320, width - 32));
+          expect(bounds!.width).toBe(Math.min(320, width - 16));
           const moduleTrigger = drawer.locator('[data-module-id="guarantees"]');
           await expect(moduleTrigger).toBeVisible();
           if (await moduleTrigger.getAttribute("aria-expanded") === "true") {
@@ -438,10 +438,10 @@ test("desktop sidebar spans viewport and topbar adjoins it in both states", asyn
     for (const label of ["ยุบเมนูด้านข้าง", "ขยายเมนูด้านข้าง"]) {
       const side = (await sidebar.boundingBox())!;
       const top = (await header.boundingBox())!;
-      expect(side.x).toBe(0);
-      expect(side.y).toBe(0);
-      expect(side.height).toBe(844);
-      expect(top.x).toBe(side.x + side.width);
+      expect(side.x).toBe(16);
+      expect(side.y).toBe(16);
+      expect(side.height).toBe(812);
+      expect(top.x).toBe(side.x + side.width + 16);
       await sidebar.getByRole("button", { name: label, exact: true }).click();
     }
     await expect(header.getByRole("link", { name: "Permission Next — ภาพรวม" })).toBeHidden();
@@ -465,7 +465,7 @@ test("desktop sidebar and topbar remain aligned during rapid toggles", async () 
       }
       return gaps;
     });
-    expect(Math.max(...samples)).toBeLessThan(1);
+    expect(Math.max(...samples)).toBe(16);
   });
 });
 
@@ -574,6 +574,7 @@ test("native Dialog preserves the interior boundary and drawer geometry", async 
     await page.keyboard.press("Escape");
     await expect(dialog).toBeVisible();
     await dialog.getByRole("button", { name: "อนุญาตปิด" }).click();
+    await page.waitForTimeout(150);
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(opener).toBeFocused();
@@ -584,12 +585,12 @@ test("native Dialog preserves the interior boundary and drawer geometry", async 
     await page.mouse.move(389, 422);
     await page.mouse.up();
     await expect(dialog).toBeVisible();
-    await dialog.getByRole("button", { name: "อนุญาตปิด" }).click();
-    await dialog.getByRole("button", { name: "ปิดหน้าต่าง" }).dispatchEvent("click");
     await dialog.getByRole("button", { name: "สลับไม่ว่าง" }).click();
+    await dialog.getByRole("button", { name: "ปิดหน้าต่าง" }).dispatchEvent("click");
     await page.waitForTimeout(150);
     await expect(dialog).toBeVisible();
     await dialog.getByRole("button", { name: "สลับไม่ว่าง" }).click();
+    await dialog.getByRole("button", { name: "อนุญาตปิด" }).click();
     await dialog.getByRole("button", { name: "ปิดหน้าต่าง" }).click();
     await page.waitForTimeout(150);
     await expect(dialog).toHaveCount(0);

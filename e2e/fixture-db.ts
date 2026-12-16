@@ -9,6 +9,8 @@ original.pathname="/permission_next_ux_test";
 export function createFixtureSql(){return postgres(original.href,{max:1,prepare:false,onnotice:()=>{}});}
 export const fixtureIds={staff:"00000000-0000-4000-8000-000000000101",temporary:"00000000-0000-4000-8000-000000000102",admin:"00000000-0000-4000-8000-000000000103"} as const;
 export async function resetSecurityFixtures(fixtureSql:ReturnType<typeof createFixtureSql>){
+  // The isolated runtime role must retain the password-history contract used by the real change-password flow.
+  await fixtureSql.unsafe("grant select,insert on table password_history to permission_core_runtime");
   const passwordHash=await hash("FixturePassword123!",{memoryCost:19456,timeCost:2,parallelism:1,outputLen:32});
   for(const [name,id]of Object.entries(fixtureIds)){
     await fixtureSql`update profiles set status='active' where id=${id}`;

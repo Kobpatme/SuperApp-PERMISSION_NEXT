@@ -90,10 +90,11 @@ async function resolvePreview(page: Page) {
 }
 
 async function mountAssignment(page: Page) {
+  await page.addInitScript(() => { Object.assign(window, { process: { env: { NODE_ENV: "development" } } }); });
   await page.goto("https://assignment.fixture/");
   await page.addScriptTag({ content: assignmentBundle });
   await page.evaluate(() => { window.__assignmentResolvers = []; window.__assignmentSubmissions = []; });
-  await expect(page.getByRole("heading", { name: "ศูนย์มอบหมายงาน", exact: true })).toBeVisible();
+  await expect(page.locator("form.work-assignment-form")).toBeVisible();
 }
 
 async function resolveAssignment(page: Page, result: { ok: boolean; message: string }) {

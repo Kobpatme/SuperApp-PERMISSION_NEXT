@@ -107,7 +107,7 @@ test("team scopes permit own-team operations and reject cross-team writes", asyn
   try {
     await sql`insert into teams(id,code,name) values(${own},${prefix + own},'ทีมทดสอบหนึ่ง'),(${other},${prefix + other},'ทีมทดสอบสอง')`;
     await sql`insert into user_teams(user_id,team_id) values(${staff},${own})`;
-    await sql`insert into role_permissions(role_id,permission_code) values(${role.id},'building.record.create'),(${role.id},'building.record.update')`;
+    await sql`insert into role_permissions(role_id,permission_code) values(${role.id},'building.record.create'),(${role.id},'building.record.update') on conflict (role_id,permission_code) do nothing`;
     await sql`update data_scope_grants set scope_type='TEAM' where assignment_id in (select id from user_role_assignments where user_id=${staff} and role_id=${role.id})`;
     await login(page, "staff@example.test");
     const code = prefix + crypto.randomUUID().slice(0, 8);

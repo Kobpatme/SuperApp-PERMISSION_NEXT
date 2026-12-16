@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 
 // Real presentation components, synthetic data, no server/database/credentials.
 // Router and server actions are deliberately isolated: this is not authenticated UAT.
@@ -45,12 +46,13 @@ test.beforeAll(async () => {
     builder.onLoad({filter:/.*/,namespace:'TEST-image'},()=>({loader:'tsx',resolveDir:process.cwd(),contents:`import React from'react';export default function Image({priority,unoptimized,fill,...props}){return <img {...props}/>}`}));
     builder.onResolve({filter: /^next\/(link|navigation)$/}, args => ({path:args.path, namespace:"fixture"}));
     builder.onResolve({filter: /^@\/app\/.*actions$/}, () => ({path:"actions",namespace:"fixture"}));
-    builder.onLoad({filter: /.*/,namespace:"fixture"}, args => ({loader:"tsx",resolveDir:process.cwd(),contents:args.path==='actions' ? 'export async function logoutAction(){throw new Error("Server action disabled in presentation fixture")} export const addWorkTaskNoteAction=logoutAction, deleteWorkTaskAction=logoutAction, editWorkTaskAction=logoutAction, transitionWorkTaskAction=logoutAction, createPersonalTaskAction=logoutAction, previewWorkDeadlineAction=logoutAction;' : args.path==='next/link' ? `import React from 'react';export default function Link({prefetch,...props}){return <a {...props}/>}` : `const router={push:(url)=>window.fixtureDestination=url,replace:()=>{},refresh:()=>{}};export function useRouter(){return router}export function useSearchParams(){return new URLSearchParams()}export function usePathname(){return '/'} `}));
+    builder.onLoad({filter: /.*/,namespace:"fixture"}, args => ({loader:"tsx",resolveDir:process.cwd(),contents:args.path==='actions' ? 'export async function logoutAction(){throw new Error("Server action disabled in presentation fixture")} export const addWorkTaskNoteAction=logoutAction, deleteWorkTaskAction=logoutAction, editWorkTaskAction=logoutAction, transitionWorkTaskAction=logoutAction, createPersonalTaskAction=logoutAction, previewWorkDeadlineAction=logoutAction;' : args.path==='next/link' ? `import React from 'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>}` : `const router={push:(url)=>window.fixtureDestination=url,replace:()=>{},refresh:()=>{}};export function useRouter(){return router}export function useSearchParams(){return new URLSearchParams()}export function usePathname(){return '/'} `}));
   }}] });
   bundle = result.outputFiles.find(file=>file.path.endsWith('.js'))!.text;
   moduleCss = result.outputFiles.find(file=>file.path.endsWith('.css'))?.text ?? '';
 });
 async function mount(page: Page, mode = "shared", theme = "light", width = 1440) {
+  await installBrowserBuffer(page);
   await page.setViewportSize({width,height:900});
   await page.route('**/*', route => {
     const url=new URL(route.request().url());

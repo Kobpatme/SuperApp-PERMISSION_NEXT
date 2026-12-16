@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 
 // Component regression only. Actual authenticated screenshots are a separate acceptance gate.
 test.use({ launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {} });
@@ -21,11 +22,12 @@ test.beforeAll(async()=>{
      builder.onResolve({filter:/^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/},()=>({path:'empty',namespace:'TEST-empty'}));builder.onLoad({filter:/.*/,namespace:'TEST-empty'},()=>({loader:'js',contents:''}));
     builder.onResolve({filter:/^next\/(link|navigation)$/},args=>({path:args.path,namespace:"fixture"}));
     builder.onResolve({filter:/^@\/app\/.*actions$/},()=>({path:"actions",namespace:"fixture"}));
-    builder.onLoad({filter:/.*/,namespace:"fixture"},args=>({loader:"tsx",resolveDir:process.cwd(),contents:args.path==="actions"?'export async function logoutAction(){throw new Error("Server mutations are disabled in the component fixture")}export const addWorkTaskNoteAction=logoutAction,deleteWorkTaskAction=logoutAction,editWorkTaskAction=logoutAction,transitionWorkTaskAction=logoutAction;':args.path==="next/link"?`import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>}`:`export function usePathname(){return '/work/mine'}export function useSearchParams(){return new URLSearchParams()}export function useRouter(){return {push:()=>{},replace:()=>{},refresh:()=>{}}}`}));
+    builder.onLoad({filter:/.*/,namespace:"fixture"},args=>({loader:"tsx",resolveDir:process.cwd(),contents:args.path==="actions"?'export async function logoutAction(){throw new Error("Server mutations are disabled in the component fixture")}export const addWorkTaskNoteAction=logoutAction,deleteWorkTaskAction=logoutAction,editWorkTaskAction=logoutAction,transitionWorkTaskAction=logoutAction;':args.path==="next/link"?`import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>}`:`export function usePathname(){return '/work/mine'}export function useSearchParams(){return new URLSearchParams()}export function useRouter(){return {push:()=>{},replace:()=>{},refresh:()=>{}}}`}));
   }}]});
   script=result.outputFiles.find(file=>file.path.endsWith('.js'))!.text;moduleCss=result.outputFiles.find(file=>file.path.endsWith('.css'))!.text;
 });
 async function mount(page:Page,theme:string,width:number){
+  await installBrowserBuffer(page);
   await page.setViewportSize({width,height:1000});
   await page.route('**/*',route=>route.request().url()==='https://prototype.test/'?route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="th" data-theme="${theme}"><head><title>ทดสอบ UI งานของฉัน</title><style>${css}${moduleCss}${fonts}</style></head><body><div id="root"></div></body></html>`}):route.abort());
   await page.goto('https://prototype.test/');await page.evaluate(theme=>localStorage.setItem('permission-next-workspace-theme',theme),theme);await page.addScriptTag({content:script});

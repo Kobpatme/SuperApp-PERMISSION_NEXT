@@ -4,6 +4,7 @@ import { build } from "esbuild";
 import { PDFDocument, StandardFonts } from "pdf-lib";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 import { ductRentalRoutes, ductRentalViews } from "../src/modules/duct-rental/route-ui-contract";
 import { ductRentalCapabilities } from "../src/modules/duct-rental/capabilities";
 
@@ -43,15 +44,16 @@ async function run(){const match=routes.map(r=>({...r,parts:r.pattern.split('/')
     builder.onLoad({filter:/.*/,namespace:'TEST-handoff'},()=>({contents:'export async function loadCableAnalysisHandoff(){return null}'}));
     builder.onResolve({ filter: /^@\/app\/.*actions$/ }, () => ({ path: "actions", namespace: "TEST" }));
     builder.onLoad({ filter: /.*/, namespace: "TEST" }, args => ({ loader: "tsx", resolveDir: process.cwd(), contents:
-      args.path === "data" ? `export async function getAccessContext(){return window.TESTaccess}export function getServerEnv(){return {SUPPORT_CONTACT_TEXT:'TEST ผู้ดูแล'}}` :
-      args.path === "actions" ? `export async function logoutAction(){throw Error('No auth in TEST fixture')}` :
-      args.path === "next/link" ? `import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>} ` :
+      args.path === "data" ? `export async function getAccessContext(){return window.TESTaccess}export function getServerEnv(){return {SUPPORT_CONTACT_TEXT:'TEST ผู้ดูแล'}}export function requireDatabaseUrl(){return 'TEST-NO-DATABASE'}` :
+      args.path === "actions" ? `export async function logoutAction(){throw Error('No auth in TEST fixture')}export const requestModuleAccessAction=logoutAction` :
+      args.path === "next/link" ? `import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>} ` :
       args.path === "next/image" ? `import React from'react';export default function Image({unoptimized,fill,...props}){return <img {...props}/>} ` :
       `import{useSyncExternalStore}from'react';function subscribe(f){addEventListener('popstate',f);return()=>removeEventListener('popstate',f)}function go(url,replace=false){history[replace?'replaceState':'pushState']({},'',url);dispatchEvent(new PopStateEvent('popstate'))}export function useRouter(){return{push:url=>go(url),replace:url=>go(url,true),refresh:()=>{}}}export function usePathname(){return useSyncExternalStore(subscribe,()=>location.pathname)}export function useSearchParams(){return new URLSearchParams(useSyncExternalStore(subscribe,()=>location.search))}export function notFound(){throw Error('TEST not found')}` }));
   }}] });
   script = output.outputFiles.find(f => f.path.endsWith(".js"))!.text; moduleCss = output.outputFiles.find(f => f.path.endsWith(".css"))?.text ?? "";
 });
 async function mount(page: Page, path = "/duct-rental", { theme = "light", width = 1440, state = "ready", phase = "", status = "", cableStage = "DESIGN" } = {}) {
+  await installBrowserBuffer(page);
   const guard = { errors: [] as string[], unexpected: [] as string[], reads: [] as string[], commands: [] as { path: string; body: string; key: string }[], fail: false, hold: false, release: [] as (() => void)[] };
   await page.setViewportSize({ width, height: 1000 });
   page.on("pageerror", error => guard.errors.push(error.message));

@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { build } from "esbuild";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { installBrowserBuffer } from "./browser-shims";
 
 test.use({ launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
   ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {} });
@@ -34,13 +35,14 @@ test.beforeAll(async () => {
      builder.onResolve({filter:/^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/},()=>({path:'empty',namespace:'TEST-empty'}));builder.onLoad({filter:/.*/,namespace:'TEST-empty'},()=>({loader:'js',contents:''}));
     builder.onResolve({filter:/^next\/(link|navigation)$/}, args=>({path:args.path,namespace:"fixture"}));
     builder.onResolve({filter:/^@\/app\/.*actions$/},()=>({path:"actions",namespace:"fixture"}));
-    builder.onLoad({filter:/.*/,namespace:"fixture"}, args=>({loader:"tsx",resolveDir:process.cwd(),contents:args.path==='actions'?'export async function logoutAction(){throw new Error("Mutations disabled in Batch 1 fixture")} export const addWorkTaskNoteAction=logoutAction,deleteWorkTaskAction=logoutAction,editWorkTaskAction=logoutAction,transitionWorkTaskAction=logoutAction,createPersonalTaskAction=logoutAction,previewWorkDeadlineAction=logoutAction;':args.path==='next/link'?`import React from'react';export default function Link({prefetch,...props}){return <a {...props}/>} `:`export function usePathname(){return window.fixturePath}export function useSearchParams(){return new URLSearchParams()}export function useRouter(){return {push:()=>{},replace:()=>{},refresh:()=>{}}}`}));
+    builder.onLoad({filter:/.*/,namespace:"fixture"}, args=>({loader:"tsx",resolveDir:process.cwd(),contents:args.path==='actions'?'export async function logoutAction(){throw new Error("Mutations disabled in Batch 1 fixture")} export const addWorkTaskNoteAction=logoutAction,deleteWorkTaskAction=logoutAction,editWorkTaskAction=logoutAction,transitionWorkTaskAction=logoutAction,createPersonalTaskAction=logoutAction,previewWorkDeadlineAction=logoutAction;':args.path==='next/link'?`import React from'react';export function useLinkStatus(){return {pending:false}};export default function Link({prefetch,...props}){return <a {...props}/>} `:`export function usePathname(){return window.fixturePath}export function useSearchParams(){return new URLSearchParams()}export function useRouter(){return {push:()=>{},replace:()=>{},refresh:()=>{}}}`}));
   }}] });
   script = result.outputFiles.find(file=>file.path.endsWith(".js"))!.text;
   moduleCss = result.outputFiles.find(file=>file.path.endsWith(".css"))?.text ?? "";
 });
 
 async function mount(page: Page, route: "/"|"/work"|"/work/kpi", theme: "light"|"dark", width: number) {
+  await installBrowserBuffer(page);
   await page.setViewportSize({ width, height: 1000 });
   await page.route("**/*", request => request.request().url() === "https://batch1.test/"
     ? request.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="th" data-theme="${theme}"><head><title>Batch 1 fixture</title><style>${globalCss}${moduleCss}${fonts}</style></head><body><div id="root"></div></body></html>` })

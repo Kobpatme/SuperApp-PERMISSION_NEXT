@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { buildingsTestMap } from './buildings-test-map';
+import { installBrowserBuffer } from './browser-shims';
 
 // Actual five server-route compositions + client components/CSS/fonts. TEST only.
 // No auth, DB, NAS or provider access. Mutations are intercepted and inspected.
@@ -39,6 +40,7 @@ try{content=state==='loading'?(route.includes('${id}')?<DetailLoading/>:<Loading
 root.render(<AppShell displayName="TEST ผู้ใช้ทดสอบ" allowedModuleIds={['buildings']}><aside className="TEST-map-label" aria-label="ขอบเขตการทดสอบ">TEST ข้อมูลจำลอง · ไม่ได้เข้าสู่ระบบจริง · ไม่เชื่อมฐานข้อมูล NAS หรือแผนที่จริง</aside>{content}</AppShell>)}window.TESTrender=render;render();
 `},plugins:[{name:'buildings-TEST-boundaries',setup(builder){
   builder.onResolve({filter:/^(server-only|node:|fs$|os$|net$|tls$|crypto$|stream$|perf_hooks$)/},()=>({path:'empty',namespace:'TEST-empty'}));
+ builder.onResolve({filter:/^@opentelemetry\/api$/},()=>({path:'empty',namespace:'TEST-empty'}));
   builder.onLoad({filter:/.*/,namespace:'TEST-empty'},()=>({loader:'js',contents:''}));
  builder.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'TEST-image'}));
  builder.onLoad({filter:/.*/,namespace:'TEST-image'},()=>({loader:'tsx',resolveDir:process.cwd(),contents:`import React from'react';export default function Image({priority,unoptimized,fill,...props}){return <img {...props}/>}`}));
@@ -65,6 +67,7 @@ root.render(<AppShell displayName="TEST ผู้ใช้ทดสอบ" allow
  }}]});script=result.outputFiles.find(f=>f.path.endsWith('.js'))!.text;moduleCss=result.outputFiles.find(f=>f.path.endsWith('.css'))?.text||'';
 });
 async function mount(page:Page,route:string,theme='light',width=1440){
+ await installBrowserBuffer(page);
  await page.setViewportSize({width,height:1000});
  await page.route('https://buildings-client.test/**',r=>{
   if(r.request().resourceType()!=='document')return r.fulfill({status:503,contentType:'application/json',body:'{"error":"TEST_UNMOCKED_BOUNDARY"}'});

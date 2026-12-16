@@ -28,7 +28,7 @@ if(route==='/work/reports'){
   await expect(page.getByLabel(/ทีม/)).toBeVisible();
   await expect(page.getByLabel(/Job \/ รายละเอียดงาน/)).toBeVisible();
   await expect(page.getByLabel(/หมายเหตุ/)).toBeVisible();
-  await expect(page.getByRole('button',{name:/ดู deadline ล่วงหน้า/})).toBeVisible();
+  await expect(page.getByRole('button',{name:/ตรวจสอบกำหนดส่ง/})).toBeVisible();
   await expect(page.getByRole('button',{name:/เพิ่มงาน/})).toBeVisible();
   // Form validation: required fields empty should not submit
   await page.getByRole('button',{name:/เพิ่มงาน/}).click();

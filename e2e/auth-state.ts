@@ -17,4 +17,10 @@ export async function fixtureSession(page: Page, email: string) {
   const state = await readState(email);
   await page.context().addCookies(state.cookies);
   await page.goto(email === "temporary@example.test" ? "/change-password" : "/");
+  if (email !== "temporary@example.test" && new URL(page.url()).pathname === "/login") {
+    await page.locator("input[name=email]").fill(email);
+    await page.locator("input[name=password]").fill("FixturePassword123!");
+    await page.getByRole("button", { name: "เข้าสู่ระบบ", exact: true }).click();
+    await page.waitForURL(url => url.pathname !== "/login");
+  }
 }

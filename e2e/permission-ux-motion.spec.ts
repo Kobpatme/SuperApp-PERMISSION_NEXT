@@ -29,7 +29,7 @@ async function mount(page: import("@playwright/test").Page) {
 test("loading skeleton uses a calm cadence and keeps Thai feedback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await mount(page);
-  await expect(page.getByRole("status")).toContainText("กำลังโหลด");
+  await expect(page.getByRole("status")).toHaveAttribute("aria-label", "กำลังโหลด");
   const style = await page.locator(".loading-line").first().evaluate(element => {
     const animation = getComputedStyle(element, "::after");
     return { name: animation.animationName, duration: animation.animationDuration };
@@ -40,7 +40,7 @@ test("loading skeleton uses a calm cadence and keeps Thai feedback", async ({ pa
 test("loading skeleton stops for reduced motion while feedback remains", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await mount(page);
-  await expect(page.getByRole("status")).toContainText("กำลังโหลด");
+  await expect(page.getByRole("status")).toHaveAttribute("aria-label", "กำลังโหลด");
   const style = await page.locator(".loading-line").first().evaluate(element => {
     const animation = getComputedStyle(element, "::after");
     return { name: animation.animationName, duration: animation.animationDuration };

@@ -46,6 +46,7 @@ function destinationReady(destination:HTMLElement){
 
 function playTransition(destination:HTMLElement,state:MotionState){
  if(!destination.isConnected){clearLoginTransition();return;}
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){clearLoginTransition();return;}
  const cover=state.cover;
  if(cover){
   cover.classList.add("auth-is-departing");
@@ -53,14 +54,14 @@ function playTransition(destination:HTMLElement,state:MotionState){
    if(getComputedStyle(panel).display==="none")return;
    const rect=panel.getBoundingClientRect();
    const distance=panel.classList.contains("auth-intro")?-(rect.right+24):innerWidth-rect.left+24;
-   state.animations.push(panel.animate([{transform:"translate3d(0,0,0)",opacity:1},{transform:`translate3d(${distance}px,0,0)`,opacity:0}],{duration:1000,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"}));
+   state.animations.push(panel.animate([{transform:"translate3d(0,0,0)",opacity:1},{transform:`translate3d(${distance}px,0,0)`,opacity:0}],{duration:200,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"}));
   });
  }
  document.documentElement.dataset.loginArrival="true";
  const entrance=destination.getAnimations({subtree:true}).filter(animation=>"animationName" in animation&&animation.animationName==="login-destination-enter");
  state.animations.push(...entrance);
- // Let the 1000 ms split finish, then pause 500 ms before the page enters.
- if(cover)entrance.forEach(animation=>animation.effect?.updateTiming({delay:1500}));
+ // Keep the handoff inside the shared 200 ms interaction budget.
+ if(cover)entrance.forEach(animation=>animation.effect?.updateTiming({delay:0}));
  if(state.animations.length)void Promise.all(state.animations.map(animation=>animation.finished.catch(()=>{}))).then(clearLoginTransition);
  else clearLoginTransition();
 }
@@ -81,7 +82,7 @@ export function LoginTransitionArrival(){
   }
   state.arriving=true;
   // Finish font/layout work while the original login view still covers the page.
-  void Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1000))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>playTransition(destination,state))));
+  void Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,200))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>playTransition(destination,state))));
  },[pathname,revision]);
  return null;
 }

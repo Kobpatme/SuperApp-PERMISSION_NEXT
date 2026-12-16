@@ -15,7 +15,7 @@ test("login retains email, focuses password, allows visibility and safe reasons"
   await expect(page.locator("input[name=email]")).toHaveValue("wrong@example.test"); await expect(page.locator("input[name=password]")).toBeFocused();
   await expect(page.locator("input[name=password]")).toHaveValue("");
   expect(await page.locator("main").innerText()).not.toMatch(forbidden);
-  await page.goto("/login?reason=expired"); await expect(page.locator(".auth-notice")).toContainText("อัตโนมัติ");
+  await page.goto("/login?reason=expired"); await expect(page.locator(".auth-notice")).toContainText("ไม่ได้ใช้งานสักพัก");
 });
 for (const theme of ["light", "dark"] as const) for (const width of [1440, 1024, 390]) {
   test(`auth a11y ${theme} ${width}`, async ({ page }) => {
