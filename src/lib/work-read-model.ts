@@ -6,7 +6,7 @@ import { readWorkReportSummary, readWorkScopeSummary } from "@/lib/work-report-s
 import { copy } from "@/lib/copy";
 import "server-only";
 
-import { and, count, desc, eq, inArray, isNull, or, asc } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNull, or, asc, lte } from "drizzle-orm";
 import { getDb } from "@/db";
 import { activityEvents, auditLogs, taskNotes, taskTransitions, buildings, kpiFacts, kpiMetrics, kpiScoreSnapshots, kpiTargets, positions, profiles, tasks, teams, userTeams } from "@/db/schema";
 import type { AccessContext } from "@/lib/access";
@@ -82,7 +82,7 @@ export type WorkReadModel = {
   generatedAt: string;
   items: DashboardItem[];
   tasks: WorkTaskRecord[];
-  activities: Array<{ id: string; eventType: string; eventLabel: string; occurredAt: string; entityId: string; ownerName: string }>;
+  activities: Array<{ id: string; eventLabel: string; occurredAt: string; entityId: string; ownerName: string; sourceHref?: string }>;
   weightedReport: ReturnType<typeof calculateWeightedWorkReport>;
   statusCounts: Record<string, number>;
   /** Total rows matching the same predicate as the current page (server paging only). */
@@ -113,7 +113,40 @@ function buildEmptyModel(message: string, status: DashboardSource["status"] = "r
   };
 }
 
-export async function getWorkReadModel(access: AccessContext, filters: WorkFilters = {}, requiredPermission?: string, options?: { page?: number; pageSize?: number; sort?: "recent" | "due" | "title" }): Promise<WorkReadModel> {
+export type WorkActivityFilters = { owner?: string; from?: string; to?: string };
+
+function dateFilter(value: string | undefined, endOfDay = false) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
+  const date = new Date(`${value}T${endOfDay ? "23:59:59.999" : "00:00:00.000"}Z`);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+export function activityFilterCondition(filters: WorkActivityFilters = {}) {
+  return and(
+    filters.owner ? eq(activityEvents.ownerId, filters.owner) : undefined,
+    dateFilter(filters.from) ? gte(activityEvents.occurredAt, dateFilter(filters.from)!) : undefined,
+    dateFilter(filters.to, true) ? lte(activityEvents.occurredAt, dateFilter(filters.to, true)!) : undefined,
+  );
+}
+
+function activityScope(subject: AccessContext["subject"]) {
+  if (!subject) return undefined;
+  const grants = subject.grants.filter((grant) => grant.permission === "activity.event.read");
+  if (grants.some((grant) => grant.scope === "ALL")) return or(eq(activityEvents.ownerId, activityEvents.ownerId), isNull(activityEvents.ownerId));
+  const parts = grants.some((grant) => grant.scope === "OWN") ? [eq(activityEvents.ownerId, subject.userId)] : [];
+  const teamIds = new Set(grants.some((grant) => grant.scope === "TEAM") ? subject.teamIds : []);
+  grants.forEach((grant) => { if (grant.scope === "SELECTED_TEAMS" && grant.selectedTeamId) teamIds.add(grant.selectedTeamId); });
+  if (teamIds.size) parts.push(inArray(activityEvents.teamId, [...teamIds]));
+  return parts.length ? or(...parts) : undefined;
+}
+
+export function activitySourceHref(row: { entityType: string; entityId: string; sourceOwnerId: string | null; sourceTeamId: string | null }, subject: AccessContext["subject"]) {
+  return row.entityType === "task" && isAuthorized(subject, "work.task.read", { ownerId: row.sourceOwnerId, teamId: row.sourceTeamId })
+    ? `/work?record=${row.entityId}`
+    : undefined;
+}
+
+export async function getWorkReadModel(access: AccessContext, filters: WorkFilters = {}, requiredPermission?: string, options?: { page?: number; pageSize?: number; sort?: "recent" | "due" | "title" }, activityFilters: WorkActivityFilters = {}): Promise<WorkReadModel> {
   if (!process.env.DATABASE_URL) return buildEmptyModel(copy.feedback.unavailable, "not_configured");
   const scope = taskQueryCondition(access.subject, filters);
   if (!scope) return buildEmptyModel("ยังไม่มีรายการงานในขอบเขตสิทธิ์ของคุณ");
@@ -186,12 +219,14 @@ export async function getWorkReadModel(access: AccessContext, filters: WorkFilte
       };
     });
 
-    const canReadActivity = isAuthorized(access.subject, "activity.event.read", { ownerId: access.userId });
-    const activityRows = canReadActivity ? await getDb().select({ id: activityEvents.id, eventType: activityEvents.eventType, occurredAt: activityEvents.occurredAt, entityId: activityEvents.entityId, ownerId: activityEvents.ownerId, teamId: activityEvents.teamId, ownerName: profiles.displayName })
-      .from(activityEvents).leftJoin(profiles, eq(profiles.id, activityEvents.ownerId)).where(eq(activityEvents.moduleId, "work"))
+    const activityScopeCondition = activityScope(access.subject);
+    const activityWhere = activityScopeCondition ? and(eq(activityEvents.moduleId, "work"), activityScopeCondition, activityFilterCondition(activityFilters)) : undefined;
+    const activityRows = activityWhere ? await getDb().select({ id: activityEvents.id, eventType: activityEvents.eventType, entityType: activityEvents.entityType, occurredAt: activityEvents.occurredAt, entityId: activityEvents.entityId, ownerId: activityEvents.ownerId, teamId: activityEvents.teamId, ownerName: profiles.displayName, sourceOwnerId: tasks.ownerId, sourceTeamId: tasks.teamId })
+      .from(activityEvents).leftJoin(profiles, eq(profiles.id, activityEvents.ownerId)).leftJoin(tasks, and(eq(tasks.id, activityEvents.entityId), eq(activityEvents.entityType, "task"), isNull(tasks.deletedAt))).where(activityWhere)
       .orderBy(desc(activityEvents.occurredAt), desc(activityEvents.id)).limit(120) : [];
     const activities = activityRows.filter((row) => isAuthorized(access.subject, "activity.event.read", { ownerId: row.ownerId, teamId: row.teamId })).map((row) => ({
-      id: row.id, eventType: row.eventType, eventLabel: presentWorkActivity(row.eventType), entityId: row.entityId, occurredAt: row.occurredAt.toISOString(), ownerName: row.ownerName ?? "ผู้ใช้งาน",
+      id: row.id, eventLabel: presentWorkActivity(row.eventType), entityId: row.entityId, occurredAt: row.occurredAt.toISOString(), ownerName: row.ownerName ?? "ผู้ใช้งาน",
+      sourceHref: activitySourceHref(row, access.subject),
     }));
 
     const canReadKpi = isAuthorized(access.subject, "kpi.score.read", { ownerId: access.userId });

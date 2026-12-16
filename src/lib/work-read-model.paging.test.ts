@@ -52,7 +52,7 @@ const link = {
     weightedReport: { totalWeight: "0", completedWeight: "0", cancelledWeight: "0", sla: 100 },
   } as unknown as Awaited<ReturnType<typeof readWorkScopeSummary>>),
 }));
-import { getWorkReadModel } from "./work-read-model";
+import { activityFilterCondition, activitySourceHref, getWorkReadModel } from "./work-read-model";
 import { readWorkScopeSummary } from "./work-report-server";
 import { readWorkKpiCatalog } from "./work-kpi-catalog";
 const readWorkScopeSummaryMock = vi.mocked(readWorkScopeSummary);
@@ -144,5 +144,21 @@ describe("getWorkReadModel server paging", () => {
     expect(state.limitCalls).toContain(500);
     expect(state.offsetCalls).toHaveLength(0);
     expect(state.selectCalls.every((call) => !("count" in ((call[0] ?? {}) as Record<string, unknown>)))).toBe(true);
+  });
+});
+
+describe("work activity security and filters", () => {
+  it("builds owner and inclusive date predicates", () => {
+    const sql = renderSql(activityFilterCondition({ owner: actorId, from: "2026-10-01", to: "2026-10-31" }));
+    expect(sql).toContain('"activity_events"."owner_id" =');
+    expect(sql).toContain('"activity_events"."occurred_at" >=');
+    expect(sql).toContain('"activity_events"."occurred_at" <=');
+  });
+
+  it("links only task sources the subject can read", () => {
+    const subject = { userId: actorId, teamIds: [], grants: [{ permission: "work.task.read", scope: "OWN" as const }] };
+    expect(activitySourceHref({ entityType: "task", entityId: "task-1", sourceOwnerId: actorId, sourceTeamId: null }, subject)).toBe("/work?record=task-1");
+    expect(activitySourceHref({ entityType: "task", entityId: "task-2", sourceOwnerId: "other", sourceTeamId: null }, subject)).toBeUndefined();
+    expect(activitySourceHref({ entityType: "secret", entityId: "task-3", sourceOwnerId: actorId, sourceTeamId: null }, subject)).toBeUndefined();
   });
 });
