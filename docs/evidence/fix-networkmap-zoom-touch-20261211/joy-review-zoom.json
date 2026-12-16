@@ -1,0 +1,606 @@
+[
+  {
+    "route": "/site-facility",
+    "viewport": "1440x900",
+    "http": 200,
+    "after": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 306,
+          "y": 301.31,
+          "w": 44,
+          "h": 44,
+          "right": 350,
+          "bottom": 345.31
+        },
+        {
+          "title": "ซูมออก",
+          "x": 306,
+          "y": 345.31,
+          "w": 44,
+          "h": 44,
+          "right": 350,
+          "bottom": 389.31
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 304,
+        "y": 299.31,
+        "w": 48,
+        "h": 92,
+        "right": 352,
+        "bottom": 391.31
+      },
+      "filterCard": {
+        "x": 1039,
+        "y": 300.31,
+        "w": 360,
+        "h": 510.14,
+        "right": 1399,
+        "bottom": 810.45
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "offset": "2px"
+      }
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterIn": {
+      "zoom": 7,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterOut": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "simulatedBefore30px": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 306,
+          "y": 301.31,
+          "w": 30,
+          "h": 31,
+          "right": 336,
+          "bottom": 332.31
+        },
+        {
+          "title": "ซูมออก",
+          "x": 306,
+          "y": 332.31,
+          "w": 30,
+          "h": 30,
+          "right": 336,
+          "bottom": 362.31
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 304,
+        "y": 299.31,
+        "w": 34,
+        "h": 65,
+        "right": 338,
+        "bottom": 364.31
+      },
+      "filterCard": {
+        "x": 1039,
+        "y": 300.31,
+        "w": 360,
+        "h": 510.14,
+        "right": 1399,
+        "bottom": 810.45
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "offset": "0px"
+      }
+    }
+  },
+  {
+    "route": "/permission-out",
+    "viewport": "1440x900",
+    "http": 200,
+    "after": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 306,
+          "y": 301.31,
+          "w": 44,
+          "h": 44,
+          "right": 350,
+          "bottom": 345.31
+        },
+        {
+          "title": "ซูมออก",
+          "x": 306,
+          "y": 345.31,
+          "w": 44,
+          "h": 44,
+          "right": 350,
+          "bottom": 389.31
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 304,
+        "y": 299.31,
+        "w": 48,
+        "h": 92,
+        "right": 352,
+        "bottom": 391.31
+      },
+      "filterCard": {
+        "x": 1039,
+        "y": 300.31,
+        "w": 360,
+        "h": 461.98,
+        "right": 1399,
+        "bottom": 762.3
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "offset": "2px"
+      }
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterIn": {
+      "zoom": 7,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterOut": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "simulatedBefore30px": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 306,
+          "y": 301.31,
+          "w": 30,
+          "h": 31,
+          "right": 336,
+          "bottom": 332.31
+        },
+        {
+          "title": "ซูมออก",
+          "x": 306,
+          "y": 332.31,
+          "w": 30,
+          "h": 30,
+          "right": 336,
+          "bottom": 362.31
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 304,
+        "y": 299.31,
+        "w": 34,
+        "h": 65,
+        "right": 338,
+        "bottom": 364.31
+      },
+      "filterCard": {
+        "x": 1039,
+        "y": 300.31,
+        "w": 360,
+        "h": 461.98,
+        "right": 1399,
+        "bottom": 762.3
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "offset": "0px"
+      }
+    }
+  },
+  {
+    "route": "/site-facility",
+    "viewport": "390x844",
+    "http": 200,
+    "after": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 34,
+          "y": 1021.78,
+          "w": 44,
+          "h": 44,
+          "right": 78,
+          "bottom": 1065.78
+        },
+        {
+          "title": "ซูมออก",
+          "x": 34,
+          "y": 1065.78,
+          "w": 44,
+          "h": 44,
+          "right": 78,
+          "bottom": 1109.78
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 32,
+        "y": 1019.78,
+        "w": 48,
+        "h": 92,
+        "right": 80,
+        "bottom": 1111.78
+      },
+      "filterCard": {
+        "x": 33,
+        "y": 424.78,
+        "w": 324,
+        "h": 510.14,
+        "right": 357,
+        "bottom": 934.92
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": false,
+          "receives": null
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": false,
+          "receives": null
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "offset": "2px"
+      }
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterIn": {
+      "zoom": 7,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterOut": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "simulatedBefore30px": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 34,
+          "y": 687.78,
+          "w": 30,
+          "h": 31,
+          "right": 64,
+          "bottom": 718.78
+        },
+        {
+          "title": "ซูมออก",
+          "x": 34,
+          "y": 718.78,
+          "w": 30,
+          "h": 30,
+          "right": 64,
+          "bottom": 748.78
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 32,
+        "y": 685.78,
+        "w": 34,
+        "h": 65,
+        "right": 66,
+        "bottom": 750.78
+      },
+      "filterCard": {
+        "x": 33,
+        "y": 63.78,
+        "w": 324,
+        "h": 510.14,
+        "right": 357,
+        "bottom": 573.92
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "offset": "0px"
+      }
+    }
+  },
+  {
+    "route": "/permission-out",
+    "viewport": "390x844",
+    "http": 200,
+    "after": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 34,
+          "y": 1021.78,
+          "w": 44,
+          "h": 44,
+          "right": 78,
+          "bottom": 1065.78
+        },
+        {
+          "title": "ซูมออก",
+          "x": 34,
+          "y": 1065.78,
+          "w": 44,
+          "h": 44,
+          "right": 78,
+          "bottom": 1109.78
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 32,
+        "y": 1019.78,
+        "w": 48,
+        "h": 92,
+        "right": 80,
+        "bottom": 1111.78
+      },
+      "filterCard": {
+        "x": 33,
+        "y": 424.78,
+        "w": 324,
+        "h": 461.98,
+        "right": 357,
+        "bottom": 886.77
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": false,
+          "receives": null
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": false,
+          "receives": null
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "offset": "2px"
+      }
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterIn": {
+      "zoom": 7,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "mapAfterOut": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheel": false
+    },
+    "simulatedBefore30px": {
+      "anchors": [
+        {
+          "title": "ซูมเข้า",
+          "x": 34,
+          "y": 687.78,
+          "w": 30,
+          "h": 31,
+          "right": 64,
+          "bottom": 718.78
+        },
+        {
+          "title": "ซูมออก",
+          "x": 34,
+          "y": 718.78,
+          "w": 30,
+          "h": 30,
+          "right": 64,
+          "bottom": 748.78
+        }
+      ],
+      "order": [
+        "ซูมเข้า",
+        "ซูมออก"
+      ],
+      "control": {
+        "x": 32,
+        "y": 685.78,
+        "w": 34,
+        "h": 65,
+        "right": 66,
+        "bottom": 750.78
+      },
+      "filterCard": {
+        "x": 33,
+        "y": 63.78,
+        "w": 324,
+        "h": 461.98,
+        "right": 357,
+        "bottom": 525.77
+      },
+      "intersectionWithFilter": 0,
+      "intersectionToolbars": [
+        0,
+        0
+      ],
+      "hits": [
+        {
+          "title": "ซูมเข้า",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        },
+        {
+          "title": "ซูมออก",
+          "receivesPointer": true,
+          "receives": "SPAN"
+        }
+      ],
+      "overflowX": 0,
+      "focusOutline": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "offset": "0px"
+      }
+    }
+  }
+]

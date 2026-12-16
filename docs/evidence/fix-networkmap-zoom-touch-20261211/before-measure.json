@@ -1,46 +1,288 @@
 {
-  "generatedAt": "2026-12-11T05:18:51.598Z",
+  "generatedAt": "2026-12-11T06:52:52.234Z",
   "prefix": "before",
   "results": [
     {
       "viewport": "1440x900",
       "route": "/site-facility",
-      "error": "TimeoutError: page.waitForSelector: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leaflet-control-zoom a') to be visible\u001b[22m\n",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-        "pageerror: Error: Jest worker encountered 2 child process exceptions, exceeding retry limit",
-        "Refused to execute script from 'http://127.0.0.1:3000/_next/static/development/_clientMiddlewareManifest.js' because its"
-      ]
+      "url": "/site-facility",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 306,
+            "t": 301,
+            "r": 336,
+            "b": 331,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 306,
+            "t": 331,
+            "r": 336,
+            "b": 361,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "r": 338,
+        "b": 363,
+        "w": 34,
+        "h": 64
+      },
+      "filterBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "zoomProbe": {
+        "clicked": true
+      },
+      "focusInfo": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(15, 23, 42)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/before-sitefacility-1440x900.png"
     },
     {
       "viewport": "1440x900",
       "route": "/permission-out",
-      "error": "TimeoutError: page.waitForSelector: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leaflet-control-zoom a') to be visible\u001b[22m\n",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-        "pageerror: Error: Jest worker encountered 2 child process exceptions, exceeding retry limit",
-        "Refused to execute script from 'http://127.0.0.1:3000/_next/static/development/_clientMiddlewareManifest.js' because its"
-      ]
+      "url": "/permission-out",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 306,
+            "t": 301,
+            "r": 336,
+            "b": 331,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 306,
+            "t": 331,
+            "r": 336,
+            "b": 361,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "r": 338,
+        "b": 363,
+        "w": 34,
+        "h": 64
+      },
+      "filterBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "zoomProbe": {
+        "clicked": true
+      },
+      "focusInfo": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(15, 23, 42)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/before-permissionout-1440x900.png"
     },
     {
       "viewport": "390x844",
       "route": "/site-facility",
-      "error": "TimeoutError: page.waitForSelector: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leaflet-control-zoom a') to be visible\u001b[22m\n",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-        "pageerror: Error: Jest worker encountered 2 child process exceptions, exceeding retry limit",
-        "Refused to execute script from 'http://127.0.0.1:3000/_next/static/development/_clientMiddlewareManifest.js' because its"
-      ]
+      "url": "/site-facility",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 34,
+            "t": 426,
+            "r": 64,
+            "b": 456,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 34,
+            "t": 456,
+            "r": 64,
+            "b": 486,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 424,
+        "r": 66,
+        "b": 488,
+        "w": 34,
+        "h": 64
+      },
+      "filterBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "zoomProbe": {
+        "clicked": false,
+        "error": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leafle"
+      },
+      "focusInfo": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 79, 184)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/before-sitefacility-390x844.png"
     },
     {
       "viewport": "390x844",
       "route": "/permission-out",
-      "error": "TimeoutError: page.waitForSelector: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leaflet-control-zoom a') to be visible\u001b[22m\n",
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-        "pageerror: Error: Jest worker encountered 2 child process exceptions, exceeding retry limit",
-        "Refused to execute script from 'http://127.0.0.1:3000/_next/static/development/_clientMiddlewareManifest.js' because its"
-      ]
+      "url": "/permission-out",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 34,
+            "t": 426,
+            "r": 64,
+            "b": 456,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 34,
+            "t": 456,
+            "r": 64,
+            "b": 486,
+            "w": 30,
+            "h": 30
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "22px"
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 424,
+        "r": 66,
+        "b": 488,
+        "w": 34,
+        "h": 64
+      },
+      "filterBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "zoomProbe": {
+        "clicked": false,
+        "error": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leafle"
+      },
+      "focusInfo": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 79, 184)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/before-permissionout-390x844.png"
     }
   ]
 }

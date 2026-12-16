@@ -29,6 +29,14 @@ function render(canCreate: boolean, scope?: { truncated: boolean; loadedCount: n
 }
 
 describe("BuildingsWorkspace rendered contract", () => {
+  it("pairs Longdo layer text with theme surfaces", () => {
+    const scope = '.permission-workspace[data-ui-screen="buildings"] .permission-unified-map-canvas .building-longdo-map-canvas .ldmap-menubar';
+    expect(css).toContain(`${scope} { color:var(--color-text); background-color:var(--color-surface); }`);
+    expect(css).toContain(`${scope} .ldmap-dropdown-body { color:var(--color-text); background-color:var(--color-surface); }`);
+    expect(css).toContain(`${scope} :is(.ldmap-group,.ldmap-button:hover,.ldmap-button:focus-visible,.ldmap-option:hover,.ldmap-option:focus-visible) { color:var(--color-text); background-color:var(--color-surface-subtle); }`);
+    expect(css).toContain(`${scope} :is(.ldmap-item-active,.ldmap-option-active) { color:var(--color-text); background-color:var(--color-brand-soft); }`);
+    expect(css).toContain(`${scope} :is(.ldmap-item-active,.ldmap-option-active):is(:hover,:focus-visible) { color:var(--color-text); background-color:var(--color-brand-soft); }`);
+  });
   it("renders one heading, search/filter controls, map action, and record fallback", () => {
     const html = render(false);
     expect((html.match(/<h1/g) ?? []).length).toBe(1);

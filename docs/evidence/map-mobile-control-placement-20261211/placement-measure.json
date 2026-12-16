@@ -1,0 +1,3640 @@
+[
+  {
+    "route": "/site-facility",
+    "width": 390,
+    "height": 844,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 21,
+        "y": 412.78125,
+        "width": 348,
+        "height": 720,
+        "top": 412.78125,
+        "right": 369,
+        "bottom": 1132.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 424.78125,
+        "width": 324,
+        "height": 510.140625,
+        "top": 424.78125,
+        "right": 357,
+        "bottom": 934.921875,
+        "left": 33
+      },
+      "zoom": {
+        "x": 32,
+        "y": 423.78125,
+        "width": 48,
+        "height": 92,
+        "top": 423.78125,
+        "right": 80,
+        "bottom": 515.78125,
+        "left": 32
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 1114.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1114.984375,
+        "right": 368,
+        "bottom": 1131.78125,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 274.78125,
+        "width": 183,
+        "height": 44,
+        "top": 274.78125,
+        "right": 382,
+        "bottom": 318.78125,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 348,
+        "height": 44,
+        "top": 360.78125,
+        "right": 369,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 374,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 382,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 348,
+          "height": 44,
+          "top": 360.78125,
+          "right": 369,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 34,
+            "y": 425.78125,
+            "width": 44,
+            "height": 44,
+            "top": 425.78125,
+            "right": 78,
+            "bottom": 469.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 447.78125,
+          "hit": "H2",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 1936
+        },
+        {
+          "rect": {
+            "x": 34,
+            "y": 469.78125,
+            "width": 44,
+            "height": 44,
+            "top": 469.78125,
+            "right": 78,
+            "bottom": 513.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 491.78125,
+          "hit": "LABEL",
+          "hitClass": "ui-field",
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 1936
+        }
+      ],
+      "overlap": 4277,
+      "distanceFilter": 0,
+      "distanceFull": 158.70097668256486,
+      "distanceAttribution": 611.0856250258888,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "candidate": {
+      "map": {
+        "x": 21,
+        "y": 472.78125,
+        "width": 348,
+        "height": 720,
+        "top": 472.78125,
+        "right": 369,
+        "bottom": 1192.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 484.78125,
+        "width": 324,
+        "height": 510.140625,
+        "top": 484.78125,
+        "right": 357,
+        "bottom": 994.921875,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 416.78125,
+        "width": 96,
+        "height": 44,
+        "top": 416.78125,
+        "right": 125,
+        "bottom": 460.78125,
+        "left": 29
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 1174.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1174.984375,
+        "right": 368,
+        "bottom": 1191.78125,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 274.78125,
+        "width": 183,
+        "height": 44,
+        "top": 274.78125,
+        "right": 382,
+        "bottom": 318.78125,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 348,
+        "height": 44,
+        "top": 360.78125,
+        "right": 369,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 374,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 382,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 348,
+          "height": 44,
+          "top": 360.78125,
+          "right": 369,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 73,
+            "bottom": 460.78125,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 125,
+            "bottom": 460.78125,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 122.80065146407,
+      "distanceAttribution": 718.1221282715644,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "clickZoom": [
+      6,
+      7,
+      6
+    ],
+    "expanded": {
+      "map": {
+        "x": 21,
+        "y": 264.1875,
+        "width": 348,
+        "height": 634,
+        "top": 264.1875,
+        "right": 369,
+        "bottom": 898.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 276.1875,
+        "width": 324,
+        "height": 510.140625,
+        "top": 276.1875,
+        "right": 357,
+        "bottom": 786.328125,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 208.1875,
+        "width": 96,
+        "height": 44,
+        "top": 208.1875,
+        "right": 125,
+        "bottom": 252.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 880.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 880.390625,
+        "right": 368,
+        "bottom": 897.1875,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 152.1875,
+        "width": 170,
+        "height": 44,
+        "top": 152.1875,
+        "right": 369,
+        "bottom": 196.1875,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 348,
+        "height": 175.1875,
+        "top": 21,
+        "right": 369,
+        "bottom": 196.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 348,
+          "height": 175.1875,
+          "top": 21,
+          "right": 369,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 73,
+            "bottom": 252.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 125,
+            "bottom": 252.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 74.96665925596525,
+      "distanceAttribution": 632.6550826582217,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "expandedCollapsed": {
+      "map": {
+        "x": 21,
+        "y": 264.1875,
+        "width": 348,
+        "height": 634,
+        "top": 264.1875,
+        "right": 369,
+        "bottom": 898.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 276.1875,
+        "width": 324,
+        "height": 48.390625,
+        "top": 276.1875,
+        "right": 357,
+        "bottom": 324.578125,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 208.1875,
+        "width": 96,
+        "height": 44,
+        "top": 208.1875,
+        "right": 125,
+        "bottom": 252.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 880.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 880.390625,
+        "right": 368,
+        "bottom": 897.1875,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 152.1875,
+        "width": 170,
+        "height": 44,
+        "top": 152.1875,
+        "right": 369,
+        "bottom": 196.1875,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 348,
+        "height": 175.1875,
+        "top": 21,
+        "right": 369,
+        "bottom": 196.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 348,
+          "height": 175.1875,
+          "top": 21,
+          "right": 369,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 73,
+            "bottom": 252.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 125,
+            "bottom": 252.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 74.96665925596525,
+      "distanceAttribution": 632.6550826582217,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/permission-out",
+    "width": 390,
+    "height": 844,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 21,
+        "y": 412.78125,
+        "width": 348,
+        "height": 720,
+        "top": 412.78125,
+        "right": 369,
+        "bottom": 1132.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 424.78125,
+        "width": 324,
+        "height": 461.984375,
+        "top": 424.78125,
+        "right": 357,
+        "bottom": 886.765625,
+        "left": 33
+      },
+      "zoom": {
+        "x": 32,
+        "y": 1019.78125,
+        "width": 48,
+        "height": 92,
+        "top": 1019.78125,
+        "right": 80,
+        "bottom": 1111.78125,
+        "left": 32
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 1114.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1114.984375,
+        "right": 368,
+        "bottom": 1131.78125,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 274.78125,
+        "width": 183,
+        "height": 44,
+        "top": 274.78125,
+        "right": 382,
+        "bottom": 318.78125,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 348,
+        "height": 44,
+        "top": 360.78125,
+        "right": 369,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 374,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 382,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 198.65625,
+          "height": 44,
+          "top": 360.78125,
+          "right": 219.65625,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 34,
+            "y": 1021.78125,
+            "width": 44,
+            "height": 44,
+            "top": 1021.78125,
+            "right": 78,
+            "bottom": 1065.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 1043.78125,
+          "hit": null,
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 34,
+            "y": 1065.78125,
+            "width": 44,
+            "height": 44,
+            "top": 1065.78125,
+            "right": 78,
+            "bottom": 1109.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 1087.78125,
+          "hit": null,
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 133.015625,
+      "distanceFull": 711.0288320455086,
+      "distanceAttribution": 119.9646452638495,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "candidate": {
+      "map": {
+        "x": 21,
+        "y": 472.78125,
+        "width": 348,
+        "height": 720,
+        "top": 472.78125,
+        "right": 369,
+        "bottom": 1192.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 484.78125,
+        "width": 324,
+        "height": 461.984375,
+        "top": 484.78125,
+        "right": 357,
+        "bottom": 946.765625,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 416.78125,
+        "width": 96,
+        "height": 44,
+        "top": 416.78125,
+        "right": 125,
+        "bottom": 460.78125,
+        "left": 29
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 1174.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1174.984375,
+        "right": 368,
+        "bottom": 1191.78125,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 274.78125,
+        "width": 183,
+        "height": 44,
+        "top": 274.78125,
+        "right": 382,
+        "bottom": 318.78125,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 348,
+        "height": 44,
+        "top": 360.78125,
+        "right": 369,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 374,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 382,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 198.65625,
+          "height": 44,
+          "top": 360.78125,
+          "right": 219.65625,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 73,
+            "bottom": 460.78125,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 125,
+            "bottom": 460.78125,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 122.80065146407,
+      "distanceAttribution": 718.1221282715644,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "clickZoom": [
+      6,
+      7,
+      5
+    ],
+    "expanded": {
+      "map": {
+        "x": 21,
+        "y": 316.1875,
+        "width": 348,
+        "height": 634,
+        "top": 316.1875,
+        "right": 369,
+        "bottom": 950.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 328.1875,
+        "width": 324,
+        "height": 461.984375,
+        "top": 328.1875,
+        "right": 357,
+        "bottom": 790.171875,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 260.1875,
+        "width": 96,
+        "height": 44,
+        "top": 260.1875,
+        "right": 125,
+        "bottom": 304.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 932.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 932.390625,
+        "right": 368,
+        "bottom": 949.1875,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 152.1875,
+        "width": 170,
+        "height": 44,
+        "top": 152.1875,
+        "right": 369,
+        "bottom": 196.1875,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 348,
+        "height": 227.1875,
+        "top": 21,
+        "right": 369,
+        "bottom": 248.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 348,
+          "height": 175.1875,
+          "top": 21,
+          "right": 369,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 73,
+            "bottom": 304.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 125,
+            "bottom": 304.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 97.83659846908007,
+      "distanceAttribution": 632.6550826582217,
+      "overflow": 0,
+      "mapZoom": 5,
+      "scrollY": 0
+    },
+    "expandedCollapsed": {
+      "map": {
+        "x": 21,
+        "y": 316.1875,
+        "width": 348,
+        "height": 634,
+        "top": 316.1875,
+        "right": 369,
+        "bottom": 950.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 328.1875,
+        "width": 324,
+        "height": 48.390625,
+        "top": 328.1875,
+        "right": 357,
+        "bottom": 376.578125,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 260.1875,
+        "width": 96,
+        "height": 44,
+        "top": 260.1875,
+        "right": 125,
+        "bottom": 304.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 199.921875,
+        "y": 932.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 932.390625,
+        "right": 368,
+        "bottom": 949.1875,
+        "left": 199.921875
+      },
+      "full": {
+        "x": 199,
+        "y": 152.1875,
+        "width": 170,
+        "height": 44,
+        "top": 152.1875,
+        "right": 369,
+        "bottom": 196.1875,
+        "left": 199
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 348,
+        "height": 227.1875,
+        "top": 21,
+        "right": 369,
+        "bottom": 248.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 348,
+          "height": 175.1875,
+          "top": 21,
+          "right": 369,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 73,
+            "bottom": 304.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 125,
+            "bottom": 304.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 97.83659846908007,
+      "distanceAttribution": 632.6550826582217,
+      "overflow": 0,
+      "mapZoom": 5,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/site-facility",
+    "width": 360,
+    "height": 800,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 21,
+        "y": 412.78125,
+        "width": 318,
+        "height": 720,
+        "top": 412.78125,
+        "right": 339,
+        "bottom": 1132.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 424.78125,
+        "width": 294,
+        "height": 510.140625,
+        "top": 424.78125,
+        "right": 327,
+        "bottom": 934.921875,
+        "left": 33
+      },
+      "zoom": {
+        "x": 32,
+        "y": 1019.78125,
+        "width": 48,
+        "height": 92,
+        "top": 1019.78125,
+        "right": 80,
+        "bottom": 1111.78125,
+        "left": 32
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 1114.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1114.984375,
+        "right": 338,
+        "bottom": 1131.78125,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 274.78125,
+        "width": 168,
+        "height": 44,
+        "top": 274.78125,
+        "right": 352,
+        "bottom": 318.78125,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 318,
+        "height": 44,
+        "top": 360.78125,
+        "right": 339,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 344,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 352,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 318,
+          "height": 44,
+          "top": 360.78125,
+          "right": 339,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 34,
+            "y": 1021.78125,
+            "width": 44,
+            "height": 44,
+            "top": 1021.78125,
+            "right": 78,
+            "bottom": 1065.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 1043.78125,
+          "hit": null,
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 34,
+            "y": 1065.78125,
+            "width": 44,
+            "height": 44,
+            "top": 1065.78125,
+            "right": 78,
+            "bottom": 1109.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 1087.78125,
+          "hit": null,
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 84.859375,
+      "distanceFull": 708.6727030159974,
+      "distanceAttribution": 89.97890649080622,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "candidate": {
+      "map": {
+        "x": 21,
+        "y": 472.78125,
+        "width": 318,
+        "height": 720,
+        "top": 472.78125,
+        "right": 339,
+        "bottom": 1192.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 484.78125,
+        "width": 294,
+        "height": 510.140625,
+        "top": 484.78125,
+        "right": 327,
+        "bottom": 994.921875,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 416.78125,
+        "width": 96,
+        "height": 44,
+        "top": 416.78125,
+        "right": 125,
+        "bottom": 460.78125,
+        "left": 29
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 1174.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1174.984375,
+        "right": 338,
+        "bottom": 1191.78125,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 274.78125,
+        "width": 168,
+        "height": 44,
+        "top": 274.78125,
+        "right": 352,
+        "bottom": 318.78125,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 318,
+        "height": 44,
+        "top": 360.78125,
+        "right": 339,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 344,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 352,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 318,
+          "height": 44,
+          "top": 360.78125,
+          "right": 339,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 73,
+            "bottom": 460.78125,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 125,
+            "bottom": 460.78125,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 114.38968484964019,
+      "distanceAttribution": 715.6144762463105,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "clickZoom": [
+      6,
+      6,
+      5
+    ],
+    "expanded": {
+      "map": {
+        "x": 21,
+        "y": 264.1875,
+        "width": 318,
+        "height": 590,
+        "top": 264.1875,
+        "right": 339,
+        "bottom": 854.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 276.1875,
+        "width": 294,
+        "height": 510.140625,
+        "top": 276.1875,
+        "right": 327,
+        "bottom": 786.328125,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 208.1875,
+        "width": 96,
+        "height": 44,
+        "top": 208.1875,
+        "right": 125,
+        "bottom": 252.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 836.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 836.390625,
+        "right": 338,
+        "bottom": 853.1875,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 152.1875,
+        "width": 155,
+        "height": 44,
+        "top": 152.1875,
+        "right": 339,
+        "bottom": 196.1875,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 318,
+        "height": 175.1875,
+        "top": 21,
+        "right": 339,
+        "bottom": 196.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 318,
+          "height": 175.1875,
+          "top": 21,
+          "right": 339,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 73,
+            "bottom": 252.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 125,
+            "bottom": 252.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 60.20797289396148,
+      "distanceAttribution": 585.927697001329,
+      "overflow": 0,
+      "mapZoom": 5,
+      "scrollY": 0
+    },
+    "expandedCollapsed": {
+      "map": {
+        "x": 21,
+        "y": 264.1875,
+        "width": 318,
+        "height": 590,
+        "top": 264.1875,
+        "right": 339,
+        "bottom": 854.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 276.1875,
+        "width": 294,
+        "height": 48.390625,
+        "top": 276.1875,
+        "right": 327,
+        "bottom": 324.578125,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 208.1875,
+        "width": 96,
+        "height": 44,
+        "top": 208.1875,
+        "right": 125,
+        "bottom": 252.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 836.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 836.390625,
+        "right": 338,
+        "bottom": 853.1875,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 152.1875,
+        "width": 155,
+        "height": 44,
+        "top": 152.1875,
+        "right": 339,
+        "bottom": 196.1875,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 318,
+        "height": 175.1875,
+        "top": 21,
+        "right": 339,
+        "bottom": 196.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 318,
+          "height": 175.1875,
+          "top": 21,
+          "right": 339,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 73,
+            "bottom": 252.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 208.1875,
+            "width": 44,
+            "height": 44,
+            "top": 208.1875,
+            "right": 125,
+            "bottom": 252.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 230.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 60.20797289396148,
+      "distanceAttribution": 585.927697001329,
+      "overflow": 0,
+      "mapZoom": 5,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/permission-out",
+    "width": 360,
+    "height": 800,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 21,
+        "y": 412.78125,
+        "width": 318,
+        "height": 720,
+        "top": 412.78125,
+        "right": 339,
+        "bottom": 1132.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 424.78125,
+        "width": 294,
+        "height": 461.984375,
+        "top": 424.78125,
+        "right": 327,
+        "bottom": 886.765625,
+        "left": 33
+      },
+      "zoom": {
+        "x": 32,
+        "y": 1019.78125,
+        "width": 48,
+        "height": 92,
+        "top": 1019.78125,
+        "right": 80,
+        "bottom": 1111.78125,
+        "left": 32
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 1114.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1114.984375,
+        "right": 338,
+        "bottom": 1131.78125,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 274.78125,
+        "width": 168,
+        "height": 44,
+        "top": 274.78125,
+        "right": 352,
+        "bottom": 318.78125,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 318,
+        "height": 44,
+        "top": 360.78125,
+        "right": 339,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 344,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 352,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 168.65625,
+          "height": 44,
+          "top": 360.78125,
+          "right": 189.65625,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 34,
+            "y": 1021.78125,
+            "width": 44,
+            "height": 44,
+            "top": 1021.78125,
+            "right": 78,
+            "bottom": 1065.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 1043.78125,
+          "hit": null,
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 34,
+            "y": 1065.78125,
+            "width": 44,
+            "height": 44,
+            "top": 1065.78125,
+            "right": 78,
+            "bottom": 1109.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 1087.78125,
+          "hit": null,
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": false,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 133.015625,
+      "distanceFull": 708.6727030159974,
+      "distanceAttribution": 89.97890649080622,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "candidate": {
+      "map": {
+        "x": 21,
+        "y": 472.78125,
+        "width": 318,
+        "height": 720,
+        "top": 472.78125,
+        "right": 339,
+        "bottom": 1192.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 484.78125,
+        "width": 294,
+        "height": 461.984375,
+        "top": 484.78125,
+        "right": 327,
+        "bottom": 946.765625,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 416.78125,
+        "width": 96,
+        "height": 44,
+        "top": 416.78125,
+        "right": 125,
+        "bottom": 460.78125,
+        "left": 29
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 1174.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 1174.984375,
+        "right": 338,
+        "bottom": 1191.78125,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 274.78125,
+        "width": 168,
+        "height": 44,
+        "top": 274.78125,
+        "right": 352,
+        "bottom": 318.78125,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 318,
+        "height": 44,
+        "top": 360.78125,
+        "right": 339,
+        "bottom": 404.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 344,
+          "height": 123.1875,
+          "top": 195.59375,
+          "right": 352,
+          "bottom": 318.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 360.78125,
+          "width": 168.65625,
+          "height": 44,
+          "top": 360.78125,
+          "right": 189.65625,
+          "bottom": 404.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 73,
+            "bottom": 460.78125,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 416.78125,
+            "width": 44,
+            "height": 44,
+            "top": 416.78125,
+            "right": 125,
+            "bottom": 460.78125,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 438.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 114.38968484964019,
+      "distanceAttribution": 715.6144762463105,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "clickZoom": [
+      6,
+      7,
+      6
+    ],
+    "expanded": {
+      "map": {
+        "x": 21,
+        "y": 316.1875,
+        "width": 318,
+        "height": 590,
+        "top": 316.1875,
+        "right": 339,
+        "bottom": 906.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 328.1875,
+        "width": 294,
+        "height": 461.984375,
+        "top": 328.1875,
+        "right": 327,
+        "bottom": 790.171875,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 260.1875,
+        "width": 96,
+        "height": 44,
+        "top": 260.1875,
+        "right": 125,
+        "bottom": 304.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 888.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 888.390625,
+        "right": 338,
+        "bottom": 905.1875,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 152.1875,
+        "width": 155,
+        "height": 44,
+        "top": 152.1875,
+        "right": 339,
+        "bottom": 196.1875,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 318,
+        "height": 227.1875,
+        "top": 21,
+        "right": 339,
+        "bottom": 248.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 318,
+          "height": 175.1875,
+          "top": 21,
+          "right": 339,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 73,
+            "bottom": 304.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 125,
+            "bottom": 304.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 87.04596486914255,
+      "distanceAttribution": 585.927697001329,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "expandedCollapsed": {
+      "map": {
+        "x": 21,
+        "y": 316.1875,
+        "width": 318,
+        "height": 590,
+        "top": 316.1875,
+        "right": 339,
+        "bottom": 906.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 33,
+        "y": 328.1875,
+        "width": 294,
+        "height": 48.390625,
+        "top": 328.1875,
+        "right": 327,
+        "bottom": 376.578125,
+        "left": 33
+      },
+      "zoom": {
+        "x": 29,
+        "y": 260.1875,
+        "width": 96,
+        "height": 44,
+        "top": 260.1875,
+        "right": 125,
+        "bottom": 304.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 169.921875,
+        "y": 888.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 888.390625,
+        "right": 338,
+        "bottom": 905.1875,
+        "left": 169.921875
+      },
+      "full": {
+        "x": 184,
+        "y": 152.1875,
+        "width": 155,
+        "height": 44,
+        "top": 152.1875,
+        "right": 339,
+        "bottom": 196.1875,
+        "left": 184
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 318,
+        "height": 227.1875,
+        "top": 21,
+        "right": 339,
+        "bottom": 248.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 318,
+          "height": 175.1875,
+          "top": 21,
+          "right": 339,
+          "bottom": 196.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 73,
+            "bottom": 304.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 260.1875,
+            "width": 44,
+            "height": 44,
+            "top": 260.1875,
+            "right": 125,
+            "bottom": 304.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 282.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 24,
+      "distanceFull": 87.04596486914255,
+      "distanceAttribution": 585.927697001329,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/site-facility",
+    "width": 650,
+    "height": 844,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 608,
+        "height": 560,
+        "top": 360.78125,
+        "right": 629,
+        "bottom": 920.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 372.78125,
+        "width": 360,
+        "height": 510.140625,
+        "top": 372.78125,
+        "right": 617,
+        "bottom": 882.921875,
+        "left": 257
+      },
+      "zoom": {
+        "x": 32,
+        "y": 371.78125,
+        "width": 48,
+        "height": 92,
+        "top": 371.78125,
+        "right": 80,
+        "bottom": 463.78125,
+        "left": 32
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 902.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 902.984375,
+        "right": 628,
+        "bottom": 919.78125,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 234.828125,
+        "y": 222.78125,
+        "width": 96,
+        "height": 44,
+        "top": 222.78125,
+        "right": 330.828125,
+        "bottom": 266.78125,
+        "left": 234.828125
+      },
+      "heading": {
+        "x": 21,
+        "y": 308.78125,
+        "width": 608,
+        "height": 44,
+        "top": 308.78125,
+        "right": 629,
+        "bottom": 352.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 634,
+          "height": 71.1875,
+          "top": 195.59375,
+          "right": 642,
+          "bottom": 266.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 308.78125,
+          "width": 608,
+          "height": 44,
+          "top": 308.78125,
+          "right": 629,
+          "bottom": 352.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 34,
+            "y": 373.78125,
+            "width": 44,
+            "height": 44,
+            "top": 373.78125,
+            "right": 78,
+            "bottom": 417.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 395.78125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 34,
+            "y": 417.78125,
+            "width": 44,
+            "height": 44,
+            "top": 417.78125,
+            "right": 78,
+            "bottom": 461.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 439.78125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 177,
+      "distanceFull": 187.0741785790215,
+      "distanceAttribution": 580.7237003199381,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "candidate": {
+      "map": {
+        "x": 21,
+        "y": 420.78125,
+        "width": 608,
+        "height": 560,
+        "top": 420.78125,
+        "right": 629,
+        "bottom": 980.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 432.78125,
+        "width": 360,
+        "height": 510.140625,
+        "top": 432.78125,
+        "right": 617,
+        "bottom": 942.921875,
+        "left": 257
+      },
+      "zoom": {
+        "x": 29,
+        "y": 364.78125,
+        "width": 96,
+        "height": 44,
+        "top": 364.78125,
+        "right": 125,
+        "bottom": 408.78125,
+        "left": 29
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 962.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 962.984375,
+        "right": 628,
+        "bottom": 979.78125,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 234.828125,
+        "y": 222.78125,
+        "width": 96,
+        "height": 44,
+        "top": 222.78125,
+        "right": 330.828125,
+        "bottom": 266.78125,
+        "left": 234.828125
+      },
+      "heading": {
+        "x": 21,
+        "y": 308.78125,
+        "width": 608,
+        "height": 44,
+        "top": 308.78125,
+        "right": 629,
+        "bottom": 352.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 634,
+          "height": 71.1875,
+          "top": 195.59375,
+          "right": 642,
+          "bottom": 266.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 308.78125,
+          "width": 608,
+          "height": 44,
+          "top": 308.78125,
+          "right": 629,
+          "bottom": 352.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 364.78125,
+            "width": 44,
+            "height": 44,
+            "top": 364.78125,
+            "right": 73,
+            "bottom": 408.78125,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 386.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 364.78125,
+            "width": 44,
+            "height": 44,
+            "top": 364.78125,
+            "right": 125,
+            "bottom": 408.78125,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 386.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 134.16407864998737,
+      "distanceFull": 147.19448712847782,
+      "distanceAttribution": 647.5444124639492,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "clickZoom": [
+      6,
+      7,
+      6
+    ],
+    "expanded": {
+      "map": {
+        "x": 21,
+        "y": 160.1875,
+        "width": 608,
+        "height": 634,
+        "top": 160.1875,
+        "right": 629,
+        "bottom": 794.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 172.1875,
+        "width": 360,
+        "height": 510.140625,
+        "top": 172.1875,
+        "right": 617,
+        "bottom": 682.328125,
+        "left": 257
+      },
+      "zoom": {
+        "x": 29,
+        "y": 104.1875,
+        "width": 96,
+        "height": 44,
+        "top": 104.1875,
+        "right": 125,
+        "bottom": 148.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 776.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 776.390625,
+        "right": 628,
+        "bottom": 793.1875,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 489.125,
+        "y": 48.1875,
+        "width": 139.875,
+        "height": 44,
+        "top": 48.1875,
+        "right": 629,
+        "bottom": 92.1875,
+        "left": 489.125
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 608,
+        "height": 71.1875,
+        "top": 21,
+        "right": 629,
+        "bottom": 92.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 608,
+          "height": 71.1875,
+          "top": 21,
+          "right": 629,
+          "bottom": 92.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 104.1875,
+            "width": 44,
+            "height": 44,
+            "top": 104.1875,
+            "right": 73,
+            "bottom": 148.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 126.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 104.1875,
+            "width": 44,
+            "height": 44,
+            "top": 104.1875,
+            "right": 125,
+            "bottom": 148.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 126.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 134.16407864998737,
+      "distanceFull": 364.3226806349009,
+      "distanceAttribution": 711.9071769643016,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 50
+    },
+    "expandedCollapsed": {
+      "map": {
+        "x": 21,
+        "y": 160.1875,
+        "width": 608,
+        "height": 634,
+        "top": 160.1875,
+        "right": 629,
+        "bottom": 794.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 172.1875,
+        "width": 360,
+        "height": 48.390625,
+        "top": 172.1875,
+        "right": 617,
+        "bottom": 220.578125,
+        "left": 257
+      },
+      "zoom": {
+        "x": 29,
+        "y": 104.1875,
+        "width": 96,
+        "height": 44,
+        "top": 104.1875,
+        "right": 125,
+        "bottom": 148.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 776.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 776.390625,
+        "right": 628,
+        "bottom": 793.1875,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 489.125,
+        "y": 48.1875,
+        "width": 139.875,
+        "height": 44,
+        "top": 48.1875,
+        "right": 629,
+        "bottom": 92.1875,
+        "left": 489.125
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 608,
+        "height": 71.1875,
+        "top": 21,
+        "right": 629,
+        "bottom": 92.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 608,
+          "height": 71.1875,
+          "top": 21,
+          "right": 629,
+          "bottom": 92.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 104.1875,
+            "width": 44,
+            "height": 44,
+            "top": 104.1875,
+            "right": 73,
+            "bottom": 148.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 126.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 104.1875,
+            "width": 44,
+            "height": 44,
+            "top": 104.1875,
+            "right": 125,
+            "bottom": 148.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 126.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 134.16407864998737,
+      "distanceFull": 364.3226806349009,
+      "distanceAttribution": 711.9071769643016,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 50
+    }
+  },
+  {
+    "route": "/permission-out",
+    "width": 650,
+    "height": 844,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 21,
+        "y": 360.78125,
+        "width": 608,
+        "height": 560,
+        "top": 360.78125,
+        "right": 629,
+        "bottom": 920.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 372.78125,
+        "width": 360,
+        "height": 461.984375,
+        "top": 372.78125,
+        "right": 617,
+        "bottom": 834.765625,
+        "left": 257
+      },
+      "zoom": {
+        "x": 32,
+        "y": 371.78125,
+        "width": 48,
+        "height": 92,
+        "top": 371.78125,
+        "right": 80,
+        "bottom": 463.78125,
+        "left": 32
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 902.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 902.984375,
+        "right": 628,
+        "bottom": 919.78125,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 234.828125,
+        "y": 222.78125,
+        "width": 96,
+        "height": 44,
+        "top": 222.78125,
+        "right": 330.828125,
+        "bottom": 266.78125,
+        "left": 234.828125
+      },
+      "heading": {
+        "x": 21,
+        "y": 308.78125,
+        "width": 608,
+        "height": 44,
+        "top": 308.78125,
+        "right": 629,
+        "bottom": 352.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 634,
+          "height": 71.1875,
+          "top": 195.59375,
+          "right": 642,
+          "bottom": 266.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 308.78125,
+          "width": 458.65625,
+          "height": 44,
+          "top": 308.78125,
+          "right": 479.65625,
+          "bottom": 352.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 34,
+            "y": 373.78125,
+            "width": 44,
+            "height": 44,
+            "top": 373.78125,
+            "right": 78,
+            "bottom": 417.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 395.78125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 34,
+            "y": 417.78125,
+            "width": 44,
+            "height": 44,
+            "top": 417.78125,
+            "right": 78,
+            "bottom": 461.78125,
+            "left": 34
+          },
+          "cx": 56,
+          "cy": 439.78125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 177,
+      "distanceFull": 187.0741785790215,
+      "distanceAttribution": 580.7237003199381,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "candidate": {
+      "map": {
+        "x": 21,
+        "y": 420.78125,
+        "width": 608,
+        "height": 560,
+        "top": 420.78125,
+        "right": 629,
+        "bottom": 980.78125,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 432.78125,
+        "width": 360,
+        "height": 461.984375,
+        "top": 432.78125,
+        "right": 617,
+        "bottom": 894.765625,
+        "left": 257
+      },
+      "zoom": {
+        "x": 29,
+        "y": 364.78125,
+        "width": 96,
+        "height": 44,
+        "top": 364.78125,
+        "right": 125,
+        "bottom": 408.78125,
+        "left": 29
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 962.984375,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 962.984375,
+        "right": 628,
+        "bottom": 979.78125,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 234.828125,
+        "y": 222.78125,
+        "width": 96,
+        "height": 44,
+        "top": 222.78125,
+        "right": 330.828125,
+        "bottom": 266.78125,
+        "left": 234.828125
+      },
+      "heading": {
+        "x": 21,
+        "y": 308.78125,
+        "width": 608,
+        "height": 44,
+        "top": 308.78125,
+        "right": 629,
+        "bottom": 352.78125,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 8,
+          "y": 195.59375,
+          "width": 634,
+          "height": 71.1875,
+          "top": 195.59375,
+          "right": 642,
+          "bottom": 266.78125,
+          "left": 8
+        },
+        {
+          "x": 21,
+          "y": 308.78125,
+          "width": 458.65625,
+          "height": 44,
+          "top": 308.78125,
+          "right": 479.65625,
+          "bottom": 352.78125,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 364.78125,
+            "width": 44,
+            "height": 44,
+            "top": 364.78125,
+            "right": 73,
+            "bottom": 408.78125,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 386.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 364.78125,
+            "width": 44,
+            "height": 44,
+            "top": 364.78125,
+            "right": 125,
+            "bottom": 408.78125,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 386.78125,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 134.16407864998737,
+      "distanceFull": 147.19448712847782,
+      "distanceAttribution": 647.5444124639492,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "clickZoom": [
+      6,
+      7,
+      6
+    ],
+    "expanded": {
+      "map": {
+        "x": 21,
+        "y": 212.1875,
+        "width": 608,
+        "height": 634,
+        "top": 212.1875,
+        "right": 629,
+        "bottom": 846.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 224.1875,
+        "width": 360,
+        "height": 461.984375,
+        "top": 224.1875,
+        "right": 617,
+        "bottom": 686.171875,
+        "left": 257
+      },
+      "zoom": {
+        "x": 29,
+        "y": 156.1875,
+        "width": 96,
+        "height": 44,
+        "top": 156.1875,
+        "right": 125,
+        "bottom": 200.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 828.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 828.390625,
+        "right": 628,
+        "bottom": 845.1875,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 489.125,
+        "y": 48.1875,
+        "width": 139.875,
+        "height": 44,
+        "top": 48.1875,
+        "right": 629,
+        "bottom": 92.1875,
+        "left": 489.125
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 608,
+        "height": 123.1875,
+        "top": 21,
+        "right": 629,
+        "bottom": 144.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 608,
+          "height": 71.1875,
+          "top": 21,
+          "right": 629,
+          "bottom": 92.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 156.1875,
+            "width": 44,
+            "height": 44,
+            "top": 156.1875,
+            "right": 73,
+            "bottom": 200.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 178.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 156.1875,
+            "width": 44,
+            "height": 44,
+            "top": 156.1875,
+            "right": 125,
+            "bottom": 200.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 178.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 134.16407864998737,
+      "distanceFull": 369.7066615913216,
+      "distanceAttribution": 711.9071769643016,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    },
+    "expandedCollapsed": {
+      "map": {
+        "x": 21,
+        "y": 212.1875,
+        "width": 608,
+        "height": 634,
+        "top": 212.1875,
+        "right": 629,
+        "bottom": 846.1875,
+        "left": 21
+      },
+      "filter": {
+        "x": 257,
+        "y": 224.1875,
+        "width": 360,
+        "height": 48.390625,
+        "top": 224.1875,
+        "right": 617,
+        "bottom": 272.578125,
+        "left": 257
+      },
+      "zoom": {
+        "x": 29,
+        "y": 156.1875,
+        "width": 96,
+        "height": 44,
+        "top": 156.1875,
+        "right": 125,
+        "bottom": 200.1875,
+        "left": 29
+      },
+      "attr": {
+        "x": 459.921875,
+        "y": 828.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 828.390625,
+        "right": 628,
+        "bottom": 845.1875,
+        "left": 459.921875
+      },
+      "full": {
+        "x": 489.125,
+        "y": 48.1875,
+        "width": 139.875,
+        "height": 44,
+        "top": 48.1875,
+        "right": 629,
+        "bottom": 92.1875,
+        "left": 489.125
+      },
+      "heading": {
+        "x": 21,
+        "y": 21,
+        "width": 608,
+        "height": 123.1875,
+        "top": 21,
+        "right": 629,
+        "bottom": 144.1875,
+        "left": 21
+      },
+      "toolbar": [
+        {
+          "x": 21,
+          "y": 21,
+          "width": 608,
+          "height": 71.1875,
+          "top": 21,
+          "right": 629,
+          "bottom": 92.1875,
+          "left": 21
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 29,
+            "y": 156.1875,
+            "width": 44,
+            "height": 44,
+            "top": 156.1875,
+            "right": 73,
+            "bottom": 200.1875,
+            "left": 29
+          },
+          "cx": 51,
+          "cy": 178.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-in",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 81,
+            "y": 156.1875,
+            "width": 44,
+            "height": 44,
+            "top": 156.1875,
+            "right": 125,
+            "bottom": 200.1875,
+            "left": 81
+          },
+          "cx": 103,
+          "cy": 178.1875,
+          "hit": "A",
+          "hitClass": "leaflet-control-zoom-out",
+          "exact": true,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 134.16407864998737,
+      "distanceFull": 369.7066615913216,
+      "distanceAttribution": 711.9071769643016,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/site-facility",
+    "width": 651,
+    "height": 844,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 29,
+        "y": 323.1875,
+        "width": 593,
+        "height": 560,
+        "top": 323.1875,
+        "right": 622,
+        "bottom": 883.1875,
+        "left": 29
+      },
+      "filter": {
+        "x": 250,
+        "y": 335.1875,
+        "width": 360,
+        "height": 510.140625,
+        "top": 335.1875,
+        "right": 610,
+        "bottom": 845.328125,
+        "left": 250
+      },
+      "zoom": {
+        "x": 40,
+        "y": 334.1875,
+        "width": 48,
+        "height": 92,
+        "top": 334.1875,
+        "right": 88,
+        "bottom": 426.1875,
+        "left": 40
+      },
+      "attr": {
+        "x": 452.921875,
+        "y": 865.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 865.390625,
+        "right": 621,
+        "bottom": 882.1875,
+        "left": 452.921875
+      },
+      "full": {
+        "x": 539,
+        "y": 185.1875,
+        "width": 96,
+        "height": 44,
+        "top": 185.1875,
+        "right": 635,
+        "bottom": 229.1875,
+        "left": 539
+      },
+      "heading": {
+        "x": 29,
+        "y": 271.1875,
+        "width": 593,
+        "height": 44,
+        "top": 271.1875,
+        "right": 622,
+        "bottom": 315.1875,
+        "left": 29
+      },
+      "toolbar": [
+        {
+          "x": 312.171875,
+          "y": 158,
+          "width": 322.828125,
+          "height": 71.1875,
+          "top": 158,
+          "right": 635,
+          "bottom": 229.1875,
+          "left": 312.171875
+        },
+        {
+          "x": 29,
+          "y": 271.1875,
+          "width": 593,
+          "height": 44,
+          "top": 271.1875,
+          "right": 622,
+          "bottom": 315.1875,
+          "left": 29
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 42,
+            "y": 336.1875,
+            "width": 44,
+            "height": 44,
+            "top": 336.1875,
+            "right": 86,
+            "bottom": 380.1875,
+            "left": 42
+          },
+          "cx": 64,
+          "cy": 358.1875,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 42,
+            "y": 380.1875,
+            "width": 44,
+            "height": 44,
+            "top": 380.1875,
+            "right": 86,
+            "bottom": 424.1875,
+            "left": 42
+          },
+          "cx": 64,
+          "cy": 402.1875,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 162,
+      "distanceFull": 463.0615509843158,
+      "distanceAttribution": 571.023081725495,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/permission-out",
+    "width": 651,
+    "height": 844,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 29,
+        "y": 323.1875,
+        "width": 593,
+        "height": 560,
+        "top": 323.1875,
+        "right": 622,
+        "bottom": 883.1875,
+        "left": 29
+      },
+      "filter": {
+        "x": 250,
+        "y": 335.1875,
+        "width": 360,
+        "height": 461.984375,
+        "top": 335.1875,
+        "right": 610,
+        "bottom": 797.171875,
+        "left": 250
+      },
+      "zoom": {
+        "x": 40,
+        "y": 334.1875,
+        "width": 48,
+        "height": 92,
+        "top": 334.1875,
+        "right": 88,
+        "bottom": 426.1875,
+        "left": 40
+      },
+      "attr": {
+        "x": 452.921875,
+        "y": 865.390625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 865.390625,
+        "right": 621,
+        "bottom": 882.1875,
+        "left": 452.921875
+      },
+      "full": {
+        "x": 539,
+        "y": 185.1875,
+        "width": 96,
+        "height": 44,
+        "top": 185.1875,
+        "right": 635,
+        "bottom": 229.1875,
+        "left": 539
+      },
+      "heading": {
+        "x": 29,
+        "y": 271.1875,
+        "width": 593,
+        "height": 44,
+        "top": 271.1875,
+        "right": 622,
+        "bottom": 315.1875,
+        "left": 29
+      },
+      "toolbar": [
+        {
+          "x": 312.171875,
+          "y": 158,
+          "width": 322.828125,
+          "height": 71.1875,
+          "top": 158,
+          "right": 635,
+          "bottom": 229.1875,
+          "left": 312.171875
+        },
+        {
+          "x": 29,
+          "y": 271.1875,
+          "width": 443.65625,
+          "height": 44,
+          "top": 271.1875,
+          "right": 472.65625,
+          "bottom": 315.1875,
+          "left": 29
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 42,
+            "y": 336.1875,
+            "width": 44,
+            "height": 44,
+            "top": 336.1875,
+            "right": 86,
+            "bottom": 380.1875,
+            "left": 42
+          },
+          "cx": 64,
+          "cy": 358.1875,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 42,
+            "y": 380.1875,
+            "width": 44,
+            "height": 44,
+            "top": 380.1875,
+            "right": 86,
+            "bottom": 424.1875,
+            "left": 42
+          },
+          "cx": 64,
+          "cy": 402.1875,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 162,
+      "distanceFull": 463.0615509843158,
+      "distanceAttribution": 571.023081725495,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/site-facility",
+    "width": 1440,
+    "height": 900,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 293,
+        "y": 288.3125,
+        "width": 1118,
+        "height": 610,
+        "top": 288.3125,
+        "right": 1411,
+        "bottom": 898.3125,
+        "left": 293
+      },
+      "filter": {
+        "x": 1039,
+        "y": 300.3125,
+        "width": 360,
+        "height": 510.140625,
+        "top": 300.3125,
+        "right": 1399,
+        "bottom": 810.453125,
+        "left": 1039
+      },
+      "zoom": {
+        "x": 304,
+        "y": 299.3125,
+        "width": 48,
+        "height": 92,
+        "top": 299.3125,
+        "right": 352,
+        "bottom": 391.3125,
+        "left": 304
+      },
+      "attr": {
+        "x": 1241.921875,
+        "y": 880.515625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 880.515625,
+        "right": 1410,
+        "bottom": 897.3125,
+        "left": 1241.921875
+      },
+      "full": {
+        "x": 1328,
+        "y": 150.3125,
+        "width": 96,
+        "height": 44,
+        "top": 150.3125,
+        "right": 1424,
+        "bottom": 194.3125,
+        "left": 1328
+      },
+      "heading": {
+        "x": 293,
+        "y": 236.3125,
+        "width": 1118,
+        "height": 44,
+        "top": 236.3125,
+        "right": 1411,
+        "bottom": 280.3125,
+        "left": 293
+      },
+      "toolbar": [
+        {
+          "x": 1101.171875,
+          "y": 123.125,
+          "width": 322.828125,
+          "height": 71.1875,
+          "top": 123.125,
+          "right": 1424,
+          "bottom": 194.3125,
+          "left": 1101.171875
+        },
+        {
+          "x": 293,
+          "y": 236.3125,
+          "width": 1118,
+          "height": 44,
+          "top": 236.3125,
+          "right": 1411,
+          "bottom": 280.3125,
+          "left": 293
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 306,
+            "y": 301.3125,
+            "width": 44,
+            "height": 44,
+            "top": 301.3125,
+            "right": 350,
+            "bottom": 345.3125,
+            "left": 306
+          },
+          "cx": 328,
+          "cy": 323.3125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 306,
+            "y": 345.3125,
+            "width": 44,
+            "height": 44,
+            "top": 345.3125,
+            "right": 350,
+            "bottom": 389.3125,
+            "left": 306
+          },
+          "cx": 328,
+          "cy": 367.3125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 687,
+      "distanceFull": 981.6318047007239,
+      "distanceAttribution": 1015.519887108707,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  },
+  {
+    "route": "/permission-out",
+    "width": 1440,
+    "height": 900,
+    "http": 200,
+    "baseline": {
+      "map": {
+        "x": 293,
+        "y": 288.3125,
+        "width": 1118,
+        "height": 610,
+        "top": 288.3125,
+        "right": 1411,
+        "bottom": 898.3125,
+        "left": 293
+      },
+      "filter": {
+        "x": 1039,
+        "y": 300.3125,
+        "width": 360,
+        "height": 461.984375,
+        "top": 300.3125,
+        "right": 1399,
+        "bottom": 762.296875,
+        "left": 1039
+      },
+      "zoom": {
+        "x": 304,
+        "y": 299.3125,
+        "width": 48,
+        "height": 92,
+        "top": 299.3125,
+        "right": 352,
+        "bottom": 391.3125,
+        "left": 304
+      },
+      "attr": {
+        "x": 1241.921875,
+        "y": 880.515625,
+        "width": 168.078125,
+        "height": 16.796875,
+        "top": 880.515625,
+        "right": 1410,
+        "bottom": 897.3125,
+        "left": 1241.921875
+      },
+      "full": {
+        "x": 1328,
+        "y": 150.3125,
+        "width": 96,
+        "height": 44,
+        "top": 150.3125,
+        "right": 1424,
+        "bottom": 194.3125,
+        "left": 1328
+      },
+      "heading": {
+        "x": 293,
+        "y": 236.3125,
+        "width": 1118,
+        "height": 44,
+        "top": 236.3125,
+        "right": 1411,
+        "bottom": 280.3125,
+        "left": 293
+      },
+      "toolbar": [
+        {
+          "x": 1101.171875,
+          "y": 123.125,
+          "width": 322.828125,
+          "height": 71.1875,
+          "top": 123.125,
+          "right": 1424,
+          "bottom": 194.3125,
+          "left": 1101.171875
+        },
+        {
+          "x": 293,
+          "y": 236.3125,
+          "width": 968.65625,
+          "height": 44,
+          "top": 236.3125,
+          "right": 1261.65625,
+          "bottom": 280.3125,
+          "left": 293
+        }
+      ],
+      "buttons": [
+        {
+          "rect": {
+            "x": 306,
+            "y": 301.3125,
+            "width": 44,
+            "height": 44,
+            "top": 301.3125,
+            "right": 350,
+            "bottom": 345.3125,
+            "left": 306
+          },
+          "cx": 328,
+          "cy": 323.3125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        },
+        {
+          "rect": {
+            "x": 306,
+            "y": 345.3125,
+            "width": 44,
+            "height": 44,
+            "top": 345.3125,
+            "right": 350,
+            "bottom": 389.3125,
+            "left": 306
+          },
+          "cx": 328,
+          "cy": 367.3125,
+          "hit": "SPAN",
+          "hitClass": null,
+          "exact": false,
+          "ownsHit": true,
+          "filterIntersection": 0
+        }
+      ],
+      "overlap": 0,
+      "distanceFilter": 687,
+      "distanceFull": 981.6318047007239,
+      "distanceAttribution": 1015.519887108707,
+      "overflow": 0,
+      "mapZoom": 6,
+      "scrollY": 0
+    }
+  }
+]

@@ -1,0 +1,516 @@
+[
+  {
+    "route": "/site-facility",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "httpStatus": 200,
+    "geometry": {
+      "view": {
+        "x": 293,
+        "y": 288.3125,
+        "w": 1118,
+        "h": 610,
+        "right": 1411,
+        "bottom": 898.3125
+      },
+      "control": {
+        "x": 304,
+        "y": 299.3125,
+        "w": 48,
+        "h": 92,
+        "right": 352,
+        "bottom": 391.3125
+      },
+      "buttons": [
+        {
+          "title": "ซูมเข้า",
+          "className": "leaflet-control-zoom-in",
+          "box": {
+            "x": 306,
+            "y": 301.3125,
+            "w": 44,
+            "h": 44,
+            "right": 350,
+            "bottom": 345.3125
+          }
+        },
+        {
+          "title": "ซูมออก",
+          "className": "leaflet-control-zoom-out",
+          "box": {
+            "x": 306,
+            "y": 345.3125,
+            "w": 44,
+            "h": 44,
+            "right": 350,
+            "bottom": 389.3125
+          }
+        }
+      ],
+      "filters": [
+        {
+          "className": "ui-map-filter-card",
+          "box": {
+            "x": 1039,
+            "y": 300.3125,
+            "w": 360,
+            "h": 510.140625,
+            "right": 1399,
+            "bottom": 810.453125
+          },
+          "intersection": 0
+        }
+      ],
+      "toolbars": [
+        {
+          "box": {
+            "x": 1101.171875,
+            "y": 123.125,
+            "w": 322.828125,
+            "h": 71.1875,
+            "right": 1424,
+            "bottom": 194.3125
+          },
+          "intersection": 0
+        },
+        {
+          "box": {
+            "x": 293,
+            "y": 236.3125,
+            "w": 1118,
+            "h": 44,
+            "right": 1411,
+            "bottom": 280.3125
+          },
+          "intersection": 0
+        }
+      ],
+      "insideMap": true,
+      "overflowX": 0,
+      "wheelEnabled": null
+    },
+    "focus": {
+      "active": false,
+      "outline": "",
+      "outlineOffset": ""
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "mapAfterIn": {
+      "zoom": 7,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "mapAfterOut": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "disabledBounds": {
+      "min": {
+        "zoom": 0,
+        "outDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      },
+      "max": {
+        "zoom": 19,
+        "inDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      }
+    }
+  },
+  {
+    "route": "/permission-out",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "httpStatus": 200,
+    "geometry": {
+      "view": {
+        "x": 293,
+        "y": 288.3125,
+        "w": 1118,
+        "h": 610,
+        "right": 1411,
+        "bottom": 898.3125
+      },
+      "control": {
+        "x": 304,
+        "y": 299.3125,
+        "w": 48,
+        "h": 92,
+        "right": 352,
+        "bottom": 391.3125
+      },
+      "buttons": [
+        {
+          "title": "ซูมเข้า",
+          "className": "leaflet-control-zoom-in",
+          "box": {
+            "x": 306,
+            "y": 301.3125,
+            "w": 44,
+            "h": 44,
+            "right": 350,
+            "bottom": 345.3125
+          }
+        },
+        {
+          "title": "ซูมออก",
+          "className": "leaflet-control-zoom-out",
+          "box": {
+            "x": 306,
+            "y": 345.3125,
+            "w": 44,
+            "h": 44,
+            "right": 350,
+            "bottom": 389.3125
+          }
+        }
+      ],
+      "filters": [
+        {
+          "className": "ui-map-filter-card",
+          "box": {
+            "x": 1039,
+            "y": 300.3125,
+            "w": 360,
+            "h": 461.984375,
+            "right": 1399,
+            "bottom": 762.296875
+          },
+          "intersection": 0
+        }
+      ],
+      "toolbars": [
+        {
+          "box": {
+            "x": 1101.171875,
+            "y": 123.125,
+            "w": 322.828125,
+            "h": 71.1875,
+            "right": 1424,
+            "bottom": 194.3125
+          },
+          "intersection": 0
+        },
+        {
+          "box": {
+            "x": 293,
+            "y": 236.3125,
+            "w": 968.65625,
+            "h": 44,
+            "right": 1261.65625,
+            "bottom": 280.3125
+          },
+          "intersection": 0
+        }
+      ],
+      "insideMap": true,
+      "overflowX": 0,
+      "wheelEnabled": null
+    },
+    "focus": {
+      "active": true,
+      "outline": "rgb(36, 79, 184) solid 3px",
+      "outlineOffset": "2px"
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "mapAfterIn": {
+      "zoom": 7,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "mapAfterOut": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "disabledBounds": {
+      "min": {
+        "zoom": 0,
+        "outDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      },
+      "max": {
+        "zoom": 19,
+        "inDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      }
+    }
+  },
+  {
+    "route": "/site-facility",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "httpStatus": 200,
+    "geometry": {
+      "view": {
+        "x": 21,
+        "y": 412.78125,
+        "w": 348,
+        "h": 720,
+        "right": 369,
+        "bottom": 1132.78125
+      },
+      "control": {
+        "x": 32,
+        "y": 423.78125,
+        "w": 48,
+        "h": 92,
+        "right": 80,
+        "bottom": 515.78125
+      },
+      "buttons": [
+        {
+          "title": "ซูมเข้า",
+          "className": "leaflet-control-zoom-in",
+          "box": {
+            "x": 34,
+            "y": 425.78125,
+            "w": 44,
+            "h": 44,
+            "right": 78,
+            "bottom": 469.78125
+          }
+        },
+        {
+          "title": "ซูมออก",
+          "className": "leaflet-control-zoom-out",
+          "box": {
+            "x": 34,
+            "y": 469.78125,
+            "w": 44,
+            "h": 44,
+            "right": 78,
+            "bottom": 513.78125
+          }
+        }
+      ],
+      "filters": [
+        {
+          "className": "ui-map-filter-card",
+          "box": {
+            "x": 33,
+            "y": 424.78125,
+            "w": 324,
+            "h": 510.140625,
+            "right": 357,
+            "bottom": 934.921875
+          },
+          "intersection": 4277
+        }
+      ],
+      "toolbars": [
+        {
+          "box": {
+            "x": 8,
+            "y": 195.59375,
+            "w": 374,
+            "h": 123.1875,
+            "right": 382,
+            "bottom": 318.78125
+          },
+          "intersection": 0
+        },
+        {
+          "box": {
+            "x": 21,
+            "y": 360.78125,
+            "w": 348,
+            "h": 44,
+            "right": 369,
+            "bottom": 404.78125
+          },
+          "intersection": 0
+        }
+      ],
+      "insideMap": true,
+      "overflowX": 0,
+      "wheelEnabled": null
+    },
+    "focus": {
+      "active": true,
+      "outline": "rgb(36, 79, 184) solid 3px",
+      "outlineOffset": "2px"
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "clickError": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ui-map-view .leaflet-control-zoom a').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#\" role=\"button\" title=\"ซูมเข้า\" aria-label=\"ซูมเข้า\" aria-disable",
+    "disabledBounds": {
+      "min": {
+        "zoom": 0,
+        "outDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      },
+      "max": {
+        "zoom": 19,
+        "inDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      }
+    }
+  },
+  {
+    "route": "/permission-out",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "httpStatus": 200,
+    "geometry": {
+      "view": {
+        "x": 21,
+        "y": 412.78125,
+        "w": 348,
+        "h": 720,
+        "right": 369,
+        "bottom": 1132.78125
+      },
+      "control": {
+        "x": 32,
+        "y": 423.78125,
+        "w": 48,
+        "h": 92,
+        "right": 80,
+        "bottom": 515.78125
+      },
+      "buttons": [
+        {
+          "title": "ซูมเข้า",
+          "className": "leaflet-control-zoom-in",
+          "box": {
+            "x": 34,
+            "y": 425.78125,
+            "w": 44,
+            "h": 44,
+            "right": 78,
+            "bottom": 469.78125
+          }
+        },
+        {
+          "title": "ซูมออก",
+          "className": "leaflet-control-zoom-out",
+          "box": {
+            "x": 34,
+            "y": 469.78125,
+            "w": 44,
+            "h": 44,
+            "right": 78,
+            "bottom": 513.78125
+          }
+        }
+      ],
+      "filters": [
+        {
+          "className": "ui-map-filter-card",
+          "box": {
+            "x": 33,
+            "y": 424.78125,
+            "w": 324,
+            "h": 461.984375,
+            "right": 357,
+            "bottom": 886.765625
+          },
+          "intersection": 4277
+        }
+      ],
+      "toolbars": [
+        {
+          "box": {
+            "x": 8,
+            "y": 195.59375,
+            "w": 374,
+            "h": 123.1875,
+            "right": 382,
+            "bottom": 318.78125
+          },
+          "intersection": 0
+        },
+        {
+          "box": {
+            "x": 21,
+            "y": 360.78125,
+            "w": 198.65625,
+            "h": 44,
+            "right": 219.65625,
+            "bottom": 404.78125
+          },
+          "intersection": 0
+        }
+      ],
+      "insideMap": true,
+      "overflowX": 0,
+      "wheelEnabled": null
+    },
+    "focus": {
+      "active": true,
+      "outline": "rgb(36, 79, 184) solid 3px",
+      "outlineOffset": "2px"
+    },
+    "mapBefore": {
+      "zoom": 6,
+      "minZoom": 0,
+      "maxZoom": 19,
+      "scrollWheelZoom": false
+    },
+    "clickError": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.ui-map-view .leaflet-control-zoom a').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#\" role=\"button\" title=\"ซูมเข้า\" aria-label=\"ซูมเข้า\" aria-disable",
+    "disabledBounds": {
+      "min": {
+        "zoom": 0,
+        "outDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      },
+      "max": {
+        "zoom": 19,
+        "inDisabled": true,
+        "box": [
+          44,
+          44
+        ]
+      }
+    }
+  }
+]

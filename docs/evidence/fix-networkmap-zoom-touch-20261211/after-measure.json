@@ -1,0 +1,288 @@
+{
+  "generatedAt": "2026-12-11T06:55:48.904Z",
+  "prefix": "after",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/site-facility",
+      "url": "/site-facility",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 306,
+            "t": 301,
+            "r": 350,
+            "b": 345,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 306,
+            "t": 345,
+            "r": 350,
+            "b": 389,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "r": 352,
+        "b": 391,
+        "w": 48,
+        "h": 92
+      },
+      "filterBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "zoomProbe": {
+        "clicked": true
+      },
+      "focusInfo": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(15, 23, 42)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-sitefacility-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/permission-out",
+      "url": "/permission-out",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 306,
+            "t": 301,
+            "r": 350,
+            "b": 345,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 306,
+            "t": 345,
+            "r": 350,
+            "b": 389,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "r": 352,
+        "b": 391,
+        "w": 48,
+        "h": 92
+      },
+      "filterBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 293,
+        "t": 288,
+        "r": 1411,
+        "b": 898,
+        "w": 1118,
+        "h": 610
+      },
+      "zoomProbe": {
+        "clicked": true
+      },
+      "focusInfo": {
+        "outline": "rgb(15, 23, 42) none 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(15, 23, 42)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-permissionout-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/site-facility",
+      "url": "/site-facility",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 34,
+            "t": 426,
+            "r": 78,
+            "b": 470,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 34,
+            "t": 470,
+            "r": 78,
+            "b": 514,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 424,
+        "r": 80,
+        "b": 516,
+        "w": 48,
+        "h": 92
+      },
+      "filterBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "zoomProbe": {
+        "clicked": false,
+        "error": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leafle"
+      },
+      "focusInfo": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 79, 184)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-sitefacility-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/permission-out",
+      "url": "/permission-out",
+      "zoomButtons": [
+        {
+          "label": "ซูมเข้า",
+          "rect": {
+            "l": 34,
+            "t": 426,
+            "r": 78,
+            "b": 470,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        },
+        {
+          "label": "ซูมออก",
+          "rect": {
+            "l": 34,
+            "t": 470,
+            "r": 78,
+            "b": 514,
+            "w": 44,
+            "h": 44
+          },
+          "outline": "rgb(15, 23, 42) none 3px",
+          "fontSize": "16px"
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 424,
+        "r": 80,
+        "b": 516,
+        "w": 48,
+        "h": 92
+      },
+      "filterBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "overlapWithFilter": true,
+      "docOverflowX": 0,
+      "viewBox": {
+        "l": 21,
+        "t": 413,
+        "r": 369,
+        "b": 1133,
+        "w": 348,
+        "h": 720
+      },
+      "zoomProbe": {
+        "clicked": false,
+        "error": "TimeoutError: locator.click: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.leafle"
+      },
+      "focusInfo": {
+        "outline": "rgb(36, 79, 184) solid 3px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(36, 79, 184)",
+        "activeElement": true
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-permissionout-390x844.png"
+    }
+  ]
+}

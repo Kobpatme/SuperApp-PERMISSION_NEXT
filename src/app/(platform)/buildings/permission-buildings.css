@@ -27,6 +27,11 @@ html:has(.permission-workspace[data-ui-screen="buildings"]) .account-popover p {
 .permission-workspace[data-ui-screen="buildings"] :is(.ldmap-dropdown,.ldmap-option,.ldmap-group,.maplibregl-ctrl-scale) { font-size:12px; }
 .permission-workspace[data-ui-screen="buildings"] .ldmap-button { font-size:13px; }
 .permission-workspace[data-ui-screen="buildings"] :is(.ldmap-button,.ldmap-option) { line-height:1.6; }
+.permission-workspace[data-ui-screen="buildings"] .permission-unified-map-canvas .building-longdo-map-canvas .ldmap-menubar { color:var(--color-text); background-color:var(--color-surface); }
+.permission-workspace[data-ui-screen="buildings"] .permission-unified-map-canvas .building-longdo-map-canvas .ldmap-menubar .ldmap-dropdown-body { color:var(--color-text); background-color:var(--color-surface); }
+.permission-workspace[data-ui-screen="buildings"] .permission-unified-map-canvas .building-longdo-map-canvas .ldmap-menubar :is(.ldmap-group,.ldmap-button:hover,.ldmap-button:focus-visible,.ldmap-option:hover,.ldmap-option:focus-visible) { color:var(--color-text); background-color:var(--color-surface-subtle); }
+.permission-workspace[data-ui-screen="buildings"] .permission-unified-map-canvas .building-longdo-map-canvas .ldmap-menubar :is(.ldmap-item-active,.ldmap-option-active) { color:var(--color-text); background-color:var(--color-brand-soft); }
+.permission-workspace[data-ui-screen="buildings"] .permission-unified-map-canvas .building-longdo-map-canvas .ldmap-menubar :is(.ldmap-item-active,.ldmap-option-active):is(:hover,:focus-visible) { color:var(--color-text); background-color:var(--color-brand-soft); }
 
 
 /* Use the full workspace for the map after removing the side result list. */

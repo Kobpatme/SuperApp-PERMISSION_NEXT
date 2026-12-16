@@ -1,0 +1,309 @@
+{
+  "generatedAt": "2026-12-11T07:07:58.265Z",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/site-facility",
+      "url": "/site-facility",
+      "sizes": [
+        {
+          "l": 306,
+          "t": 301,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 306,
+          "t": 345,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": true,
+          "hitTag": "SPAN."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": true,
+          "hitTag": "SPAN."
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 293,
+        "t": 288,
+        "w": 1118,
+        "h": 610
+      },
+      "insideMapView": true,
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": true,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-final-sitefacility-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/permission-out",
+      "url": "/permission-out",
+      "sizes": [
+        {
+          "l": 306,
+          "t": 301,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 306,
+          "t": 345,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": true,
+          "hitTag": "SPAN."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": true,
+          "hitTag": "SPAN."
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 293,
+        "t": 288,
+        "w": 1118,
+        "h": 610
+      },
+      "insideMapView": true,
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": true,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-final-permissionout-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/site-facility",
+      "url": "/site-facility",
+      "sizes": [
+        {
+          "l": 34,
+          "t": 426,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 34,
+          "t": 470,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 424,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": false,
+          "hitTag": "H2."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": false,
+          "hitTag": "LABEL.ui-field"
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 21,
+        "t": 413,
+        "w": 348,
+        "h": 720
+      },
+      "insideMapView": true,
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": false,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-final-sitefacility-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/permission-out",
+      "url": "/permission-out",
+      "sizes": [
+        {
+          "l": 34,
+          "t": 426,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 34,
+          "t": 470,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 424,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": false,
+          "hitTag": "H2."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": false,
+          "hitTag": "SPAN.ui-field-label"
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 21,
+        "t": 413,
+        "w": 348,
+        "h": 720
+      },
+      "insideMapView": true,
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": false,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-touch-20261211/after-final-permissionout-390x844.png"
+    }
+  ]
+}

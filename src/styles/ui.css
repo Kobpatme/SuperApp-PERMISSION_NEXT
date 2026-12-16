@@ -658,6 +658,9 @@ textarea.ui-building-field.ui-building-field.ui-building-field.ui-building-field
 .ui-map-surface .leaflet-popup-content-wrapper,.ui-map-surface .leaflet-popup-tip { background:var(--color-surface); color:var(--color-text); }
 .ui-map-surface .leaflet-bar a { background:var(--color-surface); color:var(--color-text); }
 .ui-map-surface .leaflet-interactive:focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); }
+/* NetworkMap (Leaflet) zoom controls: 44x44 touch targets, scoped to the map host (spec: docs/design/network-map-leaflet-zoom-touch-target.md). */
+.ui-map-view .leaflet-bar.leaflet-control-zoom a { box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:var(--size-control-touch); height:var(--size-control-touch); line-height:var(--size-control-touch); font-size:var(--text-h3); }
+.ui-map-view .leaflet-bar.leaflet-control-zoom a:focus-visible { outline:var(--focus-ring-width) solid var(--color-focus-ring); outline-offset:var(--focus-ring-offset); }
 @media(max-width:1000px) {
  .ui-map-workbench { grid-template-columns:1fr; }
  .ui-map-workbench > .ui-map-canvas { grid-row:1; }
@@ -666,7 +669,10 @@ textarea.ui-building-field.ui-building-field.ui-building-field.ui-building-field
  .ui-map-view { height:60dvh; min-height:360px; }
 }
 @media(max-width:600px) {
- .ui-map-filter-frame > .ui-map-view { min-height:720px; }
+ /* Keep the bottom-left zoom stack below the filter even when its contents grow. */
+ .ui-map-filter-frame { grid-template-rows:auto calc(2 * var(--size-control-touch) + var(--space-9)); }
+ .ui-map-filter-frame > .ui-map-view { grid-row:1 / -1; height:auto; min-height:720px; }
+ .ui-map-filter-frame > .ui-map-view .leaflet-top.leaflet-left:has(> .leaflet-control-zoom) { top:auto; bottom:var(--space-5); }
  .ui-map-toolbar .ui-field { width:100%; }
  .ui-map-toolbar > .ui-button { flex:1; }
  .ui-map-detail { inset:auto 0 0; width:100%; max-height:65%; }

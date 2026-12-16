@@ -1,0 +1,144 @@
+{
+  "closed": {
+    "open": false,
+    "className": "maplibregl-ctrl maplibregl-ctrl-attrib maplibregl-compact",
+    "summaryCenter": [
+      347,
+      777.34375
+    ],
+    "button": {
+      "x": 33,
+      "y": 725.34375,
+      "width": 84.328125,
+      "height": 42,
+      "top": 725.34375,
+      "right": 117.328125,
+      "bottom": 767.34375,
+      "left": 33
+    },
+    "attrib": {
+      "x": 335,
+      "y": 765.34375,
+      "width": 24,
+      "height": 24,
+      "top": 765.34375,
+      "right": 359,
+      "bottom": 789.34375,
+      "left": 335
+    },
+    "overlapArea": 0,
+    "links": [
+      {
+        "name": "MapLibre",
+        "hit": "permission-workspace"
+      },
+      {
+        "name": "Google",
+        "hit": "permission-workspace"
+      }
+    ]
+  },
+  "reopened": {
+    "open": true,
+    "className": "maplibregl-ctrl maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show",
+    "summaryCenter": [
+      347,
+      757.34375
+    ],
+    "button": {
+      "x": 33,
+      "y": 725.34375,
+      "width": 84.328125,
+      "height": 42,
+      "top": 725.34375,
+      "right": 117.328125,
+      "bottom": 767.34375,
+      "left": 33
+    },
+    "attrib": {
+      "x": 31,
+      "y": 745.34375,
+      "width": 328,
+      "height": 44,
+      "top": 745.34375,
+      "right": 359,
+      "bottom": 789.34375,
+      "left": 31
+    },
+    "overlapArea": 1855.21875,
+    "links": [
+      {
+        "name": "MapLibre",
+        "hit": "ui-button ui-button-secondary building-longdo-fullscreen"
+      },
+      {
+        "name": "Google",
+        "hit": "ui-button ui-button-secondary building-longdo-fullscreen"
+      }
+    ]
+  },
+  "matchedStyles": {
+    ".building-longdo-fullscreen": [
+      {
+        "selector": ".building-longdo-fullscreen",
+        "declarations": "z-index: 3;\n  box-shadow: var(--shadow-xs);\n  position: absolute;\n  top: 12px;\n  right: 12px;\n  border: 1px solid var(--color-border) !important;\n  border-radius: var(--radius-md) !important;\n  background: var(--color-surface) !important;\n  min-height: 42px !important;\n  color: var(--color-text) !important;\n  font: 700 13px/1.35 var(--font-ui) !important;\n  padding: 8px 12px !important;"
+      },
+      {
+        "selector": ".building-longdo-fullscreen",
+        "declarations": "inset: auto auto 32px 12px;"
+      }
+    ],
+    ".building-longdo-map-canvas": [
+      {
+        "selector": ".building-longdo-map-canvas",
+        "declarations": "width: 100%;\n  height: 100%;\n  min-height: 280px;\n  position: absolute;\n  inset: 0;"
+      },
+      {
+        "selector": ".maplibregl-map",
+        "declarations": "font:12px/20px Helvetica Neue,Arial,Helvetica,sans-serif;overflow:hidden;position:relative;-webkit-tap-highlight-color:rgb(0,0,0,0)"
+      }
+    ],
+    ".maplibregl-ctrl-bottom-right": [
+      {
+        "selector": ".maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right",
+        "declarations": "pointer-events:none;position:absolute;z-index:2"
+      },
+      {
+        "selector": ".maplibregl-ctrl-bottom-right",
+        "declarations": "bottom:0;right:0"
+      }
+    ],
+    ".maplibregl-ctrl-attrib": [
+      {
+        "selector": ".maplibregl-ctrl.maplibregl-ctrl-attrib",
+        "declarations": "background-color:hsla(0,0%,100%,.5);margin:0;padding:0 5px"
+      },
+      {
+        "selector": ".maplibregl-ctrl-attrib.maplibregl-compact",
+        "declarations": "background-color:#fff;border-radius:12px;box-sizing:content-box;color:#000;margin:10px;min-height:20px;padding:2px 24px 2px 0;position:relative"
+      },
+      {
+        "selector": ".maplibregl-ctrl-attrib.maplibregl-compact-show",
+        "declarations": "padding:2px 28px 2px 8px;visibility:visible"
+      }
+    ],
+    ".permission-workspace": [
+      {
+        "selector": ".container-adaptive, .ui-panel, .card, .metric, .queue-section, .deposit-panel, .executive-card, .work-kpi-grid, .work-report-grid, .permission-workspace, .permission-drawer",
+        "declarations": "container-type: inline-size;"
+      },
+      {
+        "selector": ".permission-workspace",
+        "declarations": "z-index: 0;\n  isolation: isolate;\n  min-height: calc(100dvh - var(--size-shell-header) - var(--border-width));\n  color: var(--color-text);\n  background: var(--color-surface);\n  flex-direction: column;\n  display: flex;\n  position: relative;"
+      },
+      {
+        "selector": ".permission-workspace[data-ui-screen]",
+        "declarations": "gap: var(--space-3);\n  height: auto;\n  padding: var(--space-5);\n  background: none;\n  min-width: 0;\n  display: grid;\n  overflow: visible;"
+      },
+      {
+        "selector": ".permission-workspace[data-ui-screen]",
+        "declarations": "padding: var(--space-3);"
+      }
+    ]
+  }
+}

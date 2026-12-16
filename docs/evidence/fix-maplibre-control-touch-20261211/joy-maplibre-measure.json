@@ -1,36 +1,198 @@
 {
-  "generatedAt": "2026-12-11T06:48:16.650Z",
+  "generatedAt": "2026-12-11T06:52:29.228Z",
   "results": [
     {
       "viewport": "1440x900",
-      "url": "/buildings",
-      "controlCount": 0,
-      "buttons": [],
-      "groupRects": [],
-      "overlaps": [],
-      "docOverflowX": 0,
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-        "%c%s%c {\"timestamp\":\"2026-12-11T06:48:18.124Z\",\"level\":\"error\",\"event\":\"auth.session.validation_failed\",\"requestId\":\"7c7",
-        "Encountered a script tag while rendering React component. Scripts inside React components are never executed when render",
-        "pageerror: SessionUnavailableError: ไม่สามารถตรวจสอบการเข้าสู่ระบบได้ชั่วคราว กรุณาลองใหม่"
+      "url": "/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+      "controlCount": 6,
+      "buttons": [
+        {
+          "label": "Find my location",
+          "rect": {
+            "l": 311,
+            "t": 379,
+            "r": 355,
+            "b": 423,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "Zoom in",
+          "rect": {
+            "l": 311,
+            "t": 433,
+            "r": 355,
+            "b": 477,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "Zoom out",
+          "rect": {
+            "l": 311,
+            "t": 481,
+            "r": 355,
+            "b": 525,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "Reset bearing to north",
+          "rect": {
+            "l": 311,
+            "t": 529,
+            "r": 355,
+            "b": 573,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "maplibregl-ctrl-terrain",
+          "rect": {
+            "l": 311,
+            "t": 583,
+            "r": 355,
+            "b": 627,
+            "w": 44,
+            "h": 44
+          }
+        }
       ],
+      "groupRects": [
+        {
+          "l": 303,
+          "t": 324,
+          "r": 348,
+          "b": 369,
+          "w": 45,
+          "h": 45
+        },
+        {
+          "l": 311,
+          "t": 379,
+          "r": 355,
+          "b": 423,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 311,
+          "t": 433,
+          "r": 355,
+          "b": 573,
+          "w": 44,
+          "h": 140
+        }
+      ],
+      "overlaps": [
+        {
+          "target": "permission-unified-map-grid",
+          "overlaps": true
+        }
+      ],
+      "docOverflowX": 0,
+      "consoleErrors": [],
       "shot": "maplibre-1440x900.png"
     },
     {
       "viewport": "390x844",
-      "url": "/buildings",
-      "controlCount": 0,
-      "buttons": [],
-      "groupRects": [],
-      "overlaps": [],
-      "docOverflowX": 0,
-      "consoleErrors": [
-        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
-        "%c%s%c {\"timestamp\":\"2026-12-11T06:48:38.799Z\",\"level\":\"error\",\"event\":\"auth.session.validation_failed\",\"requestId\":\"2f4",
-        "Encountered a script tag while rendering React component. Scripts inside React components are never executed when render",
-        "pageerror: SessionUnavailableError: ไม่สามารถตรวจสอบการเข้าสู่ระบบได้ชั่วคราว กรุณาลองใหม่"
+      "url": "/buildings?mode=buildings&category=CAPEX&heatMetric=building_count",
+      "controlCount": 6,
+      "buttons": [
+        {
+          "label": "Find my location",
+          "rect": {
+            "l": 31,
+            "t": 529,
+            "r": 75,
+            "b": 573,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "Zoom in",
+          "rect": {
+            "l": 31,
+            "t": 583,
+            "r": 75,
+            "b": 627,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "Zoom out",
+          "rect": {
+            "l": 31,
+            "t": 631,
+            "r": 75,
+            "b": 675,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "Reset bearing to north",
+          "rect": {
+            "l": 31,
+            "t": 679,
+            "r": 75,
+            "b": 723,
+            "w": 44,
+            "h": 44
+          }
+        },
+        {
+          "label": "maplibregl-ctrl-terrain",
+          "rect": {
+            "l": 31,
+            "t": 733,
+            "r": 75,
+            "b": 777,
+            "w": 44,
+            "h": 44
+          }
+        }
       ],
+      "groupRects": [
+        {
+          "l": 23,
+          "t": 474,
+          "r": 68,
+          "b": 519,
+          "w": 45,
+          "h": 45
+        },
+        {
+          "l": 31,
+          "t": 529,
+          "r": 75,
+          "b": 573,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 31,
+          "t": 583,
+          "r": 75,
+          "b": 723,
+          "w": 44,
+          "h": 140
+        }
+      ],
+      "overlaps": [
+        {
+          "target": "permission-unified-map-grid",
+          "overlaps": true
+        }
+      ],
+      "docOverflowX": 0,
+      "consoleErrors": [],
       "shot": "maplibre-390x844.png"
     }
   ]

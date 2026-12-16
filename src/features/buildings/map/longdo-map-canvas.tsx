@@ -4,6 +4,7 @@ import { copy } from "@/lib/copy";
 
 import { useEffect, useRef, useState } from "react";
 import { escapeMapText, loadLongdoMap, normalizeLongdoStyle, subscribeMapReady, type LongdoMapInstance, type LongdoMarker, type LongdoNamespace, type LongdoStyle } from "./longdo-map-adapter";
+import { fullscreenClearance } from "./fullscreen-clearance";
 
 export type MapPoint = { id: string; name: string; code: string; latitude: number; longitude: number; detail?: string; status?: string; weight?: number };
 type Props = { apiKey: string; points: MapPoint[]; selectedId?: string | null; heatmap?: boolean; onSelect?: (id: string) => void;
@@ -223,6 +224,40 @@ export function LongdoMapCanvas({ apiKey, points, selectedId, heatmap = false, o
     mapRef.current.location({ lat: point.latitude, lon: point.longitude });
     mapRef.current.zoom(Math.max(mapRef.current.zoom(), 15));
   }, [points, selectedId, state]);
+
+  useEffect(() => {
+    const host = hostRef.current;
+    const wrapper = host?.parentElement;
+    if (state !== "ready" || !host || !wrapper?.closest(".permission-unified-map") || typeof ResizeObserver === "undefined") return;
+    const button = wrapper.querySelector<HTMLButtonElement>(".building-longdo-fullscreen");
+    if (!button) return;
+    let credit: HTMLElement | null = null;
+    let frame = 0;
+    const resize = new ResizeObserver(() => schedule());
+    const update = () => {
+      frame = 0;
+      const next = host.querySelector<HTMLElement>(".maplibregl-ctrl-attrib");
+      if (next !== credit) {
+        if (credit) resize.unobserve(credit);
+        credit = next;
+        if (credit) resize.observe(credit);
+      }
+      const bottom = credit ? fullscreenClearance(wrapper.getBoundingClientRect(), button.getBoundingClientRect(), credit.getBoundingClientRect()) : 32;
+      wrapper.style.setProperty("--building-fullscreen-bottom", `${bottom}px`);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    resize.observe(wrapper);
+    resize.observe(button);
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(host, { subtree: true, childList: true, attributes: true, attributeFilter: ["open"] });
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      mutations.disconnect();
+      resize.disconnect();
+      wrapper.style.removeProperty("--building-fullscreen-bottom");
+    };
+  }, [state, fullscreen]);
 
   useEffect(() => {
     const onChange = () => setFullscreen(Boolean(document.fullscreenElement));

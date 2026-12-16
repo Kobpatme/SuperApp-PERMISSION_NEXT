@@ -1,0 +1,26 @@
+{
+  "method": "Chromium synthetic Longdo markup with the repository tokens.css and permission-buildings.css; WCAG 2 relative luminance from computed foreground and background colors. Not an authenticated /buildings acceptance test.",
+  "baseline": {
+    "source": "t_fe7f4d98 authenticated /buildings DOM inspection, HEAD 7cad07c",
+    "dark": { "foreground": "#f8fafc", "background": "#ffffff", "ratio": 1.0463 },
+    "light": { "foreground": "#0f172a", "background": "#ffffff", "ratio": 17.8525 }
+  },
+  "synthetic_after": {
+    "dark": {
+      "foreground": "#f8fafc",
+      "normal": { "background": "#1e293b", "ratio": 13.9817 },
+      "group_hover_focus": { "background": "#334155", "ratio": 9.8968 },
+      "active": { "background": "#173a5e", "ratio": 11.1304 }
+    },
+    "light": {
+      "foreground": "#0f172a",
+      "normal": { "background": "#ffffff", "ratio": 17.8525 },
+      "group_hover_focus": { "background": "#f1f5f9", "ratio": 16.296 },
+      "active": { "background": "#dbeafe", "ratio": 14.6325 }
+    }
+  },
+  "limitations": [
+    "No saved login in this worker's browser vault; /buildings redirected to /login?next=%2Fbuildings.",
+    "Actual Longdo SDK loaded states, control geometry, and before/after screenshots remain unverified; synthetic results must not be reported as live acceptance."
+  ]
+}

@@ -1,0 +1,2226 @@
+{
+  "generatedAt": "2026-12-11T07:34:04.325Z",
+  "results": [
+    {
+      "viewport": "1440x900",
+      "route": "/site-facility",
+      "url": "/site-facility",
+      "sizes": [
+        {
+          "l": 306,
+          "t": 301,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 306,
+          "t": 345,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": true,
+          "hitTag": "SPAN."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": true,
+          "hitTag": "SPAN."
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 293,
+        "t": 288,
+        "w": 1118,
+        "h": 610
+      },
+      "insideMapView": true,
+      "initial": {
+        "mapBox": {
+          "x": 293,
+          "y": 288.3125,
+          "width": 1118,
+          "height": 610,
+          "top": 288.3125,
+          "right": 1411,
+          "bottom": 898.3125,
+          "left": 293
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 1039,
+          "y": 300.3125,
+          "width": 360,
+          "height": 510.140625,
+          "top": 300.3125,
+          "right": 1399,
+          "bottom": 810.453125,
+          "left": 1039
+        },
+        "summaryBox": {
+          "x": 1040,
+          "y": 301.3125,
+          "width": 358,
+          "height": 46.390625,
+          "top": 301.3125,
+          "right": 1398,
+          "bottom": 347.703125,
+          "left": 1040
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 304,
+          "y": 299.3125,
+          "width": 48,
+          "height": 92,
+          "top": 299.3125,
+          "right": 352,
+          "bottom": 391.3125,
+          "left": 304
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 306,
+              "y": 301.3125,
+              "width": 44,
+              "height": 44,
+              "top": 301.3125,
+              "right": 350,
+              "bottom": 345.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 306,
+              "y": 345.3125,
+              "width": 44,
+              "height": 44,
+              "top": 345.3125,
+              "right": 350,
+              "bottom": 389.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 0,
+          "height": 91
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 1246.171875,
+              "y": 150.3125,
+              "width": 73.828125,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1320,
+              "bottom": 194.3125,
+              "left": 1246.171875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 1328,
+              "y": 150.3125,
+              "width": 96,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1424,
+              "bottom": 194.3125,
+              "left": 1328
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 1241.921875,
+              "y": 880.515625,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 880.515625,
+              "right": 1410,
+              "bottom": 897.3125,
+              "left": 1241.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "mapBox": {
+          "x": 293,
+          "y": 288.3125,
+          "width": 1118,
+          "height": 610,
+          "top": 288.3125,
+          "right": 1411,
+          "bottom": 898.3125,
+          "left": 293
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 1039,
+          "y": 300.3125,
+          "width": 360,
+          "height": 510.140625,
+          "top": 300.3125,
+          "right": 1399,
+          "bottom": 810.453125,
+          "left": 1039
+        },
+        "summaryBox": {
+          "x": 1040,
+          "y": 301.3125,
+          "width": 358,
+          "height": 46.390625,
+          "top": 301.3125,
+          "right": 1398,
+          "bottom": 347.703125,
+          "left": 1040
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 304,
+          "y": 299.3125,
+          "width": 48,
+          "height": 92,
+          "top": 299.3125,
+          "right": 352,
+          "bottom": 391.3125,
+          "left": 304
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 306,
+              "y": 301.3125,
+              "width": 44,
+              "height": 44,
+              "top": 301.3125,
+              "right": 350,
+              "bottom": 345.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 306,
+              "y": 345.3125,
+              "width": 44,
+              "height": 44,
+              "top": 345.3125,
+              "right": 350,
+              "bottom": 389.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 0,
+          "height": 91
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 1246.171875,
+              "y": 150.3125,
+              "width": 73.828125,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1320,
+              "bottom": 194.3125,
+              "left": 1246.171875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 1328,
+              "y": 150.3125,
+              "width": 96,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1424,
+              "bottom": 194.3125,
+              "left": 1328
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 1241.921875,
+              "y": 880.515625,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 880.515625,
+              "right": 1410,
+              "bottom": 897.3125,
+              "left": 1241.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "variants": {},
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": true,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-access-20261211/after-site-facility-1440x900.png"
+    },
+    {
+      "viewport": "1440x900",
+      "route": "/permission-out",
+      "url": "/permission-out",
+      "sizes": [
+        {
+          "l": 306,
+          "t": 301,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 306,
+          "t": 345,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 304,
+        "t": 299,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": true,
+          "hitTag": "SPAN."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": true,
+          "hitTag": "SPAN."
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 293,
+        "t": 288,
+        "w": 1118,
+        "h": 610
+      },
+      "insideMapView": true,
+      "initial": {
+        "mapBox": {
+          "x": 293,
+          "y": 288.3125,
+          "width": 1118,
+          "height": 610,
+          "top": 288.3125,
+          "right": 1411,
+          "bottom": 898.3125,
+          "left": 293
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 1039,
+          "y": 300.3125,
+          "width": 360,
+          "height": 461.984375,
+          "top": 300.3125,
+          "right": 1399,
+          "bottom": 762.296875,
+          "left": 1039
+        },
+        "summaryBox": {
+          "x": 1040,
+          "y": 301.3125,
+          "width": 358,
+          "height": 46.390625,
+          "top": 301.3125,
+          "right": 1398,
+          "bottom": 347.703125,
+          "left": 1040
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 304,
+          "y": 299.3125,
+          "width": 48,
+          "height": 92,
+          "top": 299.3125,
+          "right": 352,
+          "bottom": 391.3125,
+          "left": 304
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 306,
+              "y": 301.3125,
+              "width": 44,
+              "height": 44,
+              "top": 301.3125,
+              "right": 350,
+              "bottom": 345.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 306,
+              "y": 345.3125,
+              "width": 44,
+              "height": 44,
+              "top": 345.3125,
+              "right": 350,
+              "bottom": 389.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 0,
+          "height": 91
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 1246.171875,
+              "y": 150.3125,
+              "width": 73.828125,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1320,
+              "bottom": 194.3125,
+              "left": 1246.171875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 1328,
+              "y": 150.3125,
+              "width": 96,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1424,
+              "bottom": 194.3125,
+              "left": 1328
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 1241.921875,
+              "y": 880.515625,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 880.515625,
+              "right": 1410,
+              "bottom": 897.3125,
+              "left": 1241.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "mapBox": {
+          "x": 293,
+          "y": 288.3125,
+          "width": 1118,
+          "height": 610,
+          "top": 288.3125,
+          "right": 1411,
+          "bottom": 898.3125,
+          "left": 293
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 1039,
+          "y": 300.3125,
+          "width": 360,
+          "height": 461.984375,
+          "top": 300.3125,
+          "right": 1399,
+          "bottom": 762.296875,
+          "left": 1039
+        },
+        "summaryBox": {
+          "x": 1040,
+          "y": 301.3125,
+          "width": 358,
+          "height": 46.390625,
+          "top": 301.3125,
+          "right": 1398,
+          "bottom": 347.703125,
+          "left": 1040
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 304,
+          "y": 299.3125,
+          "width": 48,
+          "height": 92,
+          "top": 299.3125,
+          "right": 352,
+          "bottom": 391.3125,
+          "left": 304
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 306,
+              "y": 301.3125,
+              "width": 44,
+              "height": 44,
+              "top": 301.3125,
+              "right": 350,
+              "bottom": 345.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 306,
+              "y": 345.3125,
+              "width": 44,
+              "height": 44,
+              "top": 345.3125,
+              "right": 350,
+              "bottom": 389.3125,
+              "left": 306
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 0,
+              "height": 44
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 0,
+          "height": 91
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 1246.171875,
+              "y": 150.3125,
+              "width": 73.828125,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1320,
+              "bottom": 194.3125,
+              "left": 1246.171875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 1328,
+              "y": 150.3125,
+              "width": 96,
+              "height": 44,
+              "top": 150.3125,
+              "right": 1424,
+              "bottom": 194.3125,
+              "left": 1328
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 1241.921875,
+              "y": 880.515625,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 880.515625,
+              "right": 1410,
+              "bottom": 897.3125,
+              "left": 1241.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "variants": {},
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": true,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-access-20261211/after-permission-out-1440x900.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/site-facility",
+      "url": "/site-facility",
+      "sizes": [
+        {
+          "l": 34,
+          "t": 378,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 34,
+          "t": 422,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 376,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": true,
+          "hitTag": "SPAN."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": true,
+          "hitTag": "SPAN."
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 21,
+        "t": -231,
+        "w": 348,
+        "h": 720
+      },
+      "insideMapView": true,
+      "initial": {
+        "mapBox": {
+          "x": 21,
+          "y": 412.78125,
+          "width": 348,
+          "height": 720,
+          "top": 412.78125,
+          "right": 369,
+          "bottom": 1132.78125,
+          "left": 21
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 33,
+          "y": 424.78125,
+          "width": 324,
+          "height": 510.140625,
+          "top": 424.78125,
+          "right": 357,
+          "bottom": 934.921875,
+          "left": 33
+        },
+        "summaryBox": {
+          "x": 34,
+          "y": 425.78125,
+          "width": 322,
+          "height": 46.390625,
+          "top": 425.78125,
+          "right": 356,
+          "bottom": 472.171875,
+          "left": 34
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 32,
+          "y": 1019.78125,
+          "width": 48,
+          "height": 92,
+          "top": 1019.78125,
+          "right": 80,
+          "bottom": 1111.78125,
+          "left": 32
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 34,
+              "y": 1021.78125,
+              "width": 44,
+              "height": 44,
+              "top": 1021.78125,
+              "right": 78,
+              "bottom": 1065.78125,
+              "left": 34
+            },
+            "hitTag": null,
+            "hitClass": null,
+            "reachable": false,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 34,
+              "y": 1065.78125,
+              "width": 44,
+              "height": 44,
+              "top": 1065.78125,
+              "right": 78,
+              "bottom": 1109.78125,
+              "left": 34
+            },
+            "hitTag": null,
+            "hitClass": null,
+            "reachable": false,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 47,
+          "height": 0
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 8,
+              "y": 274.78125,
+              "width": 183,
+              "height": 44,
+              "top": 274.78125,
+              "right": 191,
+              "bottom": 318.78125,
+              "left": 8
+            },
+            "overlap": {
+              "width": 48,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 199,
+              "y": 274.78125,
+              "width": 183,
+              "height": 44,
+              "top": 274.78125,
+              "right": 382,
+              "bottom": 318.78125,
+              "left": 199
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 199.921875,
+              "y": 1114.984375,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 1114.984375,
+              "right": 368,
+              "bottom": 1131.78125,
+              "left": 199.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "mapBox": {
+          "x": 21,
+          "y": -231.21875,
+          "width": 348,
+          "height": 720,
+          "top": -231.21875,
+          "right": 369,
+          "bottom": 488.78125,
+          "left": 21
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 33,
+          "y": -219.21875,
+          "width": 324,
+          "height": 510.140625,
+          "top": -219.21875,
+          "right": 357,
+          "bottom": 290.921875,
+          "left": 33
+        },
+        "summaryBox": {
+          "x": 34,
+          "y": -218.21875,
+          "width": 322,
+          "height": 46.390625,
+          "top": -218.21875,
+          "right": 356,
+          "bottom": -171.828125,
+          "left": 34
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 32,
+          "y": 375.78125,
+          "width": 48,
+          "height": 92,
+          "top": 375.78125,
+          "right": 80,
+          "bottom": 467.78125,
+          "left": 32
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 34,
+              "y": 377.78125,
+              "width": 44,
+              "height": 44,
+              "top": 377.78125,
+              "right": 78,
+              "bottom": 421.78125,
+              "left": 34
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 34,
+              "y": 421.78125,
+              "width": 44,
+              "height": 44,
+              "top": 421.78125,
+              "right": 78,
+              "bottom": 465.78125,
+              "left": 34
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 47,
+          "height": 0
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 8,
+              "y": -369.21875,
+              "width": 183,
+              "height": 44,
+              "top": -369.21875,
+              "right": 191,
+              "bottom": -325.21875,
+              "left": 8
+            },
+            "overlap": {
+              "width": 48,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 199,
+              "y": -369.21875,
+              "width": 183,
+              "height": 44,
+              "top": -369.21875,
+              "right": 382,
+              "bottom": -325.21875,
+              "left": 199
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 199.921875,
+              "y": 470.984375,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 470.984375,
+              "right": 368,
+              "bottom": 487.78125,
+              "left": 199.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "variants": {
+        "closed": {
+          "mapBox": {
+            "x": 21,
+            "y": 78.78125,
+            "width": 348,
+            "height": 720,
+            "top": 78.78125,
+            "right": 369,
+            "bottom": 798.78125,
+            "left": 21
+          },
+          "mapScrollTop": 0,
+          "filterBox": {
+            "x": 33,
+            "y": 90.78125,
+            "width": 324,
+            "height": 48.390625,
+            "top": 90.78125,
+            "right": 357,
+            "bottom": 139.171875,
+            "left": 33
+          },
+          "summaryBox": {
+            "x": 34,
+            "y": 91.78125,
+            "width": 322,
+            "height": 46.390625,
+            "top": 91.78125,
+            "right": 356,
+            "bottom": 138.171875,
+            "left": 34
+          },
+          "filterOpen": false,
+          "zoomBox": {
+            "x": 32,
+            "y": 685.78125,
+            "width": 48,
+            "height": 92,
+            "top": 685.78125,
+            "right": 80,
+            "bottom": 777.78125,
+            "left": 32
+          },
+          "buttons": [
+            {
+              "class": "leaflet-control-zoom-in",
+              "box": {
+                "x": 34,
+                "y": 687.78125,
+                "width": 44,
+                "height": 44,
+                "top": 687.78125,
+                "right": 78,
+                "bottom": 731.78125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-zoom-out",
+              "box": {
+                "x": 34,
+                "y": 731.78125,
+                "width": 44,
+                "height": 44,
+                "top": 731.78125,
+                "right": 78,
+                "bottom": 775.78125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            }
+          ],
+          "buttonGap": 0,
+          "filterOverlap": {
+            "width": 47,
+            "height": 0
+          },
+          "boxWithinMap": true,
+          "overlays": [
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "พอดีจอ",
+              "box": {
+                "x": 8,
+                "y": -59.21875,
+                "width": 183,
+                "height": 44,
+                "top": -59.21875,
+                "right": 191,
+                "bottom": -15.21875,
+                "left": 8
+              },
+              "overlap": {
+                "width": 48,
+                "height": 0
+              }
+            },
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "ขยายแผนที่",
+              "box": {
+                "x": 199,
+                "y": -59.21875,
+                "width": 183,
+                "height": 44,
+                "top": -59.21875,
+                "right": 382,
+                "bottom": -15.21875,
+                "left": 199
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-attribution leaflet-control",
+              "box": {
+                "x": 199.921875,
+                "y": 780.984375,
+                "width": 168.078125,
+                "height": 16.796875,
+                "top": 780.984375,
+                "right": 368,
+                "bottom": 797.78125,
+                "left": 199.921875
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        },
+        "expandedMap": {
+          "mapBox": {
+            "x": 21,
+            "y": 204.1875,
+            "width": 348,
+            "height": 658.140625,
+            "top": 204.1875,
+            "right": 369,
+            "bottom": 862.328125,
+            "left": 21
+          },
+          "mapScrollTop": 0,
+          "filterBox": {
+            "x": 33,
+            "y": 216.1875,
+            "width": 324,
+            "height": 510.140625,
+            "top": 216.1875,
+            "right": 357,
+            "bottom": 726.328125,
+            "left": 33
+          },
+          "summaryBox": {
+            "x": 34,
+            "y": 217.1875,
+            "width": 322,
+            "height": 46.390625,
+            "top": 217.1875,
+            "right": 356,
+            "bottom": 263.578125,
+            "left": 34
+          },
+          "filterOpen": true,
+          "zoomBox": {
+            "x": 32,
+            "y": 749.328125,
+            "width": 48,
+            "height": 92,
+            "top": 749.328125,
+            "right": 80,
+            "bottom": 841.328125,
+            "left": 32
+          },
+          "buttons": [
+            {
+              "class": "leaflet-control-zoom-in",
+              "box": {
+                "x": 34,
+                "y": 751.328125,
+                "width": 44,
+                "height": 44,
+                "top": 751.328125,
+                "right": 78,
+                "bottom": 795.328125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-zoom-out",
+              "box": {
+                "x": 34,
+                "y": 795.328125,
+                "width": 44,
+                "height": 44,
+                "top": 795.328125,
+                "right": 78,
+                "bottom": 839.328125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            }
+          ],
+          "buttonGap": 0,
+          "filterOverlap": {
+            "width": 47,
+            "height": 0
+          },
+          "boxWithinMap": true,
+          "overlays": [
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "พอดีจอ",
+              "box": {
+                "x": 21,
+                "y": 152.1875,
+                "width": 170,
+                "height": 44,
+                "top": 152.1875,
+                "right": 191,
+                "bottom": 196.1875,
+                "left": 21
+              },
+              "overlap": {
+                "width": 48,
+                "height": 0
+              }
+            },
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "ออกจากแผนที่ขยาย",
+              "box": {
+                "x": 199,
+                "y": 152.1875,
+                "width": 170,
+                "height": 44,
+                "top": 152.1875,
+                "right": 369,
+                "bottom": 196.1875,
+                "left": 199
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-attribution leaflet-control",
+              "box": {
+                "x": 199.921875,
+                "y": 844.53125,
+                "width": 168.078125,
+                "height": 16.796875,
+                "top": 844.53125,
+                "right": 368,
+                "bottom": 861.328125,
+                "left": 199.921875
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        }
+      },
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": true,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-access-20261211/after-site-facility-390x844.png"
+    },
+    {
+      "viewport": "390x844",
+      "route": "/permission-out",
+      "url": "/permission-out",
+      "sizes": [
+        {
+          "l": 34,
+          "t": 575,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "l": 34,
+          "t": 619,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "zoomBox": {
+        "l": 32,
+        "t": 573,
+        "w": 48,
+        "h": 92
+      },
+      "hitTest": [
+        {
+          "label": "ซูมเข้า",
+          "reachable": true,
+          "hitTag": "SPAN."
+        },
+        {
+          "label": "ซูมออก",
+          "reachable": true,
+          "hitTag": "SPAN."
+        }
+      ],
+      "disabled": [
+        {
+          "label": "ซูมเข้า",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        },
+        {
+          "label": "ซูมออก",
+          "disabledClass": false,
+          "ariaDisabled": "false"
+        }
+      ],
+      "docOverflowX": 0,
+      "mapViewBox": {
+        "l": 21,
+        "t": -34,
+        "w": 348,
+        "h": 720
+      },
+      "insideMapView": true,
+      "initial": {
+        "mapBox": {
+          "x": 21,
+          "y": 412.78125,
+          "width": 348,
+          "height": 720,
+          "top": 412.78125,
+          "right": 369,
+          "bottom": 1132.78125,
+          "left": 21
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 33,
+          "y": 424.78125,
+          "width": 324,
+          "height": 461.984375,
+          "top": 424.78125,
+          "right": 357,
+          "bottom": 886.765625,
+          "left": 33
+        },
+        "summaryBox": {
+          "x": 34,
+          "y": 425.78125,
+          "width": 322,
+          "height": 46.390625,
+          "top": 425.78125,
+          "right": 356,
+          "bottom": 472.171875,
+          "left": 34
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 32,
+          "y": 1019.78125,
+          "width": 48,
+          "height": 92,
+          "top": 1019.78125,
+          "right": 80,
+          "bottom": 1111.78125,
+          "left": 32
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 34,
+              "y": 1021.78125,
+              "width": 44,
+              "height": 44,
+              "top": 1021.78125,
+              "right": 78,
+              "bottom": 1065.78125,
+              "left": 34
+            },
+            "hitTag": null,
+            "hitClass": null,
+            "reachable": false,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 34,
+              "y": 1065.78125,
+              "width": 44,
+              "height": 44,
+              "top": 1065.78125,
+              "right": 78,
+              "bottom": 1109.78125,
+              "left": 34
+            },
+            "hitTag": null,
+            "hitClass": null,
+            "reachable": false,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 47,
+          "height": 0
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 8,
+              "y": 274.78125,
+              "width": 183,
+              "height": 44,
+              "top": 274.78125,
+              "right": 191,
+              "bottom": 318.78125,
+              "left": 8
+            },
+            "overlap": {
+              "width": 48,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 199,
+              "y": 274.78125,
+              "width": 183,
+              "height": 44,
+              "top": 274.78125,
+              "right": 382,
+              "bottom": 318.78125,
+              "left": 199
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 199.921875,
+              "y": 1114.984375,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 1114.984375,
+              "right": 368,
+              "bottom": 1131.78125,
+              "left": 199.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "geometry": {
+        "mapBox": {
+          "x": 21,
+          "y": -34.21875,
+          "width": 348,
+          "height": 720,
+          "top": -34.21875,
+          "right": 369,
+          "bottom": 685.78125,
+          "left": 21
+        },
+        "mapScrollTop": 0,
+        "filterBox": {
+          "x": 33,
+          "y": -22.21875,
+          "width": 324,
+          "height": 461.984375,
+          "top": -22.21875,
+          "right": 357,
+          "bottom": 439.765625,
+          "left": 33
+        },
+        "summaryBox": {
+          "x": 34,
+          "y": -21.21875,
+          "width": 322,
+          "height": 46.390625,
+          "top": -21.21875,
+          "right": 356,
+          "bottom": 25.171875,
+          "left": 34
+        },
+        "filterOpen": true,
+        "zoomBox": {
+          "x": 32,
+          "y": 572.78125,
+          "width": 48,
+          "height": 92,
+          "top": 572.78125,
+          "right": 80,
+          "bottom": 664.78125,
+          "left": 32
+        },
+        "buttons": [
+          {
+            "class": "leaflet-control-zoom-in",
+            "box": {
+              "x": 34,
+              "y": 574.78125,
+              "width": 44,
+              "height": 44,
+              "top": 574.78125,
+              "right": 78,
+              "bottom": 618.78125,
+              "left": 34
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-zoom-out",
+            "box": {
+              "x": 34,
+              "y": 618.78125,
+              "width": 44,
+              "height": 44,
+              "top": 618.78125,
+              "right": 78,
+              "bottom": 662.78125,
+              "left": 34
+            },
+            "hitTag": "SPAN",
+            "hitClass": null,
+            "reachable": true,
+            "filterOverlap": {
+              "width": 44,
+              "height": 0
+            }
+          }
+        ],
+        "buttonGap": 0,
+        "filterOverlap": {
+          "width": 47,
+          "height": 0
+        },
+        "boxWithinMap": true,
+        "overlays": [
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "พอดีจอ",
+            "box": {
+              "x": 8,
+              "y": -172.21875,
+              "width": 183,
+              "height": 44,
+              "top": -172.21875,
+              "right": 191,
+              "bottom": -128.21875,
+              "left": 8
+            },
+            "overlap": {
+              "width": 48,
+              "height": 0
+            }
+          },
+          {
+            "class": "ui-button ui-button-secondary",
+            "label": "ขยายแผนที่",
+            "box": {
+              "x": 199,
+              "y": -172.21875,
+              "width": 183,
+              "height": 44,
+              "top": -172.21875,
+              "right": 382,
+              "bottom": -128.21875,
+              "left": 199
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "class": "leaflet-control-attribution leaflet-control",
+            "box": {
+              "x": 199.921875,
+              "y": 667.984375,
+              "width": 168.078125,
+              "height": 16.796875,
+              "top": 667.984375,
+              "right": 368,
+              "bottom": 684.78125,
+              "left": 199.921875
+            },
+            "overlap": {
+              "width": 0,
+              "height": 0
+            }
+          }
+        ]
+      },
+      "variants": {
+        "closed": {
+          "mapBox": {
+            "x": 21,
+            "y": 78.78125,
+            "width": 348,
+            "height": 720,
+            "top": 78.78125,
+            "right": 369,
+            "bottom": 798.78125,
+            "left": 21
+          },
+          "mapScrollTop": 0,
+          "filterBox": {
+            "x": 33,
+            "y": 90.78125,
+            "width": 324,
+            "height": 48.390625,
+            "top": 90.78125,
+            "right": 357,
+            "bottom": 139.171875,
+            "left": 33
+          },
+          "summaryBox": {
+            "x": 34,
+            "y": 91.78125,
+            "width": 322,
+            "height": 46.390625,
+            "top": 91.78125,
+            "right": 356,
+            "bottom": 138.171875,
+            "left": 34
+          },
+          "filterOpen": false,
+          "zoomBox": {
+            "x": 32,
+            "y": 685.78125,
+            "width": 48,
+            "height": 92,
+            "top": 685.78125,
+            "right": 80,
+            "bottom": 777.78125,
+            "left": 32
+          },
+          "buttons": [
+            {
+              "class": "leaflet-control-zoom-in",
+              "box": {
+                "x": 34,
+                "y": 687.78125,
+                "width": 44,
+                "height": 44,
+                "top": 687.78125,
+                "right": 78,
+                "bottom": 731.78125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-zoom-out",
+              "box": {
+                "x": 34,
+                "y": 731.78125,
+                "width": 44,
+                "height": 44,
+                "top": 731.78125,
+                "right": 78,
+                "bottom": 775.78125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            }
+          ],
+          "buttonGap": 0,
+          "filterOverlap": {
+            "width": 47,
+            "height": 0
+          },
+          "boxWithinMap": true,
+          "overlays": [
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "พอดีจอ",
+              "box": {
+                "x": 8,
+                "y": -59.21875,
+                "width": 183,
+                "height": 44,
+                "top": -59.21875,
+                "right": 191,
+                "bottom": -15.21875,
+                "left": 8
+              },
+              "overlap": {
+                "width": 48,
+                "height": 0
+              }
+            },
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "ขยายแผนที่",
+              "box": {
+                "x": 199,
+                "y": -59.21875,
+                "width": 183,
+                "height": 44,
+                "top": -59.21875,
+                "right": 382,
+                "bottom": -15.21875,
+                "left": 199
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-attribution leaflet-control",
+              "box": {
+                "x": 199.921875,
+                "y": 780.984375,
+                "width": 168.078125,
+                "height": 16.796875,
+                "top": 780.984375,
+                "right": 368,
+                "bottom": 797.78125,
+                "left": 199.921875
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        },
+        "nestedOpen": {
+          "mapBox": {
+            "x": 21,
+            "y": -686.21875,
+            "width": 348,
+            "height": 1485.140625,
+            "top": -686.21875,
+            "right": 369,
+            "bottom": 798.921875,
+            "left": 21
+          },
+          "mapScrollTop": 0,
+          "filterBox": {
+            "x": 33,
+            "y": -674.21875,
+            "width": 324,
+            "height": 1337.140625,
+            "top": -674.21875,
+            "right": 357,
+            "bottom": 662.921875,
+            "left": 33
+          },
+          "summaryBox": {
+            "x": 34,
+            "y": -673.21875,
+            "width": 322,
+            "height": 46.390625,
+            "top": -673.21875,
+            "right": 356,
+            "bottom": -626.828125,
+            "left": 34
+          },
+          "filterOpen": true,
+          "zoomBox": {
+            "x": 32,
+            "y": 685.921875,
+            "width": 48,
+            "height": 92,
+            "top": 685.921875,
+            "right": 80,
+            "bottom": 777.921875,
+            "left": 32
+          },
+          "buttons": [
+            {
+              "class": "leaflet-control-zoom-in",
+              "box": {
+                "x": 34,
+                "y": 687.921875,
+                "width": 44,
+                "height": 44,
+                "top": 687.921875,
+                "right": 78,
+                "bottom": 731.921875,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-zoom-out",
+              "box": {
+                "x": 34,
+                "y": 731.921875,
+                "width": 44,
+                "height": 44,
+                "top": 731.921875,
+                "right": 78,
+                "bottom": 775.921875,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            }
+          ],
+          "buttonGap": 0,
+          "filterOverlap": {
+            "width": 47,
+            "height": 0
+          },
+          "boxWithinMap": true,
+          "overlays": [
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "พอดีจอ",
+              "box": {
+                "x": 8,
+                "y": -824.21875,
+                "width": 183,
+                "height": 44,
+                "top": -824.21875,
+                "right": 191,
+                "bottom": -780.21875,
+                "left": 8
+              },
+              "overlap": {
+                "width": 48,
+                "height": 0
+              }
+            },
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "ขยายแผนที่",
+              "box": {
+                "x": 199,
+                "y": -824.21875,
+                "width": 183,
+                "height": 44,
+                "top": -824.21875,
+                "right": 382,
+                "bottom": -780.21875,
+                "left": 199
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-attribution leaflet-control",
+              "box": {
+                "x": 199.921875,
+                "y": 781.125,
+                "width": 168.078125,
+                "height": 16.796875,
+                "top": 781.125,
+                "right": 368,
+                "bottom": 797.921875,
+                "left": 199.921875
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        },
+        "expandedMap": {
+          "mapBox": {
+            "x": 21,
+            "y": -716.8125,
+            "width": 348,
+            "height": 1485.140625,
+            "top": -716.8125,
+            "right": 369,
+            "bottom": 768.328125,
+            "left": 21
+          },
+          "mapScrollTop": 0,
+          "filterBox": {
+            "x": 33,
+            "y": -704.8125,
+            "width": 324,
+            "height": 1337.140625,
+            "top": -704.8125,
+            "right": 357,
+            "bottom": 632.328125,
+            "left": 33
+          },
+          "summaryBox": {
+            "x": 34,
+            "y": -703.8125,
+            "width": 322,
+            "height": 46.390625,
+            "top": -703.8125,
+            "right": 356,
+            "bottom": -657.421875,
+            "left": 34
+          },
+          "filterOpen": true,
+          "zoomBox": {
+            "x": 32,
+            "y": 655.328125,
+            "width": 48,
+            "height": 92,
+            "top": 655.328125,
+            "right": 80,
+            "bottom": 747.328125,
+            "left": 32
+          },
+          "buttons": [
+            {
+              "class": "leaflet-control-zoom-in",
+              "box": {
+                "x": 34,
+                "y": 657.328125,
+                "width": 44,
+                "height": 44,
+                "top": 657.328125,
+                "right": 78,
+                "bottom": 701.328125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-zoom-out",
+              "box": {
+                "x": 34,
+                "y": 701.328125,
+                "width": 44,
+                "height": 44,
+                "top": 701.328125,
+                "right": 78,
+                "bottom": 745.328125,
+                "left": 34
+              },
+              "hitTag": "SPAN",
+              "hitClass": null,
+              "reachable": true,
+              "filterOverlap": {
+                "width": 44,
+                "height": 0
+              }
+            }
+          ],
+          "buttonGap": 0,
+          "filterOverlap": {
+            "width": 47,
+            "height": 0
+          },
+          "boxWithinMap": true,
+          "overlays": [
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "พอดีจอ",
+              "box": {
+                "x": 21,
+                "y": -820.8125,
+                "width": 170,
+                "height": 44,
+                "top": -820.8125,
+                "right": 191,
+                "bottom": -776.8125,
+                "left": 21
+              },
+              "overlap": {
+                "width": 48,
+                "height": 0
+              }
+            },
+            {
+              "class": "ui-button ui-button-secondary",
+              "label": "ออกจากแผนที่ขยาย",
+              "box": {
+                "x": 199,
+                "y": -820.8125,
+                "width": 170,
+                "height": 44,
+                "top": -820.8125,
+                "right": 369,
+                "bottom": -776.8125,
+                "left": 199
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "class": "leaflet-control-attribution leaflet-control",
+              "box": {
+                "x": 199.921875,
+                "y": 750.53125,
+                "width": 168.078125,
+                "height": 16.796875,
+                "top": 750.53125,
+                "right": 368,
+                "bottom": 767.328125,
+                "left": 199.921875
+              },
+              "overlap": {
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        }
+      },
+      "focus": {
+        "focused": true,
+        "outlineWidth": "3px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(36, 79, 184)"
+      },
+      "zoomClick": {
+        "clicked": true,
+        "disabledBefore": [
+          false,
+          false
+        ],
+        "disabledAfter": [
+          false,
+          false
+        ]
+      },
+      "consoleErrors": [],
+      "shot": "docs/evidence/fix-networkmap-zoom-access-20261211/after-permission-out-390x844.png"
+    }
+  ]
+}
