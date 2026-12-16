@@ -41,7 +41,7 @@ for (const theme of ["light", "dark"] as const) for (const width of [1440,1024,3
         await page.getByRole("button",{name:"แสดงรายการทั้งหมด",exact:true}).click();
       }
       if(name === "buildings") {
-        await page.getByRole("textbox",{name:"ค้นหาอาคาร",exact:true}).fill("อาคารศูนย์ปฏิบัติการ");
+        await page.getByRole("combobox",{name:"ค้นหาอาคาร",exact:true}).fill("อาคารศูนย์ปฏิบัติการ");
         await page.getByRole("option").first().click();
         await expect(page.getByRole("dialog")).toBeVisible();
         expect(await page.getByRole("dialog").innerText()).not.toMatch(forbidden);

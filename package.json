@@ -27,6 +27,8 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "test:e2e": "playwright test",
     "pretest:e2e": "node scripts/render-ux-error-fixture.cjs",
+    "test:e2e:release": "playwright test e2e/auth.spec.ts e2e/login-transition.spec.ts e2e/error-presentation.spec.tsx e2e/security.spec.ts e2e/admin.spec.ts e2e/workspace.spec.ts e2e/building-editor.spec.ts e2e/work-create-dialog-regression.spec.ts e2e/work-rollout-batch4.spec.ts e2e/motion.spec.ts e2e/car-booking.isolated.spec.ts",
+    "pretest:e2e:release": "node scripts/render-ux-error-fixture.cjs",
     "test:ux:seed": "node scripts/ux-test-db.mjs init && node scripts/ux-test-db.mjs seed",
     "dev": "node scripts/run-with-nas.cjs dev",
     "predev": "node scripts/write-build-info.mjs && tsc --noEmit",

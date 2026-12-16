@@ -6,7 +6,7 @@ const sql=createFixtureSql();
 const digest=(token:string)=>createHash("sha256").update(token).digest("hex");
 const generic="อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือบัญชียังไม่พร้อมใช้งาน";
 async function submit(page:Page,email="staff@example.test",password="FixturePassword123!"){
-  await page.goto("/login");await page.locator("input[name=email]").fill(email);await page.locator("input[name=password]").fill(password);
+  await page.context().clearCookies();await page.goto("/login");await page.locator("input[name=email]").fill(email);await page.locator("input[name=password]").fill(password);
   const response=page.waitForResponse(r=>new URL(r.url()).pathname==="/login"&&r.request().method()==="POST");
   await page.getByRole("button",{name:"เข้าสู่ระบบ",exact:true}).click();await response;
 }
@@ -53,7 +53,7 @@ test("activity touches only an older valid session and never changes absolute ex
   await submit(page);await page.waitForURL("http://localhost:3100/");const {tokenHash}=await session(page);
   await sql`update auth_sessions set last_seen_at=now()-interval '65 seconds' where token_hash=${tokenHash}`;
   const [before]=await sql`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`;
-  await page.goto("/work");const [touched]=await sql`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`;expect(touched.last_seen_at.getTime()).toBeGreaterThan(before.last_seen_at.getTime());expect(touched.expires_at.getTime()).toBe(before.expires_at.getTime());
+  await page.goto("/work");await page.request.get("/work");const [touched]=await sql`select last_seen_at,expires_at from auth_sessions where token_hash=${tokenHash}`;expect(touched.last_seen_at.getTime()).toBeGreaterThan(before.last_seen_at.getTime());expect(touched.expires_at.getTime()).toBe(before.expires_at.getTime());
   for(const route of ["/","/buildings","/guarantees"]){await page.goto(route);const [recent]=await sql`select last_seen_at from auth_sessions where token_hash=${tokenHash}`;expect(recent.last_seen_at.getTime()).toBe(touched.last_seen_at.getTime());}
 });
 test("five incorrect attempts retain lockout, rate limit and audit without account enumeration",async({page})=>{

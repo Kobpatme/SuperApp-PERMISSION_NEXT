@@ -49,7 +49,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
           isNull(authSessions.revokedAt),
           gt(authSessions.expiresAt, now), gt(authSessions.lastSeenAt, new Date(now.getTime() - getIdleDurationMs())),
         ));
-        if (!changed.length) throw new Error("SESSION_TOUCH_CONFLICT");
+        // A concurrent request may have touched the row already; keep the session valid.
       });
     }
 

@@ -2,7 +2,8 @@ import { expect, test, type Page, type Route } from "@playwright/test";
 
 test.use({ storageState: ".data/e2e-auth/admin.json" });
 
-const fixtureEmail = "admin@car.example.test";
+// This spec runs against the isolated UX database, whose admin identity is admin@example.test.
+const fixtureEmail = "admin@example.test";
 const fixturePassword = "FixturePassword123!";
 
 const car = {
@@ -18,7 +19,7 @@ const car = {
 function reservation(id: string, destination: string, startTime: string, endTime: string) {
   return {
     id,
-    userId: "00000000-0000-4000-8000-000000001003",
+    userId: "00000000-0000-4000-8000-000000000103",
     employeeName: "ผู้ใช้ทดสอบ",
     carId: car.car_id,
     destination,
@@ -147,21 +148,26 @@ test("isolated car-booking interactions cover navigation, filters, calendar, dia
   const guard = await installMockGuard(page);
   await login(page);
   await page.goto("/car-booking");
-  const routeHeading = page.locator('main[data-ui-screen="car-booking"]').getByRole("heading", { name: "ระบบจองรถ", exact: true });
+  const routeHeading = page.locator('[data-ui-screen="car-booking"]').getByRole("heading", { name: "ระบบจองรถ", exact: true });
   await expect(routeHeading).toHaveCount(1);
   await expect(routeHeading).toBeVisible();
-  await expect(page.getByRole("button", { name: "จัดการรถ", exact: true })).toBeVisible();
+  await expect(page.getByRole("tab", { name: "ข้อมูลรถ", exact: true })).toBeVisible();
 
   for (const [tab, heading] of [
     ["จองรถ", "จองรถ"], ["รายการของฉัน", "รายการของฉัน"], ["คืนรถ", "รายการที่เริ่มแล้วและยังไม่คืน"],
-    ["ปฏิทิน", "ปฏิทินช่วงไม่ว่าง"], ["ข้อมูลรถ", "ข้อมูลรถ"], ["จัดการรถ", "จัดการรถ"],
-    ["การจองทั้งหมด", "การจองทั้งหมด"], ["ชั้นจอด", "รายการชั้นจอด"], ["รายงาน OSP", "รายงาน OSP"], ["แดชบอร์ด", "แดชบอร์ดการใช้รถ"],
+    ["ปฏิทิน", "ปฏิทินช่วงไม่ว่าง"], ["ข้อมูลรถ", "ข้อมูลรถ"],
   ]) {
-    await page.locator(".cb-toolbar").getByRole("button", { name: tab, exact: true }).click();
+    await page.locator(".cb-toolbar").getByRole("tab", { name: tab, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
   }
 
-  await page.getByRole("button", { name: "รายการของฉัน", exact: true }).click();
+  await page.getByRole("button", { name: "งานผู้ดูแล", exact: true }).click();
+  for (const [tab, heading] of [["จัดการรถ", "จัดการรถ"], ["การจองทั้งหมด", "การจองทั้งหมด"], ["ชั้นจอด", "รายการชั้นจอด"], ["รายงาน OSP", "รายงาน OSP"], ["แดชบอร์ด", "แดชบอร์ดการใช้รถ"]]) {
+    await page.locator(".cb-toolbar").getByRole("tab", { name: tab, exact: true }).click();
+    await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+  }
+
+  await page.locator(".cb-toolbar").getByRole("tab", { name: "รายการของฉัน", exact: true }).click();
   const searchable = page.locator(".cb-reservation").filter({ hasText: "ปลายทางสำหรับค้นหา" });
   await expect(searchable).toBeVisible();
   await page.getByRole("searchbox", { name: "ค้นหาการจอง", exact: true }).fill("ปลายทางสำหรับค้นหา");
@@ -174,7 +180,7 @@ test("isolated car-booking interactions cover navigation, filters, calendar, dia
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(logButton).toBeFocused();
 
-  await page.locator(".cb-toolbar").getByRole("button", { name: "คืนรถ", exact: true }).click();
+  await page.locator(".cb-toolbar").getByRole("tab", { name: "คืนรถ", exact: true }).click();
   const returnRow = page.locator(".cb-reservation").filter({ hasText: "ภารกิจคืนรถ" });
   await returnRow.getByRole("button", { name: "คืนรถ", exact: true }).click();
   await page.getByLabel("เลขไมล์ตอนคืน", { exact: true }).fill("90");
@@ -184,7 +190,7 @@ test("isolated car-booking interactions cover navigation, filters, calendar, dia
   await page.getByRole("button", { name: "ยืนยันคืนรถ", exact: true }).click();
   await expect(page.getByText("คืนรถเรียบร้อยแล้ว", { exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: "ปฏิทิน", exact: true }).click();
+  await page.locator(".cb-toolbar").getByRole("tab", { name: "ปฏิทิน", exact: true }).click();
   await page.getByRole("combobox", { name: "มุมมองปฏิทิน", exact: true }).selectOption("week");
   await expect(page.locator(".cb-calendar-cell")).toHaveCount(7);
   await page.getByRole("button", { name: "ถัดไป", exact: true }).click();
@@ -210,7 +216,7 @@ test("isolated submit guard exercises booking success and cancel without externa
   await page.getByRole("button", { name: "ยืนยันการจอง", exact: true }).click();
   await expect(page.getByText("จองรถเรียบร้อยแล้ว", { exact: true })).toBeVisible();
 
-  await page.getByRole("button", { name: "รายการของฉัน", exact: true }).click();
+  await page.locator(".cb-toolbar").getByRole("tab", { name: "รายการของฉัน", exact: true }).click();
   const row = page.locator(".cb-reservation").filter({ hasText: "ปลายทางสำหรับค้นหา" });
   await row.getByRole("button", { name: "ยกเลิกการจอง", exact: true }).click();
   await expect(page.getByRole("dialog")).toContainText("ปลายทางสำหรับค้นหา");

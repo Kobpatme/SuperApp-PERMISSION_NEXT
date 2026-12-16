@@ -52,6 +52,7 @@ if (process.argv[2]==='init') {
     await sql.begin(async tx=>{
       const [staffRole]=await tx`insert into roles(code,name,is_system) values('ux_staff','Synthetic UX staff',false) on conflict(code) do update set name=excluded.name returning id`;
       for(const permission of ['work.task.read','building.record.read','building.attachment.read','guarantee.case.read'])await tx`insert into role_permissions(role_id,permission_code) values(${staffRole.id},${permission}) on conflict do nothing`;
+      for(const permission of ['car_booking.module.use','car_booking.module.admin'])await tx`insert into role_permissions(role_id,permission_code) select id,${permission} from roles where code='platform_admin' on conflict do nothing`;
       for (const [id,email,temporary,role] of [['00000000-0000-4000-8000-000000000101','staff@example.test',false,'ux_staff'],['00000000-0000-4000-8000-000000000102','temporary@example.test',true,'ux_staff'],['00000000-0000-4000-8000-000000000103','admin@example.test',false,'platform_admin']]) {
         await tx`insert into profiles(id,email,display_name,status) values(${id},${email},'ผู้ใช้ทดสอบ','active') on conflict(id) do update set status='active'`;
         await tx`insert into local_credentials(user_id,password_hash,must_change_password) values(${id},${passwordHash},${temporary}) on conflict(user_id) do update set password_hash=${passwordHash},must_change_password=${temporary},failed_attempts=0,locked_until=null`;
