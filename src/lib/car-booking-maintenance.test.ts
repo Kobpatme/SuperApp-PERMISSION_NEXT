@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ transaction: vi.fn(), execute: vi.fn() }));
+const mocks = vi.hoisted(() => ({ transaction: vi.fn(), execute: vi.fn(), logEvent: vi.fn() }));
 vi.mock("./car-booking-db", () => ({
   getCarBookingDb: () => ({ transaction: mocks.transaction }),
 }));
+vi.mock("@/lib/logger", () => ({ logEvent: mocks.logEvent }));
 
 import { acceptsNewCarBookings } from "./car-booking-maintenance";
 
@@ -44,6 +45,7 @@ describe("car booking acceptance setting", () => {
     });
 
     await expect(acceptsNewCarBookings(context)).resolves.toBe(false);
+    expect(mocks.logEvent).toHaveBeenCalledWith("error", "car_booking.acceptance_setting_read_failed", expect.objectContaining({ error: "permission denied" }));
   });
 
   it("defaults to accepting bookings when the setting row does not exist", async () => {
