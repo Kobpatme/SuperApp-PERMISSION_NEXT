@@ -110,7 +110,7 @@ export function WorkspaceSearch({ allowedModuleIds, contained = false }: { allow
       <p className="workspace-search-heading">{needle ? "ผลการค้นหาตามสิทธิ์ของคุณ" : "ไปยังพื้นที่ทำงาน"}</p>
       <div id={listboxId} role="listbox" aria-label="ผลการค้นหา" className="workspace-search-results">
         {results.map((result, index) => <div key={result.id} id={`${listboxId}-${index}`} role="option" aria-selected={active === index} className={`workspace-search-result ${active === index ? "active" : ""}`} onMouseEnter={() => setActiveIndex(index)} onMouseDown={(event) => event.preventDefault()} onClick={() => goTo(result.href)}>
-           <span className="workspace-search-result-icon"><WorkspaceIcon name={result.moduleId ? getModuleIcon(result.moduleId) : "arrow"}/></span><span className="workspace-search-result-copy"><TruncatedText text={result.title} lines={1}/><TruncatedText text={result.description} lines={1}/></span><WorkspaceIcon name="arrow" size={16}/>
+           <span className="workspace-search-result-icon"><WorkspaceIcon name={result.moduleId ? getModuleIcon(result.moduleId) : "arrow"}/></span><span className="workspace-search-result-copy"><TruncatedText embedded text={result.title} lines={1}/><TruncatedText embedded text={result.description} lines={1}/></span><WorkspaceIcon name="arrow" size={16}/>
         </div>)}
       </div>
       <div className="search-feedback" role="status">

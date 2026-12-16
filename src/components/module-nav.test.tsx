@@ -11,6 +11,14 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("ModuleNav accordion", () => {
+  it.each([false, true])("names every navigation link independently of CSS (collapsed=%s)", (collapsed) => {
+    const html = renderToStaticMarkup(<ModuleNav allowedModuleIds={["work", "guarantees"]} canAdmin collapsed={collapsed}
+      workNavigation={[{ href: "/work", label: "ภาพรวมงาน", icon: "work" }]} />);
+    const links = html.match(/<a\s[^>]*>/g) ?? [];
+    expect(links.length).toBeGreaterThan(1);
+    for (const link of links) expect(link).toMatch(/aria-label="[^"]+"/);
+  });
+
   it("offers a module landing link and a separate named disclosure", () => {
     const html = renderToStaticMarkup(
       <ModuleNav
@@ -196,7 +204,7 @@ describe("collapsed and mobile accessibility", () => {
     expect(html).not.toContain('class="sidebar-group-label">การดำเนินงาน</span>');
     expect(html).toContain('title="งานของฉัน">งานของฉัน</span>');
     expect(html).toContain('href="/work/mine"');
-    expect(html).not.toContain('aria-label="งานของฉัน"');
+    expect(html).toContain('aria-label="งานของฉัน"');
     expect(html).toContain("ระบบจองรถ");
   });
 

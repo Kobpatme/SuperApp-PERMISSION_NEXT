@@ -24,6 +24,7 @@ describe("SavedViews", () => {
     const { container } = render();
     const details = container.querySelector("details")!;
     act(() => { details.open = true; details.dispatchEvent(new Event("toggle")); });
+    expect(container.querySelector(".saved-view-link [tabindex]")).toBeNull();
     expect([...container.querySelectorAll(".saved-view-link")].map(node => node.textContent)).toEqual(Array.from({ length: 8 }, (_, index) => `มุมมอง ${index}`));
   });
 

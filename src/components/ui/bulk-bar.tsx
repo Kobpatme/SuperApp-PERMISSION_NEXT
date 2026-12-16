@@ -35,7 +35,9 @@ export function BulkBar({ selectedCount, actions, onClear }: { selectedCount: nu
 
   useEffect(() => {
     if (!selectedCount) return;
-    const clearOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") onClear(); };
+    const clearOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented && !event.repeat) onClear();
+    };
     window.addEventListener("keydown", clearOnEscape);
     return () => window.removeEventListener("keydown", clearOnEscape);
   }, [onClear, selectedCount]);

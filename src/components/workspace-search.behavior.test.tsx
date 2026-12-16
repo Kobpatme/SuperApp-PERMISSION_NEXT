@@ -12,6 +12,20 @@ const root = createRoot(host);
 const frame = () => new Promise((resolve) => setTimeout(resolve, 30));
 afterEach(async () => { await act(async () => root.render(null)); vi.unstubAllGlobals(); push.mockClear(); });
 
+it("keeps clipped result text out of the tab order", async () => {
+  const width = vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(800);
+  try {
+    await act(async () => root.render(<WorkspaceSearch allowedModuleIds={[]}/>));
+    const input = host.querySelector<HTMLInputElement>("input")!;
+    await act(async () => input.focus());
+    const option = host.querySelector('[role="option"]')!;
+    expect(input.getAttribute("aria-activedescendant")).toBe(option.id);
+    expect(document.activeElement).toBe(input);
+    expect(option.querySelectorAll(".truncated-text[title]")).toHaveLength(2);
+    expect(option.querySelector("[tabindex]")).toBeNull();
+  } finally { width.mockRestore(); }
+});
+
 it("filters destinations by permission and navigates with keyboard", async () => {
   await act(async () => root.render(<WorkspaceSearch allowedModuleIds={[]}/>));
   const input = host.querySelector<HTMLInputElement>("input")!;

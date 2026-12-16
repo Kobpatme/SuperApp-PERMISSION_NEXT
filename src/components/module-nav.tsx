@@ -176,7 +176,7 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
         className={`sidebar-link ${active ? "active" : ""}`}
         href={destination}
         aria-current={parentCurrent ? "page" : undefined}
-        aria-label={collapsed ? moduleTitle : undefined}
+        aria-label={collapsed ? moduleTitle : label}
         title={collapsed ? moduleTitle : undefined}
         onClick={onNavigate}
       >
@@ -189,16 +189,16 @@ export function ModuleNav({ allowedModuleIds, collapsed = false, canAdmin = fals
           <div className="sidebar-subnav" aria-label={`เมนู${item.name}`}>
           {item.id === "work" && workNavigation.map((child) => {
             const childActive = child.href === currentWorkHref;
-            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label" title={!collapsed ? child.label : undefined}>{child.label}</span></Link>;
+            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-label={child.label} aria-current={childActive ? "page" : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label" title={!collapsed ? child.label : undefined}>{child.label}</span></Link>;
           })}
           {item.id !== "work" && navItems?.map((child) => {
             const childActive = child.href === currentChildHref;
-            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-current={childActive ? "page" : undefined} aria-label={collapsed ? child.label : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label" title={!collapsed ? child.label : undefined}>{child.label}</span></Link>;
+            return <Link className={`sidebar-child-link ${childActive ? "active" : ""}`} href={child.href} key={child.href} aria-label={child.label} aria-current={childActive ? "page" : undefined} title={collapsed ? child.label : undefined} onClick={onNavigate}><WorkspaceIcon name={child.icon as IconName} size={18}/><span className="sidebar-link-label" title={!collapsed ? child.label : undefined}>{child.label}</span></Link>;
           })}
           </div>
         </div>}
       </div>;
     })}
-    {canAdmin && <Link className={`sidebar-link ${(pathname === "/admin" || pathname.startsWith("/admin/")) ? "active" : ""}`} href="/admin" aria-current={(pathname === "/admin" || pathname.startsWith("/admin/")) ? "page" : undefined} aria-label={collapsed ? "ผู้ดูแลระบบ" : undefined} title={collapsed ? "ผู้ดูแลระบบ" : undefined} onClick={onNavigate}><WorkspaceIcon name="settings" size={21}/><span className="sidebar-link-label" title={!collapsed ? "ผู้ดูแลระบบ" : undefined}>ผู้ดูแลระบบ</span></Link>}
+    {canAdmin && <Link className={`sidebar-link ${(pathname === "/admin" || pathname.startsWith("/admin/")) ? "active" : ""}`} href="/admin" aria-current={(pathname === "/admin" || pathname.startsWith("/admin/")) ? "page" : undefined} aria-label="ผู้ดูแลระบบ" title={collapsed ? "ผู้ดูแลระบบ" : undefined} onClick={onNavigate}><WorkspaceIcon name="settings" size={21}/><span className="sidebar-link-label" title={!collapsed ? "ผู้ดูแลระบบ" : undefined}>ผู้ดูแลระบบ</span></Link>}
   </nav>;
 }

@@ -29,6 +29,9 @@ describe("notification center", () => {
 
   it("renders readable unread and read states with scoped mark-as-read controls", () => {
     const html = renderToStaticMarkup(<NotificationList inbox={inbox}/>);
+    const linkedTitle = html.match(/<a [^>]*href="\/work\/mine"[^>]*>(.*?)<\/a>/)?.[1];
+    expect(linkedTitle).toContain("งานใหม่");
+    expect(linkedTitle).not.toMatch(/tabindex=/i);
 
     expect(html).toContain('data-read-state="unread"');
     expect(html).toContain('data-read-state="read"');

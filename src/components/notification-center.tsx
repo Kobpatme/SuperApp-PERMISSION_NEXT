@@ -38,7 +38,7 @@ export function NotificationList({ inbox, compact = false }: { inbox: Notificati
         </div>
         <time dateTime={item.createdAt}>{dateFormatter.format(new Date(item.createdAt))}</time>
       </div>
-      <h3>{item.href ? <Link href={item.href}><TruncatedText text={item.title} lines={2}/></Link> : <TruncatedText text={item.title} lines={2}/>}</h3>
+      <h3>{item.href ? <Link href={item.href}><TruncatedText embedded text={item.title} lines={2}/></Link> : <TruncatedText text={item.title} lines={2}/>}</h3>
       {item.body && <TruncatedText text={item.body} lines={compact ? 2 : 3}/>}
       {!item.readAt && inbox.canUpdate && <form action={action}>
         <input type="hidden" name="id" value={item.id}/>

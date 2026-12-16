@@ -19,6 +19,29 @@ describe("runBoundedBatch", () => {
 });
 
 describe("BulkBar", () => {
+  it("dismisses confirmation before a separate Escape clears selection", async () => {
+    const clear = vi.fn();
+    const run = vi.fn();
+    const root = createRoot(document.body.appendChild(document.createElement("div")));
+    const escape = () => new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
+    try {
+      act(() => root.render(<BulkBar selectedCount={2} onClear={clear} actions={[{ id: "delete", label: "ลบ", destructive: true, run }]} />));
+      const trigger = document.querySelector<HTMLButtonElement>("[data-bulk-action]")!;
+      act(() => trigger.click());
+      const dialog = document.querySelector<HTMLDialogElement>("dialog[open]")!;
+      await act(async () => { dialog.querySelector("button")!.dispatchEvent(escape()); });
+      expect(dialog.open).toBe(false);
+      expect(run).not.toHaveBeenCalled();
+      expect(clear).not.toHaveBeenCalled();
+      const consumed = escape();
+      consumed.preventDefault();
+      act(() => { trigger.dispatchEvent(consumed); });
+      expect(clear).not.toHaveBeenCalled();
+      act(() => { trigger.dispatchEvent(escape()); });
+      expect(clear).toHaveBeenCalledOnce();
+    } finally { act(() => root.unmount()); }
+  });
+
   it("announces results, retains focus, and clears selection with Escape", async () => {
     const clear = vi.fn();
     const run = vi.fn().mockResolvedValue({ successful: 1, failedKeys: ["PO-2"] });

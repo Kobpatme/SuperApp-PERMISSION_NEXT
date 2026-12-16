@@ -11,9 +11,11 @@ export function getTextClampClass(lines: TruncatedTextLines) {
 type TruncatedTextProps = Omit<HTMLAttributes<HTMLSpanElement>, "children" | "title"> & {
   text: string;
   lines?: TruncatedTextLines;
+  /** The surrounding control or combobox owns keyboard focus and reads the full text. */
+  embedded?: boolean;
 };
 
-export function TruncatedText({ text, lines = 2, className = "", ...props }: TruncatedTextProps) {
+export function TruncatedText({ text, lines = 2, embedded = false, className = "", ...props }: TruncatedTextProps) {
   const textRef = useRef<HTMLSpanElement>(null);
   const tooltipId = useId();
   const [isTruncated, setIsTruncated] = useState(false);
@@ -37,13 +39,13 @@ export function TruncatedText({ text, lines = 2, className = "", ...props }: Tru
       {...props}
       ref={textRef}
       className={classes}
-      tabIndex={isTruncated ? 0 : -1}
+      tabIndex={embedded ? undefined : isTruncated ? 0 : -1}
       title={isTruncated ? text : undefined}
-      aria-describedby={isTruncated ? tooltipId : undefined}
+      aria-describedby={!embedded && isTruncated ? tooltipId : undefined}
       onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); setShowTooltip(false); } props.onKeyDown?.(event); }}
       onFocus={(event) => { setShowTooltip(true); props.onFocus?.(event); }}
       onBlur={(event) => { setShowTooltip(false); props.onBlur?.(event); }}
     >{text}</span>
-    {isTruncated && <span id={tooltipId} className="truncated-text-tooltip" role="tooltip" hidden={!showTooltip}>{text}</span>}
+    {isTruncated && <span id={tooltipId} className="truncated-text-tooltip" role="tooltip" aria-hidden={embedded || undefined} hidden={!showTooltip}>{text}</span>}
   </span>;
 }
