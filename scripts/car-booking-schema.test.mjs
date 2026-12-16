@@ -4,7 +4,9 @@ import { test, after } from 'node:test';
 import postgres from 'postgres';
 import { carBookingTestUrl } from './car-booking-test-db.mjs';
 
-const db = postgres(carBookingTestUrl().href, { max: 5, prepare: false, onnotice: () => {} });
+const target = carBookingTestUrl();
+const operator = new URL(process.env.DATABASE_URL_MIGRATE ?? target.href); operator.pathname = target.pathname;
+const db = postgres(operator.href, { max: 5, prepare: false, onnotice: () => {} });
 after(async () => { await db.end(); });
 const runtime = async (actor, body) => db.begin(async tx => {
   await tx.unsafe('set local role car_booking_test_runtime');

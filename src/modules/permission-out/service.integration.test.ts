@@ -34,6 +34,7 @@ beforeAll(async () => {
     await fixture`create table schema_migrations(name text primary key,applied_at timestamptz not null default now())`;
     for (const migration of (await readdir("supabase/migrations")).filter(n => /^\d.*\.sql$/.test(n)).sort()) { stage = migration; await fixture.begin(async tx => { await tx.unsafe(await readFile(`supabase/migrations/${migration}`, "utf8")); }); }
     stage = "seed";
+    await fixture`delete from core_module_settings where module_id in ('permission-out','site-facility')`;
     for (const id of [adminId,readerId,otherId,routeOnlyId]) { await fixture`insert into profiles(id,email,display_name) values(${id},${id+'@example.test'},'Permission Out fixture')`; await fixture`insert into local_credentials(user_id,password_hash,must_change_password) values(${id},'synthetic-not-loginable',false)`; }
     const [adminRole] = await fixture`select id from roles where code='platform_admin'`;
     await fixture`insert into user_role_assignments(user_id,role_id) values(${adminId},${adminRole.id})`;

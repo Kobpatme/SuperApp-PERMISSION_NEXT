@@ -85,8 +85,8 @@ export async function readOspReportKeyset(raw:unknown,context:CarBookingContext,
   return {
    columns:ospColumns,rows:visible.map(row=>buildOspRow(row,Number(row.sequence))),total,
    offset:0,limit:filter.pageSize,nextOffset:null,
-   nextCursor:last&&(beforeCursor||hasMore)?encodeCarBookingCursor({startTime:last.start_time.toISOString(),id:last.id}):null,
-   previousCursor:first&&(afterCursor||beforeCursor&&hasMore)?encodeCarBookingCursor({startTime:first.start_time.toISOString(),id:first.id}):null,
+   nextCursor:last&&(beforeCursor||hasMore)?encodeCarBookingCursor({startTime:new Date(last.start_time).toISOString(),id:last.id}):null,
+   previousCursor:first&&(afterCursor||beforeCursor&&hasMore)?encodeCarBookingCursor({startTime:new Date(first.start_time).toISOString(),id:first.id}):null,
    hasMore,
   };
  });

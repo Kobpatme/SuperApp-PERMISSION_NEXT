@@ -32,4 +32,9 @@ const migration = spawnSync(process.execPath, ["scripts/migrate-postgres.mjs"], 
 });
 if (migration.status !== 0) process.exit(migration.status ?? 1);
 
+const test = spawnSync(process.execPath, ["node_modules/vitest/vitest.mjs", "run", "src/lib/position-scope.integration.test.ts"], {
+  stdio: "inherit",
+  env: { ...process.env, DATABASE_URL: target.href, PARITY_INTEGRATION: "1" },
+});
+if (test.status !== 0) process.exit(test.status ?? 1);
 process.stdout.write(`ready ${target.href.replace(/:([^:@/]+)@/, ":***@")}\n`);

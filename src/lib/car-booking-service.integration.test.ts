@@ -14,22 +14,24 @@ import { readOspReport,readOspReportKeyset,readCarDashboard } from "./car-bookin
 import { readOspSync,requestOspSync,processOspJobs } from "./car-booking-osp-jobs";
 import { ospColumns } from "./car-booking-osp";
 describe.skipIf(process.env.CAR_BOOKING_SERVICE_INTEGRATION!=="1")("car services on isolated PostgreSQL with runtime RLS",()=>{
-  let operator:ReturnType<typeof postgres>;
+  let operator:ReturnType<typeof postgres>, runtime:ReturnType<typeof postgres>;
   const ctx=(id:string):CarBookingContext=>({actorId:id,displayName:"พนักงานทดสอบ",requestId:randomUUID()});
   beforeAll(async()=>{
     const target=new URL(process.env.CAR_BOOKING_TEST_DATABASE_URL!);
     if(!["localhost","127.0.0.1","[::1]"].includes(target.hostname) || target.pathname!=="/permission_next_car_booking_test")throw new Error("Isolated local fixture required");
-    operator=postgres(target.href,{max:6,prepare:false,onnotice:()=>{}});
+    const adminTarget=new URL(process.env.DATABASE_URL_MIGRATE!);adminTarget.pathname=target.pathname;
+    operator=postgres(adminTarget.href,{max:6,prepare:false,onnotice:()=>{}});
+    runtime=postgres(target.href,{max:6,prepare:false,onnotice:()=>{}});
     // This suite asserts module-wide totals and rebuild delivery. Repeated runs
     // must not include load fixtures left by an earlier invocation.
     expect((await operator`select current_database() as name`)[0].name).toBe("permission_next_car_booking_test");
     await operator`truncate public.car_booking_osp_jobs,public.car_booking_logs,public.car_booking_bookings,public.car_booking_cars`;
-    const db=drizzle(operator,{schema});
+    const db=drizzle(runtime,{schema});
     mockDb.mockReturnValue({transaction:<T>(body:Parameters<typeof db.transaction<T>>[0])=>db.transaction(async tx=>{
       await tx.execute(sql`set local role car_booking_test_runtime`);return body(tx);
     })});
   });
-  afterAll(async()=>{await operator?.end();});
+  afterAll(async()=>{await runtime?.end();await operator?.end();});
   async function user(permission="car_booking.module.use",scope="OWN") {
     const id=randomUUID(),role=randomUUID(),assignment=randomUUID();
     await operator`insert into profiles(id,email,status) values(${id},${`${id}@example.test`},'active')`;
@@ -140,9 +142,9 @@ describe.skipIf(process.env.CAR_BOOKING_SERVICE_INTEGRATION!=="1")("car services
   });
   it("rolls back returned booking and vehicle when material audit insert fails",async()=>{
     const actor=await user(),id=await car(),bookingId=await book(id,actor);
-    await operator.unsafe("revoke insert on public.audit_logs from car_booking_test_runtime");
+    await operator.unsafe("revoke insert on public.audit_logs from car_booking_test_runtime,permission_core_runtime");
     try {await expect(returnCarBooking(bookingId,returned(),actor)).rejects.toThrow();}
-    finally {await operator.unsafe("grant insert on public.audit_logs to car_booking_test_runtime");}
+    finally {await operator.unsafe("grant insert on public.audit_logs to car_booking_test_runtime,permission_core_runtime");}
     expect((await operator`select status from car_booking_bookings where id=${bookingId}`)[0].status).toBe("booked");
     expect((await operator`select latest_mileage from car_booking_cars where id=${id}`)[0].latest_mileage).toBe("100");
     expect(await operator`select id from car_booking_osp_jobs where booking_id=${bookingId}`).toHaveLength(0);
@@ -174,9 +176,9 @@ describe.skipIf(process.env.CAR_BOOKING_SERVICE_INTEGRATION!=="1")("car services
     const snapshot=()=>operator`select rp.permission_code,s.scope_type,s.selected_team_id,a.team_id,a.valid_until from user_role_assignments a join role_permissions rp on rp.role_id=a.role_id join data_scope_grants s on s.assignment_id=a.id and (s.permission_code is null or s.permission_code=rp.permission_code) where a.user_id=${target.actorId} and rp.permission_code<>'car_booking.module.use' and (a.valid_until is null or a.valid_until>now()) order by rp.permission_code,s.scope_type`;
     const before=await snapshot();
     await expect(readCarAccessUsers(moduleAdmin)).rejects.toMatchObject({status:403});
-    await operator.unsafe("revoke insert on public.audit_logs from car_booking_test_runtime");
+    await operator.unsafe("revoke insert on public.audit_logs from car_booking_test_runtime,permission_core_runtime");
     try {await expect(saveCarUserAccess({userId:target.actorId,canUse:false,canAdmin:false,expectedUse:true,expectedAdmin:false},manager)).rejects.toThrow();}
-    finally {await operator.unsafe("grant insert on public.audit_logs to car_booking_test_runtime");}
+    finally {await operator.unsafe("grant insert on public.audit_logs to car_booking_test_runtime,permission_core_runtime");}
     expect(await snapshot()).toEqual(before);expect((await readCars(target)).length).toBeGreaterThan(0);
     await saveCarUserAccess({userId:target.actorId,canUse:false,canAdmin:false,expectedUse:true,expectedAdmin:false},manager);
     expect(await snapshot()).toEqual(before);expect(await operator`select id from auth_sessions where id=${session}`).toHaveLength(1);

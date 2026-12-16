@@ -9,7 +9,8 @@ import postgres from 'postgres';
 import { carBookingTestUrl } from './car-booking-test-db.mjs';
 import { executeImport, snapshot } from './import-car-booking.mjs';
 import { fixture, csv } from './car-booking-import-fixture.mjs';
-const db=postgres(carBookingTestUrl().href,{max:3,prepare:false,onnotice:()=>{}});
+const target=carBookingTestUrl();const operatorUrl=new URL(process.env.DATABASE_URL_MIGRATE ?? target.href);operatorUrl.pathname=target.pathname;
+const db=postgres(operatorUrl.href,{max:3,prepare:false,onnotice:()=>{}});
 after(()=>db.end());
 let actor,first,second,f,initial;
 test('prepare synthetic import users; source roles propose only, no credentials migrated',async()=>{
@@ -76,7 +77,7 @@ test('CLI dry-run writes reports and actual OSP download without database mutati
  const root=await mkdtemp(join(resolve('.data'),'car-import-fixture-'));
  for(const [sheet,data] of Object.entries(f.files))await writeFile(join(root,`${sheet}.csv`),data);
  const output=join(root,'report');
- const {stdout}=await promisify(execFile)(process.execPath,['scripts/import-car-booking.mjs','--input',root,'--actor',actor,'--output',output],{env:{...process.env,CAR_BOOKING_IMPORT_DATABASE_URL:carBookingTestUrl().href}});
+ const {stdout}=await promisify(execFile)(process.execPath,['scripts/import-car-booking.mjs','--input',root,'--actor',actor,'--output',output],{env:{...process.env,CAR_BOOKING_IMPORT_DATABASE_URL:operatorUrl.href}});
  assert.equal(JSON.parse(stdout).applied,false);const report=JSON.parse(await readFile(join(output,'report.json'),'utf8'));assert.equal(report.counts.BookingLogs.unchanged,1);assert.ok((await readFile(join(output,'osp-regenerated.csv'),'utf8')).includes('"1600"'));
  assert.equal((await snapshot(db)).bookings.filter(b=>b.legacy_id==='legacy-completed').length,1);
 });

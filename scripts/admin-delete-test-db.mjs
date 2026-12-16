@@ -25,6 +25,9 @@ const migration = spawnSync(process.execPath, ["scripts/migrate-postgres.mjs"], 
   stdio: "inherit", env: { ...process.env, DATABASE_URL_MIGRATE: targetUrl.href },
 });
 if (migration.status !== 0) process.exit(migration.status ?? 1);
+const cleanup = postgres(adminUrl.href, { max: 1, prepare: false });
+await cleanup`revoke car_booking_test_runtime from permission_core_app`;
+await cleanup.end();
 const inventory = spawnSync(process.execPath, ["scripts/check-db-privilege-inventory.mjs", "--live"], {
   stdio: "inherit", env: { ...process.env, DATABASE_URL: targetUrl.href },
 });
