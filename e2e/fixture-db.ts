@@ -17,4 +17,6 @@ export async function resetSecurityFixtures(fixtureSql:ReturnType<typeof createF
     await fixtureSql`delete from auth_rate_limits where subject_type='email' and subject_key=${`${name}@example.test`}`;
   }
   await fixtureSql`delete from auth_rate_limits where subject_type='email' and subject_key='unknown.security@example.test'`;
+  // Reset the test-only shared fallback bucket so one security case cannot slow later cases.
+  await fixtureSql`delete from auth_rate_limits where subject_type='ip' and subject_key='__global_login__'`;
 }

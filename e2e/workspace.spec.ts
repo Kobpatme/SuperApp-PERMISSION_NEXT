@@ -9,8 +9,8 @@ for (const theme of ["light", "dark"] as const) for (const width of [1440,1024,3
     page.on("pageerror",error=>runtimeErrors.push(error.name));
     await page.setViewportSize({width,height:900});
     await page.addInitScript(value=>localStorage.setItem("permission-next-workspace-theme",value),theme);
-    await page.goto("/login"); await page.locator("input[name=email]").fill("staff@example.test"); await page.locator("input[name=password]").fill("FixturePassword123!");
-    await page.getByRole("button",{name:"เข้าสู่ระบบ",exact:true}).click(); await page.waitForURL("http://localhost:3100/");
+    // The authenticated project supplies a pre-seeded staff storageState.
+    await page.goto("/");
     for(const [name,route] of [["dashboard","/?preview=1"],["work","/work"],["buildings","/buildings"],["guarantees","/guarantees"],["403","/work/team"],["404","/missing-ux-fixture"]]) {
       await page.goto(route);
       expect(await page.locator("body").innerText()).not.toMatch(forbidden);

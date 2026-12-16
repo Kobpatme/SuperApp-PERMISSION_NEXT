@@ -2,12 +2,33 @@ import { config } from 'dotenv';
 import postgres from 'postgres';
 import { hash } from '@node-rs/argon2';
 import fs from 'node:fs/promises';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 config({ path: '.env.local', quiet: true });
 const original = new URL(process.env.UX_TEST_DATABASE_URL || process.env.DATABASE_URL);
 if (!['localhost','127.0.0.1','[::1]'].includes(original.hostname)) throw new Error('UX tests require loopback PostgreSQL');
 const testName='permission_next_ux_test';
 const target=new URL(original); target.pathname=`/${testName}`;
 process.env.DATABASE_URL=target.href;
+const stateDirectory='.data/e2e-auth';
+async function writeAuthStates() {
+  const sql=postgres(target.href,{max:1});
+  const users=[
+    ['admin@example.test','00000000-0000-4000-8000-000000000103'],
+    ['staff@example.test','00000000-0000-4000-8000-000000000101'],
+    ['temporary@example.test','00000000-0000-4000-8000-000000000102'],
+  ];
+  await fs.mkdir(stateDirectory,{recursive:true});
+  try {
+    for (const [email,userId] of users) {
+      const token=randomBytes(32).toString('base64url');
+      const tokenHash=createHash('sha256').update(token).digest('hex');
+      await sql`delete from auth_sessions where user_id=${userId} and user_agent='Playwright e2e pre-seeded session'`;
+      await sql`insert into auth_sessions(id,user_id,token_hash,expires_at,last_seen_at,user_agent) values(${randomUUID()},${userId},${tokenHash},now()+interval '12 hours',now(),'Playwright e2e pre-seeded session')`;
+      await fs.writeFile(`${stateDirectory}/${email.split('@')[0]}.json`,JSON.stringify({cookies:[{name:'pn_session',value:token,url:'http://localhost:3100',httpOnly:true,sameSite:'Lax'}],origins:[]}));
+    }
+  } finally { await sql.end(); }
+  console.log('Test-only Playwright storage states generated');
+}
 if (process.argv[2]==='init') {
   const adminUrl=new URL(original); adminUrl.pathname='/postgres';
   const admin=postgres(adminUrl.href,{max:1});
@@ -41,6 +62,7 @@ if (process.argv[2]==='init') {
         const [a]=existing ? [] : await tx`insert into user_role_assignments(user_id,role_id) values(${id},${r.id}) returning id`;
         if (a) await tx`insert into data_scope_grants(assignment_id,scope_type) values(${a.id},'ALL')`;
       }
+      await tx`delete from auth_rate_limits`;
       const buildingId='00000000-0000-4000-8000-000000000201';
       const name='อาคารศูนย์ปฏิบัติการและประสานงานโครงสร้างพื้นฐานดิจิทัลส่วนกลางกรุงเทพมหานครและปริมณฑลยาวพิเศษสำหรับทีมบริการและบริหารงานอาคารพร้อมระบบติดตามเอกสารและการดำเนินงานประจำวัน';
       await tx`insert into buildings(id,code,name_th,search_text) values(${buildingId},'UX-FIXTURE-001',${name},${name}) on conflict(id) do nothing`;
@@ -49,6 +71,20 @@ if (process.argv[2]==='init') {
     }); console.log('Synthetic UX users and long-text fixtures seeded');
   } finally { await sql.end(); }
 } else if (process.argv[2]==='server') {
+  process.env.NODE_ENV='production';
+  process.env.LONGDO_MAP_API_KEY=''; process.env.PERMISSION_NAS_BRIDGE_URL=''; process.env.PERMISSION_NAS_BRIDGE_SECRET='';
+  const { nextStart }=await import('next/dist/cli/next-start.js');
+  await nextStart({port:3100},process.cwd());
+} else if (process.argv[2]==='auth-state') {
+  await writeAuthStates();
+} else if (process.argv[2]==='e2e-server') {
+  // Test-only isolated DB bootstrap; production never invokes this command.
+  const { spawnSync } = await import('node:child_process');
+  for (const command of ['init','seed']) {
+    const result=spawnSync(process.execPath,['scripts/ux-test-db.mjs',command],{stdio:'inherit',env:process.env});
+    if (result.status!==0) throw new Error(`UX fixture ${command} failed`);
+  }
+  await writeAuthStates();
   process.env.NODE_ENV='production';
   process.env.LONGDO_MAP_API_KEY=''; process.env.PERMISSION_NAS_BRIDGE_URL=''; process.env.PERMISSION_NAS_BRIDGE_SECRET='';
   const { nextStart }=await import('next/dist/cli/next-start.js');

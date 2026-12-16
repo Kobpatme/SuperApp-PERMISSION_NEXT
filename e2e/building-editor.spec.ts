@@ -3,13 +3,13 @@ import AxeBuilder from "@axe-core/playwright";
 import { createFixtureSql } from "./fixture-db";
 const sql = createFixtureSql();
 import { settlePresentation } from "./settle";
+import { fixtureSession } from "./auth-state";
 
 const prefix = "UX-EDITOR-";
 const origin = "http://localhost:3100";
 let created: string[] = [];
 async function login(page: Page, email = "admin@example.test") {
-  await page.goto("/login"); await page.locator("input[name=email]").fill(email); await page.locator("input[name=password]").fill("FixturePassword123!");
-  await page.getByRole("button", { name: "เข้าสู่ระบบ", exact: true }).click(); await page.waitForURL(email === "temporary@example.test" ? "**/change-password" : origin + "/");
+  await fixtureSession(page, email);
 }
 async function cleanup() {
   for (const id of created) {
