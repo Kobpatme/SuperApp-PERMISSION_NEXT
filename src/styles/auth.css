@@ -7,13 +7,13 @@
 .auth-is-departing .auth-shell { overflow:visible; animation:none; transform:none; background:transparent; border-color:transparent; box-shadow:none; }
 .auth-is-departing :is(.auth-intro,.auth-panel) { border-radius:var(--radius-xl); pointer-events:none; will-change:transform,opacity; }
 .auth-is-departing .auth-logo-motion { animation:none; }
-/* Login handoff stays within the shared motion budget and honors reduced motion. */
+/* Login handoff keeps the destination covered until the split animation completes. */
 /* Move shell surfaces individually: transforming their parent changes the fixed
    sidebar's containing block and makes its height snap when motion ends. */
 html[data-login-arrival="preparing"] [data-app-shell] > :is([data-shell-header],[data-shell-sidebar],[data-shell-main]),
 html[data-login-arrival="preparing"] .auth-page:not(.auth-transition-cover) { visibility:hidden; }
 html[data-login-arrival="true"] [data-app-shell] > :is([data-shell-header],[data-shell-sidebar],[data-shell-main]),
-html[data-login-arrival="true"] .auth-page:not(.auth-transition-cover) { animation:login-destination-enter 200ms cubic-bezier(.25,.8,.25,1) both !important; will-change:transform,opacity; }
+html[data-login-arrival="true"] .auth-page:not(.auth-transition-cover) { animation:login-destination-enter 1100ms cubic-bezier(.25,.8,.25,1) both !important; will-change:transform,opacity; }
 @keyframes login-destination-enter { from { transform:translate3d(0,-100dvh,0); opacity:.2; } to { transform:translate3d(0,0,0); opacity:1; } }
 .auth-page { min-height:100dvh; display:grid; place-items:center; padding:clamp(var(--space-5),5vw,var(--space-10)); background:var(--color-bg); }
 .auth-shell { width:min(1080px,100%); min-height:640px; display:grid; grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-xl); overflow:hidden; background:var(--color-surface); box-shadow:var(--shadow-raised); }
@@ -89,6 +89,6 @@ html[data-login-arrival="true"] .auth-page:not(.auth-transition-cover) { animati
 @keyframes auth-spin { to { transform:rotate(360deg); } }
 @media(max-width:899px) { .auth-page { padding:var(--space-6); } .auth-shell { width:min(520px,100%); grid-template-columns:1fr; min-height:0; } .auth-intro { display:none; } .auth-panel { padding:var(--space-8); } .auth-mobile-brand { display:block; margin-bottom:var(--space-8); color:var(--color-brand); } }
 @media(max-width:480px) { .auth-page { padding:var(--space-3); align-items:start; }.auth-shell { margin-block:var(--space-3); border-radius:var(--radius-lg); }.auth-panel { padding:var(--space-6) var(--space-4); }.auth-panel h1 { font-size:var(--text-stat); }.auth-form { margin-top:var(--space-6); } }
-@media(prefers-reduced-motion:reduce) { .auth-submit-button,.auth-form input { transition:none; }.auth-spinner { animation:none; } html[data-login-arrival="true"] [data-app-shell] > :is([data-shell-header],[data-shell-sidebar],[data-shell-main]),html[data-login-arrival="true"] .auth-page:not(.auth-transition-cover) { animation:none !important; will-change:auto; } }
+@media(prefers-reduced-motion:reduce) { .auth-submit-button,.auth-form input { transition:none; }.auth-spinner { animation:none; } }
 @media(prefers-contrast:more) { .auth-shell,.auth-form input,.auth-error,.auth-notice,.auth-hint { border-width:2px; } }
 

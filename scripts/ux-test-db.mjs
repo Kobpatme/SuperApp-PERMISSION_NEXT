@@ -60,10 +60,11 @@ if (process.argv[2]==='init') {
         await tx`delete from auth_rate_limits where subject_type='email' and subject_key=${email}`;
         const [r]=await tx`select id from roles where code=${role}`;
         if (!r) throw new Error(`Fixture role missing: ${role}`);
-        if(role==='ux_staff')await tx`delete from user_role_assignments where user_id=${id} and role_id<>${r.id}`;
+        await tx`delete from user_role_assignments where user_id=${id} and role_id<>${r.id}`;
         const [existing]=await tx`select id from user_role_assignments where user_id=${id} and role_id=${r.id}`;
-        const [a]=existing ? [] : await tx`insert into user_role_assignments(user_id,role_id) values(${id},${r.id}) returning id`;
-        if (a) await tx`insert into data_scope_grants(assignment_id,scope_type) values(${a.id},'ALL')`;
+        const [a]=existing ? [existing] : await tx`insert into user_role_assignments(user_id,role_id) values(${id},${r.id}) returning id`;
+        await tx`delete from data_scope_grants where assignment_id=${a.id}`;
+        await tx`insert into data_scope_grants(assignment_id,scope_type) values(${a.id},'ALL')`;
       }
       await tx`delete from auth_rate_limits`;
       await tx`truncate table audit_logs restart identity cascade`;
@@ -76,6 +77,7 @@ if (process.argv[2]==='init') {
   } finally { await sql.end(); }
 } else if (process.argv[2]==='server') {
   process.env.NODE_ENV='production';
+  process.env.APP_ORIGIN='http://localhost:3100';
   process.env.LONGDO_MAP_API_KEY=''; process.env.PERMISSION_NAS_BRIDGE_URL=''; process.env.PERMISSION_NAS_BRIDGE_SECRET='';
   const { nextStart }=await import('next/dist/cli/next-start.js');
   await nextStart({port:3100},process.cwd());
@@ -90,6 +92,7 @@ if (process.argv[2]==='init') {
   }
   await writeAuthStates();
   process.env.NODE_ENV='production';
+  process.env.APP_ORIGIN='http://localhost:3100';
   process.env.LONGDO_MAP_API_KEY=''; process.env.PERMISSION_NAS_BRIDGE_URL=''; process.env.PERMISSION_NAS_BRIDGE_SECRET='';
   const { nextStart }=await import('next/dist/cli/next-start.js');
   await nextStart({port:3100},process.cwd());

@@ -56,7 +56,7 @@ test("source-complete create and edit persist exact values, history and imported
   expect(await sql`select id from activity_events where building_id=${id}`).toHaveLength(2); expect(await sql`select id from outbox_messages where aggregate_id=${id}`).toHaveLength(2);
   await page.goto(`/buildings/${id}/edit`); await expect(page.locator("[name=contact]")).toHaveValue("ผู้ติดต่อใหม่สมมติ"); await expect(page.locator("[name=damage_deposit]")).toHaveValue("12000.15");
   await page.goto(`/buildings?q=${code}`);
-  await page.getByRole("textbox", { name: "ค้นหาอาคาร", exact: true }).focus();
+  await page.getByRole("combobox", { name: "ค้นหาอาคาร", exact: true }).focus();
   await expect(page.getByRole("option").filter({ hasText: code })).toBeVisible();
 });
 

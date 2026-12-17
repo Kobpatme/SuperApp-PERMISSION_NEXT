@@ -24,7 +24,7 @@ export default async function BuildingsPage({ searchParams }: { searchParams: Pr
   const canBulkUpdate = hasAnyBulkCapability(access.subject, ["building.record.update"]);
   const params = await searchParams;
   const query = parseBuildingQuery(params);
-  const mapFirst = scalar(params, "view") !== "list";
+  const mapFirst = scalar(params, "view") !== "list" && !query.query;
   const scopeCap = 10_000;
   let data: Awaited<ReturnType<typeof listPermissionBuildings>>;
   try {

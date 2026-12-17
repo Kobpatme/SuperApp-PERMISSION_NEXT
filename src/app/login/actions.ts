@@ -82,7 +82,7 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
     const validInput = validEmail && password.length >= 8 && password.length <= 256;
     const [account] = await (getDb().execute(sql`select * from public.auth_credential_by_email(${email}) limit 1`) as Promise<Array<{
       user_id: string; status: string; password_hash: string; must_change_password: boolean;
-      failed_attempts: number; locked_until: Date | null;
+      failed_attempts: number; locked_until: Date | string | null;
     }>>);
     const valid = await verify(account?.password_hash || dummyPasswordHash, validInput ? password : "invalid-input");
     if (!account) {
@@ -91,7 +91,8 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
       return { email, error: genericLoginError };
     }
     const now = new Date();
-    if (account.locked_until && account.locked_until <= now) {
+    const lockedUntil = account.locked_until ? new Date(account.locked_until) : null;
+    if (lockedUntil && lockedUntil <= now) {
       await getDb().transaction(async (tx) => {
         await tx.execute(sql`select set_config('app.user_id', ${account.user_id}, true)`);
         await tx.update(localCredentials).set({ failedAttempts: 0, lockedUntil: null, updatedAt: now }).where(eq(localCredentials.userId, account.user_id));
@@ -104,7 +105,7 @@ export async function loginAction(_state: LoginState, form: FormData): Promise<L
       await auditLogin({ action: "auth.login.failure", actorId: account.user_id, requestId, reason: "inactive_account", email, ipAddress, userAgent });
       return { email, error: genericLoginError };
     }
-    if (account.locked_until && account.locked_until > now) {
+    if (lockedUntil && lockedUntil > now) {
       await auditLogin({ action: "auth.login.failure", actorId: account.user_id, requestId, reason: "account_locked", email, ipAddress, userAgent });
       return { email, error: genericLoginError };
     }
