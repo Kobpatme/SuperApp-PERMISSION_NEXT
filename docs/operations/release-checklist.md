@@ -19,3 +19,10 @@ Local-only evidence (not production approval): [GL release preparation, 2026-12-
 Repository gates alone do not satisfy this checklist.
 
 Before every deployment, run `npm run check:predeploy` against the target environment using its read-only catalog credentials. Deployment is blocked unless every ledger, role, grant, policy, trigger, audit-chain, and Duct-object check passes; the command does not modify database objects.
+
+## Known issues at handover (17 ธ.ค. 2026 — checklist นี้ยังไม่ปิดข้อใด)
+
+- e2e release subset (`npm run test:e2e:release`) ยัง 76/85 — 9 เคสเป็น known issue ตามมติเจ้าของเมื่อ 17 ธ.ค. (stopped for CI/handover); รายละเอียด/วิธีกลับมาปิดใน [e2e-release-subset](e2e-release-subset.md)
+- spec composition/fixture e2e อีก 11 ตัว drift กับ UI ปัจจุบัน (ไม่อยู่ใน release-blocking subset)
+- CI stage `build` ยังติด DinD cert ฝั่ง runner และ `deploy_todo_it` เป็น placeholder — ดู [ci-runner-requirements](ci-runner-requirements.md)
+- สรุปสถานะส่งมอบ/ขั้นตอน IT: [handover status 17/12](handover-status-20261217.md)
