@@ -2,7 +2,7 @@
 
 ## Production readiness round — 16–17/12/2569 (`codex/system-improvements-round-1` @ `7fc8f14`)
 
-สรุปสถานะส่งมอบ: `npm run verify` exit 0 (unit 7,670 passed / 5 skipped, CSS 561 ไฟล์ 0 violations, import closure 788), `npm run build` exit 0 (Next 16.4.6, 25 static), DB suites ผ่านครบ (car schema 10, import 10, services 17, position-scope 3, permission-out 10+1 skip, admin-delete 10). staging `permission_superapp_staging_20261104_1157` ledger 102 (apply 0103 แล้วหลัง `pg_dump` สำรองที่ `.data/backups/pre-0103-20261216.dump`; ไม่ได้แก้ข้อมูลธุรกิจ). `npm run test:e2e:release` = 85 tests / 76 passed / 9 failed — known issue ที่เจ้าของสั่ง descope เมื่อ 17 ธ.ค. พร้อมลิสต์ spec composition ที่ drift และขั้นตอน IT ใน [handover status 17/12](operations/handover-status-20261217.md) / [e2e release subset](operations/e2e-release-subset.md); release checklist 10/10 ยังเปิดทุกข้อ
+สรุปสถานะส่งมอบ: `npm run verify` exit 0 (unit 7,670 passed / 5 skipped, CSS 561 ไฟล์ 0 violations, import closure 788), `npm run build` exit 0 (Next 16.4.6, 25 static), DB suites ผ่านครบ (car schema 10, import 10, services 17, position-scope 3, permission-out 10+1 skip, admin-delete 10). staging `permission_superapp_staging_20261104_1157` ledger 102 (apply 0103 แล้วหลัง `pg_dump` สำรองที่ `.data/backups/pre-0103-20261216.dump`; ไม่ได้แก้ข้อมูลธุรกิจ). `npm run test:e2e:release` = **85/85 passed** (QA อิสระตรวจซ้ำ 18 ธ.ค.; known issue 9 เคสที่ descope 17 ธ.ค. ถูกปิดแล้ว) พร้อมลิสต์ spec composition ที่ drift และขั้นตอน IT ใน [handover status 17/12](operations/handover-status-20261217.md) / [e2e release subset](operations/e2e-release-subset.md); release checklist 10/10 ยังเปิดทุกข้อ
 
 ## ปรับปรุงระบบตามผลตรวจ — รอบ 1 และรอบ 2 — 20/11/2569
 

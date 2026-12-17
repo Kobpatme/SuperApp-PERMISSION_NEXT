@@ -18,6 +18,7 @@ This changelog follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 - Corrected E2E release-subset fixtures and behaviors across two rounds, including timestamp normalization, fixture grants, small-text floor, 404 metadata, isolated car fixtures, workspace search role, and session-touch guard (`64dfeb8`, `7fc8f14`).
+- Closed the release E2E subset to 85/85 (building-editor permissions/timeout, login-transition dark/reduced-motion, locked-account alert, title-race waits) — independently verified by QA (`ddbe472`, `40f75a5`).
 
 ### Known issues
-- The documented E2E release subset is 76/85; remaining cases and required follow-up are tracked in [the release-subset record](docs/operations/e2e-release-subset.md) (`026853a`). This is not a release declaration.
+- E2E release subset: resolved (85/85 passed, 18 Dec 2026). Composition/fixture specs outside the subset still drift; see [the release-subset record](docs/operations/e2e-release-subset.md). No release is declared here.

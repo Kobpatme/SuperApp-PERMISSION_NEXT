@@ -22,7 +22,7 @@ Before every deployment, run `npm run check:predeploy` against the target enviro
 
 ## Known issues at handover (17 ธ.ค. 2026 — checklist นี้ยังไม่ปิดข้อใด)
 
-- e2e release subset (`npm run test:e2e:release`) ยัง 76/85 — 9 เคสเป็น known issue ตามมติเจ้าของเมื่อ 17 ธ.ค. (stopped for CI/handover); รายละเอียด/วิธีกลับมาปิดใน [e2e-release-subset](e2e-release-subset.md)
+- e2e release subset (`npm run test:e2e:release`) — **ปิดแล้ว 18 ธ.ค. 2026: 85/85 passed ผ่าน QA อิสระ**; ข้อ browser/accessibility ใน checklist นี้ยังต้องได้รับการรับรองจาก QA/เจ้าของตามเกณฑ์ release (การมี e2e เขียวไม่ใช่การเซ็น) — ดู [e2e-release-subset](e2e-release-subset.md)
 - spec composition/fixture e2e อีก 11 ตัว drift กับ UI ปัจจุบัน (ไม่อยู่ใน release-blocking subset)
 - CI stage `build` ยังติด DinD cert ฝั่ง runner และ `deploy_todo_it` เป็น placeholder — ดู [ci-runner-requirements](ci-runner-requirements.md)
 - สรุปสถานะส่งมอบ/ขั้นตอน IT: [handover status 17/12](handover-status-20261217.md)

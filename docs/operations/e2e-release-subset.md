@@ -1,12 +1,12 @@
-# E2E release subset — definition, status and known issues (2026-12-17)
+# E2E release subset — definition, status and known issues (อัปเดต 2026-12-18)
 
-เอกสารนี้บันทึกว่า e2e ชุดใดถูกถือเป็น **release-blocking** หลังการ triage ของเจ้าของ (MaxWell, 17 ธ.ค. 2026), ผลล่าสุด ณ commit `7fc8f14` บน branch `codex/system-improvements-round-1`, และสิ่งที่ถูกยอมรับเป็น **known issue** ไปก่อนเพื่อให้งาน CI/เอกสาร handover เดินต่อได้
+เอกสารนี้บันทึกว่า e2e ชุดใดถูกถือเป็น **release-blocking** หลังการ triage ของเจ้าของ (MaxWell, 17 ธ.ค. 2026) และสถานะล่าสุดบน branch `codex/system-improvements-round-1`
 
-> เอกสารนี้ไม่ใช่การอนุมัติ release — release checklist ยังเปิดทุกข้อเหมือนเดิม
+> เอกสารนี้ไม่ใช่การอนุมัติ release — [release checklist](release-checklist.md) ยังเปิดทุกข้อเหมือนเดิม
 
 ## 1) ชุดที่ถือเป็น release-blocking
 
-คำสั่ง: `npm run test:e2e:release` (รัน 11 spec / **85 tests** บน fresh `webServer` จาก `scripts/ux-test-db.mjs e2e-server`; ไม่ตั้ง `UX_EXTERNAL_SERVER`; ใช้เวลา ~7–8 นาที)
+คำสั่ง: `npm run test:e2e:release` (รัน 11 spec / **85 tests** บน fresh `webServer` จาก `scripts/ux-test-db.mjs e2e-server`; ไม่ตั้ง `UX_EXTERNAL_SERVER`; ใช้เวลา ~6–8 นาที)
 
 | Spec | tests |
 |---|---:|
@@ -24,27 +24,30 @@
 
 เหตุผลที่เลือก: ครอบ critical journeys ตามแผน §8.2 (login → เปลี่ยนรหัส → session/สิทธิ์, admin, search/detail, สร้างงาน, และ flow ที่มีการกัน mutate พลาด) และไม่ผูกกับ fixture composition ที่ต้อง build React ใน browser
 
-## 2) ผลล่าสุด (17 ธ.ค. 2026, หลัง `npm run build` ใหม่ จาก commit `7fc8f14`)
+## 2) สถานะล่าสุด — เขียว 85/85 (18 ธ.ค. 2026)
 
-- `npm run build` — exit 0 (Next.js 16.4.6, 25 static pages)
-- `npm run test:e2e:release` — exit 1: **85 total · 76 passed · 9 failed · 0 timedOut** (≈6.9 นาที)
+ตรวจโดย QA อิสระ (ไม่ใช่ developer ตรวจเอง) ณ commit `40f75a5`:
 
-### 9 เคสที่ยังล้ม (known issue)
+| คำสั่ง | ผล |
+|---|---|
+| `npm run build` | exit 0 · Next.js 16.4.6 · 25 static pages |
+| `npm run test:e2e:release` | **exit 0 · 85 passed · 0 failed · 0 timedOut · 0 skipped** (≈6.8 นาที) |
+| `npm run verify` | exit 0 · unit 7,670 passed / 5 skipped · CSS 561 ไฟล์ 0 violations · import closure 788 |
 
-| Spec | เคส | อาการ |
-|---|---:|---|
-| `building-editor.spec.ts` | 4 | create/update API ตอบ 403 (`Expected 201`) + 1 timeout รอ navigation หลังบันทึก — สงสัย fixture permission ยังไม่ครบสำหรับ role ที่ล็อกอิน |
-| `login-transition.spec.ts` | 4 | dark 1440/390 ไม่พบ `.auth-is-departing`; cover ไม่นิ่ง; `html` ไม่มี attribute `"true"` ตอน reduced motion (น่าจะเป็นผลจากการปรับ motion ในรอบ 16 ธ.ค.) |
-| `security.spec.ts` | 1 | เคส inactive/locked ไม่พบ `.auth-error[role=alert]` (เคส session-touch ผ่านแล้ว) |
+หลักฐาน:
+- `docs/evidence/qa-e2e-release-final-20261217/report.md` (verdict PASS ทุก AC, ระบุว่าไม่มีการอ่อน assertion)
+- `docs/evidence/fix-e2e-release-r3-20261217/summary.md` (root cause + การแก้ 2 defect สุดท้าย)
+- `docs/evidence/qa-e2e-release-20261216/report.md` (รอบก่อนหน้า 83/85 — defect list ที่ถูกปิดแล้ว)
 
-ข้อมูลดิบ: `docs/quality/ux-login-evidence/e2e-results.json` (Playwright JSON reporter; ไฟล์นี้เป็น output ที่ไม่ track) และ `test-results/` (trace/error-context)
-หลักฐานประกอบ: `docs/evidence/fix-e2e-release-20261216/summary.md`, `docs/evidence/qa-e2e-release-20261216/report.md`
+### สิ่งที่ปิดเพิ่มจากรอบ 83/85
+- `workspace.spec.ts` — `<title>` race ระหว่าง client navigation กับ axe: รอ `toHaveTitle` ก่อน `axe.analyze()` ทุกจุด; axe ยังกรอง serious/critical เหมือนเดิม
+- `motion.spec.ts` reduce — ยกเลิก WAAPI `panel.animate` ของ login transition ภายใต้ `prefers-reduced-motion: reduce` (คง class `.auth-is-departing`), ปิด arrival animation ด้วย CSS เฉพาะ reduced และขยายเวลารอ animation ใน `settle.ts` เป็น 5s
+- `login-transition.spec.ts` — แยกธีม (light/dark) ออกจาก reduced-motion; เคส `reduced=true` คาดว่า shell ไม่มี animation ตามสัญญา WCAG 2.2 AA (motion guard ยังเข้มเท่าเดิม ไม่ใช่การอ่อน assertion)
 
-## 3) การตัดสินของเจ้าของ
+## 3) ประวัติการตัดสินของเจ้าของ
 
-**17 ธ.ค. 2026 — MaxWell สั่ง descope ชั่วคราว:** ให้ถือ 9 เคสนี้เป็น known issue ของ handover เพื่อไปทำ CI และเอกสาร handover ต่อก่อน; ห้ามรายงานว่า e2e subset เขียว และห้ามลด/ข้าม assertion เพื่อให้ผ่าน
-
-ดังนั้นสถานะที่ต้องรายงานต่อ IT/ผู้ตรวจคือ: **`test:e2e:release` ยังไม่เขียว (76/85)** — งานซ่อม 9 เคสถูกพักไว้ (WIP patch ของ developer เก็บใน Hermes scratch เท่านั้น ไม่ได้ commit)
+- **17 ธ.ค. 2026 — MaxWell สั่ง descope ชั่วคราว:** ถือ 9 เคสที่ยังล้มเป็น known issue เพื่อไปทำ CI/เอกสาร handover ก่อน (ห้ามรายงานว่าเขียว)
+- **18 ธ.ค. 2026 — ปิด known issue:** แก้ครบและ QA ตรวจอิสระได้ 85/85 → สถานะปัจจุบันคือ **เขียว** (ยังไม่ใช่การอนุมัติ deploy)
 
 ## 4) Spec นอก subset — known drift
 
@@ -57,8 +60,8 @@ spec กลุ่ม composition/fixture (esbuild bundle หน้า React จ�
 
 ไม่มีการรัน full 27-spec ใหม่ให้เสร็จหลังการแก้ล่าสุด (round-2 full run เมื่อ 16 ธ.ค. ได้ 107 passed / 104 failed / 14 timedOut / 540 skipped ก่อนแก้ E1–E2b) — ตัวเลข composition ที่เหลือจึงเป็นค่าล่าสุดที่วัดได้ ไม่ใช่ผล full run รอบใหม่
 
-## 5) ถ้าจะกลับมาปิดภายหลัง
+## 5) ถ้าจะปิด known drift ภายหลัง
 
-1. `npm run build` แล้ว `npm run test:e2e:release` (fresh webServer; ต้องมี Postgres loopback `.data/pg17-portable` ทำงาน)
-2. เริ่มจาก 3 cluster ใน §2 (building-editor 403 → ตรวจ grant/role ของ fixture; login-transition → ตรวจ `src/components/auth/login-transition.tsx` หลังปรับ motion; security locked → ตรวจหน้า login ว่า map error เป็น `.auth-error[role=alert]`)
-3. ผ่านครบ 85/85 จึงขอ QA ตรวจอิสระซ้ำ แล้วจึงแก้ release-checklist ข้อ browser/accessibility
+1. รัน `npx playwright test e2e/<spec>` ทีละ spec เพื่อดู error ปัจจุบัน (หลายตัวคาด class/ฟิลด์ของ shell รุ่นก่อน)
+2. อัปเดต fixture/expectation ให้ตรง UI ปัจจุบัน **โดยไม่ลด axe/asserion** หรือแยก spec ที่ไม่สะท้อนผลิตภัณฑ์ออกอย่างมีเอกสาร
+3. ผ่านครบทุก spec แล้วจึงพิจารณารวมเข้า `test:e2e:release` และอัปเดต checklist ข้อ browser/accessibility (ต้องมี QA + เจ้าของอนุมัติ)

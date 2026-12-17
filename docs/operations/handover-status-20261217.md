@@ -10,7 +10,7 @@
 |---|---|
 | `npm run verify` | exit 0 · lint 0 err / 2 warn (unused directive เดิม) · typecheck ผ่าน · unit **7,670 passed / 5 skipped** · privilege inventory 5/5 · CSS 561 ไฟล์ 0 violations · import closure 788 ไฟล์ · import-closure fixture 6/6 |
 | `npm run build` | exit 0 · Next.js 16.4.6 · 25 static pages |
-| `npm run test:e2e:release` | exit 1 · **85 total · 76 passed · 9 failed** — known issue ตามข้อ 4 (ดู [e2e-release-subset](e2e-release-subset.md)) |
+| `npm run test:e2e:release` | **exit 0** · 85 passed · 0 failed · 0 timedOut (QA อิสระตรวจซ้ำ 18 ธ.ค. — ดู [e2e-release-subset](e2e-release-subset.md)) |
 | DB suites (16 ธ.ค.) | `test:car:schema` 10/10 · `test:car:import` 10/10 · `test:car:services` 17/17 · `test:position-scope` 3/3 · `test:permission-out:db` 10 passed + 1 skip · `test:admin-delete:db` 10/10 |
 | staging DB (`permission_superapp_staging_20261104_1157`) | ledger 102 แถว (0103 = `0103_guarantee_import_reconciliation.sql` อยู่แล้ว) — ใช้ข้อมูลเดิมต่อ ไม่ลบ/สร้างใหม่; ก่อน apply 0103 มี `pg_dump` ที่ `.data/backups/pre-0103-20261216.dump` (1.1 MB) |
 
@@ -37,7 +37,7 @@
 
 ## 4) Known issues ที่เจ้าของรับทราบแล้ว (17 ธ.ค. 2026)
 
-1. **e2e release subset ยังไม่เขียว 76/85** — 9 เคส: building-editor 4 (403 + timeout), login-transition 4 (dark/cover/reduced-motion), security 1 (locked-account `.auth-error`) — MaxWell สั่ง descope เป็น known issue เพื่อไปทำ CI/handover ต่อ (รายละเอียด + วิธีกลับมาซ่อมใน [e2e-release-subset](e2e-release-subset.md))
+1. **e2e release subset — ปิดแล้ว 18 ธ.ค. 2026:** จาก 76/85 → แก้ 3 รอบจน QA อิสระยืนยัน **85/85 passed** (commit `40f75a5`) — รายละเอียดใน [e2e-release-subset](e2e-release-subset.md)
 2. **spec composition/fixture อีก 11 ตัว** เป็น test drift กับ UI ปัจจุบัน (ไม่ได้อยู่ใน release-blocking subset) — ลิสต์ในเอกสารเดียวกัน
 3. **CI stage `build` ยังล้มที่ DinD cert ฝั่ง runner** (`/certs/client/ca.pem`) — สิ่งที่ IT ต้องตั้งดู [ci-runner-requirements](ci-runner-requirements.md); `deploy_todo_it` เป็น manual placeholder `exit 1`
 4. `.gitlab-ci.yml` ยังไม่ได้เพิ่ม integration/e2e job (รอ runner + e2e subset เขียว)
