@@ -49,3 +49,39 @@ The repository includes a server-only Microsoft Graph readiness adapter for the 
 ## Important security boundary
 
 Client-side state, query strings and user-editable metadata are never authorization evidence. Production mutations must go through server services, verify the local database session, check action plus data scope, write material audit/activity/outbox records atomically and rely on PostgreSQL RLS as defense in depth.
+
+## Handover & operations index
+
+### Basic commands
+
+```sh
+npm ci
+npm run dev
+npm run verify
+npm run build
+```
+
+### Repository and release
+- [Agent instructions and verification gate](AGENTS.md)
+- [Handover status](docs/operations/handover-status-20261217.md)
+- [E2E release subset and known issues](docs/operations/e2e-release-subset.md)
+- [Release checklist](docs/operations/release-checklist.md)
+- [CI runner requirements](docs/operations/ci-runner-requirements.md)
+- [Production readiness plan](docs/plans/production-readiness-plan-20261216.md)
+
+### Security and privacy
+- [Threat model](docs/security/threat-model.md)
+- [Privacy and retention](docs/security/privacy-retention.md)
+- [Security reporting policy](SECURITY.md)
+
+### UAT and business decisions
+- [UAT plan](docs/operations/uat-plan-20261217.md)
+- [UAT scripts](docs/operations/uat-scripts-20261217.md)
+- [UAT sign-off template](docs/operations/uat-signoff-template.md)
+- [Business-rules decision register](docs/operations/business-rules-decisions.md)
+
+### Deployment and recovery
+- [On-premise deployment](docs/operations/on-premise-deployment.md)
+- [Deployment runbook](docs/operations/deployment-runbook.md)
+- [Backup and restore runbook](docs/operations/backup-restore-runbook.md)
+- [Deployment guide](DEPLOY.md)
