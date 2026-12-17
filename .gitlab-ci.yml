@@ -3,10 +3,12 @@ stages: [verify, build, push, deploy]
 variables:
   GIT_DEPTH: "0"
   # TODO(IT): approve matching Docker CLI/daemon digests and registry access.
-  DOCKER_HOST: tcp://docker:2376
-  DOCKER_TLS_CERTDIR: /certs
-  DOCKER_TLS_VERIFY: "1"
-  DOCKER_CERT_PATH: /certs/client
+  # Non-TLS DinD within job network — avoids /certs/client mount requirement.
+  # Runner MUST use privileged DinD service (docker:28-dind) on shared job network.
+  # If runner cannot run privileged DinD, IT must use Kaniko/Buildah alternative (see ci-runner-requirements.md).
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_TLS_CERTDIR: ""
+  # DOCKER_TLS_VERIFY and DOCKER_CERT_PATH intentionally unset for non-TLS DinD.
 
 quality:
   stage: verify
@@ -23,6 +25,10 @@ quality:
     - npm run test:documents
     - npm run test:deployment
     - npm run test:kpi-worker
+    - npm run check:css
+    - npm run check:imports
+    - npm run test:predeploy
+    - npm audit --omit=dev --audit-level=high
 
 po_database:
   stage: verify
@@ -54,9 +60,10 @@ secret_scan:
   services:
     - name: docker:28-dind
       alias: docker
-  # TODO(IT): Linux Docker executor with privileged DinD + shared /certs/client
-  # volume is the default recipe. Shell/Kubernetes/rootless runners need an
-  # IT-reviewed equivalent. This file does not configure the runner/server.
+  # Non-TLS DinD (DOCKER_TLS_CERTDIR: "", DOCKER_HOST: tcp://docker:2375) — runner MUST be
+  # privileged DinD on shared job network. If runner cannot run privileged DinD, IT must use
+  # Kaniko/Buildah alternative (see ci-runner-requirements.md). This file does not configure
+  # the runner/server.
   before_script:
     - docker info
 
@@ -112,4 +119,5 @@ deploy_todo_it:
   allow_failure: true
   script:
     - echo "TODO(IT) configure server deployment, secrets, reviewed migrations, backups, HTTPS and rollback. This placeholder performs no deployment."
+    - echo "See docs/operations/deploy-runbook.md for the deployment runbook (to be created by IT)."
     - exit 1
