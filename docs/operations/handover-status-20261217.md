@@ -52,3 +52,9 @@
 ## 6) ยังไม่ปิด (release checklist 10/10)
 
 ดู [release-checklist](release-checklist.md) — ณ วันนี้ยังไม่มีข้อระดับ production ใดถูกเซ็น (มีเพียง checklist ย่อย local 3 ข้อ) รวมถึง: data profile อนุมัติ, live migration dry run, RLS negative-path บน runtime role จริง, threat model/PDPA, backup/restore production, load/a11y/browser targets, secrets/domain/M365 จริง, monitoring/on-call, deploy/rollback rehearsal, และการอนุมัติกฎ KPI/เงินประกัน/ราคาโดยเจ้าของโดเมน
+
+## 7) เอกสารที่เพิ่มเพื่อให้เจ้าของ/Security/IT ตรวจและลงนาม (17 ธ.ค. 2026)
+
+- Security: [threat model](../security/threat-model.md) · [privacy/retention](../security/privacy-retention.md) · [`SECURITY.md`](../../SECURITY.md) — เป็นร่าง ต้องตรวจ/อนุมัติก่อน deploy; ทุกข้อควบคุมอ้าง path ในโค้ดหรือระบุ `unverified`
+- UAT: [uat plan](uat-plan-20261217.md) · [uat scripts (34 สถานการณ์)](uat-scripts-20261217.md) · [sign-off template](uat-signoff-template.md) · [business rules decisions](business-rules-decisions.md) — ช่องผู้รับผิดชอบ/ผู้อนุมัติเป็น "รอเจ้าของระบุ"
+- CI: [ci-runner-requirements](ci-runner-requirements.md) (สถานะล่าสุดหลังแก้ `.gitlab-ci.yml` ฝั่ง repo) · e2e: [e2e-release-subset](e2e-release-subset.md)
