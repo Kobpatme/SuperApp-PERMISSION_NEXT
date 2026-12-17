@@ -1,45 +1,52 @@
-# E2E release subset R1 — 2026-12-16
+# Release E2E R1 evidence (2026-12-17)
 
-สถานะ: **ยังไม่ผ่าน release gate**; ส่งต่อให้ QA/owner ตรวจต่อ โดยไม่มีการประกาศ PASS
+## Scope
+Ran the release subset through the repository script without `UX_EXTERNAL_SERVER`. The script already exists in `package.json` and uses the fresh `scripts/ux-test-db.mjs e2e-server` web server from Playwright config.
 
-## Verified
+## Commands and results
 
-- `npm run verify` — exit 0; 251 test files passed, 7,669 tests passed, 5 skipped; import closure/CSS/privilege inventory ผ่าน
-- `npm run build` — exit 0
-- `npx playwright test e2e/car-booking.isolated.spec.ts --reporter=list` — **2 passed** (isolated local fixture; no external writes)
-- `npx playwright test e2e/workspace.spec.ts --reporter=list` — **8 failed** after fixture/auth race was fixed; failures are presentation contract drift:
-  - 1440/1024: horizontal overflow assertion
-  - 390/320: visible `<small>` font floor assertion
-- `npx playwright test e2e/security.spec.ts --grep "activity touches|inactive and locked" --reporter=list` — still failing; session-touch assertion remains unchanged and locked-account alert assertion is not rendered.
+| Command | Exit | Result | Elapsed |
+|---|---:|---|---:|
+| `npm test -- --run src/lib/auth.test.ts` | 0 | 10 passed | 1.42s |
+| `npm run build` | 0 | Next production build completed | recorded by command output |
+| `npm run test:e2e:release` | 1 | 85 total, 67 passed, 17 failed, 0 timed out | 7.5m |
+| `npm run verify` | 0 | 7,670 passed, 5 skipped; lint/typecheck/CSS/import gates passed | 58.76s + subcommands |
 
-## Changes
+The release run was a fresh server run. It did not use `UX_EXTERNAL_SERVER`.
 
-- `scripts/ux-test-db.mjs`: isolated platform-admin car-booking capabilities.
-- `e2e/car-booking.isolated.spec.ts`: use seeded admin identity and semantic tab/admin flow; isolated car tests now pass.
-- `e2e/workspace.spec.ts`: use actual building search combobox role.
-- `e2e/security.spec.ts`: isolate login submits by clearing cookies and issue an authenticated request after navigation; security contract still requires follow-up investigation.
-- `src/lib/auth.ts`: remove `SESSION_TOUCH_CONFLICT` throw so concurrent session touches do not invalidate a valid session; unit/verify pass, but timestamp contract still needs root-cause work.
-- `package.json`: added `test:e2e:release` and prehook.
+## Current findings
 
-## Remaining blockers
+- `building-editor.spec.ts`: 4 failures were fixture permission drift. The seeded `platform_admin` role lacked `building.record.create` and `building.record.update`; `scripts/ux-test-db.mjs` now seeds these permissions idempotently.
+- `workspace.spec.ts`: responsive overflow was fixed for the guarantees personal dashboard, but the fresh release run still reports a visible `<small>` at `10.8333px` and an empty document title on the 404 route. The latest source changes add a 12px workspace font floor and explicit not-found metadata; a new build/release rerun is still required to verify them.
+- `security.spec.ts`: session touch is still failing in the fresh E2E run. The app now normalizes timestamp-text values from the database driver, but the exact production failure needs another fresh run after rebuild. The conditional touch intentionally tolerates a concurrent request that already touched the row.
+- `security.spec.ts`: the locked-account feedback test still fails to find `.auth-error`; the fixture cleanup now removes the shared fallback rate-limit bucket between inactive and locked phases, but this remains unverified and needs root-cause follow-up.
+- `login-transition.spec.ts`: 4 failures occurred in this run (dark/reduced-motion transition timing). These are timing/flakiness regressions observed while the release suite was run and must not be called green.
 
-1. `e2e/security.spec.ts`: valid old session's `last_seen_at` is not advanced after `/work`; locked-account generic alert locator remains absent. This is not claimed as fixed.
-2. `e2e/workspace.spec.ts`: 8 presentation failures (overflow/font-floor) remain; record-title loading is no longer the failure.
-3. Building-editor and full release command were not rerun to completion after the final auth change; no release total is claimed.
+## Files changed
 
-## Scope / diff
-
-`git diff --name-only`:
-
-- `e2e/car-booking.isolated.spec.ts`
 - `e2e/security.spec.ts`
-- `e2e/workspace.spec.ts`
-- `package.json`
 - `scripts/ux-test-db.mjs`
+- `src/app/(platform)/buildings/page.tsx`
+- `src/app/(platform)/guarantees/deposit.css`
+- `src/app/not-found.tsx`
+- `src/lib/auth.test.ts`
 - `src/lib/auth.ts`
+- `src/styles/work.css`
+- `src/styles/ui.css`
 
-No production/staging database or external system was modified.
+`git diff --name-only` at evidence capture:
 
-## Last verified command output
+```text
+e2e/security.spec.ts
+scripts/ux-test-db.mjs
+src/app/(platform)/buildings/page.tsx
+src/app/(platform)/guarantees/deposit.css
+src/app/not-found.tsx
+src/lib/auth.test.ts
+src/lib/auth.ts
+src/styles/work.css
+src/styles/ui.css
+```
 
-`npm run verify` ended with exit code 0. Final checks reported `import closure OK: 788 files checked` and six import-closure fixture tests passed.
+## Verdict
+Implementation is partial; release acceptance is **not met** because the fresh release subset exited 1. `npm run verify` is green. QA must rerun the full release subset after the remaining security/workspace/building-editor and transition findings are resolved.

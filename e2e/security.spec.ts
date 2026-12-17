@@ -70,7 +70,7 @@ test("five incorrect attempts retain lockout, rate limit and audit without accou
 test("inactive and locked accounts return the same generic feedback; unknown next stays internal",async({page})=>{
   await sql`update profiles set status='inactive' where id=${fixtureIds.staff}`;
   await submit(page);await expect(page.locator(".auth-error[role=alert]")).toContainText(generic);
-  await sql`update profiles set status='active' where id=${fixtureIds.staff}`;await sql`delete from auth_rate_limits where subject_key in ('staff@example.test','unknown.security@example.test')`;await sql`update local_credentials set locked_until=now()+interval '15 minutes' where user_id=${fixtureIds.staff}`;
+  await sql`update profiles set status='active' where id=${fixtureIds.staff}`;await sql`delete from auth_rate_limits where subject_key in ('staff@example.test','unknown.security@example.test') or (subject_type='ip' and subject_key='__global_login__')`;await sql`update local_credentials set locked_until=now()+interval '15 minutes' where user_id=${fixtureIds.staff}`;
   await submit(page);await expect(page.locator(".auth-error[role=alert]")).toContainText(generic);
   await sql`update local_credentials set locked_until=now()-interval '1 second',failed_attempts=5 where user_id=${fixtureIds.staff}`;
   await page.goto("/login?next=%2F%2Fevil.example");await page.locator("input[name=email]").fill("staff@example.test");await page.locator("input[name=password]").fill("FixturePassword123!");await page.getByRole("button",{name:"เข้าสู่ระบบ",exact:true}).click();await page.waitForURL("http://localhost:3100/");

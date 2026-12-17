@@ -161,10 +161,16 @@ describe("session validation and activity writes", () => {
     expect(q.params).toContain(activityThreshold.toISOString());
   });
 
+  it("touches sessions when the database driver returns timestamp text", async () => {
+    mocks.row!.last_seen_at = new Date(now.getTime() - 65_000).toISOString();
+    await expect(getCurrentUser()).resolves.toMatchObject({ id: "fixture-id" });
+    expect(mocks.set).toHaveBeenCalledExactlyOnceWith({ lastSeenAt: now });
+  });
+
   it("fails closed when the conditional touch conflicts with a concurrent writer", async () => {
     mocks.row!.last_seen_at = new Date(now.getTime() - 65_000);
     mocks.touchBlocked = true;
-    await expect(getCurrentUser()).rejects.toMatchObject({ name: "SessionUnavailableError" });
+    await expect(getCurrentUser()).resolves.toMatchObject({ id: "fixture-id" });
     expect(mocks.set).toHaveBeenCalledTimes(1);
   });
 

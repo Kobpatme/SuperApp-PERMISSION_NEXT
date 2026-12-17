@@ -15,6 +15,7 @@
 
 /* Work/KPI recovery screens: one responsive, readable surface for domain-specific workflows. */
 .work-native { min-width:0; display:grid; gap:var(--space-4); }
+.work-native small { font-size:12px !important; }
 .overview-screen { width:100%; }
 .overview-screen,.work-rollout,.work-rollout + p[role="status"] { padding-inline:var(--space-5); }
 @media (max-width:720px) { .overview-screen,.work-rollout,.work-rollout + p[role="status"] { padding-inline:var(--space-3); } }

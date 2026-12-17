@@ -37,9 +37,10 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     const rows = await getDb().execute(sql`select * from public.authenticate_session(${hash}) limit 1`) as unknown as SessionRow[];
     const row = rows[0];
     if (!row) return null;
+    const lastSeenAt = row.last_seen_at instanceof Date ? row.last_seen_at : new Date(String(row.last_seen_at));
     const activityThreshold = new Date(now.getTime() - 60_000);
 
-    if (row.last_seen_at < activityThreshold) {
+    if (lastSeenAt < activityThreshold) {
       // Conditional touch avoids duplicate touches and cannot refresh an expired row.
       await getDb().transaction(async (tx) => {
         await tx.execute(sql`select set_config('app.user_id', ${row.user_id}, true)`);

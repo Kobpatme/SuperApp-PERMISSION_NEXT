@@ -1,7 +1,6 @@
+import { copy } from "@/lib/copy";
 import type { Metadata } from "next";
 export const metadata: Metadata = { title: copy.pages.buildings };
-
-import { copy } from "@/lib/copy";
 import { AccessDenied } from "@/components/access-denied";
 import { getAccessContext } from "@/lib/access";
 import { BuildingScopeError, listPermissionBuildings } from "@/lib/permission-building-server";

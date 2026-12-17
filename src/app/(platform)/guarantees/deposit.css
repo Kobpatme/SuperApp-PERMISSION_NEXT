@@ -229,11 +229,11 @@
 .deposit-personal-more > summary { display:flex; align-items:center; min-height:var(--size-control-touch); padding:var(--space-2) var(--space-3); color:var(--color-brand); font-weight:800; cursor:pointer; }
 .deposit-personal-more-values { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-2); padding:0 var(--space-3) var(--space-3); }
 .deposit-personal-more-values article { border-radius:var(--radius-md); background:var(--color-surface-subtle); }
-.deposit-personal-columns { display:grid; grid-template-columns:1.2fr 1fr; gap:var(--space-4); }
-.deposit-personal-list { min-width:0; padding:var(--space-4); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface); }
+.deposit-personal-columns { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:var(--space-4); min-width:0; }
+.deposit-personal-list { min-width:0; max-width:100%; overflow:hidden; padding:var(--space-4); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-lg); background:var(--color-surface); }
 .deposit-personal-list h3 { margin:0 0 var(--space-3); font-size:var(--text-body-strong); }
 .deposit-personal-list h3:not(:first-child) { margin-top:var(--space-5); }
-.deposit-personal-list>a { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:var(--space-3); padding:var(--space-3) var(--space-1); border-top:var(--border-width) solid var(--color-border); color:var(--color-text); text-decoration:none; }
+.deposit-personal-list>a { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:var(--space-3); min-width:0; max-width:100%; padding:var(--space-3) var(--space-1); border-top:var(--border-width) solid var(--color-border); color:var(--color-text); text-decoration:none; }
 .deposit-personal-list>a:hover,.deposit-personal-list>a:focus-visible { background:var(--color-surface-subtle); }
 .deposit-personal-list>a>span:nth-child(2) { display:grid; gap:var(--space-1); min-width:0; }
 .deposit-personal-list>a strong { overflow-wrap:anywhere; font-size:var(--text-body); }
