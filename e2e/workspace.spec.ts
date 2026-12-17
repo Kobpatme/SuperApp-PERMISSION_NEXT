@@ -17,6 +17,7 @@ for (const theme of ["light", "dark"] as const) for (const width of [1440,1024,3
       await expect(page.locator(".preview-notice")).toHaveCount(0);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       await settlePresentation(page);
+      await expect(page).toHaveTitle(/\S+/);
       await checkVisibleFontFloor(page);
       await expect(page.getByRole("link",{name:"ผู้ดูแลระบบ",exact:true})).toHaveCount(0);
       const results=await new AxeBuilder({page}).analyze();
@@ -26,6 +27,8 @@ for (const theme of ["light", "dark"] as const) for (const width of [1440,1024,3
         await page.locator(".record-title").first().click();
         await expect(page.locator(".detail-panel")).toBeVisible();
         await settlePresentation(page);
+        await page.waitForTimeout(450);
+        await expect(page).toHaveTitle(/\S+/);
         const detail=await new AxeBuilder({page}).analyze();
         expect(detail.violations.filter(v=>["serious","critical"].includes(v.impact||""))).toEqual([]);
         expect(await page.locator(".detail-panel").innerText()).not.toMatch(forbidden);
@@ -36,6 +39,8 @@ for (const theme of ["light", "dark"] as const) for (const width of [1440,1024,3
         await page.getByRole("searchbox",{name:"ค้นหาในรายการ",exact:true}).fill("ไม่ตรงกับข้อมูลสมมติใดเลย");
         await expect(page.locator(".queue-empty h3")).toHaveText("ไม่พบรายการที่ตรงกับตัวกรอง");
         expect(await page.locator("body").innerText()).not.toMatch(forbidden);
+        await page.waitForTimeout(450);
+        await expect(page).toHaveTitle(/\S+/);
         const empty=await new AxeBuilder({page}).analyze();expect(empty.violations.filter(v=>["serious","critical"].includes(v.impact||""))).toEqual([]);
         await page.screenshot({path:`docs/quality/ux-login-evidence/${process.env.UX_PHASE||'cp5'}-queue-empty-staff-${theme}-${width}.png`,fullPage:true});
         await page.getByRole("button",{name:"แสดงรายการทั้งหมด",exact:true}).click();
@@ -47,6 +52,8 @@ for (const theme of ["light", "dark"] as const) for (const width of [1440,1024,3
         expect(await page.getByRole("dialog").innerText()).not.toMatch(forbidden);
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
         await settlePresentation(page);
+        await page.waitForTimeout(450);
+        await expect(page).toHaveTitle(/\S+/);
         const drawer=await new AxeBuilder({page}).analyze();
         expect(drawer.violations.filter(v=>["serious","critical"].includes(v.impact||""))).toEqual([]);
         await page.screenshot({path:`docs/quality/ux-login-evidence/${process.env.UX_PHASE||'cp2'}-building-detail-staff-${theme}-${width}.png`,fullPage:true});

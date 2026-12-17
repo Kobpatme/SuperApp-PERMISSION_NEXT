@@ -45,10 +45,12 @@ function destinationReady(destination:HTMLElement){
 }
 
 function playTransition(destination:HTMLElement,state:MotionState){
- if(!destination.isConnected){clearLoginTransition();return;}
- const cover=state.cover;
- if(cover){
-  cover.classList.add("auth-is-departing");
+if(!destination.isConnected){clearLoginTransition();return;}
+const cover=state.cover;
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(cover){
+ cover.classList.add("auth-is-departing");
+ if(!reducedMotion){
   cover.querySelectorAll<HTMLElement>(".auth-intro,.auth-panel").forEach(panel=>{
    if(getComputedStyle(panel).display==="none")return;
    const rect=panel.getBoundingClientRect();
@@ -56,13 +58,14 @@ function playTransition(destination:HTMLElement,state:MotionState){
    state.animations.push(panel.animate([{transform:"translate3d(0,0,0)",opacity:1},{transform:`translate3d(${distance}px,0,0)`,opacity:0}],{duration:1000,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"}));
   });
  }
- document.documentElement.dataset.loginArrival="true";
- const entrance=destination.getAnimations({subtree:true}).filter(animation=>"animationName" in animation&&animation.animationName==="login-destination-enter");
- state.animations.push(...entrance);
- const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(cover)entrance.forEach(animation=>animation.effect?.updateTiming({delay:reducedMotion?0:1500}));
- if(state.animations.length)void Promise.all(state.animations.map(animation=>animation.finished.catch(()=>{}))).then(clearLoginTransition);
- else clearLoginTransition();
+}
+document.documentElement.dataset.loginArrival="true";
+const entrance=reducedMotion?[]:destination.getAnimations({subtree:true}).filter(animation=>"animationName" in animation&&animation.animationName==="login-destination-enter");
+state.animations.push(...entrance);
+if(cover&&!reducedMotion)entrance.forEach(animation=>animation.effect?.updateTiming({delay:1500}));
+if(state.animations.length)void Promise.all(state.animations.map(animation=>animation.finished.catch(()=>{}))).then(clearLoginTransition);
+else if(reducedMotion)setTimeout(clearLoginTransition,100);
+else clearLoginTransition();
 }
 
 export function LoginTransitionArrival(){

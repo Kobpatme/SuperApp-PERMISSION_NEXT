@@ -32,7 +32,7 @@ test.beforeAll(async()=>{
 
 for(const theme of ["light","dark"])for(const width of [1440,390])test(`login split and downward entrance ${theme} ${width}`,async({page})=>{
  let requests=0;
- await page.emulateMedia({reducedMotion:theme==="dark"?"reduce":"no-preference"});
+ await page.emulateMedia({reducedMotion:"no-preference"});
  await page.setViewportSize({width,height:900});
  await page.route("**/*",async route=>{
   const url=new URL(route.request().url());
@@ -141,7 +141,8 @@ for(const [reduced,success] of [[false,false],[true,false],[true,true]])test(`lo
  if(!success){await expect(page.locator(".auth-is-departing")).toHaveCount(0);await expect(page.locator('input[name="password"]')).toBeFocused();}
  else {
   await expect(page.locator("html")).toHaveAttribute("data-login-arrival","true");
-  expect(await page.locator("[data-app-shell]").evaluate(node=>node.getAnimations({subtree:true}).length)).toBeGreaterThan(0);
+  const shellAnimations=await page.locator("[data-app-shell]").evaluate(node=>node.getAnimations({subtree:true}).filter(a=>"animationName" in a).length);
+  if(reduced)expect(shellAnimations).toBe(0);else expect(shellAnimations).toBeGreaterThan(0);
   await expect(page.locator("html")).not.toHaveAttribute("data-login-arrival","true");
   await expect(page.locator(".auth-transition-cover")).toHaveCount(0);
  }

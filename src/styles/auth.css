@@ -90,5 +90,9 @@ html[data-login-arrival="true"] .auth-page:not(.auth-transition-cover) { animati
 @media(max-width:899px) { .auth-page { padding:var(--space-6); } .auth-shell { width:min(520px,100%); grid-template-columns:1fr; min-height:0; } .auth-intro { display:none; } .auth-panel { padding:var(--space-8); } .auth-mobile-brand { display:block; margin-bottom:var(--space-8); color:var(--color-brand); } }
 @media(max-width:480px) { .auth-page { padding:var(--space-3); align-items:start; }.auth-shell { margin-block:var(--space-3); border-radius:var(--radius-lg); }.auth-panel { padding:var(--space-6) var(--space-4); }.auth-panel h1 { font-size:var(--text-stat); }.auth-form { margin-top:var(--space-6); } }
 @media(prefers-reduced-motion:reduce) { .auth-submit-button,.auth-form input { transition:none; }.auth-spinner { animation:none; } }
+@media(prefers-reduced-motion:reduce) {
+  html[data-login-arrival="true"] [data-app-shell] > :is([data-shell-header],[data-shell-sidebar],[data-shell-main]),
+  html[data-login-arrival="true"] .auth-page:not(.auth-transition-cover) { animation:none !important; will-change:auto; }
+}
 @media(prefers-contrast:more) { .auth-shell,.auth-form input,.auth-error,.auth-notice,.auth-hint { border-width:2px; } }
 
